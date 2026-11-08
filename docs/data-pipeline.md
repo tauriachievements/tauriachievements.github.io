@@ -29,6 +29,7 @@ Tauri API ──► api/ console apps ──► spa/src/ data files ──► co
 | `rated-bg-sessions.json` | kept by hand ([below](#rated-bg-statistics)) | feature commits, or `sync rated bg statistics data` | Rated BG Picker Statistics |
 | `christmas-giveaway.json` | `ChristmasGiveawayExporter`, in the daily update and from `Run-ChristmasGiveaway.cmd` ([below](#christmas-giveaway)) | `sync data`, or `sync christmas giveaway data` | `prepare-app.js`, for the Christmas Giveaway page |
 | `arena-ladder-2v2.json`, `arena-ladder-3v3.json` | `ArenaLadderExporter` | `sync data`, `sync arena data` from `Run-Arena.cmd`, or the `Run-QuickUpdate.cmd` commit ([below](#the-daily-update)) | Arena and Arena Statistics pages |
+| `arena-matches.json` (not deployed) | `BattlegroundCollector` ([below](#arena-match-archive)) | as the line above | `prepare-app.js`, which splits it into the arena character files |
 | `mythic-plus-data/` | `MythicPlusExporter` | `sync data`, `sync mythic plus data` from `Run-MythicPlus.cmd`, or the `Run-QuickUpdate.cmd` commit | `/mythic-plus/*` |
 | `raid-log-data/` | `RaidLogExporter` | `sync data`, `sync raid logs data` from `Run-RaidLogs.cmd`, or the `Run-QuickUpdate.cmd` commit | `/raid-logs/*` |
 | `guild-analysis/<key>.json` | `GuildAnalysisExporter`, once per guild in the daily update | `sync data` | the hidden guild pages |
@@ -533,7 +534,8 @@ taken straight from the ladder ([tauri-api.md](tauri-api.md#arena-ladder-arena-l
   doesn't show them yet.
 - Losses and the win rate are worked out on the page.
 - `generatedAt` (UTC) is when the ladder was read, and the page header shows it.
-- `seasonStart` is `ArenaSeason.Start`.
+- `seasonStart` is `ArenaSeason.Start` (`Tauri.Core.Shared`), which the arena match archive
+  shares.
 - `previousGeneratedAt`, `previousRating` and `previousGames` come from the file the export
   replaces: its `generatedAt`, and the same realm and guid's `rating` and `games` there. The
   ladder's own `prev_personal_rating` is always 0 ([tauri-api.md](tauri-api.md#arena-ladder-arena-ladder)),
@@ -551,6 +553,44 @@ deploy on every run, even when no game was played since the last one.
 
 A ladder entry without a name, class, known realm or games is left out, and so is a second
 entry for the same realm and guid.
+
+## Arena match archive
+
+BattlegroundCollector reads every PvP match id in order (`pvp-match`), arenas included. It
+keeps each rated 2v2 and 3v3 match of the season in `spa/src/arena-matches.json`
+(`ArenaMatchArchive`), so keeping them costs no extra API request. The file is the source of the
+arena character pages; it isn't deployed (it isn't in `angular.json`'s `assets`), and
+`prepare-app.js` turns it into one small file per character ([below](#what-prepare-appjs-builds)).
+
+```
+{ "version": 1, "seasonStart": "2026-09-16T00:00:00+02:00", "lastMatchId": 166730,
+  "maps":    [[mapId, name], ...],
+  "players": [[guid, realm, name, class, race, gender, faction, guild], ...],
+  "matches": [[matchId, teamSize, startUnix, lengthMs, mapId, winningSide,
+               [[player, side, spec, rating, ratingChange, mmr, mmrChange,
+                 damage, healing, damageTaken, healingTaken, killingBlows, deaths], ...]], ...] }
+```
+
+- A match is kept when `isranked` is true, `bgtype` is 2 or 3 (that's `teamSize`), and it
+  started at or after `ArenaSeason.Start`. `winningSide` is the side that won (the API's
+  `winner` holds the loser, [tauri-api.md](tauri-api.md#pvp-matches-pvp-match)), or -1 when no
+  winner was recorded. `rating` is the personal rating going into the game.
+- One entry per line, written through `AtomicFile`, so a sync adds its new matches and players
+  as new lines. The matches are in match id order. `players` grows in order of first
+  appearance, keyed by realm and GUID; a later match updates a known player's row in place
+  (a rename, a new guild), and a match that blanks a member's character data never does. A
+  member the API knows nothing about yet gets a row with an empty name.
+- `lastMatchId` is the last match id the collector read while keeping the archive, arena or
+  not. When the collector's state is further on (the archive was missing for a while, or a
+  daily run on an older collector moved on without it), the next run without a start id reads
+  again from `lastMatchId + 1`; the battlegrounds it already has are skipped, so that only
+  costs requests. An explicit start id always wins.
+- A file of another `seasonStart` is replaced by a new season's archive. A file of another
+  `version` stops the collector before any request, with nothing written.
+- The season's first rated arena was match 140940. The archive was filled from there once, on
+  2026-11-08, with `dotnet run --project BattlegroundCollector -c Release -- 140800`: about
+  26,000 requests and 13,524 rated arenas, 3.9 MB. For a new season, run it the same way from
+  the season's first match id.
 
 ## Rated battleground changes
 
@@ -933,6 +973,19 @@ regenerated on every build:
   with the site's own Mythic+, raid and arena code ([below](#hall-of-fame)).
 - `christmas-giveaway.snapshot.json`: the Christmas Giveaway page's characters, with their Mythic+
   and raid scores added ([below](#christmas-giveaway)).
+- `arena-characters/<key>.json`: one file per character in `arena-matches.json`, for the
+  arena character page (`scripts/generate-arena-characters.js`). `<key>` is the FNV-1a hash
+  of `realm/name in lower case` as 8 hex digits (`arenaCharacterKey`, the same in
+  `arena-character.ts`), so file names stay ASCII whatever the name, and two names whose hash
+  collides share one file. A file is
+  `{ v, seasonStart, scannedAt, maps, players, characters }`: `scannedAt` is the collector's
+  `lastScanUtc`, `maps` only the arenas its games were on, `players` the character and
+  everyone they met (`[name, realm, class, race, gender, faction, guild]`), and `characters`
+  `[[player, games], ...]`, each game from that character's side, oldest first:
+  `[matchId, teamSize, startUnix, lengthSeconds, mapId, won, spec, rating, ratingChange, mmr, mmrChange, damage, healing, damageTaken, killingBlows, deaths, [[player, spec, mmr], ...teammates], [[player, spec, mmr], ...opponents]]`.
+  A name belongs to the character that played under it last; a nameless player gets no file.
+  On 2026-11-08 that was 1,452 files, 0.9 kB gzipped for the median character and 16.6 kB for
+  one with 288 games; the build step takes about 0.2 s.
 - `data-manifest.json`: a content hash for every data file, generated last.
 
 **The previous scans come from git history.** Every `sync data` commit is one scan.
@@ -1006,6 +1059,12 @@ it. The manifest itself is fetched fresh once per session. Its file list comes f
 `assets` entries in `angular.json` plus everything in `assets/data/`. A new data file only
 needs adding to `angular.json`.
 
+A folder `prepare-app.js` generates inside `assets/data/` (`arena-characters/`) gets one entry,
+`assets/data/<folder>/`, hashed over every file name and content in it (`folderVersions`), and
+`DataFileService` versions a file inside it with that hash. Listing each of its 1,452 files
+would add about 80 kB to the manifest every visitor fetches; one version for the folder means
+any change refetches the whole folder's files, which a reader only asks for one at a time.
+
 GitHub Pages ignores `?v=`, so a tab left open across a deploy can mix old and new files. The
 Mythic+ files guard against this: `index.json` and every dungeon file carry a `tables`
 fingerprint. When they don't match, or the dungeon file names a player or spec the index
@@ -1036,7 +1095,7 @@ tables, so they don't. The page code has its own guard for a code deploy
   many character and guild names are Cyrillic or accented.
 - GuildAnalysisExporter's `guild-analysis/` file names drop accents ("Témérité" becomes
   "Temerite"), so their URLs never need encoding.
-- MythicPlusExporter, RaidLogExporter, ArenaLadderExporter and RatedBgRosterExporter write LF, and so does
+- MythicPlusExporter, RaidLogExporter, ArenaLadderExporter, RatedBgRosterExporter and the arena match archive write LF, and so does
   AchievementLadder for `RareItemFindings.json`. The root
   `.gitattributes` keeps their files LF on checkout, so `core.autocrlf` doesn't warn on every
   commit. A new exporter that writes LF needs a line there too.

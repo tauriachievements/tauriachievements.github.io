@@ -2,7 +2,8 @@
 setlocal
 
 set "REPO_ROOT=%~dp0.."
-set "DATA_FILES=spa/src/arena-ladder-2v2.json spa/src/arena-ladder-3v3.json"
+set "MATCH_FILES=spa/src/arena-matches.json spa/src/battlegrounds.json spa/src/battleground-collector-state.json spa/src/rated-battlegrounds.json api/AchievementLadder/Data/Guilds/tauri-guilds.txt api/AchievementLadder/Data/Guilds/evermoon-guilds.txt api/AchievementLadder/Data/Guilds/wod-guilds.txt api/AchievementLadder/Data/GuildCharacters/guildless-characters.txt"
+set "DATA_FILES=%MATCH_FILES% spa/src/arena-ladder-2v2.json spa/src/arena-ladder-3v3.json"
 
 for /f "delims=" %%b in ('git -C "%REPO_ROOT%" rev-parse --abbrev-ref HEAD') do set "BRANCH=%%b"
 if /i "%BRANCH%"=="main" goto :OnMain
@@ -55,6 +56,14 @@ if not "%CHOICE%"=="1" exit /b 1
 )
 
 :Export
+dotnet run --project "%~dp0BattlegroundCollector" -c Release
+if errorlevel 1 (
+    echo.
+    echo BattlegroundCollector failed. Nothing was committed.
+    pause
+    exit /b 1
+)
+
 dotnet run --project "%~dp0ArenaLadderExporter" -c Release -- %*
 if errorlevel 1 (
     echo.

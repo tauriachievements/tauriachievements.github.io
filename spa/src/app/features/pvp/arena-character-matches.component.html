@@ -1,0 +1,53 @@
+<ol class="matches" aria-label="Rated games, newest first" #list>
+  @for (game of shown().games; track game.matchId) {
+    <li class="match" [class.won]="game.won">
+      <span class="result">
+        <span class="outcome">{{ game.won ? 'Win' : 'Loss' }}</span>
+        <span class="change" [class.up]="game.ratingChange > 0" [class.down]="game.ratingChange < 0">{{ game.ratingChange === 0 ? '±0' : signed(game.ratingChange) }}</span>
+      </span>
+      <span class="body">
+        <span class="sides">
+          <span class="side">
+            @if (icon(game.spec); as own) {
+              <img [src]="own.src" [alt]="own.title" [attr.title]="own.title" width="18" height="18" loading="lazy" />
+            }
+            @for (slot of game.teammates; track slotKey(slot, $index)) {
+              <ng-container *ngTemplateOutlet="player; context: { $implicit: slot }" />
+            }
+          </span>
+          <span class="versus" aria-label="against">vs</span>
+          <span class="side">
+            @for (slot of game.opponents; track slotKey(slot, $index)) {
+              <ng-container *ngTemplateOutlet="player; context: { $implicit: slot }" />
+            }
+          </span>
+        </span>
+        <span class="details">
+          {{ game.map }} · {{ clock(game.lengthSeconds) }} · {{ date(game) | date: 'd MMM, HH:mm' }}
+          · {{ game.rating + game.ratingChange | number }} rating · {{ compact(game.damage) }} dmg · {{ compact(game.healing) }} heal
+        </span>
+      </span>
+    </li>
+  }
+</ol>
+@if (shown().pages > 1) {
+  <app-pager
+    [page]="shown().page"
+    [pages]="shown().pages"
+    [count]="(games().length | number) + ' games'"
+    [scrollTarget]="list"
+    (pageChange)="pageChange.emit($event)" />
+}
+
+<ng-template #player let-slot>
+  <span class="player">
+    @if (icon(slot.spec); as spec) {
+      <img [src]="spec.src" [alt]="spec.title" [attr.title]="spec.title" width="18" height="18" loading="lazy" />
+    }
+    @if (slot.person.name) {
+      <a [routerLink]="link(slot.person)" [queryParams]="queryParams()" [style.color]="color(slot.person)">{{ slot.person.name }}</a>
+    } @else {
+      <span class="unknown">Unknown</span>
+    }
+  </span>
+</ng-template>

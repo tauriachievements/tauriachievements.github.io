@@ -20,7 +20,7 @@ public static class QuickUpdateReport
             .. Finished(elapsed),
             Line("New M+ runs since last export", MythicPlusValue(results.MythicPlus)),
             .. RaidLogsLines(results.RaidLogs),
-            .. ArenaSeason.ArenaBrackets.Select(bracket =>
+            .. ArenaLadderSource.ArenaBrackets.Select(bracket =>
                 Line($"New {bracket.Name} rated arena games", ArenaValue(results.Arena, bracket))
             ),
         ];

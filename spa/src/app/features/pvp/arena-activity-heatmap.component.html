@@ -1,0 +1,16 @@
+<div class="heatmap" role="img" aria-label="Games played by weekday and hour, in your time zone">
+  @for (row of rows(); track row.day) {
+    <span class="day">{{ row.day }}</span>
+    @for (count of row.cells; track $index) {
+      <span
+        class="cell"
+        [class.empty]="count === 0"
+        [style.--level]="level(count)"
+        [attr.title]="cellLabel(row.day, $index, count)"></span>
+    }
+  }
+  <span class="day"></span>
+  @for (hour of hours; track hour) {
+    <span class="hour">{{ hourMarks.includes(hour) ? hour : '' }}</span>
+  }
+</div>

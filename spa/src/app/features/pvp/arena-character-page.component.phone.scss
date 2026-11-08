@@ -1,0 +1,50 @@
+@media (max-width: 899px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .arena-character-page {
+    gap: 12px;
+    padding-top: 44px;
+  }
+
+  .hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .crest img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .identity h1 { font-size: 1.55rem; }
+
+  .bracket-switch {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .tile {
+    padding: 10px 12px;
+
+    dd { font-size: 1.2rem; }
+  }
+
+  .card { padding: 14px; }
+
+  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (pointer: coarse) {
+  .bracket-switch button { min-height: 40px; }
+
+  .back-link,
+  .armory {
+    padding: 8px 0;
+    margin: -8px 0;
+  }
+}

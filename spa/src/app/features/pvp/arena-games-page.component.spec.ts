@@ -68,6 +68,14 @@ describe('ArenaGamesPageComponent', () => {
     expect(element.querySelector('.pager-status')?.textContent).toContain('Page 1 of 2');
   });
 
+  it("links each player's name to their arena profile", async () => {
+    const fixture = await renderPage([player(0, { name: 'Bushkidô', realm: 'Tauri' })]);
+    const link = playerRows(fixture.nativeElement)[0].querySelector('td.character a');
+
+    expect(link?.getAttribute('href')).toBe('/arena/character/tauri/Bushkid%C3%B4');
+    expect(link?.getAttribute('target')).toBeNull();
+  });
+
   it("shows each player's race and guild", async () => {
     const fixture = await renderPage([
       player(0, { race: 10, gender: 1, guild: 'Sapped Girls' }),

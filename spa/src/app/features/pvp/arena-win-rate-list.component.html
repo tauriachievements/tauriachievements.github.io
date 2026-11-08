@@ -1,0 +1,21 @@
+<ul class="win-rates" [attr.aria-label]="label()">
+  @for (row of rows(); track row.key) {
+    <li class="win-rate">
+      <span class="what">
+        @if (row.icons.length > 0) {
+          <span class="icons">
+            @for (icon of row.icons; track $index) {
+              <img [src]="icon.src" [alt]="icon.title" [attr.title]="icon.title" width="20" height="20" loading="lazy" />
+            }
+          </span>
+        }
+        <span class="name" [style.color]="row.color" [attr.title]="row.label">{{ row.label }}</span>
+      </span>
+      <span class="numbers">
+        <strong>{{ row.winRate | percent: '1.0-0' }}</strong>
+        <span class="record">{{ row.wins | number }}–{{ row.games - row.wins | number }}@if (row.note) { · {{ row.note }}}</span>
+      </span>
+      <span class="bar" aria-hidden="true"><span class="fill" [class.low]="row.winRate < 0.5" [style.width.%]="row.winRate * 100"></span></span>
+    </li>
+  }
+</ul>

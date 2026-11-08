@@ -15,7 +15,7 @@ public sealed class ArenaLadderExportServiceTests
     [Fact]
     public void Brackets_IncludeTheRatedBattlegroundLadder()
     {
-        var bracket = Assert.Single(ArenaSeason.Brackets, bracket => bracket.TeamSize == 10);
+        var bracket = Assert.Single(ArenaLadderSource.Brackets, bracket => bracket.TeamSize == 10);
 
         Assert.Equal("rated-bg", bracket.Name);
         Assert.Equal("rated-bg-ladder.json", bracket.FileName);

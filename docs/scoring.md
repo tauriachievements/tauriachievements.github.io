@@ -877,9 +877,10 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 - 2v2 has no Season Gladiator, but its table keeps the row so both brackets' tables match.
 - Games, wins and rating are the server's own, from the arena ladder
   ([tauri-api.md](tauri-api.md#arena-ladder-arena-ladder)); losses are games minus wins.
-- The season start is `ArenaSeason.Start` in `api/ArenaLadderExporter` (2026-09-16). Edit it
+- The season start is `ArenaSeason.Start` in `api/Tauri.Core/Shared` (2026-09-16). Edit it
   for a new season, so the first export doesn't compare its games with the old season's file
-  ([data-pipeline.md](data-pipeline.md#publishing-safety)).
+  ([data-pipeline.md](data-pipeline.md#publishing-safety)), and the arena match archive starts
+  the new season ([data-pipeline.md](data-pipeline.md#arena-match-archive)).
 - **Tests:** `arena-games.spec.ts`.
 
 ## Arena changes since the last scan
@@ -903,6 +904,57 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 - Gains are green and drops red: unlike a raid score, a rating only drops when its player
   loses.
 - **Tests:** `arena-games.spec.ts`, `scan-change.spec.ts`, `ArenaLadderExportServiceTests`.
+
+## Arena character page
+
+- **Code:** `arenaStanding` in `spa/src/app/features/pvp/arena-character.ts`; everything else
+  in `arena-character-stats.ts`; labels and rows in `arena-character-views.ts`. The page is
+  `/arena/character/<realm>/<name>`.
+- **The header is the ladder's.** Rating, rank, title, season best, record and this week come
+  from the bracket's arena ladder file, ranked exactly as the Arena table ranks it with the
+  default 50-game minimum (`sortArenaRows`, `getTitleCutoffs`, `arenaRatingChanges`). A
+  character not on that ladder shows the rating after their latest recorded game and their
+  recorded record instead.
+- **Everything below the header counts the recorded games**: the rated games in the arena
+  match archive ([data-pipeline.md](data-pipeline.md#arena-match-archive)), of the bracket
+  shown. They can be fewer than the ladder's games: the ladder keeps a character's season
+  through a GUID change ([tauri-api.md](tauri-api.md#arena-ladder-arena-ladder)), the archive
+  doesn't.
+- **A win** is a game the character's side won, or, with no winner recorded, one where their
+  rating went up (as everywhere on the PvP pages).
+- **The default bracket** is the one with more recorded games, 2v2 on a tie; `?bracket=` only
+  holds the other one.
+- **Partners** are the teammates of the bracket's games, most games together first, then more
+  wins, then the name; the page lists 8. A partner's rating is the sum of the character's own
+  rating changes in those games, and the spec shown is the one the partner played most with
+  them. Nameless players (deleted or moved characters) are left out. **3v3 teams** are the
+  two partners together, both named, in the same order; the page lists 5.
+- **Opponents** are ordered by games against them, then more losses, then the name; the page
+  lists 6 as "Most faced". The **nemesis** is the opponent met at least 3 times
+  (`nemesis(opponents, minGames = 3)`) with the most losses against them, then the lower win
+  rate, then more games. The **favourite target** is the mirror: the most wins, then the higher
+  win rate, then more games.
+- **Comps** are the sorted spec ids of one side: the character with their partners ("Your
+  team"), or the opponents ("Against"). A game where any of that side's specs is unknown (0)
+  is left out of it. Ordered by games, then wins; the page lists 5 of each.
+- **Against each class** counts a game once per enemy class in it, however many players of
+  that class there were. **Arenas** count games and wins per map, with the average length.
+- **When they play** puts each game in its weekday (Monday first) and hour in the reader's
+  own time zone. The busiest day and hour are the day and hour with the most games over the
+  week, the earliest on a tie.
+- **Performance** averages per game; "Games without dying" is the share with 0 deaths. The
+  spec list leaves out games with spec 0 and shows only for more than one spec.
+- **Streaks** run over the recorded games oldest first: the longest run of wins, the longest
+  of losses, and the run still going.
+- **Highlights**: peak rating (the highest rating after a game), the biggest rating gain and
+  drop, the biggest upset (the win with the largest positive gap between the opponents'
+  average MMR and the character's team's average MMR, both as they went into the game), the
+  longest game, the quickest win of at least 60 seconds (`QUICKEST_WIN_MIN_SECONDS`: shorter
+  wins are teams leaving at the start), and the most damage and healing in one game. A tie
+  keeps the earlier game.
+- **Tests:** `arena-character.spec.ts`, `arena-character-stats.spec.ts`,
+  `arena-character-views.spec.ts`, `arena-character-page.component.spec.ts`,
+  `scripts/generate-arena-characters.test.js`.
 
 ## Rated battleground leaderboard
 

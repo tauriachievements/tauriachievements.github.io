@@ -44,7 +44,7 @@ workflow and its output contract.
 | `GuildCharacterExporter` | Expands configured guilds into character sources. |
 | `MissingPlayerFinder` | Backfills characters absent from an existing export. |
 | `RealmFirstAchievements` | Rebuilds and validates realm-first character sources. |
-| `BattlegroundCollector` | Collects sequential PvP matches with resumable state and appends complete ranked responses to the frontend archive. |
+| `BattlegroundCollector` | Collects sequential PvP matches with resumable state and appends complete ranked responses to the frontend archive, and keeps the season's rated 2v2 and 3v3 matches in `spa/src/arena-matches.json` for the arena character pages. |
 | `ArenaLadderExporter` | Exports the rated 2v2 and 3v3 arena ladders, and with `--include-rated-bg` the 10v10 ladder, using one shared parser and writer. |
 | `MythicPlusExporter` | Merges every realm's Mythic+ leaderboards into scored, ranked per-dungeon files for the `/mythic-plus` page. |
 | `MythicPlusGuildAndCharScan` | Adds the guilds and guildless characters seen on the Mythic+ leaderboards to the scan inputs. |
@@ -111,6 +111,7 @@ concurrency, timeouts, and retry behavior; see
 | Backfill missing players (up to 3 rounds) | `dotnet run --project MissingPlayerFinder` |
 | Validate realm-first characters | `dotnet run --project RealmFirstAchievements` |
 | Collect battlegrounds | `dotnet run --project BattlegroundCollector -- 95874` |
+| Refill the season's arena match archive | `dotnet run --project BattlegroundCollector -c Release -- 140800` (the season's first matches; about 40 min) |
 | Export the arena ladders | `dotnet run --project ArenaLadderExporter` |
 | Export the Mythic+ leaderboards | `dotnet run --project MythicPlusExporter` |
 | Collect guilds and guildless characters from Mythic+ runs | `dotnet run --project MythicPlusGuildAndCharScan` |
@@ -161,6 +162,8 @@ The solution's focused tests cover:
 - Mythic+ scoring, leaderboard parsing, cross-realm merging, and the no-partial-publish and shrink guards
 - Arena ladder parsing, and the no-partial-publish and shrink guards
 - Artifact trait counting, and the rated BG roster's hand-kept list and no-partial-publish rule
+- The arena match archive: which matches it keeps, one line per entry, players updated in
+  place, a new season, a newer format, and reading again from its last match
 
 Run the same Release validation used by CI:
 

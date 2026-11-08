@@ -5,6 +5,7 @@ set "REPO_ROOT=%~dp0.."
 set "MYTHIC_PLUS_DIR=spa/src/mythic-plus-data"
 set "RAID_LOGS_DIR=spa/src/raid-log-data"
 set "ARENA_FILES=spa/src/arena-ladder-2v2.json spa/src/arena-ladder-3v3.json"
+set "ARENA_MATCH_FILES=spa/src/arena-matches.json spa/src/battlegrounds.json spa/src/battleground-collector-state.json spa/src/rated-battlegrounds.json api/AchievementLadder/Data/Guilds/tauri-guilds.txt api/AchievementLadder/Data/Guilds/evermoon-guilds.txt api/AchievementLadder/Data/Guilds/wod-guilds.txt api/AchievementLadder/Data/GuildCharacters/guildless-characters.txt"
 
 for /f "delims=" %%b in ('git -C "%REPO_ROOT%" rev-parse --abbrev-ref HEAD') do set "BRANCH=%%b"
 if /i "%BRANCH%"=="main" goto :OnMain
@@ -61,8 +62,10 @@ set "MYTHIC_PLUS_FAILED="
 set "MYTHIC_PLUS_CHANGED="
 set "RAID_LOGS_FAILED="
 set "RAID_LOGS_CHANGED="
+set "ARENA_MATCHES_FAILED="
 set "ARENA_FAILED="
 set "ARENA_CHANGED="
+set "ARENA_PATHS="
 
 dotnet run --project "%~dp0QuickUpdate" -c Release
 set "FAILED=%ERRORLEVEL%"
@@ -94,7 +97,10 @@ if errorlevel 1 set "RAID_LOGS_CHANGED=1"
 if defined ARENA_FAILED goto :Commit
 git -C "%REPO_ROOT%" add -- %ARENA_FILES%
 git -C "%REPO_ROOT%" diff --cached --quiet -- %ARENA_FILES%
-if errorlevel 1 set "ARENA_CHANGED=1"
+if errorlevel 1 (
+    set "ARENA_CHANGED=1"
+    set "ARENA_PATHS=%ARENA_PATHS% %ARENA_FILES%"
+)
 
 :Commit
 set "PATHS="
@@ -102,7 +108,7 @@ set "DATASETS="
 set "LAST_DATASET="
 if defined MYTHIC_PLUS_CHANGED call :AddDataset "mythic plus" "%MYTHIC_PLUS_DIR%"
 if defined RAID_LOGS_CHANGED call :AddDataset "raid logs" "%RAID_LOGS_DIR%"
-if defined ARENA_CHANGED call :AddDataset "arena" "%ARENA_FILES%"
+if defined ARENA_CHANGED call :AddDataset "arena" "%ARENA_PATHS%"
 
 set "MESSAGE="
 if defined LAST_DATASET set "MESSAGE=sync %LAST_DATASET% data"
@@ -137,6 +143,7 @@ if defined ARENA_FAILED echo The arena export failed, so its data was left out. 
 pause
 if defined MYTHIC_PLUS_FAILED exit /b 1
 if defined RAID_LOGS_FAILED exit /b 1
+if defined ARENA_MATCHES_FAILED exit /b 1
 if defined ARENA_FAILED exit /b 1
 exit /b 0
 

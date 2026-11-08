@@ -189,6 +189,7 @@ The query parameters each page reads:
 | Rare Items (unlisted) | `class`, `season` (a season key from `elite-pvp-items.json`: `malevolent`), `item` (a rare item's id) or `weapons` (a season key), `realm` (`evermoon`, `tauri`, `wod`), `page`. `item` and `weapons` replace `season`; a season the class has no pieces in, or an unknown item, is dropped |
 | `/arena` | `bracket`: `2v2` (default) or `3v3`; `games`: the minimum rated games for an active player, `50` (default), `45`, `40`, `35` or `30` ([scoring.md](scoring.md#arena-titles)); `class` (a class id); `spec` (a spec name, only with `class`); `page` |
 | `/arena/stats` | `bracket`: `2v2` (default) or `3v3`; `rating`: a current-rating floor, `1500`, `1750`, `2000`, `2200` or `2500` (every character by default; [scoring.md](scoring.md#spec-and-race-popularity)); `role` |
+| `/arena/character/:realm/:name` | `bracket`: the bracket that isn't the character's default (the one with more recorded games, [scoring.md](scoring.md#arena-character-page)); `page` (the match history). A name in any case opens the page and is rewritten as the character spells it |
 | `/rated-battleground` | `view`: `players` (default) or `matches`; `page` (the players view); `match` (the matches view: the open match's `matchid`). The match explorer always writes `match`, the latest match's too: the latest changes with every sync, so it isn't a default, and a copied address keeps opening the same match. A link that names a match scrolls down to the match explorer and brings that match's card into view in the strip; an id the archive doesn't have opens the latest match |
 | `/rated-bg-picker` (unlisted) | `t`: the whole page in one value (`pickerLink` and `openPickerLink` in `rated-bg-picker-link.ts`), rewritten on every tick, FC mark, dropdown, Ignore role counts toggle, crown, shuffle, Change players and Clear, and left out on a fresh page. It starts with `1` normally or `2` while Ignore role counts is on, then `T` while the teams show or `P` while players are being picked, the Each team melee, ranged and healers as three digits, then 5 characters per player: the player's code (`playerCode`: 4 base64url characters from an FNV-1a hash of their key, `Name-Realm` or `Name-Realm-Spec`, so a code never changes when the list does) and one character whose bits say ticked (1), place (2 and 4 together: first team, second team or bench; while picking, first team marks a person who played the last match), FC (8), back from the bench (16) and has sat out (32). Sat out adds two characters: matches sat out so far and in a row. The players go first team, second team, bench, the rest ticked, then anyone who has sat out and isn't ticked; each team's first is its leader. A value that can't be read says so and is dropped from the address. Older links with `a`, `b` (each team's 10 keys joined by commas) and `leaders` still open, and the address turns them into `t` ([scoring.md](scoring.md#rated-bg-picker-teams)) |
 | `/rated-bg-picker/statistics` (unlisted) | `session`: an id from `rated-bg-sessions.json`; absent for the Every session view, which adds up all the sessions. The session buttons use `replaceState`, so switching keeps the scroll position. An unknown id is dropped. |
@@ -247,7 +248,14 @@ loaded `index.json` only: the dungeon files load when a season with data is pick
   - `getJson()` memoizes per session;
   - `fetchJson()` is for large files the caller converts into its own structures;
   - `getText()` loads text files.
-- Never add `?v=Date.now()`: that defeats the manifest's caching.
+- Never add `?v=Date.now()`: that defeats the manifest's caching. A file in a generated folder
+  (`assets/data/arena-characters/`) takes its folder's version from the manifest
+  ([data-pipeline.md](data-pipeline.md#caching-the-data-manifest)).
+- The arena character page loads the character's own file
+  (`arenaCharacterFile(realm, name)`), then only the ladder of the bracket it shows. A 404 for
+  the character's file means no recorded games, not an error. The Arena table's names link to
+  the page (`arenaCharacterLink`, with `?bracket=3v3` from the 3v3 table), and so do the
+  partners, opponents and match history on it; the armory link moved to the profile's header.
 - Decode large files lazily. The M+ leaderboard's `createRunDecoder` builds views only for the
   visible page, and the ladder starts on the 25,000-row head snapshot.
 - An area with several pages loads its files through one service, which decodes each file

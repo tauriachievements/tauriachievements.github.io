@@ -253,3 +253,5 @@ There is no root package manager; each half has its own toolchain.
   Bash fails every spec with "Vitest failed to find the runner" (it sees the folder as `c:/…`);
   run it from PowerShell. A stopped `ng serve` can
   leave node holding the port; kill it by PID.
+- In a `.cmd` script a successful `set` resets ERRORLEVEL to 0, so of two `if errorlevel 1`
+  lines in a row only the first runs. Put both commands in one `if errorlevel 1 ( … )` block.

@@ -407,7 +407,7 @@ public sealed class QuickUpdateTests
         );
 
     private static ArenaBracket Bracket(string name) =>
-        ArenaSeason.Brackets.Single(bracket => bracket.Name == name);
+        ArenaLadderSource.Brackets.Single(bracket => bracket.Name == name);
 
     private static ArenaLadderExportResult ArenaResult(
         params (ArenaBracket Bracket, int GamesPlayed, int PreviousGamesPlayed)[] brackets

@@ -1,0 +1,103 @@
+:host {
+  display: block;
+}
+
+.people {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  &:last-child { border-bottom: 0; }
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.spec {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+
+  &.unknown { background: rgba(255, 255, 255, 0.08); }
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover { text-decoration: underline; }
+  &:focus-visible { outline: 2px solid #f7b500; outline-offset: 2px; }
+}
+
+.realm {
+  overflow: hidden;
+  color: #8f8a7d;
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.numbers {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.games {
+  color: #e0e0e0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.record {
+  color: #8f8a7d;
+  font-size: 0.72rem;
+
+  .won { color: #7fd99a; }
+  .lost { color: #ff8f86; }
+}
+
+.rating {
+  color: #a39e91;
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  &.up { color: #4cd964; }
+  &.down { color: #ff6b5f; }
+}
+
+@media (pointer: coarse) {
+  .name {
+    padding: 6px 0;
+    margin: -6px 0;
+  }
+}

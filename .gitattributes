@@ -13,3 +13,5 @@ spa/src/rated-bg-ladder.json text eol=lf
 spa/src/rated-bg-sessions.json text eol=lf
 # ChristmasGiveawayExporter writes LF as well.
 spa/src/christmas-giveaway.json text eol=lf
+# BattlegroundCollector writes the arena match archive as LF as well.
+spa/src/arena-matches.json text eol=lf

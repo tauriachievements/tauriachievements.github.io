@@ -280,7 +280,9 @@ and `ChristmasGiveawayExporter`.
 
 ## PvP matches (`pvp-match`)
 
-Code: `BattlegroundCollector`. The Arena page reads the ladder above, not these matches.
+Code: `BattlegroundCollector`, `ArenaMatchArchive`. The Arena page reads the ladder above; the
+arena character page reads the rated arena matches the collector keeps
+([data-pipeline.md](data-pipeline.md#arena-match-archive)).
 
 - Match ids are shared by all three realms: the same id returns the same match whatever `r`
   is.
@@ -293,3 +295,15 @@ Code: `BattlegroundCollector`. The Arena page reads the ladder above, not these 
   a match ends, so `starttime` isn't in id order.
 - Observed 2026-10-17: the armory's `character-sheet` arena data (`characterArenaTeamInfo`)
   is all zeros. Arena ratings come from `arena-ladder`.
+- A match has `mapid`, `mapname`, `starttime` (Unix seconds), `length` (ms), the two teams'
+  `winnermmravg` and `losermmravg`, and per member `guid`, `realmName`, `side`, `specid`,
+  `personal_rating` and `personal_rating_change`, `mmr_rating` and `mmr_rating_change`,
+  `damage_done`, `healing_done`, `damage_taken`, `healing_taken`, `killing_blows`, `deaths`
+  and `character-minimal-data` (name, class, race, gender, faction, guild). Observed
+  2026-11-08: rated 2v2 has 4 members and rated 3v3 6; a few members come with `specid` 0; a
+  character's first rated games start from `personal_rating` 0; some rated wins last a few
+  seconds (the other team left).
+- Observed 2026-11-08: 18 of the 40 matches from 166630 to 166669 were rated arenas, on seven
+  maps (Black Rook Hold Arena, Ruins of Lordaeron, Dalaran Sewers, Tol'Viron Arena, Nagrand
+  Arena, The Tiger's Peak, Ashamane's Fall). A request took 87 ms at the median, read one at a
+  time.
