@@ -197,12 +197,12 @@ describe('MythicPlusProfilePageComponent', () => {
       .toEqual([null, null, null, null, '4', null]);
   });
 
-  it('lays the best runs across the page and the score line, without dots, beside the frequent teammates', async () => {
+  it('lays the best runs across the page and the frequent teammates, then the score line without dots, beside each other', async () => {
     const { page, element } = await open('/mythic-plus/character/evermoon/Progtrix');
 
     expect(element.querySelector('.pair section[aria-labelledby="bests-title"]')).toBeNull();
     expect([...element.querySelectorAll('.pair > section')].map(section => section.getAttribute('aria-labelledby')))
-      .toEqual(['timeline-title', 'teammates-title']);
+      .toEqual(['teammates-title', 'timeline-title']);
 
     const chart = element.querySelector('section[aria-labelledby="timeline-title"] .score-chart');
     expect(chart?.getAttribute('role')).toBe('img');

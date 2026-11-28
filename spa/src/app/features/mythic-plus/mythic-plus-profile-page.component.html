@@ -161,38 +161,6 @@
     </section>
 
     <div class="pair">
-      @if (chart(); as chart) {
-        <section class="card chart-card" aria-labelledby="timeline-title">
-          <header class="card-header">
-            <h2 id="timeline-title">Score over the season</h2>
-            <p class="card-subtitle">At the end of each day, in your local time</p>
-          </header>
-          <div class="score-chart" role="img" [attr.aria-label]="chart.ariaLabel" [appReveal]="1400">
-            <div class="score-chart-y" aria-hidden="true">
-              @for (line of chart.gridlines; track line.value) {
-                <span [style.bottom.%]="line.position">{{ line.value }}</span>
-              }
-            </div>
-            <div class="score-chart-plot" aria-hidden="true">
-              @for (line of chart.gridlines; track line.value) {
-                <span class="score-chart-grid" [style.bottom.%]="line.position"></span>
-              }
-              <svg class="score-chart-area" [attr.viewBox]="chart.viewBox" preserveAspectRatio="none" focusable="false">
-                <polygon [attr.points]="chart.area" />
-              </svg>
-              <svg class="score-chart-line" [attr.viewBox]="chart.viewBox" preserveAspectRatio="none" focusable="false">
-                <polyline [attr.points]="chart.line" vector-effect="non-scaling-stroke" />
-              </svg>
-            </div>
-            <div class="score-chart-x" aria-hidden="true">
-              @for (label of chart.labels; track label.position; let first = $first, last = $last) {
-                <span [class.first]="first" [class.last]="last && !first" [style.left.%]="label.position">{{ label.label }}</span>
-              }
-            </div>
-          </div>
-        </section>
-      }
-
       <section class="card" aria-labelledby="teammates-title">
         <header class="card-header">
           <h2 id="teammates-title">Frequent teammates</h2>
@@ -226,6 +194,38 @@
           <p class="card-empty">No runs with anyone yet.</p>
         }
       </section>
+
+      @if (chart(); as chart) {
+        <section class="card chart-card" aria-labelledby="timeline-title">
+          <header class="card-header">
+            <h2 id="timeline-title">Score over the season</h2>
+            <p class="card-subtitle">At the end of each day, in your local time</p>
+          </header>
+          <div class="score-chart" role="img" [attr.aria-label]="chart.ariaLabel" [appReveal]="1400">
+            <div class="score-chart-y" aria-hidden="true">
+              @for (line of chart.gridlines; track line.value) {
+                <span [style.bottom.%]="line.position">{{ line.value }}</span>
+              }
+            </div>
+            <div class="score-chart-plot" aria-hidden="true">
+              @for (line of chart.gridlines; track line.value) {
+                <span class="score-chart-grid" [style.bottom.%]="line.position"></span>
+              }
+              <svg class="score-chart-area" [attr.viewBox]="chart.viewBox" preserveAspectRatio="none" focusable="false">
+                <polygon [attr.points]="chart.area" />
+              </svg>
+              <svg class="score-chart-line" [attr.viewBox]="chart.viewBox" preserveAspectRatio="none" focusable="false">
+                <polyline [attr.points]="chart.line" vector-effect="non-scaling-stroke" />
+              </svg>
+            </div>
+            <div class="score-chart-x" aria-hidden="true">
+              @for (label of chart.labels; track label.position; let first = $first, last = $last) {
+                <span [class.first]="first" [class.last]="last && !first" [style.left.%]="label.position">{{ label.label }}</span>
+              }
+            </div>
+          </div>
+        </section>
+      }
     </div>
 
   <section class="history" aria-labelledby="history-title">
