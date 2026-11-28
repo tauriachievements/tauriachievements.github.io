@@ -80,13 +80,16 @@ import { MythicPlusDataService, mythicPlusLoadError } from './mythic-plus-data.s
 import { SpotlightDirective } from '../../shared/motion/spotlight.directive';
 import { CLASS_NAMES, Role, realmSlug } from '../../game/wow';
 import { specIconFor, specRoleFor } from '../../game/wow-specs';
-import { injectReplaceUrl } from '../../core/url-state';
+import { injectReplaceUrl, parsePage } from '../../core/url-state';
 import { LoadStateComponent } from '../../shared/load-state.component';
+import { PagerComponent } from '../../shared/pager.component';
+import { pageCount, pageSlice } from '../../shared/pager';
 import { setPageHeader } from '../../core/page-header';
 import { mythicPlusProfileLink } from '../../core/page-links';
 
 const TEAMMATE_COUNT = 8;
 const SEARCH_RESULT_COUNT = 20;
+const RUNS_PAGE_SIZE = 25;
 
 interface RankTile {
   scope: string;
@@ -124,7 +127,8 @@ interface TeammateView {
     SpotlightDirective,
     DecimalPipe,
     NgTemplateOutlet,
-    LoadStateComponent
+    LoadStateComponent,
+    PagerComponent
   ],
   templateUrl: './mythic-plus-profile-page.component.html',
   styleUrls: ['./mythic-plus-profile-page.component.scss', './mythic-plus-profile-page.component.phone.scss', './mythic-plus-profile-page.motion.scss'],
@@ -369,7 +373,10 @@ export class MythicPlusProfilePageComponent implements OnInit {
   readonly chart = computed(() => scoreChart(this.timeline(), this.phone() ? 4 : 6));
 
   readonly expandedRunId = linkedSignal<string | undefined, string | undefined>({ source: this.key, computation: () => undefined });
-  readonly historyLimit = linkedSignal<string | undefined, number>({ source: this.key, computation: () => this.pageSize() });
+  private readonly pickedRunsPage = linkedSignal<{ key?: string; page: string | null }, number>({
+    source: () => ({ key: this.key(), page: this.queryParams().get('page') }),
+    computation: ({ page }) => parsePage(page)
+  });
   readonly historyOrder = linkedSignal<string | undefined, 'best' | 'latest'>({ source: this.key, computation: () => 'latest' });
   readonly historyRuns = computed(() => {
     const runs = this.listedRuns();
@@ -377,17 +384,18 @@ export class MythicPlusProfilePageComponent implements OnInit {
     const rankOf = (id: string) => ranks.get(id) || Number.MAX_SAFE_INTEGER;
     return this.historyOrder() === 'best' ? [...runs].sort((a, b) => rankOf(a.id) - rankOf(b.id)) : runs;
   });
+  readonly runsPages = computed(() => pageCount(this.historyRuns().length, RUNS_PAGE_SIZE));
+  readonly runsPage = computed(() => Math.min(this.pickedRunsPage(), this.runsPages()));
   readonly historyRows = computed<RunRow[]>(() => {
     const dungeons = this.dungeonsById();
     const affixes = this.affixesById();
     const colors = this.scoreColors();
     const ranks = this.runRanks();
-    return this.historyRuns().slice(0, this.historyLimit()).flatMap(run => {
+    return pageSlice(this.historyRuns(), this.runsPage(), RUNS_PAGE_SIZE).flatMap(run => {
       const dungeon = dungeons.get(run.dungeon);
       return dungeon ? [{ ...toRunView(run, dungeon, affixes, colors), rank: ranks.get(run.id) ?? 0 }] : [];
     });
   });
-  readonly nextRuns = computed(() => Math.min(this.pageSize(), Math.max(0, this.historyRuns().length - this.historyLimit())));
 
   readonly teammates = computed<TeammateView[]>(() => {
     const key = this.key();
@@ -421,13 +429,17 @@ export class MythicPlusProfilePageComponent implements OnInit {
     effect(() => {
       const member = this.player()?.member;
       if (member && (member.name !== this.urlName() || realmSlug(member.realm) !== this.urlRealm())) {
-        untracked(() => this.writeUrl(member));
+        untracked(() => this.writeUrl());
       }
     });
   }
 
-  private writeUrl(member: { name: string; realm: string }): void {
-    this.replaceUrl({ spec: this.selectedSpec() ?? null }, { path: mythicPlusProfileLink(member) });
+  private writeUrl(): void {
+    const member = this.player()?.member;
+    if (member) {
+      const page = this.runsPage();
+      this.replaceUrl({ spec: this.selectedSpec() ?? null, page: page > 1 ? page : null }, { path: mythicPlusProfileLink(member) });
+    }
   }
 
   ngOnInit(): void {
@@ -442,9 +454,9 @@ export class MythicPlusProfilePageComponent implements OnInit {
     }
 
     this.pickedSpec.set(next);
-    this.historyLimit.set(this.pageSize());
+    this.pickedRunsPage.set(1);
     this.expandedRunId.set(undefined);
-    this.writeUrl(member);
+    this.writeUrl();
   }
 
   toggleRun(runId: string): void {
@@ -456,12 +468,15 @@ export class MythicPlusProfilePageComponent implements OnInit {
       return;
     }
     this.historyOrder.set(order);
-    this.historyLimit.set(this.pageSize());
+    this.pickedRunsPage.set(1);
     this.expandedRunId.set(undefined);
+    this.writeUrl();
   }
 
-  showMoreRuns(): void {
-    this.historyLimit.update(limit => limit + this.pageSize());
+  goToRunsPage(page: number): void {
+    this.pickedRunsPage.set(page);
+    this.expandedRunId.set(undefined);
+    this.writeUrl();
   }
 
   onSearch(event: Event): void {

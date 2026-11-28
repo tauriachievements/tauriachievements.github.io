@@ -55,7 +55,17 @@ const runs: Record<string, MythicPlusRunEntry[]> = {
   cos: []
 };
 
-const fileFor = (path: string, tables = index.tables, servedRuns = runs): MythicPlusDungeonFile => {
+const thirtyRuns: Record<string, MythicPlusRunEntry[]> = {
+  nl: Array.from({ length: 30 }, (_, hour): MythicPlusRunEntry =>
+    [2 + hour, 1500000, unix('2026-09-17T18:00:00Z') + hour * 3600, 110, [], [[0, hour ? 0 : 4], [1, 1]]]),
+  dht: [],
+  cos: []
+};
+
+const keyLevelsFrom = (highest: number, lowest: number) =>
+  Array.from({ length: highest - lowest + 1 }, (_, offset) => highest - offset);
+
+const fileFor =(path: string, tables = index.tables, servedRuns = runs): MythicPlusDungeonFile => {
   const dungeon = path.replace(/^.*\//, '').replace('.json', '');
   return { version: 1, dungeon, tables, runs: servedRuns[dungeon] };
 };
@@ -514,6 +524,92 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(next).toBe(page);
     expect(page.player()?.key).toBe('Healer|Tauri');
     expect(page.expandedRunId()).toBeUndefined();
+  });
+
+  describe('runs pager', () => {
+    const openThirty = (url: string) => open(url, new FakeDataFiles(undefined, false, index, thirtyRuns));
+    const keyLevels = (page: MythicPlusProfilePageComponent) => page.historyRows().map(row => row.keyLevel);
+    const pagerStatus = (element: HTMLElement) => element.querySelector('.history .pager-status')?.textContent?.trim();
+
+    function clickPager(harness: RouterTestingHarness, element: HTMLElement, label: string): void {
+      [...element.querySelectorAll<HTMLButtonElement>('.history app-pager button')]
+        .find(button => button.textContent?.trim() === label)?.click();
+      harness.detectChanges();
+    }
+
+    it('lists 25 runs a page, newest first, with a pager under them', async () => {
+      const { page, element } = await openThirty('/mythic-plus/character/evermoon/Progtrix');
+
+      expect(keyLevels(page)).toEqual(keyLevelsFrom(31, 7));
+      expect(element.querySelectorAll('.history tbody tr:not(.details-row)').length).toBe(25);
+      expect(pagerStatus(element)).toBe('Page 1 of 2 · 30 runs');
+      expect(element.querySelector('.more-runs')).toBeNull();
+    });
+
+    it('has no pager for 25 runs or fewer', async () => {
+      const { element } = await open('/mythic-plus/character/evermoon/Progtrix');
+
+      expect(element.querySelector('.history app-pager')).toBeNull();
+    });
+
+    it('opens the page in the URL and writes the page the pager turns to', async () => {
+      const { harness, page, element } = await openThirty('/mythic-plus/character/evermoon/progtrix?page=2');
+      const location = TestBed.inject(Location);
+      const section = element.querySelector('section.history') as HTMLElement;
+      section.scrollIntoView = vi.fn();
+
+      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix?page=2');
+      expect(keyLevels(page)).toEqual(keyLevelsFrom(6, 2));
+      page.toggleRun(page.historyRows()[0].id);
+
+      clickPager(harness, element, '‹ Prev');
+      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix');
+      expect(section.scrollIntoView).toHaveBeenCalledOnce();
+      expect(keyLevels(page)).toEqual(keyLevelsFrom(31, 7));
+      expect(page.expandedRunId()).toBeUndefined();
+
+      clickPager(harness, element, 'Last »');
+      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix?page=2');
+      expect(pagerStatus(element)).toBe('Page 2 of 2 · 30 runs');
+    });
+
+    it('shows the last page for a page past the end', async () => {
+      const { page, element } = await openThirty('/mythic-plus/character/evermoon/Progtrix?page=9');
+
+      expect(keyLevels(page)).toEqual(keyLevelsFrom(6, 2));
+      expect(pagerStatus(element)).toBe('Page 2 of 2 · 30 runs');
+    });
+
+    it('goes back to the first page in the other order or another spec', async () => {
+      const { harness, page, element } = await openThirty('/mythic-plus/character/evermoon/Progtrix?page=2');
+      const location = TestBed.inject(Location);
+
+      page.setHistoryOrder('best');
+      harness.detectChanges();
+      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix');
+      expect(pagerStatus(element)).toBe('Page 1 of 2 · 30 runs');
+
+      page.goToRunsPage(2);
+      page.selectSpec('Windwalker');
+      harness.detectChanges();
+      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix?spec=Windwalker');
+      expect(pagerStatus(element)).toBe('Page 1 of 2 · 29 runs');
+
+      page.selectSpec('Mistweaver');
+      harness.detectChanges();
+      expect(keyLevels(page)).toEqual([2]);
+      expect(element.querySelector('.history app-pager')).toBeNull();
+    });
+
+    it('opens another character on their first page', async () => {
+      const { harness, page } = await openThirty('/mythic-plus/character/evermoon/Progtrix?page=2');
+
+      await harness.navigateByUrl('/mythic-plus/character/evermoon/Tank', MythicPlusProfilePageComponent);
+      harness.detectChanges();
+
+      expect(page.player()?.key).toBe('Tank|Evermoon');
+      expect(keyLevels(page)).toEqual(keyLevelsFrom(31, 7));
+    });
   });
 
   it('loads everything again once when the dungeon files come from a newer export', async () => {

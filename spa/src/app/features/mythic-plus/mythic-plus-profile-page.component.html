@@ -228,7 +228,7 @@
       }
     </div>
 
-  <section class="history" aria-labelledby="history-title">
+  <section class="history" aria-labelledby="history-title" #historySection>
     <header class="history-header">
       <h2 id="history-title">Runs</h2>
       <p>{{ specRuns().length | number }}@if (selectedSpec(); as spec) { as {{ spec }}} this season, {{ historyOrder() === 'best' ? 'best rank first' : 'newest first' }}. Rank is the run's place among every run of the season.</p>
@@ -243,10 +243,14 @@
         [runOrder]="historyOrder()"
         (runOrderChange)="setHistoryOrder($event)"
         (toggleRun)="toggleRun($event)" />
-      @if (nextRuns()) {
-        <button type="button" class="more-runs" (click)="showMoreRuns()">
-          Show {{ nextRuns() }} more {{ nextRuns() === 1 ? 'run' : 'runs' }}
-        </button>
+      @if (runsPages() > 1) {
+        <app-pager
+          label="Run pages"
+          [page]="runsPage()"
+          [pages]="runsPages()"
+          [count]="(historyRuns().length | number) + ' runs'"
+          [scrollTarget]="historySection"
+          (pageChange)="goToRunsPage($event)" />
       }
     </section>
   } @else {
