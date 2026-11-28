@@ -55,7 +55,17 @@ const runs: Record<string, MythicPlusRunEntry[]> = {
   cos: []
 };
 
-const fileFor = (path: string, tables = index.tables, servedRuns = runs): MythicPlusDungeonFile => {
+const thirtyRuns: Record<string, MythicPlusRunEntry[]> = {
+  nl: Array.from({ length: 30 }, (_, hour): MythicPlusRunEntry =>
+    [2 + hour, 1500000, unix('2026-09-17T18:00:00Z') + hour * 3600, 110, [], [[0, hour ? 0 : 4], [1, 1]]]),
+  dht: [],
+  cos: []
+};
+
+const keyLevelsFrom = (highest: number, lowest: number) =>
+  Array.from({ length: highest - lowest + 1 }, (_, offset) => highest - offset);
+
+const fileFor =(path: string, tables = index.tables, servedRuns = runs): MythicPlusDungeonFile => {
   const dungeon = path.replace(/^.*\//, '').replace('.json', '');
   return { version: 1, dungeon, tables, runs: servedRuns[dungeon] };
 };
@@ -101,6 +111,9 @@ async function open(url: string, dataFiles = new FakeDataFiles()) {
 const dungeonRankCells = (element: HTMLElement) =>
   [...element.querySelectorAll('.bests .dungeon-rank')].map(cell => [cell.textContent?.trim(), cell.getAttribute('title')]);
 
+const fortifiedScores = (page: MythicPlusProfilePageComponent) =>
+  page.dungeonBests().map(best => best.weeks.find(entry => entry.week === 'fortified')?.run?.score);
+
 const searchBox = (element: HTMLElement) =>
   element.querySelector('app-mythic-plus-character-search input') as HTMLInputElement;
 
@@ -139,7 +152,7 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(page.player()?.key).toBe('Progtrix|Evermoon');
     expect(element.querySelector('h1')?.textContent).toBe('Progtrix');
     expect(element.querySelector('.profile-crest img')?.getAttribute('src')).toBe('assets/class-crests/10.webp');
-    expect(element.querySelector('.profile-score-value')?.textContent).toBe('290.0');
+    expect(element.querySelector('.profile-score-value')?.textContent).toBe('145.0');
     expect([...element.querySelectorAll('.spec-pill')]
       .map(pill => [...pill.querySelectorAll(':scope > span:not(.spec-icon)')].map(span => span.textContent?.trim())))
       .toEqual([['All', '3 runs'], ['Windwalker', '2 runs'], ['Mistweaver', '1 run']]);
@@ -151,7 +164,7 @@ describe('MythicPlusProfilePageComponent', () => {
     ]);
     expect(page.ranks()[1].queryParams).toEqual({ view: 'players', realm: 'evermoon', character: 'Progtrix-Evermoon', page: undefined });
 
-    expect(page.dungeonBests().map(best => best.run?.score)).toEqual([150, 140, undefined]);
+    expect(fortifiedScores(page)).toEqual([150, 140, undefined]);
     expect(dungeonRankCells(element)).toEqual([
       ['#1', "Rank 1 of 2 Neltharion's Lair runs this season"],
       ['#1', 'Rank 1 of 2 Darkheart Thicket runs this season']
@@ -159,7 +172,53 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(element.textContent).toContain('Not played');
     expect(page.teammates().map(mate => [mate.member.name, mate.runs])).toEqual([['Tank', 2], ['Healer', 1], ['Lili', 1]]);
     expect(page.historyRows().map(row => row.completedAt.slice(0, 10))).toEqual(['2026-09-19', '2026-09-18', '2026-09-17']);
-    expect(page.timeline().at(-1)?.score).toBe(290);
+    expect(page.timeline().at(-1)?.score).toBe(145);
+  });
+
+  it('shows the best Fortified and Tyrannical key of each dungeon and the points each adds', async () => {
+    const bothWeeks: Record<string, MythicPlusRunEntry[]> = {
+      nl: [
+        [16, 1700000, unix('2026-09-24T18:00:00Z'), 155, [7, 1, 9], [[0, 0]]],
+        [15, 1500000, unix('2026-09-17T18:00:00Z'), 150, [8, 3, 10], [[0, 0]]]
+      ],
+      dht: [[14, 1600000, unix('2026-09-19T18:00:00Z'), 140.3, [], [[0, 0]]]],
+      cos: []
+    };
+    const { page, element } = await open('/mythic-plus/character/evermoon/Progtrix', new FakeDataFiles(undefined, false, index, bothWeeks));
+
+    expect(element.querySelector('.profile-score-value')?.textContent).toBe('222.7');
+    expect(page.dungeonBests().map(best => [
+      best.dungeon.id, best.points, ...best.weeks.map(entry => [entry.label, entry.run?.keyLevel, entry.points])
+    ])).toEqual([
+      ['nl', 152.5, ['Fortified', 15, 75], ['Tyrannical', 16, 77.5]],
+      ['dht', 70.2, ['Fortified', 14, 70.2], ['Tyrannical', undefined, 0]],
+      ['cos', 0, ['Fortified', undefined, 0], ['Tyrannical', undefined, 0]]
+    ]);
+    expect([...element.querySelectorAll('.bests thead th')].map(cell => cell.textContent?.trim()))
+      .toEqual(['Dungeon', 'Fortified', 'Tyrannical', 'Points']);
+    const firstRow = element.querySelector('.bests tbody tr');
+    expect([...firstRow?.querySelectorAll('.level-value') ?? []].map(level => level.textContent?.trim())).toEqual(['+15', '+16']);
+    expect([...firstRow?.querySelectorAll('.week-points') ?? []].map(points => points.textContent?.trim())).toEqual(['75.0', '77.5']);
+    expect(firstRow?.querySelector('.dungeon-points')?.textContent?.trim()).toBe('152.5');
+    expect(element.querySelectorAll('.bests tbody tr:nth-child(2) .week-key')).toHaveLength(1);
+    expect([...element.querySelectorAll('.bests thead th')].map(cell => cell.getAttribute('colspan'))).toEqual([null, '4', '4', null]);
+    expect(firstRow?.querySelectorAll('td')).toHaveLength(9);
+    expect([...element.querySelectorAll('.bests tbody tr:nth-child(2) td')].map(cell => cell.getAttribute('colspan')))
+      .toEqual([null, null, null, null, '4', null]);
+  });
+
+  it('lays the best runs across the page and the frequent teammates, then the score line without dots, beside each other', async () => {
+    const { page, element } = await open('/mythic-plus/character/evermoon/Progtrix');
+
+    expect(element.querySelector('.pair section[aria-labelledby="bests-title"]')).toBeNull();
+    expect([...element.querySelectorAll('.pair > section')].map(section => section.getAttribute('aria-labelledby')))
+      .toEqual(['teammates-title', 'timeline-title']);
+
+    const chart = element.querySelector('section[aria-labelledby="timeline-title"] .score-chart');
+    expect(chart?.getAttribute('role')).toBe('img');
+    expect(chart?.getAttribute('aria-label')).toBe(page.chart()?.ariaLabel);
+    expect(chart?.querySelector('svg polyline')?.getAttribute('points')).toBe(page.chart()?.line);
+    expect(chart?.querySelectorAll('.dot, .column, .tooltip')).toHaveLength(0);
   });
 
   it("names the season beside the score by the site's name, not the exported one", async () => {
@@ -174,8 +233,8 @@ describe('MythicPlusProfilePageComponent', () => {
     const withInvalid = { ...runs, cos: [[20, 1500000, unix('2026-09-21T18:00:00Z'), 200, [], [[1, 1], [0, 0]], reason] as MythicPlusRunEntry] };
     const { page, harness, element } = await open('/mythic-plus/character/evermoon/Progtrix', new FakeDataFiles(undefined, false, index, withInvalid));
 
-    expect(element.querySelector('.profile-score-value')?.textContent).toBe('290.0');
-    expect(page.dungeonBests().map(best => best.run?.score)).toEqual([150, 140, undefined]);
+    expect(element.querySelector('.profile-score-value')?.textContent).toBe('145.0');
+    expect(fortifiedScores(page)).toEqual([150, 140, undefined]);
     expect(page.specs().map(spec => [spec.spec, spec.runs])).toEqual([['Windwalker', 2], ['Mistweaver', 1]]);
     expect(page.teammates().map(mate => [mate.member.name, mate.runs])).toEqual([['Tank', 2], ['Healer', 1], ['Lili', 1]]);
     expect(page.historyRows().map(row => [row.completedAt.slice(0, 10), row.invalid])).toEqual([
@@ -292,7 +351,7 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(page.selectedSpec()).toBe('Mistweaver');
     expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix?spec=Mistweaver');
     expect(pills().map(pill => pill.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
-    expect(element.querySelector('.profile-score-value')?.textContent).toBe('120.0');
+    expect(element.querySelector('.profile-score-value')?.textContent).toBe('60.0');
     expect(element.querySelector('.profile-score-label')?.textContent?.trim()).toMatch(/^Mistweaver score/);
     expect(page.summary().map(item => item.value)).toEqual(['1', '0%', '-']);
     expect(page.ranks().map(tile => [tile.scope, tile.label, tile.rank, tile.total])).toEqual([
@@ -302,18 +361,18 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(page.ranks()[4].queryParams).toEqual({
       view: 'players', class: 10, spec: 'Mistweaver', character: 'Progtrix-Evermoon', page: undefined
     });
-    expect(page.dungeonBests().map(best => best.run?.score)).toEqual([120, undefined, undefined]);
+    expect(fortifiedScores(page)).toEqual([120, undefined, undefined]);
     expect(dungeonRankCells(element)).toEqual([['#2', "Rank 2 of 2 Neltharion's Lair runs this season"]]);
     expect(element.textContent).toContain('Not played as Mistweaver');
     expect(page.teammates().map(mate => mate.member.name)).toEqual(['Lili']);
     expect(page.historyRows().map(row => row.completedAt.slice(0, 10))).toEqual(['2026-09-18']);
     expect(element.querySelector('.history-header p')?.textContent).toContain('1 as Mistweaver this season');
-    expect(page.timeline().at(-1)?.score).toBe(120);
+    expect(page.timeline().at(-1)?.score).toBe(60);
 
     click(2);
     expect(page.selectedSpec()).toBeUndefined();
     expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix');
-    expect(element.querySelector('.profile-score-value')?.textContent).toBe('290.0');
+    expect(element.querySelector('.profile-score-value')?.textContent).toBe('145.0');
     expect(page.historyRows()).toHaveLength(3);
 
     click(1);
@@ -328,7 +387,7 @@ describe('MythicPlusProfilePageComponent', () => {
     const { page, element } = await open('/mythic-plus/character/evermoon/progtrix?spec=Mistweaver');
 
     expect(page.selectedSpec()).toBe('Mistweaver');
-    expect(element.querySelector('.profile-score-value')?.textContent).toBe('120.0');
+    expect(element.querySelector('.profile-score-value')?.textContent).toBe('60.0');
     expect(TestBed.inject(Location).path()).toBe('/mythic-plus/character/evermoon/Progtrix?spec=Mistweaver');
   });
 
@@ -336,7 +395,7 @@ describe('MythicPlusProfilePageComponent', () => {
     const { page } = await open('/mythic-plus/character/evermoon/Progtrix?spec=Blood');
 
     expect(page.selectedSpec()).toBeUndefined();
-    expect(page.shownScore()?.score).toBe(290);
+    expect(page.shownScore()?.score).toBe(145);
   });
 
   it('keeps the pill of a character with one spec static', async () => {
@@ -465,6 +524,92 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(next).toBe(page);
     expect(page.player()?.key).toBe('Healer|Tauri');
     expect(page.expandedRunId()).toBeUndefined();
+  });
+
+  describe('runs pager', () => {
+    const openThirty = (url: string) => open(url, new FakeDataFiles(undefined, false, index, thirtyRuns));
+    const keyLevels = (page: MythicPlusProfilePageComponent) => page.historyRows().map(row => row.keyLevel);
+    const pagerStatus = (element: HTMLElement) => element.querySelector('.history .pager-status')?.textContent?.trim();
+
+    function clickPager(harness: RouterTestingHarness, element: HTMLElement, label: string): void {
+      [...element.querySelectorAll<HTMLButtonElement>('.history app-pager button')]
+        .find(button => button.textContent?.trim() === label)?.click();
+      harness.detectChanges();
+    }
+
+    it('lists 25 runs a page, newest first, with a pager under them', async () => {
+      const { page, element } = await openThirty('/mythic-plus/character/evermoon/Progtrix');
+
+      expect(keyLevels(page)).toEqual(keyLevelsFrom(31, 7));
+      expect(element.querySelectorAll('.history tbody tr:not(.details-row)').length).toBe(25);
+      expect(pagerStatus(element)).toBe('Page 1 of 2 · 30 runs');
+      expect(element.querySelector('.more-runs')).toBeNull();
+    });
+
+    it('has no pager for 25 runs or fewer', async () => {
+      const { element } = await open('/mythic-plus/character/evermoon/Progtrix');
+
+      expect(element.querySelector('.history app-pager')).toBeNull();
+    });
+
+    it('opens the page in the URL and writes the page the pager turns to', async () => {
+      const { harness, page, element } = await openThirty('/mythic-plus/character/evermoon/progtrix?page=2');
+      const location = TestBed.inject(Location);
+      const section = element.querySelector('section.history') as HTMLElement;
+      section.scrollIntoView = vi.fn();
+
+      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix?page=2');
+      expect(keyLevels(page)).toEqual(keyLevelsFrom(6, 2));
+      page.toggleRun(page.historyRows()[0].id);
+
+      clickPager(harness, element, '‹ Prev');
+      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix');
+      expect(section.scrollIntoView).toHaveBeenCalledOnce();
+      expect(keyLevels(page)).toEqual(keyLevelsFrom(31, 7));
+      expect(page.expandedRunId()).toBeUndefined();
+
+      clickPager(harness, element, 'Last »');
+      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix?page=2');
+      expect(pagerStatus(element)).toBe('Page 2 of 2 · 30 runs');
+    });
+
+    it('shows the last page for a page past the end', async () => {
+      const { page, element } = await openThirty('/mythic-plus/character/evermoon/Progtrix?page=9');
+
+      expect(keyLevels(page)).toEqual(keyLevelsFrom(6, 2));
+      expect(pagerStatus(element)).toBe('Page 2 of 2 · 30 runs');
+    });
+
+    it('goes back to the first page in the other order or another spec', async () => {
+      const { harness, page, element } = await openThirty('/mythic-plus/character/evermoon/Progtrix?page=2');
+      const location = TestBed.inject(Location);
+
+      page.setHistoryOrder('best');
+      harness.detectChanges();
+      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix');
+      expect(pagerStatus(element)).toBe('Page 1 of 2 · 30 runs');
+
+      page.goToRunsPage(2);
+      page.selectSpec('Windwalker');
+      harness.detectChanges();
+      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix?spec=Windwalker');
+      expect(pagerStatus(element)).toBe('Page 1 of 2 · 29 runs');
+
+      page.selectSpec('Mistweaver');
+      harness.detectChanges();
+      expect(keyLevels(page)).toEqual([2]);
+      expect(element.querySelector('.history app-pager')).toBeNull();
+    });
+
+    it('opens another character on their first page', async () => {
+      const { harness, page } = await openThirty('/mythic-plus/character/evermoon/Progtrix?page=2');
+
+      await harness.navigateByUrl('/mythic-plus/character/evermoon/Tank', MythicPlusProfilePageComponent);
+      harness.detectChanges();
+
+      expect(page.player()?.key).toBe('Tank|Evermoon');
+      expect(keyLevels(page)).toEqual(keyLevelsFrom(31, 7));
+    });
   });
 
   it('loads everything again once when the dungeon files come from a newer export', async () => {

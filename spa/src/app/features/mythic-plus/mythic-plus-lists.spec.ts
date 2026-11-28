@@ -34,7 +34,7 @@ function runRow(
     clearTimeSeconds: 1800,
     score: 150,
     completedAt: '2026-10-01T20:00:00Z',
-    affixes: [6, 3],
+    affixes: [6, 3], week: 'fortified',
     roster
   };
   return { ...toRunView(run, dungeon, new Map(affixes.map(affix => [affix.id, affix])), { tiers: undefined, dungeons: 9 }), rank };
@@ -48,7 +48,10 @@ function playerRow(name: string, guild?: string): PlayerRow {
     score: 300,
     color: 'rgb(163, 54, 237)',
     bests: [
-      { dungeon, keyLevel: 15, timed: true, upgrades: 2, clearTime: '00:30:00', score: 150, raisedScore: false },
+      {
+        dungeon, week: 'fortified', keyLevel: 15, timed: true, upgrades: 2, clearTime: '00:30:00', score: 150, raisedScore: false,
+        weeks: [{ week: 'fortified', keyLevel: 15, timed: true, points: 75 }]
+      },
       undefined
     ]
   };
@@ -348,9 +351,19 @@ describe('MythicPlusPlayersListComponent', () => {
         ...row,
         change: { score: 12.3, rank: 4 },
         bests: [
-          { ...best, keyLevel: 21, raisedScore: true, previousBest: { keyLevel: 20, timed: true, score: 140.2 } },
-          { ...best, dungeon: otherDungeon, keyLevel: 18, raisedScore: true },
-          { ...best, dungeon: thirdDungeon, keyLevel: 17, raisedScore: true, previousBest: { keyLevel: 17, timed: false, score: 95 } },
+          {
+            ...best, keyLevel: 21, raisedScore: true, previousBest: { keyLevel: 20, timed: true, points: 70.1 },
+            weeks: [
+              { week: 'fortified', keyLevel: 21, timed: true, points: 75 },
+              { week: 'tyrannical', keyLevel: 14, timed: false, points: 62.5 }
+            ]
+          },
+          { ...best, dungeon: otherDungeon, keyLevel: 18, raisedScore: true, weeks: [{ week: 'fortified', keyLevel: 18, timed: true, points: 75 }] },
+          {
+            ...best, dungeon: thirdDungeon, week: 'tyrannical', keyLevel: 17, raisedScore: true,
+            previousBest: { keyLevel: 17, timed: false, points: 47.5 },
+            weeks: [{ week: 'tyrannical', keyLevel: 17, timed: true, points: 75 }]
+          },
           { ...best, dungeon: fourthDungeon, keyLevel: 16 }
         ]
       }]);
@@ -360,14 +373,14 @@ describe('MythicPlusPlayersListComponent', () => {
 
       const raised: HTMLElement[] = [...fixture.nativeElement.querySelectorAll('.raised-score')];
       const labels = [
-        'raised the score since the last scan, previous best +20 (140.2)',
-        'raised the score since the last scan, first key in this dungeon',
-        'raised the score since the last scan, previous best +17 over time (95.0)'
+        'raised the score since the last scan, previous Fortified best +20 (70.1 points)',
+        'raised the score since the last scan, first Fortified key in this dungeon',
+        'raised the score since the last scan, previous Tyrannical best +17 over time (47.5 points)'
       ];
       expect(raised.map(node => node.getAttribute('title'))).toEqual(cards ? labels : [
-        `Black Rook Hold +21 · 150.0 · ${labels[0]}`,
-        `Court of Stars +18 · 150.0 · ${labels[1]}`,
-        `Neltharion's Lair +17 · 150.0 · ${labels[2]}`
+        `Black Rook Hold · Fortified +21 (75.0 points) · Tyrannical +14 over time (62.5 points) · +21 ${labels[0]}`,
+        `Court of Stars · Fortified +18 (75.0 points) · +18 ${labels[1]}`,
+        `Neltharion's Lair · Tyrannical +17 (75.0 points) · +17 ${labels[2]}`
       ]);
       expect(raised[0].textContent).toContain('+21');
       expect(raised[0].querySelector('.visually-hidden')?.textContent).toBe(`, ${labels[0]}`);

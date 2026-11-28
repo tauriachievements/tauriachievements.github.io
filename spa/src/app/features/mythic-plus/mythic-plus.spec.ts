@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { scoreColor, scoreTiers } from '../../shared/score-quality';
 import {
   runScoreColor,
+  affixWeeks,
+  bestOfWeeks,
   characterKey,
   createRunDecoder,
   currentAffixWeek,
@@ -10,6 +12,7 @@ import {
   formatTimerDelta,
   hasScanChanges,
   invalidRunCount,
+  keyPoints,
   MythicPlusDepartedEntry,
   MythicPlusDungeon,
   MythicPlusIndex,
@@ -30,7 +33,9 @@ import {
   splitInvalidRuns,
   standingChanges,
   upgradeCutoffs,
-  upgradeStars
+  upgradeStars,
+  weekIndexAt,
+  WeekType
 } from './mythic-plus';
 import { CLASS_FILTER_OPTIONS, Role } from '../../game/wow';
 import { memberFilter } from './mythic-plus-leaderboard';
@@ -100,6 +105,53 @@ describe('currentAffixWeek', () => {
   it('has no week until a run with all three affixes exists', () => {
     expect(currentAffixWeek([run('2026-09-16T12:00:00Z', [7])])).toBeUndefined();
     expect(currentAffixWeek([])).toBeUndefined();
+  });
+});
+
+describe('affixWeeks', () => {
+  const run = (local: [number, number, number, number], affixes: number[] = []) =>
+    ({ completedAt: new Date(2026, local[0] - 1, local[1], local[2], local[3]).toISOString(), affixes });
+  const runs = [
+    run([9, 16, 14, 0], [7, 1, 9]),
+    run([9, 22, 23, 0], [7]),
+    run([9, 23, 8, 49]),
+    run([9, 23, 9, 40], [8, 3, 10]),
+    run([9, 29, 20, 0], [8, 3, 10]),
+    run([9, 30, 8, 49], [8]),
+    run([9, 30, 9, 40], [5, 4, 9]),
+    run([10, 5, 19, 59], [5, 4, 9])
+  ];
+
+  it('splits the season where the affix set changes and starts each week after the last contradicting run', () => {
+    const weeks = affixWeeks(runs);
+    expect(weeks.map(week => week.affixes)).toEqual([[7, 1, 9], [8, 3, 10], [5, 4, 9]]);
+    expect(weeks[0].since).toBe(0);
+    expect(weeks[1].since).toBe(Date.parse(runs[1].completedAt) + 1);
+    expect(weeks[2].since).toBe(Date.parse(runs[5].completedAt) + 1);
+    expect(weeks[1].until).toBe(weeks[2].since);
+    expect(weeks[2].until).toBeUndefined();
+  });
+
+  it('ends on the same week as currentAffixWeek', () => {
+    const weeks = affixWeeks(runs);
+    expect(weeks[weeks.length - 1]).toEqual(currentAffixWeek(runs));
+  });
+
+  it('places keys without affixes by time', () => {
+    const weeks = affixWeeks(runs);
+    expect(weekIndexAt(weeks, Date.parse(runs[2].completedAt))).toBe(1);
+    expect(weekIndexAt(weeks, Date.parse(runs[1].completedAt))).toBe(0);
+  });
+
+  it('has no weeks without a run carrying all three affixes', () => {
+    expect(affixWeeks([run([9, 16, 14, 0])])).toEqual([]);
+  });
+});
+
+describe('keyPoints', () => {
+  it('is half the key score, rounded half up to a tenth', () => {
+    expect([202.7, 192.5, 201.2, 186.4, 185.7, 168.8, 150, 0].map(keyPoints))
+      .toEqual([101.4, 96.3, 100.6, 93.2, 92.9, 84.4, 75, 0]);
   });
 });
 
@@ -259,7 +311,7 @@ describe('runIncludesCharacter', () => {
   const member = (name: string, realm = 'Tauri') =>
     ({ name, realm, class: 4, race: 1, gender: 0, spec: 'Outlaw', role: 'dps' as const });
   const run = (id: string, ...roster: ReturnType<typeof member>[]) =>
-    ({ id, dungeon: 'hov', keyLevel: 10, clearTimeSeconds: 1500, score: 150, completedAt: '', affixes: [], roster });
+    ({ id, dungeon: 'hov', keyLevel: 10, clearTimeSeconds: 1500, score: 150, completedAt: '', affixes: [], week: 'fortified' as const, roster });
 
   const runs = [
     run('nap', member('Nap'), member('Exa')),
@@ -324,11 +376,34 @@ describe('createRunDecoder', () => {
       score: 174.6,
       completedAt: '2026-09-27T14:46:10.000Z',
       affixes: [8, 3, 10],
+      week: 'fortified',
       roster: [
         { name: 'Pashao', realm: 'Evermoon', guild: 'Хранители Вечности', class: 12, race: 4, gender: 1, spec: 'Vengeance', role: 'tank' },
         { name: 'Swag', realm: 'Tauri', guild: undefined, class: 3, race: 22, gender: 0, spec: 'Marksmanship', role: 'dps', range: 'ranged' }
       ]
     });
+  });
+
+  it('gives each run its week: its own Fortified or Tyrannical affix, else the week its dungeon played it in', () => {
+    const unix = (iso: string) => Date.parse(iso) / 1000;
+    const runs = createRunDecoder(index)({
+      version: 2,
+      dungeon: 'hov',
+      runs: [
+        [12, 1, unix('2026-09-22T20:00:00Z'), 140, [7, 1, 9], [[0, 1]]],
+        [12, 1, unix('2026-09-23T09:40:00Z'), 140, [8, 3, 10], [[0, 1]]],
+        [3, 1, unix('2026-09-24T09:00:00Z'), 70, [], [[0, 1]]],
+        [5, 1, unix('2026-09-22T21:00:00Z'), 90, [7], [[0, 1]]]
+      ]
+    });
+
+    expect(runs.map(run => run.week)).toEqual(['tyrannical', 'fortified', 'fortified', 'tyrannical']);
+  });
+
+  it('counts every key as Fortified while no key of its dungeon shows the week', () => {
+    const runs = createRunDecoder(index)({ version: 2, dungeon: 'eoa', runs: [[3, 1, 0, 70, [], [[0, 1]]], [9, 1, 1, 120, [7, 1], [[0, 1]]]] });
+
+    expect(runs.map(run => run.week)).toEqual(['fortified', 'fortified']);
   });
 
   it('shares one member object across runs and files, and skips unknown references', () => {
@@ -394,20 +469,54 @@ describe('sharesTables', () => {
 describe('rankPlayers', () => {
   const member = (name: string, spec = 'Blood') =>
     ({ name, realm: 'Evermoon', class: 6, race: 1, gender: 0, spec, role: 'tank' as const });
-  const run = (id: string, dungeon: string, score: number, roster: ReturnType<typeof member>[], clearTimeSeconds = 1500) =>
-    ({ id, dungeon, keyLevel: 10, clearTimeSeconds, score, completedAt: '', affixes: [], roster });
+  const run = (id: string, dungeon: string, score: number, roster: ReturnType<typeof member>[], clearTimeSeconds = 1500,
+    week: WeekType = 'fortified') =>
+    ({ id, dungeon, keyLevel: 10, clearTimeSeconds, score, completedAt: '', affixes: [], week, roster });
 
-  it('sums the best run per dungeon, so farming one dungeon does not count twice', () => {
+  it('adds half the best Fortified and half the best Tyrannical key of each dungeon, so farming one week counts once', () => {
     const tank = member('Pretz');
     const [pretz] = rankPlayers([
-      run('a', 'hov', 150, [tank]),
-      run('b', 'hov', 170.1, [tank]),
-      run('c', 'eoa', 160.2, [tank])
+      run('a', 'hov', 150, [tank], 1500),
+      run('b', 'hov', 170.1, [tank], 1600),
+      run('c', 'hov', 140.3, [tank], 1700, 'tyrannical'),
+      run('d', 'eoa', 160.2, [tank], 1800, 'tyrannical')
     ]);
 
-    expect(pretz.score).toBe(330.3);
-    expect(pretz.bestRuns.get('hov')?.id).toBe('b');
-    expect(pretz.bestRuns.get('eoa')?.id).toBe('c');
+    expect(pretz.score).toBe(235.4);
+    expect(pretz.totalTime).toBe(1600 + 1700 + 1800);
+    expect([...pretz.weekBests].map(([dungeon, bests]) => [dungeon, bests.fortified?.id, bests.tyrannical?.id]))
+      .toEqual([['hov', 'b', 'c'], ['eoa', undefined, 'd']]);
+  });
+
+  it('finds the best key of either week, the faster one of two equal scores', () => {
+    const fast = run('a', 'hov', 150, [], 1400, 'tyrannical');
+    const slow = run('b', 'hov', 150, [], 1500);
+
+    expect(bestOfWeeks({ fortified: slow, tyrannical: fast })).toBe(fast);
+    expect(bestOfWeeks({ fortified: run('c', 'hov', 150.1, []), tyrannical: fast })?.id).toBe('c');
+    expect(bestOfWeeks({ tyrannical: fast })).toBe(fast);
+    expect(bestOfWeeks({})).toBeUndefined();
+  });
+
+  it('gives the same key in both weeks its whole score', () => {
+    const tank = member('Pretz');
+    const [pretz] = rankPlayers([run('a', 'hov', 150, [tank]), run('b', 'hov', 150, [tank], 1500, 'tyrannical')]);
+
+    expect(pretz.score).toBe(150);
+  });
+
+  it('scores the scoring page example', () => {
+    const me = member('Pretz');
+    const [pretz] = rankPlayers([
+      run('a', 'brh', 202.7, [me], 1837),
+      run('b', 'brh', 192.5, [me], 2339, 'tyrannical'),
+      run('c', 'cos', 201.2, [me], 1623),
+      run('d', 'eoa', 186.4, [me], 1860),
+      run('e', 'eoa', 185.7, [me], 1980, 'tyrannical'),
+      run('f', 'mos', 168.8, [me], 1530, 'tyrannical')
+    ]);
+
+    expect(pretz.score).toBe(568.8);
   });
 
   it('ranks by score, then name, and counts every spec of a character as one player', () => {
@@ -418,7 +527,7 @@ describe('rankPlayers', () => {
     ]);
 
     expect(ranked.map(player => [player.member.name, player.score])).toEqual([
-      ['Pashao', 370], ['Abe', 180], ['Bea', 180]
+      ['Pashao', 185], ['Abe', 90], ['Bea', 90]
     ]);
     expect(ranked[0].member.spec).toBe('Havoc');
     expect(ranked[0].primarySpec).toBe('Havoc');
@@ -441,7 +550,7 @@ describe('rankPlayers', () => {
       run('b', 'eoa', 190, [member('Pashao', 'Havoc')])
     ], candidate => candidate.spec === 'Vengeance');
 
-    expect(ranked.map(player => [player.member.name, player.score])).toEqual([['Pashao', 180]]);
+    expect(ranked.map(player => [player.member.name, player.score])).toEqual([['Pashao', 90]]);
   });
 });
 
@@ -449,7 +558,7 @@ describe('rankPlayersBySpec', () => {
   const member = (name: string, classId: number, spec: string, role: Role) =>
     ({ name, realm: 'Evermoon', class: classId, race: 1, gender: 0, spec, role });
   const run = (id: string, dungeon: string, score: number, roster: ReturnType<typeof member>[], clearTimeSeconds = 1500) =>
-    ({ id, dungeon, keyLevel: 10, clearTimeSeconds, score, completedAt: '', affixes: [], roster });
+    ({ id, dungeon, keyLevel: 10, clearTimeSeconds, score, completedAt: '', affixes: [], week: 'fortified' as const, roster });
 
   const runs = [
     run('a', 'hov', 180, [member('Pashao', 12, 'Vengeance', 'tank'), member('Leaf', 11, 'Restoration', 'healer')]),
@@ -462,9 +571,9 @@ describe('rankPlayersBySpec', () => {
     const bySpec = rankPlayersBySpec(runs);
 
     expect([...bySpec].map(([spec, ranked]) => [spec.spec, ranked.map(player => [player.member.name, player.score])])).toEqual([
-      ['Vengeance', [['Pashao', 340], ['Bea', 335]]],
-      ['Restoration', [['Leaf', 370.4]]],
-      ['Havoc', [['Pashao', 190.4]]]
+      ['Vengeance', [['Pashao', 170], ['Bea', 167.5]]],
+      ['Restoration', [['Leaf', 185.2]]],
+      ['Havoc', [['Pashao', 95.2]]]
     ]);
     for (const [spec, ranked] of bySpec) {
       expect(ranked).toEqual(rankPlayers(runs, memberFilter({ classId: spec.classId, spec: spec.spec })));

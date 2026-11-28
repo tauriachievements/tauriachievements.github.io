@@ -1,0 +1,99 @@
+<ng-template #keyLevel let-run>
+  <span class="level" [class.over-time]="run.upgrades === 0">
+    <span class="level-value">+{{ run.keyLevel }}</span>
+    @if (run.upgrades > 0) {
+      <span class="level-star" [title]="'Timed, +' + run.upgrades">{{ upgradeStars(run.upgrades) }}<span class="visually-hidden"> timed +{{ run.upgrades }}</span></span>
+    }
+  </span>
+</ng-template>
+
+@if (!cards()) {
+  <table class="bests">
+    <thead>
+      <tr>
+        <th scope="col">Dungeon</th>
+        @for (column of columns(); track column.week) {
+          <th scope="colgroup" colspan="4" class="week-heading">
+            <span class="week-heading-label">
+              @if (column.icon) {
+                <span class="week-icon"><img [src]="column.icon" alt="" loading="lazy" /></span>
+              }
+              {{ column.label }}
+            </span>
+          </th>
+        }
+        <th scope="col" class="num total">Points</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (best of bests(); track best.dungeon.id) {
+        <tr [class.not-played]="!best.played">
+          <th scope="row">
+            <span class="dungeon-name" [title]="best.dungeon.name">
+              <img [src]="best.dungeon.icon" alt="" loading="lazy" />{{ best.dungeon.name }}
+            </span>
+          </th>
+          @if (best.played) {
+            @for (entry of best.weeks; track entry.week) {
+              @if (entry.run; as run) {
+                <td class="week-start week-key">
+                  <ng-container *ngTemplateOutlet="keyLevel; context: { $implicit: run }" />
+                </td>
+                <td class="week-when" [title]="'Timer ' + run.timerClock + ', ' + run.timerDelta">
+                  {{ run.clearClock }}<span class="week-date"> · <time [attr.datetime]="run.completedAt">{{ run.completedAt | date:'d MMM' }}</time></span>
+                </td>
+                <td class="num week-rank">
+                  @if (entry.rank; as rank) {
+                    <span class="visually-hidden">{{ entry.label }} rank </span><span class="dungeon-rank" [title]="entry.rankLabel">#{{ rank.rank | number }}</span>
+                  }
+                </td>
+                <td class="num">
+                  <span class="visually-hidden">{{ entry.label }} points </span><span class="week-points" [style.color]="run.color">{{ entry.points | number:'1.1-1' }}</span>
+                </td>
+              } @else {
+                <td class="week-start week-empty" colspan="4">No {{ entry.label }} key yet</td>
+              }
+            }
+            <td class="num total dungeon-points" [style.color]="best.color">{{ best.points | number:'1.1-1' }}</td>
+          } @else {
+            <td class="not-played-cell" colspan="9">{{ notPlayedLabel() }}</td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <ol class="best-cards">
+    @for (best of bests(); track best.dungeon.id) {
+      <li [class.not-played]="!best.played">
+        <img class="best-card-icon" [src]="best.dungeon.icon" alt="" loading="lazy" />
+        <span class="best-card-body">
+          <span class="best-card-head">
+            <span class="best-card-name">{{ best.dungeon.name }}</span>
+            @if (best.played) {
+              <span class="dungeon-points" [style.color]="best.color"><span class="visually-hidden">Points </span>{{ best.points | number:'1.1-1' }}</span>
+            }
+          </span>
+          @if (best.played) {
+            @for (entry of best.weeks; track entry.week) {
+              <span class="best-card-week">
+                <span class="best-card-week-label">{{ entry.label }}</span>
+                @if (entry.run; as run) {
+                  <ng-container *ngTemplateOutlet="keyLevel; context: { $implicit: run }" />
+                  <span class="visually-hidden">{{ entry.label }} points </span><span class="week-points" [style.color]="run.color">{{ entry.points | number:'1.1-1' }}</span>
+                  @if (entry.rank; as rank) {
+                    <span class="visually-hidden">, rank </span><span class="dungeon-rank" [title]="entry.rankLabel">#{{ rank.rank | number }}</span>
+                  }
+                } @else {
+                  <span class="week-empty" [title]="'No ' + entry.label + ' key yet'">–</span>
+                }
+              </span>
+            }
+          } @else {
+            <span class="best-card-meta">{{ notPlayedLabel() }}</span>
+          }
+        </span>
+      </li>
+    }
+  </ol>
+}

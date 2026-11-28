@@ -206,12 +206,35 @@ decision: ask first.** When a rule does change, change its tests first and see t
 - **Keystone upgrades** (the stars, `keystoneUpgrades` in `mythic-plus.ts`), Legion's rule:
   +3 within 60% of the timer, +2 within 80%, +1 within the timer. The comparison is in whole
   numbers, so the 60% and 80% boundaries are exact.
-- **Player score** (`rankPlayers` in `mythic-plus.ts`): the sum of the character's best run
-  score in each dungeon, Raider.IO's classic model. A spec, role or class filter scores a
-  character only on the runs played that way; Melee DPS and Ranged DPS count the runs played
-  as a damage spec of that range ([Role filters](#role-filters)).
+- **Player score** (`rankPlayers` and `splitScore` in `mythic-plus.ts`; `MythicPlusStandings`
+  in MythicPlusExporter, the owner's rule of 28 November 2026, issue #324): every dungeon counts
+  the character's best Fortified key and their best Tyrannical key, each for half its run score.
+  The score is the sum over every dungeon. So the same key timed in both week types earns its
+  whole score, and a character who only ever played one week type gets half of what they would
+  have scored before. Only one key per dungeon and week type counts, the higher score, then the
+  faster clear.
+  - **Points:** a key adds half its run score rounded half up to a tenth (`keyPoints`,
+    `MythicPlusScore.PointTenths`), and the score is the sum of those points. Both sides add
+    whole tenths, so the site and the exporter agree to the last decimal, and the points the
+    profile shows always add up to the score. A score with an odd tenth gains 0.05 per key from
+    the rounding (150.3 in both weeks makes 150.4).
+  - **A key's week** (`run.week`, set by `createRunDecoder`; `MythicPlusWeeks` in the exporter):
+    the key's own Fortified (10) or Tyrannical (9) affix, else the week it was played in, found
+    from the runs of its own dungeon by the **Weeks** rule below. It never depends on
+    which other dungeons are loaded, so every page and the exporter agree on it. While a dungeon
+    has no key of +10 or higher at all (a new season's first hours, a newly opened dungeon), its
+    keys count as Fortified; they all share one week then, so the score is the same either way.
+  - A spec, role or class filter scores a character only on the runs played that way; Melee DPS
+    and Ranged DPS count the runs played as a damage spec of that range
+    ([Role filters](#role-filters)). With a dungeon picked, the score is that dungeon's points.
+    "This week" holds only one week type, so it shows the points that week's keys earn.
+  - The profile's "Best run per dungeon" (`app-mythic-plus-dungeon-bests`) shows each dungeon's
+    best Fortified and best Tyrannical key with the points each adds, and the dungeon's points.
+    The leaderboard's dungeon columns still show one key, the dungeon's best of either week
+    (`bestOfWeeks`); its tooltip lists both.
 - **Ties** (`playerRanks`): two players share a place only with the same score and the same
-  total time. Places use competition ranking (1, 1, 1, 4).
+  total time, the summed clear time of the keys that count (up to two per dungeon). Places use
+  competition ranking (1, 1, 1, 4).
 - **Colours:**
   - Player scores (`scoreTiers` and `scoreColor` in `shared/score-quality.ts`, which the raid
     leaderboard uses too): Raider.IO-style stops at the score that the top 60%, 25%, 10%, 1%
@@ -237,8 +260,9 @@ decision: ask first.** When a rule does change, change its tests first and see t
   affixes shares one set. It starts just after the last earlier run whose affixes contradict
   it, so +2/+3 keys (no affixes) and +4 to +9 keys (one or two) still land in the right week;
   the first week covers everything before. Keys below +10 don't carry Fortified or Tyrannical,
-  so they take it from their week. The stats page puts a day in the week it's in at midday,
-  because resets happen in the morning.
+  so they take it from their week, worked out per dungeon (`run.week`, above); the stats page's
+  Fortified and Tyrannical counts read `run.week` too. The stats page puts a day in the week
+  it's in at midday, because resets happen in the morning.
 - **Leaderboard ranks** are counted per dungeon filter, as on Raider.IO. The player search
   hides rows and never renumbers them, and "Latest" order keeps each run's score rank.
   Runs are ordered by `compareRuns` (`mythic-plus.ts`): higher score, then the faster time,
@@ -258,9 +282,12 @@ decision: ask first.** When a rule does change, change its tests first and see t
 - **Keys that raised the score:** on a row whose score went up, each best key finished after
   the previous scan (`previousGeneratedAt`) shows green and bold (`bestRunCells` in
   `mythic-plus-views.ts`). A row without a score gain, a new character's included, marks none.
-  The key's tooltip names the best key it replaced: the character's best run in that dungeon
-  finished by the previous scan, or "first key in this dungeon". `scoreGains` finds those runs
-  only for the gaining rows the page shows, in one pass over the season's runs.
+  The key's tooltip names the best key it replaced: the character's best key of the same week
+  type in that dungeon finished by the previous scan, or "first Fortified (Tyrannical) key in
+  this dungeon". `scoreGains` finds those runs only for the gaining rows the page shows, in one
+  pass over the season's runs. A cell shows the dungeon's best key of either week, so a new key
+  that beats only the other week type's best raises the score without a green key; the cell's
+  tooltip still lists it.
   The exporter stamps a scan when it has finished reading, so a key finished during the previous
   scan, after its dungeon was read, raises the score without being marked.
 - An invalid run counts nowhere ([below](#invalid-mythic-runs)).
@@ -274,10 +301,13 @@ decision: ask first.** When a rule does change, change its tests first and see t
   `MythicPlusSpecCorrectionsTests`, `MythicPlusExportServiceTests`
   (`ExportAsync_WritesACorrectedSpec…`).
 - **The scoring page** `/mythic-plus/scoring` explains all this with worked examples.
-  `Score_MatchesTheScoringPageExamples` in `api/tests/AchievementLadder.Tests/MythicPlusExportServiceTests.cs`
-  pins those examples, so change the page and the test together.
-- **Tests:** `MythicPlusExportServiceTests`, `mythic-plus.spec.ts`, `mythic-plus-activity.spec.ts`,
-  `mythic-plus-profile.spec.ts`, `mythic-plus-views.spec.ts`, `score-quality.spec.ts`.
+  `Score_MatchesTheScoringPageExamples` and `PointTenths_AreHalfTheScoreRoundedHalfUp` in
+  `api/tests/AchievementLadder.Tests/MythicPlusExportServiceTests.cs` pin its run scores and
+  points, and `rankPlayers` "scores the scoring page example" in `mythic-plus.spec.ts` pins its
+  player score (568.8), so change the page and the tests together.
+- **Tests:** `MythicPlusExportServiceTests`, `MythicPlusWeeksTests`, `mythic-plus.spec.ts`,
+  `mythic-plus-activity.spec.ts`, `mythic-plus-profile.spec.ts`, `mythic-plus-views.spec.ts`,
+  `mythic-plus-profile-page.component.spec.ts`, `score-quality.spec.ts`.
 
 ## Mythic+ guild ladder
 
@@ -371,8 +401,8 @@ decision: ask first.** When a rule does change, change its tests first and see t
   `summarizeSpecScores` and `topAverage` in `spa/src/app/shared/spec-charts/spec-performance.ts`.
 - The Performance switch on the leaderboard's spec chart (`/mythic-plus`) ranks specs by the
   leaderboard score. Every character gets the [player score](#mythic) for each spec they
-  played, worked out as if that class and spec were picked on the leaderboard: the best run per
-  dungeon played as that spec, summed. `rankPlayersBySpec` shares `rankPlayers`' tally, so the
+  played, worked out as if that class and spec were picked on the leaderboard: the
+  [player score](#mythic) over the runs played as that spec. `rankPlayersBySpec` shares `rankPlayers`' tally, so the
   two can't disagree. A spec's performance is the average of its best `SPEC_TOP_SCORES` (10)
   scores, rounded to a whole number, or of all of them when it has fewer, and 0 when nobody
   played it, the same rule as the [raids](#raid-spec-performance). A class shows the same

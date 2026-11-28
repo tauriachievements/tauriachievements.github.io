@@ -317,14 +317,25 @@ public sealed class MythicPlusExportService(
                 return [];
             }
 
-            best.StartDungeon();
-            foreach (var run in runs.EnumerateArray())
-            {
-                if (run.ValueKind != JsonValueKind.Array || run.GetArrayLength() < 6)
-                {
-                    continue;
-                }
+            var fileRuns = runs.EnumerateArray()
+                .Where(run => run.ValueKind == JsonValueKind.Array && run.GetArrayLength() >= 6)
+                .ToList();
+            var weeks = MythicPlusWeeks.Of(
+                fileRuns
+                    .Select(run =>
+                        (
+                            run[2].GetInt64(),
+                            (IReadOnlyList<int>)
+                                run[4].EnumerateArray().Select(id => id.GetInt32()).ToList()
+                        )
+                    )
+                    .ToList()
+            );
 
+            best.StartDungeon();
+            for (var position = 0; position < fileRuns.Count; position++)
+            {
+                var run = fileRuns[position];
                 var score = run[3].GetDouble();
                 var clearTime = run[1].GetInt64();
                 foreach (var member in run[5].EnumerateArray())
@@ -337,7 +348,7 @@ public sealed class MythicPlusExportService(
                         && playerIndex < players.Count
                     )
                     {
-                        best.Add(playerIndex, score, clearTime);
+                        best.Add(playerIndex, weeks[position], score, clearTime);
                     }
                 }
             }

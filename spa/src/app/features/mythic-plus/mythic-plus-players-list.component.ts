@@ -1,8 +1,8 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { MythicPlusDungeon, upgradeStars } from './mythic-plus';
-import { BestRunCell, PlayerRow } from './mythic-plus-views';
+import { MythicPlusDungeon, WEEK_LABELS, upgradeStars } from './mythic-plus';
+import { BestRunCell, PlayerRow, keyLabel } from './mythic-plus-views';
 
 @Component({
   selector: 'app-mythic-plus-players-list',
@@ -61,16 +61,17 @@ export class MythicPlusPlayersListComponent {
 
   bestTitle(best: BestRunCell | undefined): string {
     return best
-      ? `${best.dungeon.name} +${best.keyLevel}${best.timed ? '' : ' (over time)'} · ${best.score.toFixed(1)}`
-        + (best.raisedScore ? ` · ${this.raisedLabel(best)}` : '')
+      ? [best.dungeon.name, ...best.weeks.map(key => `${WEEK_LABELS[key.week]} ${keyLabel(key)}`)].join(' · ')
+        + (best.raisedScore ? ` · +${best.keyLevel} ${this.raisedLabel(best)}` : '')
       : '';
   }
 
   raisedLabel(best: BestRunCell): string {
+    const week = WEEK_LABELS[best.week];
     const previous = best.previousBest;
     return `raised the score since the last scan, ${previous
-      ? `previous best +${previous.keyLevel}${previous.timed ? '' : ' over time'} (${previous.score.toFixed(1)})`
-      : 'first key in this dungeon'}`;
+      ? `previous ${week} best ${keyLabel(previous)}`
+      : `first ${week} key in this dungeon`}`;
   }
 
   playedBests(row: PlayerRow): BestRunCell[] {

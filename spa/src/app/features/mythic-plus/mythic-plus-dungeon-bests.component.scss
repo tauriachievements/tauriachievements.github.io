@@ -1,0 +1,89 @@
+@use '../../shared/mythic-plus-shared' as *;
+
+$rule: #262626;
+$muted: #8a8a8a;
+
+:host { display: block; }
+
+@include key-level;
+@include visually-hidden;
+
+.bests {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+
+  th, td { height: 42px; padding: 0 12px; border-bottom: 1px solid $rule; text-align: left; white-space: nowrap; }
+  thead th { height: auto; padding: 0 12px 8px; color: $muted; font-size: .72rem; font-weight: 600; }
+  tbody th { max-width: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; }
+  td { width: 1%; }
+  .num { text-align: right; }
+  .week-start, .week-heading, .total { padding-left: 18px; border-left: 1px solid $rule; }
+  .total { padding-right: 14px; }
+}
+
+.week-heading-label { display: inline-flex; align-items: center; gap: 6px; color: #bdbdbd; }
+.week-icon { @include affix-icon(16px); border-radius: 2px; }
+
+.level { color: #fff; font-size: .95rem; font-weight: 600; }
+.level.over-time { color: $muted; }
+
+.week-when, .week-rank { color: $muted; font-size: .78rem; }
+.week-date { color: #6f6f6f; }
+.week-points, .dungeon-points { font-weight: 700; }
+.dungeon-points { font-size: .95rem; }
+.week-empty { color: #5a5a5a; font-size: .78rem; font-style: italic; }
+
+.dungeon-name img { width: 24px; height: 24px; margin-right: 10px; border-radius: 3px; vertical-align: middle; }
+
+.not-played th { color: $muted; }
+.not-played img { opacity: .45; filter: grayscale(1); }
+.not-played-cell { color: #6f6f6f; font-style: italic; }
+
+@media (hover: hover) {
+  .bests tbody tr:hover { background: rgba(255, 255, 255, .03); }
+}
+
+@include motion-safe {
+  .bests tbody tr { transition: background-color var(--dur-fast) ease; }
+}
+
+.best-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  column-gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid $rule;
+  }
+
+  .level { font-size: .85rem; }
+  .week-points { text-align: right; }
+}
+
+.best-card-icon { width: 28px; height: 28px; border-radius: 3px; }
+.best-card-body { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.best-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.best-card-name { overflow: hidden; font-size: .85rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.best-card-head .dungeon-points { font-size: .9rem; }
+
+.best-card-week {
+  display: grid;
+  grid-template-columns: 5.6em max-content 3em auto;
+  align-items: baseline;
+  column-gap: 8px;
+  color: $muted;
+  font-size: .75rem;
+}
+
+.best-card-meta { color: #9a9a9a; font-size: .75rem; }
+.best-cards .not-played .best-card-name { color: $muted; }

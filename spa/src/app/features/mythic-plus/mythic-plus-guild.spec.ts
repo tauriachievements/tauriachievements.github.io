@@ -17,7 +17,7 @@ let nextId = 0;
 function run(dungeon: string, score: number, roster: MythicPlusMember[], clearTimeSeconds = 1500): MythicPlusRun {
   return {
     id: `${dungeon}-${++nextId}`, dungeon, keyLevel: 15, clearTimeSeconds, score,
-    completedAt: '2026-10-01T20:00:00Z', affixes: [], roster
+    completedAt: '2026-10-01T20:00:00Z', affixes: [], week: 'fortified', roster
   };
 }
 
@@ -105,7 +105,7 @@ describe('guildLadder', () => {
     const overall = new Map(ranking.map(player => [player.key, player.score]));
 
     expect(ladder.map(entry => entry.player.score)).toEqual(ladder.map(entry => overall.get(entry.player.key)));
-    expect(ladder[0].player.score).toBe(290);
+    expect(ladder[0].player.score).toBe(145);
   });
 
   it('is the same ladder as ranking with the guild as the include filter', () => {

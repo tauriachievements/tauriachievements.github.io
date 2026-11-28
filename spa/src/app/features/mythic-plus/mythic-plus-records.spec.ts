@@ -33,7 +33,7 @@ function run(dungeonId: string, keyLevel: number, clear: number, day: number, ro
     clearTimeSeconds: clear,
     score: 0,
     completedAt: new Date(Date.UTC(2026, 8, 16) + day * 86400000).toISOString(),
-    affixes: [],
+    affixes: [], week: 'fortified',
     roster
   };
 }

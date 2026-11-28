@@ -14,7 +14,7 @@ function member(name: string, overrides: Partial<MythicPlusMember> = {}): Mythic
 }
 
 function run(id: string, dungeon: string, score: number, completedAt: string, roster: MythicPlusMember[] = []): MythicPlusRun {
-  return { id, dungeon, keyLevel: 15, clearTimeSeconds: 1500, score, completedAt, affixes: [], roster };
+  return { id, dungeon, keyLevel: 15, clearTimeSeconds: 1500, score, completedAt, affixes: [], week: 'fortified', roster };
 }
 
 function dungeon(id: string, name: string): MythicPlusDungeon {

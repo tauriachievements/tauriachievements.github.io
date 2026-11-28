@@ -29,6 +29,9 @@ public static class MythicPlusScore
         return Math.Round(score, 1, MidpointRounding.AwayFromZero);
     }
 
+    public static long PointTenths(double score) =>
+        ((long)Math.Round(score * 10, MidpointRounding.AwayFromZero) + 1) / 2;
+
     public static bool IsTimed(long clearTimeMilliseconds, int timerSeconds) =>
         clearTimeMilliseconds <= timerSeconds * 1000L;
 

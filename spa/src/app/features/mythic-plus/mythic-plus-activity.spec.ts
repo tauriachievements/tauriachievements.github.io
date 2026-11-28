@@ -1,70 +1,30 @@
 import { describe, expect, it } from 'vitest';
 import {
-  affixWeeks,
   countTicks,
   dungeonTimers,
   keyLevelSpread,
   levelBand,
   runsPerDay,
   runsPerDungeon,
-  runWeekType,
-  weekIndexAt,
   weekSummaries
 } from './mythic-plus-activity';
-import { MythicPlusDungeon, MythicPlusMember, currentAffixWeek } from './mythic-plus';
+import { MythicPlusDungeon, MythicPlusMember, WeekType, affixWeeks } from './mythic-plus';
 
 const dungeon = (id: string, timerSeconds = 1800): MythicPlusDungeon =>
   ({ id, challengeId: 0, shortName: id.toUpperCase(), name: id, timerSeconds, icon: '', runCount: 0, bestScore: 0 });
 const member = (name: string): MythicPlusMember =>
   ({ name, realm: 'Evermoon', class: 11, race: 4, gender: 1, spec: 'Restoration', role: 'healer' });
 const run = (local: [number, number, number, number], keyLevel: number, clearTimeSeconds: number,
-  affixes: number[] = [], dungeonId = 'nl', roster = [member('Pretz')]) => ({
+  affixes: number[] = [], dungeonId = 'nl', roster = [member('Pretz')], week: WeekType = 'fortified') => ({
   dungeon: dungeonId,
   keyLevel,
   clearTimeSeconds,
   completedAt: new Date(2026, local[0] - 1, local[1], local[2], local[3]).toISOString(),
   affixes,
+  week,
   roster
 });
 const timers = dungeonTimers([dungeon('nl', 1800), dungeon('eoa', 2100)]);
-
-describe('affixWeeks', () => {
-  const runs = [
-    run([9, 16, 14, 0], 12, 1500, [7, 1, 9]),
-    run([9, 22, 23, 0], 5, 1500, [7]),
-    run([9, 23, 8, 49], 2, 1500, []),
-    run([9, 23, 9, 40], 10, 1500, [8, 3, 10]),
-    run([9, 29, 20, 0], 11, 1500, [8, 3, 10]),
-    run([9, 30, 8, 49], 4, 1500, [8]),
-    run([9, 30, 9, 40], 15, 1500, [5, 4, 9]),
-    run([10, 5, 19, 59], 19, 1500, [5, 4, 9])
-  ];
-
-  it('splits the season where the affix set changes and starts each week after the last contradicting run', () => {
-    const weeks = affixWeeks(runs);
-    expect(weeks.map(week => week.affixes)).toEqual([[7, 1, 9], [8, 3, 10], [5, 4, 9]]);
-    expect(weeks[0].since).toBe(0);
-    expect(weeks[1].since).toBe(Date.parse(runs[1].completedAt) + 1);
-    expect(weeks[2].since).toBe(Date.parse(runs[5].completedAt) + 1);
-    expect(weeks[1].until).toBe(weeks[2].since);
-    expect(weeks[2].until).toBeUndefined();
-  });
-
-  it('ends on the same week as currentAffixWeek', () => {
-    const weeks = affixWeeks(runs);
-    expect(weeks[weeks.length - 1]).toEqual(currentAffixWeek(runs));
-  });
-
-  it('places keys without affixes by time', () => {
-    const weeks = affixWeeks(runs);
-    expect(weekIndexAt(weeks, Date.parse(runs[2].completedAt))).toBe(1);
-    expect(weekIndexAt(weeks, Date.parse(runs[1].completedAt))).toBe(0);
-  });
-
-  it('has no weeks without a run carrying all three affixes', () => {
-    expect(affixWeeks([run([9, 16, 14, 0], 3, 1500, [])])).toEqual([]);
-  });
-});
 
 describe('runsPerDay', () => {
   it('counts each local day, fills days without runs and splits by band and result', () => {
@@ -106,9 +66,9 @@ describe('keyLevelSpread', () => {
   it('lists every level between the lowest and highest key', () => {
     const rows = keyLevelSpread([run([10, 1, 12, 0], 2, 1000), run([10, 1, 12, 0], 4, 2000), run([10, 1, 12, 0], 4, 1000)], timers);
     expect(rows).toEqual([
-      { level: 2, runs: 1, timed: 1, depleted: 0, fortified: 0, tyrannical: 0 },
+      { level: 2, runs: 1, timed: 1, depleted: 0, fortified: 1, tyrannical: 0 },
       { level: 3, runs: 0, timed: 0, depleted: 0, fortified: 0, tyrannical: 0 },
-      { level: 4, runs: 2, timed: 1, depleted: 1, fortified: 0, tyrannical: 0 }
+      { level: 4, runs: 2, timed: 1, depleted: 1, fortified: 2, tyrannical: 0 }
     ]);
   });
 });
@@ -140,27 +100,27 @@ describe('countTicks', () => {
   });
 });
 
-describe('runWeekType', () => {
+describe('week types', () => {
   const runs = [
-    run([9, 22, 20, 0], 12, 1500, [7, 1, 9], 'nl'),
+    run([9, 22, 20, 0], 12, 1500, [7, 1, 9], 'nl', [member('Pretz')], 'tyrannical'),
     run([9, 23, 9, 40], 12, 1500, [8, 3, 10], 'nl'),
     run([9, 24, 9, 0], 3, 1500, [], 'nl'),
     run([9, 24, 9, 0], 16, 2000, [8, 3, 10], 'nl')
   ];
-  const weeks = affixWeeks(runs);
 
-  it('reads Fortified or Tyrannical from the run, or from its week for keys below +10', () => {
-    expect(runs.map(r => runWeekType(r, weeks))).toEqual(['tyrannical', 'fortified', 'fortified', 'fortified']);
-  });
-
-  it('splits each key level by week type', () => {
-    const rows = keyLevelSpread(runs, timers, weeks);
+  it('splits each key level by the week each run was played in', () => {
+    const rows = keyLevelSpread(runs, timers);
     expect(rows.filter(row => row.runs).map(row => [row.level, row.fortified, row.tyrannical]))
       .toEqual([[3, 1, 0], [12, 1, 1], [16, 1, 0]]);
   });
 
   it('splits each dungeon by week type with the highest timed key of each', () => {
-    const [nl] = runsPerDungeon(runs, [dungeon('nl', 1800)], weeks);
+    const [nl] = runsPerDungeon(runs, [dungeon('nl', 1800)]);
     expect([nl.fortified, nl.tyrannical, nl.highestFortified, nl.highestTyrannical]).toEqual([3, 1, 12, 12]);
+  });
+
+  it('reads the week from the run, not from its affixes', () => {
+    const [nl] = runsPerDungeon([run([9, 24, 9, 0], 3, 1500, [], 'nl', [member('Pretz')], 'tyrannical')], [dungeon('nl', 1800)]);
+    expect([nl.fortified, nl.tyrannical]).toEqual([0, 1]);
   });
 });

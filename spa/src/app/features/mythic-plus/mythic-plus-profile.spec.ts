@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MythicPlusIndex, MythicPlusMember, MythicPlusRun, characterKey, playerRanks, rankPlayers, rankRuns } from './mythic-plus';
+import { MythicPlusIndex, MythicPlusMember, MythicPlusRun, WeekType, characterKey, playerRanks, rankPlayers, rankRuns } from './mythic-plus';
 import {
   characterParam,
   characterSuggestion,
@@ -29,8 +29,9 @@ function member(name: string, overrides: Partial<MythicPlusMember> = {}): Mythic
 const at = (month: number, day: number, hour = 20) => new Date(2026, month - 1, day, hour).toISOString();
 
 let nextId = 0;
-function run(dungeon: string, score: number, roster: MythicPlusMember[], completedAt = at(9, 20), clearTimeSeconds = 1500): MythicPlusRun {
-  return { id: `${dungeon}-${++nextId}`, dungeon, keyLevel: 15, clearTimeSeconds, score, completedAt, affixes: [], roster };
+function run(dungeon: string, score: number, roster: MythicPlusMember[], completedAt = at(9, 20), clearTimeSeconds = 1500,
+  week: WeekType = 'fortified'): MythicPlusRun {
+  return { id: `${dungeon}-${++nextId}`, dungeon, keyLevel: 15, clearTimeSeconds, score, completedAt, affixes: [], week, roster };
 }
 
 describe('profile links', () => {
@@ -171,7 +172,7 @@ describe('ranks', () => {
   it('ranks a spec on the runs played as that spec only, as the ?class=&spec= players view does', () => {
     const bloodRanking = rankPlayers(runs, entry => entry.class === 6 && entry.spec === 'Blood');
     expect(scopeRank(bloodRanking, key)).toEqual({ rank: 2, position: 2, total: 2 });
-    expect(bloodRanking.find(player => player.key === key)?.score).toBe(150);
+    expect(bloodRanking.find(player => player.key === key)?.score).toBe(75);
   });
 
   it('shares a rank only on the same score and the same total time', () => {
@@ -261,7 +262,7 @@ describe('dungeonRanks', () => {
 describe('scoreOverTime', () => {
   const me = member('Progtrix');
 
-  it('replays the runs day by day, keeping the best run per dungeon', () => {
+  it('replays the runs day by day, keeping the best run per dungeon and week', () => {
     const days = scoreOverTime([
       run('nl', 120, [me], at(9, 17)),
       run('nl', 110, [me], at(9, 17, 22)),
@@ -271,16 +272,25 @@ describe('scoreOverTime', () => {
 
     expect(days).toEqual([
       { day: '2026-09-16', score: 0, gained: 0, runs: 0 },
-      { day: '2026-09-17', score: 120, gained: 120, runs: 2 },
-      { day: '2026-09-18', score: 120, gained: 0, runs: 0 },
-      { day: '2026-09-19', score: 240.3, gained: 120.3, runs: 2 },
-      { day: '2026-09-20', score: 240.3, gained: 0, runs: 0 }
+      { day: '2026-09-17', score: 60, gained: 60, runs: 2 },
+      { day: '2026-09-18', score: 60, gained: 0, runs: 0 },
+      { day: '2026-09-19', score: 120.2, gained: 60.2, runs: 2 },
+      { day: '2026-09-20', score: 120.2, gained: 0, runs: 0 }
     ]);
+  });
+
+  it('adds a Tyrannical key to the Fortified key of the same dungeon', () => {
+    const days = scoreOverTime([
+      run('nl', 120, [me], at(9, 17)),
+      run('nl', 100, [me], at(9, 18), 1500, 'tyrannical')
+    ], Date.parse(at(9, 17)), Date.parse(at(9, 18)));
+
+    expect(days.map(day => [day.score, day.gained])).toEqual([[60, 60], [110, 50]]);
   });
 
   it('replays in finishing order whatever order the runs come in', () => {
     const runs = [run('nl', 150, [me], at(9, 18)), run('nl', 100, [me], at(9, 17))];
-    expect(scoreOverTime(runs, Date.parse(at(9, 17)), Date.parse(at(9, 18))).map(day => day.score)).toEqual([100, 150]);
+    expect(scoreOverTime(runs, Date.parse(at(9, 17)), Date.parse(at(9, 18))).map(day => day.score)).toEqual([50, 75]);
   });
 
   it('ends on the player score rankPlayers gives', () => {
@@ -289,7 +299,8 @@ describe('scoreOverTime', () => {
       run('nl', 150.1, [me, mate], at(9, 17)),
       run('dht', 133.7, [me], at(9, 18)),
       run('eoa', 99.9, [me, mate], at(9, 25)),
-      run('dht', 120.2, [me], at(9, 26))
+      run('dht', 120.2, [me], at(9, 26), 1500, 'tyrannical'),
+      run('eoa', 98.3, [me], at(9, 27), 1500, 'tyrannical')
     ];
     const days = scoreOverTime(runs, Date.parse(at(9, 16)), Date.parse(at(9, 30)));
 
@@ -299,7 +310,7 @@ describe('scoreOverTime', () => {
 
   it('counts runs from before the first day on the first day', () => {
     const days = scoreOverTime([run('nl', 100, [me], at(9, 10))], Date.parse(at(9, 16)), Date.parse(at(9, 17)));
-    expect(days[0]).toEqual({ day: '2026-09-16', score: 100, gained: 100, runs: 1 });
+    expect(days[0]).toEqual({ day: '2026-09-16', score: 50, gained: 50, runs: 1 });
   });
 
   it('is empty for a range that ends before it starts', () => {
@@ -430,41 +441,46 @@ describe('runTimeSpan', () => {
 });
 
 describe('scoreChart', () => {
-  const tyrannical = { id: 9, name: 'Tyrannical', level: 4, icon: '', description: '' };
-  const weeks = [
-    { since: new Date(2026, 8, 16).getTime(), affixes: [9] },
-    { since: new Date(2026, 8, 23).getTime(), affixes: [] }
-  ];
   const days = [
     { day: '2026-09-20', score: 100, gained: 100, runs: 1 },
     { day: '2026-09-21', score: 100, gained: 0, runs: 0 },
-    { day: '2026-09-24', score: 250.5, gained: 150.5, runs: 2 }
+    { day: '2026-09-22', score: 180, gained: 80, runs: 1 },
+    { day: '2026-09-23', score: 250.5, gained: 70.5, runs: 2 }
   ];
 
   it('has no chart without days', () => {
-    expect(scoreChart([], weeks, new Map(), 12)).toBeUndefined();
+    expect(scoreChart([], 6)).toBeUndefined();
   });
 
-  it('groups the days into affix weeks and labels every few days', () => {
-    const chart = scoreChart(days, weeks, new Map([[9, tyrannical]]), 2);
+  it('draws the score as one line across the whole width, under a few round gridlines', () => {
+    const chart = scoreChart(days, 6);
 
-    expect(chart?.bands).toEqual([
-      { start: 1, span: 2, affixes: [tyrannical], shade: false },
-      { start: 3, span: 1, affixes: [], shade: true }
-    ]);
-    expect(chart?.points.map(point => point.showLabel)).toEqual([true, false, true]);
-    expect(chart?.points.map(point => point.flip)).toEqual([false, false, true]);
-    expect(chart?.points.map(point => point.middle)).toEqual([false, true, false]);
     expect(chart?.viewBox).toBe('0 0 3 100');
+    expect(chart?.line).toBe('0,66.67 1,66.67 2,40.00 3,16.50');
+    expect(chart?.area).toBe('0,100 0,66.67 1,66.67 2,40.00 3,16.50 3,100');
+    expect(chart?.gridlines.map(line => [line.value, Math.round(line.position)])).toEqual([
+      ['0', 0], ['100', 33], ['200', 67], ['300', 100]
+    ]);
   });
 
-  it('describes each day for screen readers', () => {
-    const chart = scoreChart(days, weeks, new Map(), 12);
-
-    expect(chart?.points.map(point => point.ariaLabel)).toEqual([
-      'Sunday 20 September: 100.0 points, 1 run, +100.0',
-      'Monday 21 September: 100.0 points',
-      'Thursday 24 September: 250.5 points, 2 runs, +150.5'
+  it('labels the first day, the last day and evenly spaced days between, at most the number asked', () => {
+    expect(scoreChart(days, 3)?.labels).toEqual([
+      { label: '20 Sept', position: 0 },
+      { label: '22 Sept', position: (2 / 3) * 100 },
+      { label: '23 Sept', position: 100 }
     ]);
+    expect(scoreChart(days, 6)?.labels.map(label => label.label)).toEqual(['20 Sept', '21 Sept', '22 Sept', '23 Sept']);
+  });
+
+  it('stretches a single day across the chart', () => {
+    const chart = scoreChart([days[0]], 6);
+
+    expect([chart?.viewBox, chart?.line]).toEqual(['0 0 1 100', '0,0.00 1,0.00']);
+    expect(chart?.labels).toEqual([{ label: '20 Sept', position: 0 }]);
+  });
+
+  it('describes the season for screen readers', () => {
+    expect(scoreChart(days, 6)?.ariaLabel).toBe('Score over the season, from 100.0 on 20 September to 250.5 on 23 September');
+    expect(scoreChart([days[0]], 6)?.ariaLabel).toBe('Score over the season: 100.0 on 20 September');
   });
 });

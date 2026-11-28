@@ -1,6 +1,6 @@
 @if (cards()) {
   @if (rows().length) {
-    <ol class="player-cards" aria-label="Mythic+ players ranked by score: the sum of their best run in each dungeon">
+    <ol class="player-cards" aria-label="Mythic+ players ranked by score: half of their best Fortified and half of their best Tyrannical key in each dungeon">
       @for (row of rows(); track row.key) {
         <li [class.highlighted]="row.key === highlightKey()">
           <div class="player-card" (click)="openProfile(row)">
@@ -103,7 +103,7 @@
 } @else {
   <div class="table-scroll">
     <table class="players-table">
-      <caption class="visually-hidden">Mythic+ players ranked by score: the sum of their best run in each dungeon</caption>
+      <caption class="visually-hidden">Mythic+ players ranked by score: half of their best Fortified and half of their best Tyrannical key in each dungeon</caption>
       <thead>
         <tr>
           <th scope="col">Rank</th>

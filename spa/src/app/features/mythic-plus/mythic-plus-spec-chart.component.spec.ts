@@ -12,7 +12,7 @@ function run(id: string, keyLevel: number, spec: string): MythicPlusRun {
     clearTimeSeconds: 1800,
     score: 100,
     completedAt: '2026-10-01T20:00:00Z',
-    affixes: [],
+    affixes: [], week: 'fortified',
     roster: [{ name: `Healer${id}`, realm: 'Evermoon', class: 11, race: 4, gender: 0, spec, role: 'healer' }]
   };
 }
@@ -26,7 +26,7 @@ function druid(name: string): MythicPlusMember {
 }
 
 function scored(id: string, dungeon: string, keyLevel: number, score: number, roster: MythicPlusMember[]): MythicPlusRun {
-  return { id, dungeon, keyLevel, clearTimeSeconds: 1800, score, completedAt: '2026-10-01T20:00:00Z', affixes: [], roster };
+  return { id, dungeon, keyLevel, clearTimeSeconds: 1800, score, completedAt: '2026-10-01T20:00:00Z', affixes: [], week: 'fortified', roster };
 }
 
 describe('MythicPlusSpecChartComponent', () => {
@@ -85,9 +85,9 @@ describe('MythicPlusSpecChartComponent', () => {
     await TestBed.configureTestingModule({ imports: [MythicPlusSpecChartComponent], providers: [FilterDropdownCoordinatorService] }).compileComponents();
     const fixture = TestBed.createComponent(MythicPlusSpecChartComponent);
     fixture.componentRef.setInput('runs', [
-      scored('a', 'brh', 10, 200, [mage('Spark', 'Fire'), druid('Leaf')]),
-      scored('b', 'hov', 10, 150, [mage('Chill', 'Frost'), druid('Leaf')]),
-      scored('c', 'brh', 5, 120, [mage('Ember', 'Fire')])
+      scored('a', 'brh', 10, 400, [mage('Spark', 'Fire'), druid('Leaf')]),
+      scored('b', 'hov', 10, 300, [mage('Chill', 'Frost'), druid('Leaf')]),
+      scored('c', 'brh', 5, 240, [mage('Ember', 'Fire')])
     ]);
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;

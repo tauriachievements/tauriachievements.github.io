@@ -119,13 +119,13 @@ describe('MythicPlusGuildPageComponent', () => {
 
     expect(element.querySelector('h1')?.textContent).toBe('Skill Issue');
     expect(texts(element, '.player-row .member-link').map(name => name?.split(' ')[0])).toEqual(['Polán', 'Dksmus', 'Newbie']);
-    expect(page.rows().map(row => [row.rank, row.overall?.rank, row.score])).toEqual([[1, 2, 290], [2, 3, 280], [3, 5, 120]]);
+    expect(page.rows().map(row => [row.rank, row.overall?.rank, row.score])).toEqual([[1, 2, 145], [2, 3, 140], [3, 5, 60]]);
     expect(texts(element, 'a.overall-link')).toEqual(['#2', '#3', '#5']);
     expect(element.querySelector('.col-guild')).toBeNull();
 
     expect(page.summary().map(tile => [tile.label, tile.value, tile.note])).toEqual([
       ['Characters', '3', 'with a run this season'],
-      ['Best score', '290.0', 'Polán'],
+      ['Best score', '145.0', 'Polán'],
       ['Top 100', '3', 'members overall']
     ]);
     expect(element.querySelector('a.summary-note')?.getAttribute('href')).toBe('/mythic-plus/character/evermoon/Pol%C3%A1n');
@@ -158,13 +158,13 @@ describe('MythicPlusGuildPageComponent', () => {
       ['Newbie', [undefined, false]]
     ]);
     expect(element.querySelectorAll('.player-row td.raised-score')).toHaveLength(1);
-    expect(page.rows()[0].bests[1]?.previousBest).toEqual({ keyLevel: 13, timed: true, score: 130 });
+    expect(page.rows()[0].bests[1]?.previousBest).toEqual({ keyLevel: 13, timed: true, points: 65 });
   });
 
   it('ranks one role, renumbering the guild and the overall ranks and hiding the movement', async () => {
     const { page, element } = await open('/mythic-plus/guild/evermoon/Skill%20Issue?role=healer');
 
-    expect(page.rows().map(row => [row.member.name, row.rank, row.overall?.rank, row.score])).toEqual([['Newbie', 1, 2, 120]]);
+    expect(page.rows().map(row => [row.member.name, row.rank, row.overall?.rank, row.score])).toEqual([['Newbie', 1, 2, 60]]);
     expect(page.rows()[0].overall?.queryParams).toEqual({
       view: 'players', period: undefined, dungeon: undefined, role: 'healer', class: undefined, spec: undefined,
       character: 'Newbie-Evermoon', page: undefined
@@ -174,7 +174,7 @@ describe('MythicPlusGuildPageComponent', () => {
 
   it('ranks the melee or the ranged damage dealers from the address bar', async () => {
     const { page } = await open('/mythic-plus/guild/evermoon/Skill%20Issue?role=melee');
-    expect(page.rows().map(row => [row.member.name, row.score])).toEqual([['Polán', 290], ['Dksmus', 160]]);
+    expect(page.rows().map(row => [row.member.name, row.score])).toEqual([['Polán', 145], ['Dksmus', 80]]);
 
     page.setRole('ranged');
     expect(page.rows()).toEqual([]);
@@ -184,12 +184,12 @@ describe('MythicPlusGuildPageComponent', () => {
 
   it('scores members on one spec only, and shares a rank in one dungeon', async () => {
     const spec = await open('/mythic-plus/guild/evermoon/Skill%20Issue?class=6&spec=Unholy');
-    expect(spec.page.rows().map(row => [row.member.name, row.score])).toEqual([['Dksmus', 160]]);
+    expect(spec.page.rows().map(row => [row.member.name, row.score])).toEqual([['Dksmus', 80]]);
 
     TestBed.resetTestingModule();
     const dungeon = await open('/mythic-plus/guild/evermoon/Skill%20Issue?dungeon=dht');
     expect(dungeon.page.rows().map(row => [row.member.name, row.rank, row.score])).toEqual([
-      ['Polán', 1, 150], ['Dksmus', 2, 120], ['Newbie', 2, 120]
+      ['Polán', 1, 75], ['Dksmus', 2, 60], ['Newbie', 2, 60]
     ]);
   });
 

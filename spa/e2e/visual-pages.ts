@@ -226,7 +226,6 @@ export const WIDE_WIDTHS: readonly number[] = [641, 768, 1280];
 export const SIDEWAYS_BY_DESIGN: ReadonlyArray<{ readonly selector: string; readonly reason: string; readonly phonesOnly?: boolean }> = [
   { selector: 'app-rated-battleground-page .match-tabs', reason: 'a swipe strip of match cards; the next card peeks in' },
   { selector: 'app-rated-battleground-page .activity-chart', reason: 'a day-by-day season chart that opens on the latest day' },
-  { selector: 'app-mythic-plus-profile-page .chart-scroll', reason: 'a week-by-week score chart that opens on the latest week' },
   { selector: 'app-mythic-plus-stats-page .chart-scroll', reason: 'a day-by-day runs chart that opens on the latest day; from 641 px it fits its card', phonesOnly: true },
   { selector: 'app-raid-race-page .timeline-scroll', reason: 'a raid race timeline, 18:00 to 22:00, scrolled by hand or played back' }
 ];
