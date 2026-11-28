@@ -3,7 +3,7 @@
 .profile-header {
   position: relative;
   isolation: isolate;
-  --crest-centre: 64px 62px;
+  --crest-centre: 54px 57px;
 
   &::before {
     position: absolute;
@@ -55,7 +55,7 @@
   .action-link { transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease; }
 }
 
-.rank-tile { @include spotlight-card; }
+.rank-tile { @include spotlight-card(false); }
 
 @include motion-safe {
   .rank-tile {
@@ -82,6 +82,6 @@
 }
 
 @media (max-width: $phone-breakpoint) {
-  .profile-header { --crest-centre: 44px 44px; }
+  .profile-header { --crest-centre: 40px 40px; }
   .profile-crest::before { inset: -20px; }
 }

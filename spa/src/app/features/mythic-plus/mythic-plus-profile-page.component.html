@@ -8,7 +8,7 @@
     }
   </div>
 
-  <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['hero', 'tiles:6', 'tiles:6', 'rows:9', 'cards:2']" loadingText="Charging the keystones..." (retry)="loadData()" />
+  <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['hero', 'rows:9', 'cards:2']" loadingText="Charging the keystones..." (retry)="loadData()" />
 
   @if (!isLoading() && !loadError()) {
     @if (player() && member(); as member) {
@@ -24,39 +24,47 @@
               <a class="guild-link" [routerLink]="member.guildLink" title="Open the guild's Mythic+ ladder">&lt;{{ member.guild }}&gt;</a>
             }
           </p>
-          <ul class="profile-specs" aria-label="Specs played">
-            @if (specs().length > 1) {
-              <li [style.--i]="0">
-                <button type="button" class="spec-pill all-specs" [attr.aria-pressed]="!selectedSpec()" (click)="selectSpec(undefined)">
-                  <span>All</span>
-                  <span class="spec-runs">{{ runs().length | number }} {{ runs().length === 1 ? 'run' : 'runs' }}</span>
-                </button>
-              </li>
-            }
-            @for (spec of specs(); track spec; let index = $index) {
-              <li [style.--i]="index + 1">
-                @if (specs().length > 1) {
-                  <button
-                    type="button"
-                    class="spec-pill"
-                    [attr.aria-pressed]="spec.spec === selectedSpec()"
-                    (click)="selectSpec(spec.spec)">
-                    <ng-container *ngTemplateOutlet="specPill; context: { $implicit: spec }"></ng-container>
-                  </button>
-                } @else {
-                  <span class="spec-pill main"><ng-container *ngTemplateOutlet="specPill; context: { $implicit: spec }"></ng-container></span>
-                }
-              </li>
-            }
-          </ul>
-          <ng-template #specPill let-spec>
-            @if (spec.icon) {
-              <span class="spec-icon"><img [src]="spec.icon" alt="" /></span>
-            }
-            <span>{{ spec.spec }}</span>
-            <span class="spec-runs">{{ spec.runs | number }} {{ spec.runs === 1 ? 'run' : 'runs' }}</span>
-          </ng-template>
         </div>
+        <ul class="profile-specs" aria-label="Specs played">
+          @if (specs().length > 1) {
+            <li [style.--i]="0">
+              <button type="button" class="spec-pill all-specs" [attr.aria-pressed]="!selectedSpec()" (click)="selectSpec(undefined)">
+                <span>All</span>
+                <span class="spec-runs">{{ runs().length | number }} {{ runs().length === 1 ? 'run' : 'runs' }}</span>
+              </button>
+            </li>
+          }
+          @for (spec of specs(); track spec; let index = $index) {
+            <li [style.--i]="index + 1">
+              @if (specs().length > 1) {
+                <button
+                  type="button"
+                  class="spec-pill"
+                  [attr.aria-pressed]="spec.spec === selectedSpec()"
+                  (click)="selectSpec(spec.spec)">
+                  <ng-container *ngTemplateOutlet="specPill; context: { $implicit: spec }"></ng-container>
+                </button>
+              } @else {
+                <span class="spec-pill main"><ng-container *ngTemplateOutlet="specPill; context: { $implicit: spec }"></ng-container></span>
+              }
+            </li>
+          }
+        </ul>
+        <ng-template #specPill let-spec>
+          @if (spec.icon) {
+            <span class="spec-icon"><img [src]="spec.icon" alt="" /></span>
+          }
+          <span>{{ spec.spec }}</span>
+          <span class="spec-runs">{{ spec.runs | number }} {{ spec.runs === 1 ? 'run' : 'runs' }}</span>
+        </ng-template>
+        <dl class="profile-summary">
+          @for (item of summary(); track item.label; let index = $index) {
+            <div>
+              <dt>{{ item.label }}</dt>
+              <dd [appCountUp]="item.value" [countUpDelay]="200 + index * 60"></dd>
+            </div>
+          }
+        </dl>
         <div class="profile-score">
           <span
             class="profile-score-metric"
@@ -75,77 +83,69 @@
           </span>
           <span class="profile-score-label">
             {{ selectedSpec() ?? 'Mythic+' }} score@if (seasonLabel(); as season) { · {{ season }}}
-          @if (headerScanChange()?.isNew) {
-            <span class="profile-new" title="New since the last scan">new</span>
-          }
-        </span>
-      </div>
-      <div class="profile-actions">
-        <a class="action-link" routerLink="/mythic-plus" [queryParams]="showRunsParams()">Show runs on the leaderboard</a>
-        <a class="action-link" [href]="member.armoryUrl" target="_blank" rel="noopener noreferrer">
-          Armory <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <dl class="profile-summary">
-        @for (item of summary(); track item.label; let index = $index) {
-          <div>
-            <dt>{{ item.label }}</dt>
-            <dd [appCountUp]="item.value" [countUpDelay]="200 + index * 60"></dd>
-          </div>
-        }
-      </dl>
-    </header>
-
-    <nav class="ranks" aria-label="Ranks, each opening the players leaderboard where it is">
-      @for (tile of ranks(); track tile.scope; let index = $index) {
-        <a
-          class="rank-tile"
-          appSpotlight
-          [style.--i]="index"
-          [routerLink]="tile.link"
-          [queryParams]="tile.queryParams">
-          <span class="rank-scope">{{ tile.scope }}</span>
-          <span class="rank-value">
-            <span>#{{ tile.rank | number }}</span>
-            @if (tile.rankChange; as rankChange) {
-              <span
-                class="profile-rank-change"
-                [class.up]="rankChange > 0"
-                [class.down]="rankChange < 0"
-                [attr.title]="rankChangeLabel(rankChange)"
-                [attr.aria-label]="rankChangeLabel(rankChange)">
-                <span aria-hidden="true">{{ rankChange > 0 ? '▲' : '▼' }} {{ rankChange < 0 ? -rankChange : rankChange }}</span>
-              </span>
-            }
-            @if (tile.newSinceLastScan) {
+            @if (headerScanChange()?.isNew) {
               <span class="profile-new" title="New since the last scan">new</span>
             }
           </span>
-          <span class="rank-label">
-            @if (tile.icon) {
-              <span class="rank-icon"><img [src]="tile.icon" alt="" /></span>
-            }
-            @if (tile.role; as role) {
-              <span class="rank-role" [class]="role" aria-hidden="true">
-                @switch (role) {
-                  @case ('tank') {
-                    <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2 4 5v6.1c0 5 3.4 9.6 8 10.9 4.6-1.3 8-5.9 8-10.9V5l-8-3z" /></svg>
-                  }
-                  @case ('healer') {
-                    <svg viewBox="0 0 24 24" focusable="false"><path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z" /></svg>
-                  }
-                  @case ('dps') {
-                    <svg viewBox="0 0 24 24" focusable="false"><path d="M21 3l-7.5 1.6-7.8 7.8-1.9-1.9-1.4 1.4 2.6 2.6-2.4 2.4a1.5 1.5 0 1 0 2.1 2.1l2.4-2.4 2.6 2.6 1.4-1.4-1.9-1.9 7.8-7.8z" /></svg>
-                  }
+        </div>
+        <div class="profile-actions">
+          <a class="action-link" routerLink="/mythic-plus" [queryParams]="showRunsParams()">Show runs on the leaderboard</a>
+          <a class="action-link" [href]="member.armoryUrl" target="_blank" rel="noopener noreferrer">
+            Armory <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <nav class="ranks" aria-label="Ranks, each opening the players leaderboard where it is">
+          @for (tile of ranks(); track tile.scope; let index = $index) {
+            <a
+              class="rank-tile"
+              appSpotlight
+              [style.--i]="index"
+              [routerLink]="tile.link"
+              [queryParams]="tile.queryParams">
+              <span class="rank-scope">{{ tile.scope }}</span>
+              <span class="rank-value">
+                <span>#{{ tile.rank | number }}</span>
+                @if (tile.rankChange; as rankChange) {
+                  <span
+                    class="profile-rank-change"
+                    [class.up]="rankChange > 0"
+                    [class.down]="rankChange < 0"
+                    [attr.title]="rankChangeLabel(rankChange)"
+                    [attr.aria-label]="rankChangeLabel(rankChange)">
+                    <span aria-hidden="true">{{ rankChange > 0 ? '▲' : '▼' }} {{ rankChange < 0 ? -rankChange : rankChange }}</span>
+                  </span>
+                }
+                @if (tile.newSinceLastScan) {
+                  <span class="profile-new" title="New since the last scan">new</span>
                 }
               </span>
-            }
-            <span class="rank-label-text" [attr.title]="tile.scope === 'Guild' ? tile.label : null">{{ tile.label }}</span>
-          </span>
-          <span class="rank-total">of {{ tile.total | number }} · <b>{{ tile.top }}</b></span>
-        </a>
-      }
-    </nav>
+              <span class="rank-label">
+                @if (tile.icon) {
+                  <span class="rank-icon"><img [src]="tile.icon" alt="" /></span>
+                }
+                @if (tile.role; as role) {
+                  <span class="rank-role" [class]="role" aria-hidden="true">
+                    @switch (role) {
+                      @case ('tank') {
+                        <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2 4 5v6.1c0 5 3.4 9.6 8 10.9 4.6-1.3 8-5.9 8-10.9V5l-8-3z" /></svg>
+                      }
+                      @case ('healer') {
+                        <svg viewBox="0 0 24 24" focusable="false"><path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z" /></svg>
+                      }
+                      @case ('dps') {
+                        <svg viewBox="0 0 24 24" focusable="false"><path d="M21 3l-7.5 1.6-7.8 7.8-1.9-1.9-1.4 1.4 2.6 2.6-2.4 2.4a1.5 1.5 0 1 0 2.1 2.1l2.4-2.4 2.6 2.6 1.4-1.4-1.9-1.9 7.8-7.8z" /></svg>
+                      }
+                    }
+                  </span>
+                }
+                <span class="rank-label-text" [attr.title]="tile.label">{{ tile.label }}</span>
+              </span>
+              <span class="rank-total">of {{ tile.total | number }} · <b>{{ tile.top }}</b></span>
+            </a>
+          }
+        </nav>
+      </header>
 
     <section class="card" aria-labelledby="bests-title">
       <header class="card-header">
