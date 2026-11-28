@@ -8,7 +8,7 @@
     }
   </div>
 
-  <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['hero', 'tiles:6', 'tiles:6', 'cards:2']" loadingText="Charging the keystones..." (retry)="loadData()" />
+  <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['hero', 'tiles:6', 'tiles:6', 'rows:9', 'cards:2']" loadingText="Charging the keystones..." (retry)="loadData()" />
 
   @if (!isLoading() && !loadError()) {
     @if (player() && member(); as member) {
@@ -147,19 +147,51 @@
       }
     </nav>
 
-    <div class="pair">
-      <section class="card" aria-labelledby="bests-title">
-        <header class="card-header">
-          <h2 id="bests-title">Best run per dungeon</h2>
-          <p class="card-subtitle">Each week type's best key adds half its score; their score is the sum of these points</p>
-        </header>
+    <section class="card" aria-labelledby="bests-title">
+      <header class="card-header">
+        <h2 id="bests-title">Best run per dungeon</h2>
+        <p class="card-subtitle">Each week type's best key adds half its score; their score is the sum of these points</p>
+      </header>
 
-        <app-mythic-plus-dungeon-bests
-          [bests]="dungeonBests()"
-          [columns]="weekColumns()"
-          [cards]="cards()"
-          [notPlayedLabel]="notPlayedLabel()" />
-      </section>
+      <app-mythic-plus-dungeon-bests
+        [bests]="dungeonBests()"
+        [columns]="weekColumns()"
+        [cards]="bestCards()"
+        [notPlayedLabel]="notPlayedLabel()" />
+    </section>
+
+    <div class="pair">
+      @if (chart(); as chart) {
+        <section class="card chart-card" aria-labelledby="timeline-title">
+          <header class="card-header">
+            <h2 id="timeline-title">Score over the season</h2>
+            <p class="card-subtitle">At the end of each day, in your local time</p>
+          </header>
+          <div class="score-chart" role="img" [attr.aria-label]="chart.ariaLabel" [appReveal]="1400">
+            <div class="score-chart-y" aria-hidden="true">
+              @for (line of chart.gridlines; track line.value) {
+                <span [style.bottom.%]="line.position">{{ line.value }}</span>
+              }
+            </div>
+            <div class="score-chart-plot" aria-hidden="true">
+              @for (line of chart.gridlines; track line.value) {
+                <span class="score-chart-grid" [style.bottom.%]="line.position"></span>
+              }
+              <svg class="score-chart-area" [attr.viewBox]="chart.viewBox" preserveAspectRatio="none" focusable="false">
+                <polygon [attr.points]="chart.area" />
+              </svg>
+              <svg class="score-chart-line" [attr.viewBox]="chart.viewBox" preserveAspectRatio="none" focusable="false">
+                <polyline [attr.points]="chart.line" vector-effect="non-scaling-stroke" />
+              </svg>
+            </div>
+            <div class="score-chart-x" aria-hidden="true">
+              @for (label of chart.labels; track label.position; let first = $first, last = $last) {
+                <span [class.first]="first" [class.last]="last && !first" [style.left.%]="label.position">{{ label.label }}</span>
+              }
+            </div>
+          </div>
+        </section>
+      }
 
       <section class="card" aria-labelledby="teammates-title">
         <header class="card-header">
@@ -187,105 +219,19 @@
                     {{ mate.dungeon }} +{{ mate.keyLevel }}@if (mate.upgrades > 0) {<span class="level-star">{{ upgradeStars(mate.upgrades) }}</span>}
                   </span>
                 </div>
-            </li>
-          }
-        </ol>
-      } @else {
-        <p class="card-empty">No runs with anyone yet.</p>
-      }
-    </section>
-  </div>
-
-  @if (chart(); as chart) {
-    <section class="card" aria-labelledby="timeline-title">
-      <header class="card-header">
-        <h2 id="timeline-title">Score over the season</h2>
-        <p class="card-subtitle">
-          At the end of each day in your local time · shaded by affix week ·
-          <span class="hint-hover">hover a day for its runs, click to list them</span><span class="hint-touch">tap a day for its runs</span>
-        </p>
-        @if (selectedDay()) {
-          <button type="button" class="more-runs clear-day" (click)="selectDay(undefined)">Clear</button>
-        }
-      </header>
-      <div class="chart-scroll" [appScrollToEnd]="chart.points.length">
-        <div class="line-chart" [style.--columns]="chart.points.length" [appReveal]="2000">
-          <div class="y-axis" aria-hidden="true">
-            @for (line of chart.gridlines; track line) {
-              <span [style.bottom.%]="line.position">{{ line.value }}</span>
+              </li>
             }
-          </div>
-          <div class="plot">
-            <div class="gridlines" aria-hidden="true">
-              @for (line of chart.gridlines; track line) {
-                <span [style.bottom.%]="line.position"></span>
-              }
-            </div>
-            <div class="week-bands" aria-hidden="true">
-              @for (band of chart.bands; track band) {
-                <span
-                  [class.shade]="band.shade"
-                  [style.grid-column]="band.start + ' / span ' + band.span">
-                  <em>@for (affix of band.affixes; track affix) {
-                    <img [src]="affix.icon" alt="" loading="lazy" />
-                  }</em>
-                </span>
-              }
-            </div>
-            <svg class="line" [attr.viewBox]="chart.viewBox" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <polygon class="area" [attr.points]="chart.area" />
-              <polyline class="stroke" [attr.points]="chart.line" vector-effect="non-scaling-stroke" />
-            </svg>
-            <div class="columns">
-              @for (point of chart.points; track point; let index = $index) {
-                <div
-                  class="column"
-                  appTapTooltip
-                  [style.--i]="index"
-                  [class.flip]="point.flip"
-                  [class.middle]="point.middle"
-                  [class.played]="point.day.runs > 0"
-                  [class.selected]="point.day.day === selectedDay()"
-                  (click)="selectDay(point.day.day, point.day.runs)"
-                  (keydown.enter)="selectDay(point.day.day, point.day.runs)"
-                  role="img"
-                  tabindex="0"
-                  [attr.aria-label]="point.ariaLabel">
-                  <span class="dot" [style.bottom.%]="point.bottom"></span>
-                  <span class="tooltip" aria-hidden="true">
-                    <strong>{{ point.day.score | number:'1.1-1' }}</strong>
-                    <span>{{ point.longLabel }}</span>
-                    @if (point.day.runs) {
-                      <span class="tooltip-row">
-                        {{ point.day.runs }} {{ point.day.runs === 1 ? 'run' : 'runs' }}<b>+{{ point.day.gained | number:'1.1-1' }}</b>
-                      </span>
-                    } @else {
-                      <span class="tooltip-meta">No runs</span>
-                    }
-                  </span>
-                </div>
-              }
-            </div>
-            <div class="x-labels" aria-hidden="true">
-              @for (point of chart.points; track point) {
-                <span>{{ point.showLabel ? point.label : '' }}</span>
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  }
+          </ol>
+        } @else {
+          <p class="card-empty">No runs with anyone yet.</p>
+        }
+      </section>
+    </div>
 
   <section class="history" aria-labelledby="history-title">
     <header class="history-header">
       <h2 id="history-title">Runs</h2>
-      @if (!selectedDayLabel()) {
-        <p>{{ specRuns().length | number }}@if (selectedSpec(); as spec) { as {{ spec }}} this season, {{ historyOrder() === 'best' ? 'best rank first' : 'newest first' }}. Rank is the run's place among every run of the season.</p>
-      }
-      @if (selectedDayLabel(); as label) {
-        <p>{{ historyRuns().length | number }}@if (selectedSpec(); as spec) { as {{ spec }}} on {{ label }}, {{ historyOrder() === 'best' ? 'best rank first' : 'newest first' }}. <button type="button" class="link-button" (click)="selectDay(undefined)">Show all</button></p>
-        }
+      <p>{{ specRuns().length | number }}@if (selectedSpec(); as spec) { as {{ spec }}} this season, {{ historyOrder() === 'best' ? 'best rank first' : 'newest first' }}. Rank is the run's place among every run of the season.</p>
       </header>
       <app-mythic-plus-runs-list
         [caption]="historyOrder() === 'best' ? 'Mythic+ runs, best rank first' : 'Mythic+ runs, newest first'"

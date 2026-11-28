@@ -1,5 +1,8 @@
 @use '../../shared/mythic-plus-shared' as *;
 
+$rule: #262626;
+$muted: #8a8a8a;
+
 :host { display: block; }
 
 @include key-level;
@@ -9,34 +12,47 @@
   width: 100%;
   border-collapse: collapse;
   font-size: .85rem;
+  font-variant-numeric: tabular-nums;
 
-  th, td { height: 48px; padding: 4px 8px; border-bottom: 1px solid #2a2a2a; text-align: left; white-space: nowrap; }
-  thead th { height: auto; padding: 0 8px 6px; color: #8a8a8a; font-size: .72rem; font-weight: 600; }
-  tbody th { @include fluid-cell; font-weight: 600; }
-  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  th, td { height: 42px; padding: 0 12px; border-bottom: 1px solid $rule; text-align: left; white-space: nowrap; }
+  thead th { height: auto; padding: 0 12px 8px; color: $muted; font-size: .72rem; font-weight: 600; }
+  tbody th { max-width: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; }
+  td { width: 1%; }
+  .num { text-align: right; }
+  .week-start, .week-heading, .total { padding-left: 18px; border-left: 1px solid $rule; }
+  .total { padding-right: 14px; }
 }
 
-.week-heading-label { display: inline-flex; align-items: center; gap: 5px; }
+.week-heading-label { display: inline-flex; align-items: center; gap: 6px; color: #bdbdbd; }
 .week-icon { @include affix-icon(16px); border-radius: 2px; }
 
 .level { color: #fff; font-size: .95rem; font-weight: 600; }
-.level.over-time { color: #8a8a8a; }
+.level.over-time { color: $muted; }
 
-.week-key { display: flex; align-items: baseline; gap: 6px; }
-.week-points, .dungeon-points { font-weight: 700; font-variant-numeric: tabular-nums; }
-.week-meta { display: block; color: #9a9a9a; font-size: .72rem; font-variant-numeric: tabular-nums; }
-.week-separator { margin: 0 4px; }
-.week-empty { color: #5f5f5f; }
+.week-when, .week-rank { color: $muted; font-size: .78rem; }
+.week-date { color: #6f6f6f; }
+.week-points, .dungeon-points { font-weight: 700; }
+.dungeon-points { font-size: .95rem; }
+.week-empty { color: #5a5a5a; font-size: .78rem; font-style: italic; }
 
-.dungeon-name img { width: 24px; height: 24px; margin-right: 8px; border-radius: 3px; vertical-align: middle; }
+.dungeon-name img { width: 24px; height: 24px; margin-right: 10px; border-radius: 3px; vertical-align: middle; }
 
-.not-played th { color: #8a8a8a; }
+.not-played th { color: $muted; }
 .not-played img { opacity: .45; filter: grayscale(1); }
 .not-played-cell { color: #6f6f6f; font-style: italic; }
 
+@media (hover: hover) {
+  .bests tbody tr:hover { background: rgba(255, 255, 255, .03); }
+}
+
+@include motion-safe {
+  .bests tbody tr { transition: background-color var(--dur-fast) ease; }
+}
+
 .best-cards {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  column-gap: 28px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -47,12 +63,10 @@
     align-items: start;
     gap: 10px;
     padding: 8px 0;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid $rule;
   }
 
   .level { font-size: .85rem; }
-  .week-key, .week-meta { display: contents; }
-  .week-when, .week-separator { display: none; }
   .week-points { text-align: right; }
 }
 
@@ -67,10 +81,9 @@
   grid-template-columns: 5.6em max-content 3em auto;
   align-items: baseline;
   column-gap: 8px;
-  color: #9a9a9a;
+  color: $muted;
   font-size: .75rem;
-  font-variant-numeric: tabular-nums;
 }
 
 .best-card-meta { color: #9a9a9a; font-size: .75rem; }
-.best-cards .not-played .best-card-name { color: #8a8a8a; }
+.best-cards .not-played .best-card-name { color: $muted; }

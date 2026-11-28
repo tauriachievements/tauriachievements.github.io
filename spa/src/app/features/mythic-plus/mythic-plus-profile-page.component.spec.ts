@@ -191,6 +191,24 @@ describe('MythicPlusProfilePageComponent', () => {
     expect([...firstRow?.querySelectorAll('.week-points') ?? []].map(points => points.textContent?.trim())).toEqual(['75.0', '77.5']);
     expect(firstRow?.querySelector('.dungeon-points')?.textContent?.trim()).toBe('152.5');
     expect(element.querySelectorAll('.bests tbody tr:nth-child(2) .week-key')).toHaveLength(1);
+    expect([...element.querySelectorAll('.bests thead th')].map(cell => cell.getAttribute('colspan'))).toEqual([null, '4', '4', null]);
+    expect(firstRow?.querySelectorAll('td')).toHaveLength(9);
+    expect([...element.querySelectorAll('.bests tbody tr:nth-child(2) td')].map(cell => cell.getAttribute('colspan')))
+      .toEqual([null, null, null, null, '4', null]);
+  });
+
+  it('lays the best runs across the page and the score line, without dots, beside the frequent teammates', async () => {
+    const { page, element } = await open('/mythic-plus/character/evermoon/Progtrix');
+
+    expect(element.querySelector('.pair section[aria-labelledby="bests-title"]')).toBeNull();
+    expect([...element.querySelectorAll('.pair > section')].map(section => section.getAttribute('aria-labelledby')))
+      .toEqual(['timeline-title', 'teammates-title']);
+
+    const chart = element.querySelector('section[aria-labelledby="timeline-title"] .score-chart');
+    expect(chart?.getAttribute('role')).toBe('img');
+    expect(chart?.getAttribute('aria-label')).toBe(page.chart()?.ariaLabel);
+    expect(chart?.querySelector('svg polyline')?.getAttribute('points')).toBe(page.chart()?.line);
+    expect(chart?.querySelectorAll('.dot, .column, .tooltip')).toHaveLength(0);
   });
 
   it("names the season beside the score by the site's name, not the exported one", async () => {

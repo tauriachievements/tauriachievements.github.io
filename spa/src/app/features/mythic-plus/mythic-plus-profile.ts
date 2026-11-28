@@ -1,8 +1,6 @@
 import { formatNumber } from '@angular/common';
 import { countTicks, dungeonTimers, isTimed, localDay } from './mythic-plus-activity';
 import {
-  AffixWeekSpan,
-  MythicPlusAffix,
   MythicPlusDungeon,
   MythicPlusIndex,
   MythicPlusMember,
@@ -17,8 +15,7 @@ import {
   samePlace,
   splitScore,
   standingChanges,
-  WeekBests,
-  weekIndexAt
+  WeekBests
 } from './mythic-plus';
 import { MemberView, toMemberView } from './mythic-plus-views';
 import { realmSlug } from '../../game/wow';
@@ -363,88 +360,47 @@ export function runTimeSpan(runs: readonly Pick<MythicPlusRun, 'completedAt'>[])
   return { first, last };
 }
 
-export interface ChartPoint {
-  day: ScoreDay;
-  label: string;
-  longLabel: string;
-  ariaLabel: string;
-  showLabel: boolean;
-  bottom: number;
-  flip: boolean;
-  middle: boolean;
-}
-
-export interface WeekBand {
-  start: number;
-  span: number;
-  affixes: MythicPlusAffix[];
-  shade: boolean;
-}
-
 export interface ScoreChart {
-  points: ChartPoint[];
-  bands: WeekBand[];
   viewBox: string;
   line: string;
   area: string;
   gridlines: Array<{ value: string; position: number }>;
+  labels: Array<{ label: string; position: number }>;
+  ariaLabel: string;
 }
 
-export function scoreChart(
-  days: readonly ScoreDay[],
-  weeks: readonly AffixWeekSpan[],
-  affixesById: ReadonlyMap<number, MythicPlusAffix>,
-  maxLabels: number
-): ScoreChart | undefined {
+const CHART_GRID_STEPS = 3;
+
+export function scoreChart(days: readonly ScoreDay[], maxLabels: number): ScoreChart | undefined {
   if (!days.length) {
     return undefined;
   }
 
-  const ticks = countTicks(Math.max(0, ...days.map(day => day.score)));
+  const ticks = countTicks(Math.max(0, ...days.map(day => day.score)), CHART_GRID_STEPS);
   const top = ticks[ticks.length - 1];
-  const count = days.length;
-  const labelEvery = Math.max(1, Math.ceil(count / maxLabels));
-  const bands: WeekBand[] = [];
-  let previousWeek: number | undefined;
+  const last = days.length - 1;
+  const width = Math.max(1, last);
+  const heights = days.map(day => (100 - percentOf(day.score, top)).toFixed(2));
+  const line = (last === 0 ? [`0,${heights[0]}`, `1,${heights[0]}`] : heights.map((height, index) => `${index},${height}`)).join(' ');
 
-  const points = days.map<ChartPoint>((day, position) => {
-    const date = new Date(`${day.day}T12:00:00`);
-    const week = weekIndexAt(weeks, date.getTime());
-    if (position > 0 && week === previousWeek) {
-      bands[bands.length - 1].span++;
-    } else {
-      bands.push({
-        start: position + 1,
-        span: 1,
-        affixes: (weeks[week]?.affixes ?? [])
-          .map(id => affixesById.get(id))
-          .filter((affix): affix is MythicPlusAffix => affix !== undefined),
-        shade: bands.length % 2 === 1
-      });
-    }
-    previousWeek = week;
+  const dateOf = (day: ScoreDay) => new Date(`${day.day}T12:00:00`);
+  const longDate = (day: ScoreDay) => dateOf(day).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  const labelCount = Math.max(1, Math.min(maxLabels, days.length));
+  const labelled = [...new Set(Array.from({ length: labelCount }, (_, step) =>
+    labelCount === 1 ? 0 : Math.round((step * last) / (labelCount - 1))))];
 
-    const longLabel = date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-    const played = day.runs ? `, ${day.runs} ${day.runs === 1 ? 'run' : 'runs'}, +${formatScore(day.gained)}` : '';
-    return {
-      day,
-      label: date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
-      longLabel,
-      ariaLabel: `${longLabel}: ${formatScore(day.score)} points${played}`,
-      showLabel: position % labelEvery === 0,
-      bottom: percentOf(day.score, top),
-      flip: position >= count / 2,
-      middle: position >= count / 3 && position < (count * 2) / 3
-    };
-  });
-
-  const line = points.map((point, position) => `${position + 0.5},${(100 - point.bottom).toFixed(2)}`).join(' ');
+  const [first, final] = [days[0], days[last]];
   return {
-    points,
-    bands,
-    viewBox: `0 0 ${count} 100`,
+    viewBox: `0 0 ${width} 100`,
     line,
-    area: `0.5,100 ${line} ${count - 0.5},100`,
-    gridlines: ticks.map(value => ({ value: value.toLocaleString('en-GB'), position: percentOf(value, top) }))
+    area: `0,100 ${line} ${width},100`,
+    gridlines: ticks.map(value => ({ value: value.toLocaleString('en-GB'), position: percentOf(value, top) })),
+    labels: labelled.map(index => ({
+      label: dateOf(days[index]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+      position: last === 0 ? 0 : (index / last) * 100
+    })),
+    ariaLabel: last === 0
+      ? `Score over the season: ${formatScore(first.score)} on ${longDate(first)}`
+      : `Score over the season, from ${formatScore(first.score)} on ${longDate(first)} to ${formatScore(final.score)} on ${longDate(final)}`
   };
 }

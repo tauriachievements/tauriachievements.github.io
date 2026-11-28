@@ -629,8 +629,10 @@ under it gives the numbers of the square last pointed at or tapped, so it needs 
 A line chart gives each point an equal grid column and draws only the line in an inline SVG:
 a `polyline` in a `0 0 <points> 100` viewBox, stretched with `preserveAspectRatio="none"` and
 kept 2 px wide with `vector-effect="non-scaling-stroke"`. The points, labels and tooltips are
-HTML placed at the same percentages, so they keep their size. The Mythic+ score chart and the
-raid character page's kill chart (`app-raid-kill-chart`) work this way. In the kill chart each
+HTML placed at the same percentages, so they keep their size. The raid character page's kill
+chart (`app-raid-kill-chart`) works this way. The Mythic+ profile's score chart (`scoreChart`)
+is simpler still: one line and its shaded area across the card's whole width, a few round
+gridlines and dates, and no points, tooltips or sideways scroll. In the kill chart each
 column is the link to its kill's log. A mouse gets a tooltip, while a tap opens the log, as the
 talent icons do. The same component, with `compact`, draws the small progress line in each boss
 row, without links. With `predict`, `killChart` adds one more column for the predicted next kill

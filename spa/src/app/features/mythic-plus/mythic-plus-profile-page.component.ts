@@ -22,7 +22,6 @@ import {
   WEEK_AFFIX_IDS,
   WEEK_LABELS,
   WEEK_TYPES,
-  affixWeeks,
   characterKey,
   exportedAt,
   keyPoints,
@@ -38,7 +37,6 @@ import {
   ROLE_LABELS
 } from './mythic-plus';
 import { scoreColor } from '../../shared/score-quality';
-import { localDay } from './mythic-plus-activity';
 import {
   CharacterLink,
   ScopeRank,
@@ -62,7 +60,7 @@ import {
   toCharacterLink
 } from './mythic-plus-profile';
 import { MythicPlusCharacterSearchComponent } from './mythic-plus-character-search.component';
-import { DungeonBest, MythicPlusDungeonBestsComponent, WeekColumn } from './mythic-plus-dungeon-bests.component';
+import { DUNGEON_BESTS_CARDS_QUERY, DungeonBest, MythicPlusDungeonBestsComponent, WeekColumn } from './mythic-plus-dungeon-bests.component';
 import { guildLadderLink, guildOf, inGuild } from './mythic-plus-guild';
 import { MythicPlusRunsListComponent } from './mythic-plus-runs-list.component';
 import {
@@ -78,10 +76,8 @@ import { seasonName } from './mythic-plus-seasons';
 import { CountUpDirective } from '../../shared/motion/count-up.directive';
 import { characterTransitionName } from '../../shared/motion/motion';
 import { RevealDirective } from '../../shared/motion/reveal.directive';
-import { ScrollToEndDirective } from '../../shared/motion/scroll-to-end.directive';
 import { MythicPlusDataService, mythicPlusLoadError } from './mythic-plus-data.service';
 import { SpotlightDirective } from '../../shared/motion/spotlight.directive';
-import { TapTooltipDirective } from '../../shared/tap-tooltip.directive';
 import { CLASS_NAMES, Role, realmSlug } from '../../game/wow';
 import { specIconFor, specRoleFor } from '../../game/wow-specs';
 import { injectReplaceUrl } from '../../core/url-state';
@@ -120,8 +116,6 @@ interface TeammateView {
   selector: 'app-mythic-plus-profile-page',
   imports: [
     RouterLink,
-    TapTooltipDirective,
-    ScrollToEndDirective,
     MythicPlusRunsListComponent,
     MythicPlusCharacterSearchComponent,
     MythicPlusDungeonBestsComponent,
@@ -144,6 +138,7 @@ export class MythicPlusProfilePageComponent implements OnInit {
   private readonly replaceUrl = injectReplaceUrl();
 
   readonly cards = injectCompactViewport(MYTHIC_PLUS_CARDS_QUERY);
+  readonly bestCards = injectCompactViewport(DUNGEON_BESTS_CARDS_QUERY);
   private readonly phone = injectCompactViewport();
   private readonly pageSize = computed(() => this.cards() ? MYTHIC_PLUS_CARDS_PAGE_SIZE : MYTHIC_PLUS_PAGE_SIZE);
 
@@ -365,26 +360,19 @@ export class MythicPlusProfilePageComponent implements OnInit {
   readonly rankChangeLabel = rankChangeLabel;
   readonly scoreChangeLabel = scoreChangeLabel;
 
-  private readonly weeks = computed(() => affixWeeks(this.allRuns()));
   private readonly seasonSpan = computed(() => runTimeSpan(this.allRuns()));
   readonly timeline = computed(() => {
     const { first, last } = this.seasonSpan();
     return this.player() ? scoreOverTime(this.specRuns(), first, last) : [];
   });
 
-  readonly chart = computed(() => scoreChart(this.timeline(), this.weeks(), this.affixesById(), this.phone() ? 6 : 12));
+  readonly chart = computed(() => scoreChart(this.timeline(), this.phone() ? 4 : 6));
 
   readonly expandedRunId = linkedSignal<string | undefined, string | undefined>({ source: this.key, computation: () => undefined });
   readonly historyLimit = linkedSignal<string | undefined, number>({ source: this.key, computation: () => this.pageSize() });
   readonly historyOrder = linkedSignal<string | undefined, 'best' | 'latest'>({ source: this.key, computation: () => 'latest' });
-  readonly selectedDay = linkedSignal<string | undefined, string | undefined>({ source: this.key, computation: () => undefined });
-  readonly selectedDayLabel = computed(() => {
-    const day = this.selectedDay();
-    return day ? new Date(`${day}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : undefined;
-  });
   readonly historyRuns = computed(() => {
-    const day = this.selectedDay();
-    const runs = day ? this.listedRuns().filter(run => localDay(new Date(run.completedAt)) === day) : this.listedRuns();
+    const runs = this.listedRuns();
     const ranks = this.runRanks();
     const rankOf = (id: string) => ranks.get(id) || Number.MAX_SAFE_INTEGER;
     return this.historyOrder() === 'best' ? [...runs].sort((a, b) => rankOf(a.id) - rankOf(b.id)) : runs;
@@ -454,7 +442,6 @@ export class MythicPlusProfilePageComponent implements OnInit {
     }
 
     this.pickedSpec.set(next);
-    this.selectedDay.set(undefined);
     this.historyLimit.set(this.pageSize());
     this.expandedRunId.set(undefined);
     this.writeUrl(member);
@@ -462,15 +449,6 @@ export class MythicPlusProfilePageComponent implements OnInit {
 
   toggleRun(runId: string): void {
     this.expandedRunId.update(current => current === runId ? undefined : runId);
-  }
-
-  selectDay(day: string | undefined, runs = 1): void {
-    if (!runs) {
-      return;
-    }
-    this.selectedDay.update(current => current === day ? undefined : day);
-    this.historyLimit.set(this.pageSize());
-    this.expandedRunId.set(undefined);
   }
 
   setHistoryOrder(order: 'best' | 'latest'): void {

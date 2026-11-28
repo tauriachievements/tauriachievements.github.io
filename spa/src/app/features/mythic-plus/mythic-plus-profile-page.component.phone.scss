@@ -46,20 +46,5 @@
 
   .card { padding: 12px 12px 14px; }
 
-  .line-chart {
-    min-width: max(100%, calc(var(--columns) * 8px));
-    grid-template-columns: 40px minmax(0, 1fr);
-    padding-right: 14px;
-  }
-
-  .column.middle .tooltip { right: auto; left: 50%; transform: translateX(-50%); }
-
-  .tooltip { display: none; }
-  .column:focus-visible .tooltip, .column.tooltip-open .tooltip { display: flex; }
-
-  @media (hover: hover) {
-    .column:hover .tooltip { display: flex; }
-  }
-
   .not-found { margin-top: 8px; padding: 16px; }
 }

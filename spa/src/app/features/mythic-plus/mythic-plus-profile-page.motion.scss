@@ -65,8 +65,6 @@
 }
 
 @media (hover: hover) {
-  .bests tbody tr:hover { background: rgba(255, 255, 255, .03); }
-
   .teammate:hover .teammate-icon {
     filter: drop-shadow(0 0 6px color-mix(in srgb, var(--class-color) 85%, transparent));
     scale: 1.12;
@@ -74,36 +72,13 @@
 }
 
 @include motion-safe {
-  .bests tbody tr, .teammate { transition: background-color var(--dur-fast) ease; }
+  .teammate { transition: background-color var(--dur-fast) ease; }
   .teammate-icon { transition: filter var(--dur) ease, scale 380ms var(--ease-spring); }
 }
 
-.tooltip { @include tooltip-pop; }
-
-.column:focus-visible .tooltip,
-.column.tooltip-open .tooltip { @include tooltip-shown; }
-
-@media (hover: hover) {
-  .column:hover .tooltip { @include tooltip-shown; }
-}
-
 @include motion-safe {
-  .line-chart[data-reveal='pending'] {
-    svg.line { clip-path: inset(-12px 100% -12px -12px); }
-    .played .dot { opacity: 0; }
-  }
-
-  .line-chart[data-reveal='in'] {
-    svg.line { animation: mp-line-draw 1.3s linear backwards; }
-
-    .played .dot {
-      animation: mp-dot-pop 420ms var(--ease-spring) backwards;
-      animation-delay: calc(var(--i, 0) / var(--columns, 1) * 1.3s);
-    }
-  }
-
-  .column { transition: background-color var(--dur-fast) ease; }
-  .dot { transition: transform 300ms var(--ease-spring), box-shadow var(--dur) ease; }
+  .score-chart[data-reveal='pending'] svg { clip-path: inset(-12px 100% -12px -12px); }
+  .score-chart[data-reveal='in'] svg { animation: mp-line-draw 1.3s var(--ease-out) backwards; }
 }
 
 @media (max-width: $phone-breakpoint) {

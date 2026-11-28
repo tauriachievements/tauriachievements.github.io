@@ -21,6 +21,8 @@ export interface DungeonBest {
   weeks: DungeonWeekBest[];
 }
 
+export const DUNGEON_BESTS_CARDS_QUERY = '(max-width: 1023px)';
+
 export interface WeekColumn {
   week: WeekType;
   label: string;

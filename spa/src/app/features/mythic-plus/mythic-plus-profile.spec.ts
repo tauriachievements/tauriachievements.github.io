@@ -441,41 +441,46 @@ describe('runTimeSpan', () => {
 });
 
 describe('scoreChart', () => {
-  const tyrannical = { id: 9, name: 'Tyrannical', level: 4, icon: '', description: '' };
-  const weeks = [
-    { since: new Date(2026, 8, 16).getTime(), affixes: [9] },
-    { since: new Date(2026, 8, 23).getTime(), affixes: [] }
-  ];
   const days = [
     { day: '2026-09-20', score: 100, gained: 100, runs: 1 },
     { day: '2026-09-21', score: 100, gained: 0, runs: 0 },
-    { day: '2026-09-24', score: 250.5, gained: 150.5, runs: 2 }
+    { day: '2026-09-22', score: 180, gained: 80, runs: 1 },
+    { day: '2026-09-23', score: 250.5, gained: 70.5, runs: 2 }
   ];
 
   it('has no chart without days', () => {
-    expect(scoreChart([], weeks, new Map(), 12)).toBeUndefined();
+    expect(scoreChart([], 6)).toBeUndefined();
   });
 
-  it('groups the days into affix weeks and labels every few days', () => {
-    const chart = scoreChart(days, weeks, new Map([[9, tyrannical]]), 2);
+  it('draws the score as one line across the whole width, under a few round gridlines', () => {
+    const chart = scoreChart(days, 6);
 
-    expect(chart?.bands).toEqual([
-      { start: 1, span: 2, affixes: [tyrannical], shade: false },
-      { start: 3, span: 1, affixes: [], shade: true }
-    ]);
-    expect(chart?.points.map(point => point.showLabel)).toEqual([true, false, true]);
-    expect(chart?.points.map(point => point.flip)).toEqual([false, false, true]);
-    expect(chart?.points.map(point => point.middle)).toEqual([false, true, false]);
     expect(chart?.viewBox).toBe('0 0 3 100');
+    expect(chart?.line).toBe('0,66.67 1,66.67 2,40.00 3,16.50');
+    expect(chart?.area).toBe('0,100 0,66.67 1,66.67 2,40.00 3,16.50 3,100');
+    expect(chart?.gridlines.map(line => [line.value, Math.round(line.position)])).toEqual([
+      ['0', 0], ['100', 33], ['200', 67], ['300', 100]
+    ]);
   });
 
-  it('describes each day for screen readers', () => {
-    const chart = scoreChart(days, weeks, new Map(), 12);
-
-    expect(chart?.points.map(point => point.ariaLabel)).toEqual([
-      'Sunday 20 September: 100.0 points, 1 run, +100.0',
-      'Monday 21 September: 100.0 points',
-      'Thursday 24 September: 250.5 points, 2 runs, +150.5'
+  it('labels the first day, the last day and evenly spaced days between, at most the number asked', () => {
+    expect(scoreChart(days, 3)?.labels).toEqual([
+      { label: '20 Sept', position: 0 },
+      { label: '22 Sept', position: (2 / 3) * 100 },
+      { label: '23 Sept', position: 100 }
     ]);
+    expect(scoreChart(days, 6)?.labels.map(label => label.label)).toEqual(['20 Sept', '21 Sept', '22 Sept', '23 Sept']);
+  });
+
+  it('stretches a single day across the chart', () => {
+    const chart = scoreChart([days[0]], 6);
+
+    expect([chart?.viewBox, chart?.line]).toEqual(['0 0 1 100', '0,0.00 1,0.00']);
+    expect(chart?.labels).toEqual([{ label: '20 Sept', position: 0 }]);
+  });
+
+  it('describes the season for screen readers', () => {
+    expect(scoreChart(days, 6)?.ariaLabel).toBe('Score over the season, from 100.0 on 20 September to 250.5 on 23 September');
+    expect(scoreChart([days[0]], 6)?.ariaLabel).toBe('Score over the season: 100.0 on 20 September');
   });
 });
