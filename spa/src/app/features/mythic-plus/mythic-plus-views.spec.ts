@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { MythicPlusDungeon, MythicPlusMember, MythicPlusRun } from './mythic-plus';
-import { bestRunCells, scoreGains, toMemberView, toRunView } from './mythic-plus-views';
+import { MythicPlusDungeon, MythicPlusMember, MythicPlusRun, WeekType } from './mythic-plus';
+import { bestRunCells, keyLabel, scoreGains, toMemberView, toRunView } from './mythic-plus-views';
 
 function dungeon(id: string): MythicPlusDungeon {
   return { id, challengeId: 1, shortName: id.toUpperCase(), name: id, timerSeconds: 1800, icon: '', runCount: 1, bestScore: 0 };
@@ -26,11 +26,12 @@ function run(
   keyLevel: number,
   completedAt: string,
   roster: MythicPlusMember[] = [],
-  clearTimeSeconds = 1500
+  clearTimeSeconds = 1500,
+  week: WeekType = 'fortified'
 ): MythicPlusRun {
   return {
     id: `${dungeonId}-${keyLevel}-${completedAt}`, dungeon: dungeonId, keyLevel, clearTimeSeconds, score: 100 + keyLevel,
-    completedAt, affixes: [], roster
+    completedAt, affixes: [], week, roster
   };
 }
 
@@ -58,32 +59,53 @@ describe('toRunView', () => {
 
 describe('bestRunCells', () => {
   const dungeons = [dungeon('nl'), dungeon('dht'), dungeon('cos')];
-  const bestRuns = new Map([
-    ['nl', run('nl', 21, '2026-10-30T20:11:37.000Z')],
-    ['dht', run('dht', 20, '2026-10-30T17:41:00.000Z')]
-  ]);
+  const nlFortified = run('nl', 21, '2026-10-30T20:11:37.000Z');
+  const nlTyrannical = run('nl', 18, '2026-10-29T20:00:00.000Z', [], 1900, 'tyrannical');
+  const dht = run('dht', 20, '2026-10-30T17:41:00.000Z');
+  const player = {
+    weekBests: new Map([['nl', { fortified: nlFortified, tyrannical: nlTyrannical }], ['dht', { fortified: dht }]])
+  };
 
   it('marks the best runs finished after the last scan as the ones that raised the score', () => {
-    expect(bestRunCells(bestRuns, dungeons, { since: '2026-10-30T17:43:31Z', earlierBests: new Map() })
+    expect(bestRunCells(player, dungeons, { since: '2026-10-30T17:43:31Z', earlierBests: new Map() })
       .map(cell => cell?.raisedScore)).toEqual([true, false, undefined]);
   });
 
   it('marks no run when there is no score gain to explain', () => {
-    expect(bestRunCells(bestRuns, dungeons).map(cell => cell?.raisedScore)).toEqual([false, false, undefined]);
+    expect(bestRunCells(player, dungeons).map(cell => cell?.raisedScore)).toEqual([false, false, undefined]);
   });
 
-  it('names the best key each raised key replaced', () => {
+  it('names the best key of the same week each raised key replaced', () => {
     const earlierBests = new Map([
-      ['nl', run('nl', 20, '2026-10-21T19:00:00.000Z', [], 1900)],
-      ['dht', run('dht', 19, '2026-10-20T19:00:00.000Z')]
+      ['nl', { fortified: run('nl', 17, '2026-10-21T19:00:00.000Z', [], 1900), tyrannical: nlTyrannical }],
+      ['dht', { fortified: run('dht', 19, '2026-10-20T19:00:00.000Z') }]
     ]);
-    const cells = bestRunCells(bestRuns, dungeons, { since: '2026-10-30T17:43:31Z', earlierBests });
+    const cells = bestRunCells(player, dungeons, { since: '2026-10-29T21:00:00Z', earlierBests });
 
+    expect(cells.map(cell => cell?.week)).toEqual(['fortified', 'fortified', undefined]);
     expect(cells.map(cell => cell?.previousBest)).toEqual([
-      { keyLevel: 20, timed: false, score: 120 },
-      undefined,
+      { keyLevel: 17, timed: false, points: 58.5 },
+      { keyLevel: 19, timed: true, points: 59.5 },
       undefined
     ]);
+  });
+
+  it('lists the best key of each week with the points it adds', () => {
+    expect(bestRunCells(player, dungeons).map(cell => cell?.weeks)).toEqual([
+      [
+        { week: 'fortified', keyLevel: 21, timed: true, points: 60.5 },
+        { week: 'tyrannical', keyLevel: 18, timed: false, points: 59 }
+      ],
+      [{ week: 'fortified', keyLevel: 20, timed: true, points: 60 }],
+      undefined
+    ]);
+  });
+});
+
+describe('keyLabel', () => {
+  it('names the key level, whether it was over time, and the points it adds', () => {
+    expect(keyLabel({ keyLevel: 21, timed: true, points: 60.5 })).toBe('+21 (60.5 points)');
+    expect(keyLabel({ keyLevel: 18, timed: false, points: 59 })).toBe('+18 over time (59.0 points)');
   });
 });
 
@@ -93,22 +115,24 @@ describe('scoreGains', () => {
   const twin = member('Pretz', 'Tauri');
   const other = member('Chekic');
   const runs = [
-    run('nl', 18, '2026-10-20T19:00:00.000Z', [pretz, other]),
+    run('nl', 18, '2026-10-20T19:00:00.000Z', [pretz, other], 1500, 'tyrannical'),
     run('nl', 20, '2026-10-25T19:00:00.000Z', [pretz]),
+    run('nl', 19, '2026-10-26T19:00:00.000Z', [pretz]),
     run('nl', 22, '2026-10-30T19:00:00.000Z', [pretz]),
     run('dht', 17, '2026-10-30T17:43:31.000Z', [pretz, twin]),
     run('dht', 19, '2026-10-22T19:00:00.000Z', [other])
   ];
 
-  it('finds each gaining player\'s best run per dungeon from before the last scan', () => {
+  it('finds each gaining player\'s best run per dungeon and week from before the last scan', () => {
     const gains = scoreGains(runs, [pretz], since);
 
     expect([...gains.keys()]).toEqual(['Pretz|Evermoon']);
     const pretzGain = gains.get('Pretz|Evermoon');
     expect(pretzGain?.since).toBe(since);
-    expect([...(pretzGain?.earlierBests ?? new Map())].map(([id, best]) => [id, best.keyLevel])).toEqual([
-      ['nl', 20],
-      ['dht', 17]
+    expect([...(pretzGain?.earlierBests ?? new Map())]
+      .map(([id, best]) => [id, best.fortified?.keyLevel, best.tyrannical?.keyLevel])).toEqual([
+      ['nl', 20, 18],
+      ['dht', 17, undefined]
     ]);
   });
 

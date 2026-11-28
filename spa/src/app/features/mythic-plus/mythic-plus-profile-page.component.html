@@ -151,89 +151,14 @@
       <section class="card" aria-labelledby="bests-title">
         <header class="card-header">
           <h2 id="bests-title">Best run per dungeon</h2>
-          <p class="card-subtitle">Their score is the sum of these points</p>
+          <p class="card-subtitle">Each week type's best key adds half its score; their score is the sum of these points</p>
         </header>
 
-        @if (!cards()) {
-          <table class="bests">
-            <thead>
-              <tr>
-                <th scope="col">Dungeon</th>
-                <th scope="col" class="num">Key</th>
-                <th scope="col" class="num">Time</th>
-                <th scope="col" class="num">Points</th>
-                <th scope="col" class="num">Rank</th>
-                <th scope="col" class="num">Date</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (best of dungeonBests(); track best.dungeon.id) {
-                <tr [class.not-played]="!best.run">
-                  <th scope="row">
-                    <span class="dungeon-name" [title]="best.dungeon.name">
-                      <img [src]="best.dungeon.icon" alt="" loading="lazy" />{{ best.dungeon.name }}
-                    </span>
-                  </th>
-                  @if (best.run; as run) {
-                    <td class="num" [class.over-time]="run.upgrades === 0">
-                      <span class="level">
-                        <span class="level-value">+{{ run.keyLevel }}</span>
-                        @if (run.upgrades > 0) {
-                          <span class="level-star" [title]="'Timed, +' + run.upgrades">{{ upgradeStars(run.upgrades) }}<span class="visually-hidden"> timed +{{ run.upgrades }}</span></span>
-                        }
-                      </span>
-                    </td>
-                    <td class="num time" [title]="'Timer ' + run.timerClock">
-                      {{ run.clearClock }}
-                      <span class="timer-delta" [class.over]="run.upgrades === 0">{{ run.timerDelta }}</span>
-                    </td>
-                    <td class="num points" [style.color]="run.color">{{ run.score | number:'1.1-1' }}</td>
-                    <td class="num dungeon-rank" [title]="best.rankLabel">
-                      @if (best.rank; as rank) {
-                        #{{ rank.rank | number }}
-                      }
-                    </td>
-                    <td class="num date"><time [attr.datetime]="run.completedAt">{{ run.completedAt | date:'d MMM' }}</time></td>
-                  } @else {
-                    <td class="not-played-cell" colspan="5">{{ notPlayedLabel() }}</td>
-                  }
-                </tr>
-              }
-            </tbody>
-          </table>
-        } @else {
-          <ol class="best-cards">
-            @for (best of dungeonBests(); track best.dungeon.id) {
-              <li [class.not-played]="!best.run">
-                <img class="best-card-icon" [src]="best.dungeon.icon" alt="" loading="lazy" />
-                <span class="best-card-body">
-                  <span class="best-card-name">{{ best.dungeon.name }}</span>
-                  @if (best.run; as run) {
-                    <span class="best-card-meta">
-                      {{ run.clearClock }}
-                      <span class="timer-delta" [class.over]="run.upgrades === 0">{{ run.timerDelta }}</span>
-                      · <time [attr.datetime]="run.completedAt">{{ run.completedAt | date:'d MMM' }}</time>
-                    </span>
-                  } @else {
-                    <span class="best-card-meta">{{ notPlayedLabel() }}</span>
-                  }
-                </span>
-                @if (best.run; as run) {
-                  <span class="level" [class.over-time]="run.upgrades === 0">
-                    <span class="level-value">+{{ run.keyLevel }}</span>
-                    <span class="level-star">{{ upgradeStars(run.upgrades) }}@if (run.upgrades > 0) {<span class="visually-hidden"> timed +{{ run.upgrades }}</span>}</span>
-                  </span>
-                  <span class="best-card-score">
-                    <span class="points" [style.color]="run.color"><span class="visually-hidden">Points </span>{{ run.score | number:'1.1-1' }}</span>
-                    @if (best.rank; as rank) {
-                      <span class="best-card-rank" [title]="best.rankLabel"><span class="visually-hidden">Rank </span>#{{ rank.rank | number }}</span>
-                    }
-                  </span>
-                }
-              </li>
-            }
-          </ol>
-        }
+        <app-mythic-plus-dungeon-bests
+          [bests]="dungeonBests()"
+          [columns]="weekColumns()"
+          [cards]="cards()"
+          [notPlayedLabel]="notPlayedLabel()" />
       </section>
 
       <section class="card" aria-labelledby="teammates-title">

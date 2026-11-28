@@ -292,7 +292,7 @@ export class MythicPlusGuildPageComponent implements OnInit {
           rank: overallRank,
           queryParams: { ...overallFilters, character: characterParam(player.member), page: page > 1 ? page : undefined }
         },
-        bests: bestRunCells(player.bestRuns, dungeons, gains.get(player.key))
+        bests: bestRunCells(player, dungeons, gains.get(player.key))
       };
     });
   });

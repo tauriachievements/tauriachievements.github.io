@@ -53,6 +53,12 @@ that passes it.
 `arena-games.spec.ts`) or a folder. Add `--filter <regex>` to run only the suites and tests
 whose names match.
 
+`--include` picks which specs run, not which compile: the builder type-checks every spec, so a
+type error in any of them fails the run before a single test does. To see a new test fail on
+its assertion, first give the names it uses a stub that compiles (a function that returns the
+old answer, a field that is always the same value). `npx tsc -p tsconfig.spec.json --noEmit`
+lists every type error with its file and line.
+
 ## A layout bug
 
 A page that scrolls sideways, clips or ends under a bottom bar only in some state (a menu open, a

@@ -108,52 +108,58 @@
     <section class="panel" aria-labelledby="player-score-title">
       <h2 id="player-score-title"><span class="panel-tag">Players</span> Player score</h2>
       <p class="lead">
-        A player's score is the sum of their <strong>best run score in each dungeon</strong>.
+        Every dungeon counts twice: once for your <strong>best Fortified key</strong> and once
+        for your <strong>best Tyrannical key</strong>. Each adds <strong>half its run score</strong>.
       </p>
 
-      <p class="formula" aria-label="Player score equals the sum over every dungeon of the best run score in that dungeon">
-        <span class="term level">best EOA</span>
+      <p class="formula" aria-label="Each dungeon's points equal half the best Fortified run score plus half the best Tyrannical run score. The player score is the sum over every dungeon.">
+        <span class="term level">½ best Fortified</span>
         <span class="op">+</span>
-        <span class="term level">best DHT</span>
-        <span class="op">+</span>
-        <span class="term level">best BRH</span>
-        <span class="op">+ … +</span>
-        <span class="term level">best COS</span>
+        <span class="term time">½ best Tyrannical</span>
+        <span class="op">in every dungeon, added up</span>
       </p>
       <ul class="facts">
-        <li><strong>Only one run per dungeon counts</strong>, the highest-scoring one. If two runs score the same, the faster one counts.</li>
-        <li>A dungeon with no run adds 0, so <strong>playing every dungeon</strong> counts for much more than repeating one.</li>
-        <li>Depleted runs count too, with their lower score, until a better run in that dungeon replaces them. A run more than 40% over the timer adds nothing.</li>
+        <li><strong>Timing the same key in both weeks earns its full score</strong>, so a Tyrannical week is worth pushing as much as a Fortified one.</li>
+        <li>Only <strong>one key per dungeon and week type</strong> counts, the highest-scoring one. If two score the same, the faster one counts.</li>
+        <li>A dungeon or week type with no key adds 0, so <strong>playing every dungeon in both weeks</strong> counts for the most.</li>
+        <li>Keys below +10 have neither affix; they count for the week they were played in.</li>
+        <li>Depleted runs count too, with their lower score, until a better key replaces them. A run more than 40% over the timer adds nothing.</li>
+        <li>Each half is rounded to one decimal, so the points you see always add up to the score.</li>
       </ul>
 
       <figure class="example">
         <figcaption>Example player</figcaption>
         <table class="mini-table example-table">
           <thead>
-            <tr><th scope="col">Dungeon</th><th scope="col">Best run</th><th scope="col">Score</th></tr>
+            <tr><th scope="col">Dungeon</th><th scope="col">Fortified</th><th scope="col">Tyrannical</th><th scope="col">Points</th></tr>
           </thead>
           <tbody>
-            <tr><td>BRH</td><td>+20 in 30:37 <span class="star" title="Timed">★</span></td><td>202.7</td></tr>
-            <tr><td>COS</td><td>+20 in 27:03 <span class="star" title="Timed">★</span></td><td>201.2</td></tr>
-            <tr><td>EOA</td><td>+18 in 31:00 <span class="star" title="Timed">★</span></td><td>186.4</td></tr>
-            <tr><td>MOS</td><td class="depleted">+17 in 25:30, over time</td><td>168.8</td></tr>
-            <tr class="muted"><td>Other dungeons</td><td>not played</td><td>0</td></tr>
+            <tr><td>BRH</td><td>+20<span class="key-time"> in 30:37</span> <span class="star" title="Timed">★</span> → 101.4</td><td>+19<span class="key-time"> in 38:59</span> <span class="star" title="Timed">★</span> → 96.3</td><td>197.7</td></tr>
+            <tr><td>COS</td><td>+20<span class="key-time"> in 27:03</span> <span class="star" title="Timed">★</span> → 100.6</td><td class="muted">not played</td><td>100.6</td></tr>
+            <tr><td>EOA</td><td>+18<span class="key-time"> in 31:00</span> <span class="star" title="Timed">★</span> → 93.2</td><td>+18<span class="key-time"> in 33:00</span> <span class="star" title="Timed">★</span> → 92.9</td><td>186.1</td></tr>
+            <tr><td>MOS</td><td class="muted">not played</td><td class="depleted">+17<span class="key-time"> in 25:30</span>, over time → 84.4</td><td>84.4</td></tr>
+            <tr class="muted"><td>Other dungeons</td><td>not played</td><td>not played</td><td>0</td></tr>
           </tbody>
           <tfoot>
-            <tr><th scope="row" colspan="2">Player score</th><td class="result">759.1</td></tr>
+            <tr><th scope="row" colspan="3">Player score</th><td class="result">568.8</td></tr>
           </tfoot>
         </table>
         <p class="compare">
-          An older EOA +18 in 33:00 (185.7) is ignored, because the 31:00 run beats it. Running
-          BRH ten more times adds nothing unless one of those runs beats 202.7.
+          BRH +20 scores 202.7 as a run, so it adds 101.4. Timing a COS +20 in a Tyrannical week
+          too would add another 100.6. Running BRH ten more times in Fortified weeks adds nothing
+          unless one of those keys beats 202.7.
         </p>
       </figure>
 
       <h3>Filters change what counts</h3>
       <ul class="facts plain">
         <li>
-          <strong>Dungeon picked:</strong> the score is simply the player's best run in that
-          dungeon.
+          <strong>Dungeon picked:</strong> the score is the player's points in that dungeon, half
+          their best Fortified key plus half their best Tyrannical key.
+        </li>
+        <li>
+          <strong>This week:</strong> only this week's keys count, so the score is the points
+          this week's keys earn.
         </li>
         <li>
           <strong>Class or spec filter:</strong> only runs played as that class or spec count.
@@ -169,7 +175,7 @@
       <ul class="facts plain">
         <li>A player is one character on one realm, whatever specs they played.</li>
         <li>The spec shown is the one from the player's highest-scoring run.</li>
-        <li>Equal player scores are ordered by name.</li>
+        <li>Equal player scores are ordered by the faster total time of the keys that count.</li>
         <li>
           The rank colour compares a player with the top player in the current list, using the
           same steps as runs:

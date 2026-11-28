@@ -101,6 +101,9 @@ async function open(url: string, dataFiles = new FakeDataFiles()) {
 const dungeonRankCells = (element: HTMLElement) =>
   [...element.querySelectorAll('.bests .dungeon-rank')].map(cell => [cell.textContent?.trim(), cell.getAttribute('title')]);
 
+const fortifiedScores = (page: MythicPlusProfilePageComponent) =>
+  page.dungeonBests().map(best => best.weeks.find(entry => entry.week === 'fortified')?.run?.score);
+
 const searchBox = (element: HTMLElement) =>
   element.querySelector('app-mythic-plus-character-search input') as HTMLInputElement;
 
@@ -139,7 +142,7 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(page.player()?.key).toBe('Progtrix|Evermoon');
     expect(element.querySelector('h1')?.textContent).toBe('Progtrix');
     expect(element.querySelector('.profile-crest img')?.getAttribute('src')).toBe('assets/class-crests/10.webp');
-    expect(element.querySelector('.profile-score-value')?.textContent).toBe('290.0');
+    expect(element.querySelector('.profile-score-value')?.textContent).toBe('145.0');
     expect([...element.querySelectorAll('.spec-pill')]
       .map(pill => [...pill.querySelectorAll(':scope > span:not(.spec-icon)')].map(span => span.textContent?.trim())))
       .toEqual([['All', '3 runs'], ['Windwalker', '2 runs'], ['Mistweaver', '1 run']]);
@@ -151,7 +154,7 @@ describe('MythicPlusProfilePageComponent', () => {
     ]);
     expect(page.ranks()[1].queryParams).toEqual({ view: 'players', realm: 'evermoon', character: 'Progtrix-Evermoon', page: undefined });
 
-    expect(page.dungeonBests().map(best => best.run?.score)).toEqual([150, 140, undefined]);
+    expect(fortifiedScores(page)).toEqual([150, 140, undefined]);
     expect(dungeonRankCells(element)).toEqual([
       ['#1', "Rank 1 of 2 Neltharion's Lair runs this season"],
       ['#1', 'Rank 1 of 2 Darkheart Thicket runs this season']
@@ -159,7 +162,35 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(element.textContent).toContain('Not played');
     expect(page.teammates().map(mate => [mate.member.name, mate.runs])).toEqual([['Tank', 2], ['Healer', 1], ['Lili', 1]]);
     expect(page.historyRows().map(row => row.completedAt.slice(0, 10))).toEqual(['2026-09-19', '2026-09-18', '2026-09-17']);
-    expect(page.timeline().at(-1)?.score).toBe(290);
+    expect(page.timeline().at(-1)?.score).toBe(145);
+  });
+
+  it('shows the best Fortified and Tyrannical key of each dungeon and the points each adds', async () => {
+    const bothWeeks: Record<string, MythicPlusRunEntry[]> = {
+      nl: [
+        [16, 1700000, unix('2026-09-24T18:00:00Z'), 155, [7, 1, 9], [[0, 0]]],
+        [15, 1500000, unix('2026-09-17T18:00:00Z'), 150, [8, 3, 10], [[0, 0]]]
+      ],
+      dht: [[14, 1600000, unix('2026-09-19T18:00:00Z'), 140.3, [], [[0, 0]]]],
+      cos: []
+    };
+    const { page, element } = await open('/mythic-plus/character/evermoon/Progtrix', new FakeDataFiles(undefined, false, index, bothWeeks));
+
+    expect(element.querySelector('.profile-score-value')?.textContent).toBe('222.7');
+    expect(page.dungeonBests().map(best => [
+      best.dungeon.id, best.points, ...best.weeks.map(entry => [entry.label, entry.run?.keyLevel, entry.points])
+    ])).toEqual([
+      ['nl', 152.5, ['Fortified', 15, 75], ['Tyrannical', 16, 77.5]],
+      ['dht', 70.2, ['Fortified', 14, 70.2], ['Tyrannical', undefined, 0]],
+      ['cos', 0, ['Fortified', undefined, 0], ['Tyrannical', undefined, 0]]
+    ]);
+    expect([...element.querySelectorAll('.bests thead th')].map(cell => cell.textContent?.trim()))
+      .toEqual(['Dungeon', 'Fortified', 'Tyrannical', 'Points']);
+    const firstRow = element.querySelector('.bests tbody tr');
+    expect([...firstRow?.querySelectorAll('.level-value') ?? []].map(level => level.textContent?.trim())).toEqual(['+15', '+16']);
+    expect([...firstRow?.querySelectorAll('.week-points') ?? []].map(points => points.textContent?.trim())).toEqual(['75.0', '77.5']);
+    expect(firstRow?.querySelector('.dungeon-points')?.textContent?.trim()).toBe('152.5');
+    expect(element.querySelectorAll('.bests tbody tr:nth-child(2) .week-key')).toHaveLength(1);
   });
 
   it("names the season beside the score by the site's name, not the exported one", async () => {
@@ -174,8 +205,8 @@ describe('MythicPlusProfilePageComponent', () => {
     const withInvalid = { ...runs, cos: [[20, 1500000, unix('2026-09-21T18:00:00Z'), 200, [], [[1, 1], [0, 0]], reason] as MythicPlusRunEntry] };
     const { page, harness, element } = await open('/mythic-plus/character/evermoon/Progtrix', new FakeDataFiles(undefined, false, index, withInvalid));
 
-    expect(element.querySelector('.profile-score-value')?.textContent).toBe('290.0');
-    expect(page.dungeonBests().map(best => best.run?.score)).toEqual([150, 140, undefined]);
+    expect(element.querySelector('.profile-score-value')?.textContent).toBe('145.0');
+    expect(fortifiedScores(page)).toEqual([150, 140, undefined]);
     expect(page.specs().map(spec => [spec.spec, spec.runs])).toEqual([['Windwalker', 2], ['Mistweaver', 1]]);
     expect(page.teammates().map(mate => [mate.member.name, mate.runs])).toEqual([['Tank', 2], ['Healer', 1], ['Lili', 1]]);
     expect(page.historyRows().map(row => [row.completedAt.slice(0, 10), row.invalid])).toEqual([
@@ -292,7 +323,7 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(page.selectedSpec()).toBe('Mistweaver');
     expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix?spec=Mistweaver');
     expect(pills().map(pill => pill.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
-    expect(element.querySelector('.profile-score-value')?.textContent).toBe('120.0');
+    expect(element.querySelector('.profile-score-value')?.textContent).toBe('60.0');
     expect(element.querySelector('.profile-score-label')?.textContent?.trim()).toMatch(/^Mistweaver score/);
     expect(page.summary().map(item => item.value)).toEqual(['1', '0%', '-']);
     expect(page.ranks().map(tile => [tile.scope, tile.label, tile.rank, tile.total])).toEqual([
@@ -302,18 +333,18 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(page.ranks()[4].queryParams).toEqual({
       view: 'players', class: 10, spec: 'Mistweaver', character: 'Progtrix-Evermoon', page: undefined
     });
-    expect(page.dungeonBests().map(best => best.run?.score)).toEqual([120, undefined, undefined]);
+    expect(fortifiedScores(page)).toEqual([120, undefined, undefined]);
     expect(dungeonRankCells(element)).toEqual([['#2', "Rank 2 of 2 Neltharion's Lair runs this season"]]);
     expect(element.textContent).toContain('Not played as Mistweaver');
     expect(page.teammates().map(mate => mate.member.name)).toEqual(['Lili']);
     expect(page.historyRows().map(row => row.completedAt.slice(0, 10))).toEqual(['2026-09-18']);
     expect(element.querySelector('.history-header p')?.textContent).toContain('1 as Mistweaver this season');
-    expect(page.timeline().at(-1)?.score).toBe(120);
+    expect(page.timeline().at(-1)?.score).toBe(60);
 
     click(2);
     expect(page.selectedSpec()).toBeUndefined();
     expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix');
-    expect(element.querySelector('.profile-score-value')?.textContent).toBe('290.0');
+    expect(element.querySelector('.profile-score-value')?.textContent).toBe('145.0');
     expect(page.historyRows()).toHaveLength(3);
 
     click(1);
@@ -328,7 +359,7 @@ describe('MythicPlusProfilePageComponent', () => {
     const { page, element } = await open('/mythic-plus/character/evermoon/progtrix?spec=Mistweaver');
 
     expect(page.selectedSpec()).toBe('Mistweaver');
-    expect(element.querySelector('.profile-score-value')?.textContent).toBe('120.0');
+    expect(element.querySelector('.profile-score-value')?.textContent).toBe('60.0');
     expect(TestBed.inject(Location).path()).toBe('/mythic-plus/character/evermoon/Progtrix?spec=Mistweaver');
   });
 
@@ -336,7 +367,7 @@ describe('MythicPlusProfilePageComponent', () => {
     const { page } = await open('/mythic-plus/character/evermoon/Progtrix?spec=Blood');
 
     expect(page.selectedSpec()).toBeUndefined();
-    expect(page.shownScore()?.score).toBe(290);
+    expect(page.shownScore()?.score).toBe(145);
   });
 
   it('keeps the pill of a character with one spec static', async () => {

@@ -8,9 +8,15 @@ import {
   MythicPlusDungeon,
   MythicPlusMember,
   MythicPlusRun,
+  PlayerScore,
+  WEEK_TYPES,
+  WeekBests,
+  WeekType,
+  bestOfWeeks,
   characterKey,
   formatTimerDelta,
   isBetterRun,
+  keyPoints,
   keystoneUpgrades,
   runScoreColor,
   ScoreColors,
@@ -75,6 +81,7 @@ export interface RunRow extends RunView {
 
 export interface BestRunCell {
   dungeon: MythicPlusDungeon;
+  week: WeekType;
   keyLevel: number;
   timed: boolean;
   upgrades: number;
@@ -82,17 +89,26 @@ export interface BestRunCell {
   score: number;
   raisedScore: boolean;
   previousBest?: PreviousBest;
+  weeks: WeekKey[];
 }
 
 export interface PreviousBest {
   keyLevel: number;
   timed: boolean;
-  score: number;
+  points: number;
+}
+
+export interface WeekKey extends PreviousBest {
+  week: WeekType;
+}
+
+export function keyLabel({ keyLevel, timed, points }: PreviousBest): string {
+  return `+${keyLevel}${timed ? '' : ' over time'} (${points.toFixed(1)} points)`;
 }
 
 export interface ScoreGain {
   since: string;
-  earlierBests: ReadonlyMap<string, MythicPlusRun>;
+  earlierBests: ReadonlyMap<string, Readonly<WeekBests>>;
 }
 
 export interface PlayerRow {
@@ -124,33 +140,40 @@ export function toMemberView(member: MythicPlusMember): MemberView {
 }
 
 export function bestRunCells(
-  bestRuns: ReadonlyMap<string, MythicPlusRun>,
+  player: Pick<PlayerScore, 'weekBests'>,
   dungeons: readonly MythicPlusDungeon[],
   gain?: ScoreGain
 ): Array<BestRunCell | undefined> {
   const raisedAfter = gain ? Date.parse(gain.since) : Infinity;
   return dungeons.map(dungeon => {
-    const run = bestRuns.get(dungeon.id);
+    const bests = player.weekBests.get(dungeon.id) ?? {};
+    const run = bestOfWeeks(bests);
     if (!run) {
       return undefined;
     }
 
+    const keyOf = (key: MythicPlusRun): PreviousBest => ({
+      keyLevel: key.keyLevel,
+      timed: keystoneUpgrades(key.clearTimeSeconds, dungeon.timerSeconds) > 0,
+      points: keyPoints(key.score)
+    });
     const upgrades = keystoneUpgrades(run.clearTimeSeconds, dungeon.timerSeconds);
     const raisedScore = Date.parse(run.completedAt) > raisedAfter;
-    const previous = raisedScore ? gain?.earlierBests.get(dungeon.id) : undefined;
+    const previous = raisedScore ? gain?.earlierBests.get(dungeon.id)?.[run.week] : undefined;
     return {
       dungeon,
+      week: run.week,
       keyLevel: run.keyLevel,
       timed: upgrades > 0,
       upgrades,
       clearTime: formatDuration(run.clearTimeSeconds),
       score: run.score,
       raisedScore,
-      previousBest: previous && {
-        keyLevel: previous.keyLevel,
-        timed: keystoneUpgrades(previous.clearTimeSeconds, dungeon.timerSeconds) > 0,
-        score: previous.score
-      }
+      previousBest: previous && keyOf(previous),
+      weeks: WEEK_TYPES.flatMap(week => {
+        const key = bests[week];
+        return key ? [{ week, ...keyOf(key) }] : [];
+      })
     };
   });
 }
@@ -164,7 +187,7 @@ export function scoreGains(
     return new Map();
   }
 
-  const earlierBests = new Map(players.map(player => [characterKey(player), new Map<string, MythicPlusRun>()]));
+  const earlierBests = new Map(players.map(player => [characterKey(player), new Map<string, WeekBests>()]));
   const names = new Set(players.map(player => player.name));
   const cutoff = new Date(since).toISOString();
   for (const run of runs) {
@@ -174,9 +197,18 @@ export function scoreGains(
 
     for (const member of run.roster) {
       const bests = names.has(member.name) ? earlierBests.get(characterKey(member)) : undefined;
-      const best = bests?.get(run.dungeon);
-      if (bests && (!best || isBetterRun(run, best))) {
-        bests.set(run.dungeon, run);
+      if (!bests) {
+        continue;
+      }
+
+      let dungeonBests = bests.get(run.dungeon);
+      if (!dungeonBests) {
+        dungeonBests = {};
+        bests.set(run.dungeon, dungeonBests);
+      }
+      const best = dungeonBests[run.week];
+      if (!best || isBetterRun(run, best)) {
+        dungeonBests[run.week] = run;
       }
     }
   }

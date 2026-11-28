@@ -51,6 +51,7 @@ export interface MythicPlusRun {
   score: number;
   completedAt: string;
   affixes: number[];
+  week: WeekType;
   roster: MythicPlusMember[];
   invalid?: string;
 }
@@ -227,19 +228,29 @@ export function createRunDecoder(
     return decoded;
   };
 
-  return file => file.runs.map(([keyLevel, clearTimeMs, completedAt, score, affixes, roster, invalidReason], position) => ({
-    id: `${file.dungeon}-${position + 1}`,
-    dungeon: file.dungeon,
-    keyLevel,
-    clearTimeSeconds: clearTimeMs / 1000,
-    score,
-    completedAt: new Date(completedAt * 1000).toISOString(),
-    affixes,
-    roster: roster
-      .map(([playerIndex, specIndex]) => member(playerIndex, specIndex))
-      .filter((decoded): decoded is MythicPlusMember => decoded !== undefined),
-    ...(invalidReason === undefined ? {} : { invalid: invalidReason })
-  }));
+  return file => {
+    const weeks = entryWeeks(file.runs);
+    return file.runs.map(([keyLevel, clearTimeMs, completedAt, score, affixes, roster, invalidReason], position) => ({
+      id: `${file.dungeon}-${position + 1}`,
+      dungeon: file.dungeon,
+      keyLevel,
+      clearTimeSeconds: clearTimeMs / 1000,
+      score,
+      completedAt: new Date(completedAt * 1000).toISOString(),
+      affixes,
+      week: weeks[position],
+      roster: roster
+        .map(([playerIndex, specIndex]) => member(playerIndex, specIndex))
+        .filter((decoded): decoded is MythicPlusMember => decoded !== undefined),
+      ...(invalidReason === undefined ? {} : { invalid: invalidReason })
+    }));
+  };
+}
+
+function entryWeeks(entries: readonly MythicPlusRunEntry[]): WeekType[] {
+  const timed = entries.map(([, , completedAt, , affixes]) => ({ affixes, at: completedAt * 1000 }));
+  const weeks = spanWeeks(timed);
+  return timed.map(({ affixes, at }) => weekTypeAt(affixes, at, weeks) ?? 'fortified');
 }
 
 export interface SplitRuns {
@@ -336,6 +347,81 @@ export function currentAffixWeek(runs: readonly Pick<MythicPlusRun, 'affixes' | 
   return { affixes: [...week], since: lastOtherWeek + 1 };
 }
 
+export type WeekType = 'fortified' | 'tyrannical';
+
+export const WEEK_TYPES: readonly WeekType[] = ['fortified', 'tyrannical'];
+
+export const WEEK_LABELS: Readonly<Record<WeekType, string>> = { fortified: 'Fortified', tyrannical: 'Tyrannical' };
+
+export const WEEK_AFFIX_IDS: Readonly<Record<WeekType, number>> = { fortified: 10, tyrannical: 9 };
+
+function weekTypeOf(affixes: readonly number[]): WeekType | undefined {
+  return WEEK_TYPES.find(week => affixes.includes(WEEK_AFFIX_IDS[week]));
+}
+
+function weekTypeAt(affixes: readonly number[], at: number, weeks: readonly AffixWeekSpan[]): WeekType | undefined {
+  return weekTypeOf(affixes) ?? weekTypeOf(weeks[weekIndexAt(weeks, at)]?.affixes ?? []);
+}
+
+export interface AffixWeekSpan extends AffixWeek {
+  until?: number;
+}
+
+interface TimedAffixes {
+  affixes: readonly number[];
+  at: number;
+}
+
+const sameAffixes = (a: readonly number[], b: readonly number[]) =>
+  a.length === b.length && a.every((id, slot) => id === b[slot]);
+
+export function affixWeeks(runs: readonly Pick<MythicPlusRun, 'affixes' | 'completedAt'>[]): AffixWeekSpan[] {
+  return spanWeeks(runs.map(run => ({ affixes: run.affixes, at: Date.parse(run.completedAt) })));
+}
+
+function spanWeeks(timed: readonly TimedAffixes[]): AffixWeekSpan[] {
+  const full = timed.filter(run => run.affixes.length === 3).sort((a, b) => a.at - b.at);
+
+  const segments: Array<{ affixes: number[]; first: number }> = [];
+  for (const run of full) {
+    const last = segments[segments.length - 1];
+    if (!last || !sameAffixes(last.affixes, run.affixes)) {
+      segments.push({ affixes: [...run.affixes], first: run.at });
+    }
+  }
+
+  const weeks: AffixWeekSpan[] = segments.map((segment, index) => {
+    if (index === 0) {
+      return { affixes: segment.affixes, since: 0 };
+    }
+
+    let lastOther = segments[index - 1].first;
+    for (const run of timed) {
+      if (run.at < segment.first && run.at > lastOther
+        && run.affixes.some((id, slot) => id !== segment.affixes[slot])) {
+        lastOther = run.at;
+      }
+    }
+    return { affixes: segment.affixes, since: lastOther + 1 };
+  });
+
+  weeks.forEach((week, index) => {
+    if (index + 1 < weeks.length) {
+      week.until = weeks[index + 1].since;
+    }
+  });
+  return weeks;
+}
+
+export function weekIndexAt(weeks: readonly AffixWeekSpan[], at: number): number {
+  for (let index = weeks.length - 1; index >= 0; index--) {
+    if (at >= weeks[index].since) {
+      return index;
+    }
+  }
+  return -1;
+}
+
 export function upgradeStars(upgrades: number): string {
   return '★'.repeat(Math.max(0, Math.min(3, upgrades)));
 }
@@ -389,19 +475,43 @@ export function memberNameMatches(member: Pick<MythicPlusMember, 'name'>, query:
   return !needle || foldedMemberName(member).includes(needle);
 }
 
+export type WeekBests<T = MythicPlusRun> = Partial<Record<WeekType, T>>;
+
+function pointTenths(score: number): number {
+  return Math.ceil(Math.round(score * 10) / 2);
+}
+
+export function keyPoints(score: number): number {
+  return pointTenths(score) / 10;
+}
+
+export function splitScore(dungeons: Iterable<Readonly<WeekBests<Pick<MythicPlusRun, 'score'>>>>): number {
+  let tenths = 0;
+  for (const { fortified, tyrannical } of dungeons) {
+    tenths += (fortified ? pointTenths(fortified.score) : 0) + (tyrannical ? pointTenths(tyrannical.score) : 0);
+  }
+  return tenths / 10;
+}
+
+export function bestOfWeeks<T extends Pick<MythicPlusRun, 'score' | 'clearTimeSeconds'>>(
+  { fortified, tyrannical }: Readonly<WeekBests<T>>
+): T | undefined {
+  return fortified && tyrannical && isBetterRun(tyrannical, fortified) ? tyrannical : fortified ?? tyrannical;
+}
+
 export interface PlayerScore {
   key: string;
   member: MythicPlusMember;
   primarySpec: string;
   score: number;
   totalTime: number;
-  bestRuns: ReadonlyMap<string, MythicPlusRun>;
+  weekBests: ReadonlyMap<string, Readonly<WeekBests>>;
 }
 
 interface PlayerTally {
   member: MythicPlusMember;
   topRun: MythicPlusRun;
-  bestRuns: Map<string, MythicPlusRun>;
+  weekBests: Map<string, WeekBests>;
   specRuns: Map<string, number>;
 }
 
@@ -431,7 +541,7 @@ function tallyRun(players: Map<string, PlayerTally>, run: MythicPlusRun, member:
   const key = memberKey(member);
   let player = players.get(key);
   if (!player) {
-    player = { member, topRun: run, bestRuns: new Map(), specRuns: new Map() };
+    player = { member, topRun: run, weekBests: new Map(), specRuns: new Map() };
     players.set(key, player);
   } else if (isBetterRun(run, player.topRun)) {
     player.member = member;
@@ -439,9 +549,16 @@ function tallyRun(players: Map<string, PlayerTally>, run: MythicPlusRun, member:
   }
   player.specRuns.set(member.spec, (player.specRuns.get(member.spec) ?? 0) + 1);
 
-  const best = player.bestRuns.get(run.dungeon);
-  if (!best || isBetterRun(run, best)) {
-    player.bestRuns.set(run.dungeon, run);
+  const bests = player.weekBests.get(run.dungeon);
+  if (!bests) {
+    player.weekBests.set(run.dungeon, run.week === 'fortified'
+      ? { fortified: run, tyrannical: undefined }
+      : { fortified: undefined, tyrannical: run });
+  } else {
+    const best = bests[run.week];
+    if (!best || isBetterRun(run, best)) {
+      bests[run.week] = run;
+    }
   }
 }
 
@@ -486,11 +603,17 @@ export function rankPlayersBySpec(runs: readonly MythicPlusRun[]): Map<LegionSpe
 
 function rankTallies(players: ReadonlyMap<string, PlayerTally>): PlayerScore[] {
   return [...players].map(([key, player]) => {
-    let total = 0;
+    let tenths = 0;
     let time = 0;
-    for (const run of player.bestRuns.values()) {
-      total += run.score;
-      time += run.clearTimeSeconds;
+    for (const { fortified, tyrannical } of player.weekBests.values()) {
+      if (fortified) {
+        tenths += pointTenths(fortified.score);
+        time += fortified.clearTimeSeconds;
+      }
+      if (tyrannical) {
+        tenths += pointTenths(tyrannical.score);
+        time += tyrannical.clearTimeSeconds;
+      }
     }
 
     let primarySpec = player.member.spec;
@@ -503,8 +626,8 @@ function rankTallies(players: ReadonlyMap<string, PlayerTally>): PlayerScore[] {
     }
 
     return {
-      key, member: player.member, primarySpec, score: roundScore(total),
-      totalTime: Math.round(time * 1000) / 1000, bestRuns: player.bestRuns
+      key, member: player.member, primarySpec, score: tenths / 10,
+      totalTime: Math.round(time * 1000) / 1000, weekBests: player.weekBests
     };
   }).sort((a, b) => comparePlaces(a, b) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
 }

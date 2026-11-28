@@ -1,6 +1,7 @@
 import { formatNumber } from '@angular/common';
-import { AffixWeekSpan, countTicks, dungeonTimers, isTimed, localDay, weekIndexAt } from './mythic-plus-activity';
+import { countTicks, dungeonTimers, isTimed, localDay } from './mythic-plus-activity';
 import {
+  AffixWeekSpan,
   MythicPlusAffix,
   MythicPlusDungeon,
   MythicPlusIndex,
@@ -14,7 +15,10 @@ import {
   hasScanChanges,
   isBetterRun,
   samePlace,
-  standingChanges
+  splitScore,
+  standingChanges,
+  WeekBests,
+  weekIndexAt
 } from './mythic-plus';
 import { MemberView, toMemberView } from './mythic-plus-views';
 import { realmSlug } from '../../game/wow';
@@ -173,11 +177,9 @@ export interface ScoreDay {
   runs: number;
 }
 
-export function scoreOverTime(
-  runs: readonly Pick<MythicPlusRun, 'dungeon' | 'score' | 'completedAt'>[],
-  from: number,
-  to: number
-): ScoreDay[] {
+type ReplayedRun = Pick<MythicPlusRun, 'dungeon' | 'score' | 'completedAt' | 'week'>;
+
+export function scoreOverTime(runs: readonly ReplayedRun[], from: number, to: number): ScoreDay[] {
   if (!(from <= to)) {
     return [];
   }
@@ -185,7 +187,7 @@ export function scoreOverTime(
   const replay = runs
     .map(run => ({ run, at: Date.parse(run.completedAt) }))
     .sort((a, b) => a.at - b.at);
-  const best = new Map<string, number>();
+  const best = new Map<string, WeekBests<ReplayedRun>>();
   const days: ScoreDay[] = [];
   const end = localDay(new Date(to));
   const cursor = new Date(from);
@@ -198,15 +200,15 @@ export function scoreOverTime(
     let finished = 0;
     while (next < replay.length && localDay(new Date(replay[next].at)) <= day) {
       const { run } = replay[next++];
-      best.set(run.dungeon, Math.max(best.get(run.dungeon) ?? 0, run.score));
+      const bests = best.get(run.dungeon) ?? {};
+      if (run.score > (bests[run.week]?.score ?? -Infinity)) {
+        bests[run.week] = run;
+      }
+      best.set(run.dungeon, bests);
       finished++;
     }
 
-    let total = 0;
-    for (const value of best.values()) {
-      total += value;
-    }
-    const rounded = Math.round(total * 10) / 10;
+    const rounded = splitScore(best.values());
     days.push({ day, score: rounded, gained: Math.round((rounded - score) * 10) / 10, runs: finished });
     score = rounded;
 

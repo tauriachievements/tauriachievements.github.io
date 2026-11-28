@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MythicPlusIndex, MythicPlusMember, MythicPlusRun, characterKey, playerRanks, rankPlayers, rankRuns } from './mythic-plus';
+import { MythicPlusIndex, MythicPlusMember, MythicPlusRun, WeekType, characterKey, playerRanks, rankPlayers, rankRuns } from './mythic-plus';
 import {
   characterParam,
   characterSuggestion,
@@ -29,8 +29,9 @@ function member(name: string, overrides: Partial<MythicPlusMember> = {}): Mythic
 const at = (month: number, day: number, hour = 20) => new Date(2026, month - 1, day, hour).toISOString();
 
 let nextId = 0;
-function run(dungeon: string, score: number, roster: MythicPlusMember[], completedAt = at(9, 20), clearTimeSeconds = 1500): MythicPlusRun {
-  return { id: `${dungeon}-${++nextId}`, dungeon, keyLevel: 15, clearTimeSeconds, score, completedAt, affixes: [], roster };
+function run(dungeon: string, score: number, roster: MythicPlusMember[], completedAt = at(9, 20), clearTimeSeconds = 1500,
+  week: WeekType = 'fortified'): MythicPlusRun {
+  return { id: `${dungeon}-${++nextId}`, dungeon, keyLevel: 15, clearTimeSeconds, score, completedAt, affixes: [], week, roster };
 }
 
 describe('profile links', () => {
@@ -171,7 +172,7 @@ describe('ranks', () => {
   it('ranks a spec on the runs played as that spec only, as the ?class=&spec= players view does', () => {
     const bloodRanking = rankPlayers(runs, entry => entry.class === 6 && entry.spec === 'Blood');
     expect(scopeRank(bloodRanking, key)).toEqual({ rank: 2, position: 2, total: 2 });
-    expect(bloodRanking.find(player => player.key === key)?.score).toBe(150);
+    expect(bloodRanking.find(player => player.key === key)?.score).toBe(75);
   });
 
   it('shares a rank only on the same score and the same total time', () => {
@@ -261,7 +262,7 @@ describe('dungeonRanks', () => {
 describe('scoreOverTime', () => {
   const me = member('Progtrix');
 
-  it('replays the runs day by day, keeping the best run per dungeon', () => {
+  it('replays the runs day by day, keeping the best run per dungeon and week', () => {
     const days = scoreOverTime([
       run('nl', 120, [me], at(9, 17)),
       run('nl', 110, [me], at(9, 17, 22)),
@@ -271,16 +272,25 @@ describe('scoreOverTime', () => {
 
     expect(days).toEqual([
       { day: '2026-09-16', score: 0, gained: 0, runs: 0 },
-      { day: '2026-09-17', score: 120, gained: 120, runs: 2 },
-      { day: '2026-09-18', score: 120, gained: 0, runs: 0 },
-      { day: '2026-09-19', score: 240.3, gained: 120.3, runs: 2 },
-      { day: '2026-09-20', score: 240.3, gained: 0, runs: 0 }
+      { day: '2026-09-17', score: 60, gained: 60, runs: 2 },
+      { day: '2026-09-18', score: 60, gained: 0, runs: 0 },
+      { day: '2026-09-19', score: 120.2, gained: 60.2, runs: 2 },
+      { day: '2026-09-20', score: 120.2, gained: 0, runs: 0 }
     ]);
+  });
+
+  it('adds a Tyrannical key to the Fortified key of the same dungeon', () => {
+    const days = scoreOverTime([
+      run('nl', 120, [me], at(9, 17)),
+      run('nl', 100, [me], at(9, 18), 1500, 'tyrannical')
+    ], Date.parse(at(9, 17)), Date.parse(at(9, 18)));
+
+    expect(days.map(day => [day.score, day.gained])).toEqual([[60, 60], [110, 50]]);
   });
 
   it('replays in finishing order whatever order the runs come in', () => {
     const runs = [run('nl', 150, [me], at(9, 18)), run('nl', 100, [me], at(9, 17))];
-    expect(scoreOverTime(runs, Date.parse(at(9, 17)), Date.parse(at(9, 18))).map(day => day.score)).toEqual([100, 150]);
+    expect(scoreOverTime(runs, Date.parse(at(9, 17)), Date.parse(at(9, 18))).map(day => day.score)).toEqual([50, 75]);
   });
 
   it('ends on the player score rankPlayers gives', () => {
@@ -289,7 +299,8 @@ describe('scoreOverTime', () => {
       run('nl', 150.1, [me, mate], at(9, 17)),
       run('dht', 133.7, [me], at(9, 18)),
       run('eoa', 99.9, [me, mate], at(9, 25)),
-      run('dht', 120.2, [me], at(9, 26))
+      run('dht', 120.2, [me], at(9, 26), 1500, 'tyrannical'),
+      run('eoa', 98.3, [me], at(9, 27), 1500, 'tyrannical')
     ];
     const days = scoreOverTime(runs, Date.parse(at(9, 16)), Date.parse(at(9, 30)));
 
@@ -299,7 +310,7 @@ describe('scoreOverTime', () => {
 
   it('counts runs from before the first day on the first day', () => {
     const days = scoreOverTime([run('nl', 100, [me], at(9, 10))], Date.parse(at(9, 16)), Date.parse(at(9, 17)));
-    expect(days[0]).toEqual({ day: '2026-09-16', score: 100, gained: 100, runs: 1 });
+    expect(days[0]).toEqual({ day: '2026-09-16', score: 50, gained: 50, runs: 1 });
   });
 
   it('is empty for a range that ends before it starts', () => {

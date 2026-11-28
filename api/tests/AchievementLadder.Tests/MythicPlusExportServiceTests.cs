@@ -56,6 +56,19 @@ public sealed class MythicPlusExportServiceTests
         );
     }
 
+    [Theory]
+    [InlineData(202.7, 1014)]
+    [InlineData(192.5, 963)]
+    [InlineData(201.2, 1006)]
+    [InlineData(186.4, 932)]
+    [InlineData(185.7, 929)]
+    [InlineData(168.8, 844)]
+    [InlineData(0, 0)]
+    public void PointTenths_AreHalfTheScoreRoundedHalfUp(double score, long expected)
+    {
+        Assert.Equal(expected, MythicPlusScore.PointTenths(score));
+    }
+
     [Fact]
     public void ParseLeaderboard_DropsEmptyAffixSlotsAndUnknownCharacters()
     {
@@ -213,8 +226,14 @@ public sealed class MythicPlusExportServiceTests
             Assert.Equal(2, first.GetProperty("version").GetInt32());
             Assert.False(first.TryGetProperty("previousGeneratedAt", out _));
             Assert.False(first.TryGetProperty("departed", out _));
-            Assert.Equal([HallsScore(10, 2_000_000), 2_000_000], Values(ScoresOf(first, "Alpha")));
-            Assert.Equal([HallsScore(9, 2_000_000), 2_000_000], Values(ScoresOf(first, "Beta")));
+            Assert.Equal(
+                [Points(HallsScore(10, 2_000_000)), 2_000_000],
+                Values(ScoresOf(first, "Alpha"))
+            );
+            Assert.Equal(
+                [Points(HallsScore(9, 2_000_000)), 2_000_000],
+                Values(ScoresOf(first, "Beta"))
+            );
 
             await ExportHallsAsync(
                 outputDirectory,
@@ -230,14 +249,16 @@ public sealed class MythicPlusExportServiceTests
                 second.GetProperty("previousGeneratedAt").GetString()
             );
             Assert.Equal(
-                [HallsScore(10, 2_000_000), 2_000_000, 0, 0],
+                [Points(HallsScore(10, 2_000_000)), 2_000_000, 0, 0],
                 Values(ScoresOf(second, "Alpha"))
             );
             Assert.Equal(
                 [
-                    HallsScore(11, 1_900_000),
+                    Points(HallsScore(11, 1_900_000)),
                     1_900_000,
-                    RoundScore(HallsScore(11, 1_900_000) - HallsScore(9, 2_000_000)),
+                    RoundScore(
+                        Points(HallsScore(11, 1_900_000)) - Points(HallsScore(9, 2_000_000))
+                    ),
                     -100_000,
                 ],
                 Values(ScoresOf(second, "Beta"))
@@ -251,35 +272,24 @@ public sealed class MythicPlusExportServiceTests
     }
 
     [Fact]
-    public async Task ExportAsync_ScoresEachPlayerOnTheirBestRunInEachDungeon()
+    public async Task ExportAsync_ScoresHalfOfTheBestFortifiedAndOfTheBestTyrannicalKeyInEachDungeon()
     {
         var outputDirectory = CreateTempDirectory();
         try
         {
+            var alpha = Member("Alpha", Evermoon, 6, "Blood", 0, "");
             var service = new MythicPlusExportService(
                 outputDirectory,
                 new FakeChallengeApiClient(
                     IndexJson(),
                     new()
                     {
-                        [(Evermoon, 197)] = LeaderboardJson(
-                            Run(8, 1_800_000, 100, [], Member("Alpha", Evermoon, 6, "Blood", 0, ""))
-                        ),
+                        [(Evermoon, 197)] = LeaderboardJson(Run(8, 1_800_000, 100, [], alpha)),
                         [(Evermoon, 200)] = LeaderboardJson(
-                            Run(
-                                9,
-                                1_500_000,
-                                101,
-                                [],
-                                Member("Alpha", Evermoon, 6, "Blood", 0, "")
-                            ),
-                            Run(
-                                10,
-                                2_000_000,
-                                102,
-                                [],
-                                Member("Alpha", Evermoon, 6, "Blood", 0, "")
-                            )
+                            Run(12, 2_100_000, 2000, [7, 1, 9], alpha),
+                            Run(10, 2_000_000, 1000, [8, 3, 10], alpha),
+                            Run(9, 1_500_000, 2100, [7, 1], alpha),
+                            Run(9, 2_600_000, 1100, [8, 3], alpha)
                         ),
                     }
                 ),
@@ -293,10 +303,12 @@ public sealed class MythicPlusExportServiceTests
             var index = ReadJson(outputDirectory, "index.json");
             Assert.Equal(
                 [
-                    RoundScore(
-                        MythicPlusScore.Calculate(8, 1_800_000, 2100) + HallsScore(10, 2_000_000)
-                    ),
-                    3_800_000,
+                    (
+                        MythicPlusScore.PointTenths(MythicPlusScore.Calculate(8, 1_800_000, 2100))
+                        + MythicPlusScore.PointTenths(HallsScore(10, 2_000_000))
+                        + MythicPlusScore.PointTenths(HallsScore(12, 2_100_000))
+                    ) / 10d,
+                    1_800_000 + 2_000_000 + 2_100_000,
                 ],
                 Values(ScoresOf(index, "Alpha"))
             );
@@ -376,7 +388,7 @@ public sealed class MythicPlusExportServiceTests
             Assert.False(dungeons[1].TryGetProperty("invalidRunCount", out _));
 
             Assert.Equal(
-                [RoundScore(MythicPlusScore.Calculate(15, 1_800_000, 2100)), 1_800_000],
+                [Points(MythicPlusScore.Calculate(15, 1_800_000, 2100)), 1_800_000],
                 Values(ScoresOf(index, "Alpha"))
             );
             Assert.Equal([0, 0], Values(ScoresOf(index, "Beta")));
@@ -424,10 +436,13 @@ public sealed class MythicPlusExportServiceTests
             var index = ReadJson(outputDirectory, "index.json");
             Assert.Equal(["Héll", "Lastguard"], PlayerNames(index));
             Assert.Equal(
-                [HallsScore(15, 2_000_000), 2_000_000],
+                [Points(HallsScore(15, 2_000_000)), 2_000_000],
                 Values(ScoresOf(index, "Lastguard"))
             );
-            Assert.Equal([HallsScore(10, 2_100_000), 2_100_000], Values(ScoresOf(index, "Héll")));
+            Assert.Equal(
+                [Points(HallsScore(10, 2_100_000)), 2_100_000],
+                Values(ScoresOf(index, "Héll"))
+            );
         }
         finally
         {
@@ -578,13 +593,16 @@ public sealed class MythicPlusExportServiceTests
             Assert.Equal(["Alpha", "Beta"], PlayerNames(second));
             Assert.Equal(0, ScoresOf(second, "Beta").GetArrayLength());
             var departed = Assert.Single(second.GetProperty("departed").EnumerateArray());
-            Assert.Equal([1, HallsScore(9, 2_100_000), 2_100_000], Values(departed));
+            Assert.Equal([1, Points(HallsScore(9, 2_100_000)), 2_100_000], Values(departed));
 
             await ExportHallsAsync(outputDirectory, firstAt.AddDays(2), alpha, beta);
 
             var third = ReadJson(outputDirectory, "index.json");
             Assert.Equal(["Alpha", "Beta"], PlayerNames(third));
-            Assert.Equal([HallsScore(9, 2_100_000), 2_100_000], Values(ScoresOf(third, "Beta")));
+            Assert.Equal(
+                [Points(HallsScore(9, 2_100_000)), 2_100_000],
+                Values(ScoresOf(third, "Beta"))
+            );
             Assert.Empty(third.GetProperty("departed").EnumerateArray());
         }
         finally
@@ -638,10 +656,13 @@ public sealed class MythicPlusExportServiceTests
                 index.GetProperty("previousGeneratedAt").GetString()
             );
             Assert.Equal(
-                [HallsScore(10, 2_000_000), 2_000_000, 0, 0],
+                [Points(HallsScore(10, 2_000_000)), 2_000_000, 0, 0],
                 Values(ScoresOf(index, "Beta"))
             );
-            Assert.Equal([HallsScore(12, 2_000_000), 2_000_000], Values(ScoresOf(index, "Alpha")));
+            Assert.Equal(
+                [Points(HallsScore(12, 2_000_000)), 2_000_000],
+                Values(ScoresOf(index, "Alpha"))
+            );
 
             var halls = RunLines(outputDirectory, "hov");
             Assert.Contains($"[10,2000000,100,{betaScore},[],[[0,0]]],", halls);
@@ -864,6 +885,8 @@ public sealed class MythicPlusExportServiceTests
 
     private static double RoundScore(double score) =>
         Math.Round(score, 1, MidpointRounding.AwayFromZero);
+
+    private static double Points(double score) => MythicPlusScore.PointTenths(score) / 10d;
 
     private static string Invariant(double value) => value.ToString(CultureInfo.InvariantCulture);
 

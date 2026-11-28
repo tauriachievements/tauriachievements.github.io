@@ -114,7 +114,7 @@ describe('MythicPlusPageComponent data from two exports', () => {
     const page = createPage(new FakeDataFiles(raised.index, raised));
 
     expect(page.pagedPlayers()[0].bests.map(best => best?.raisedScore)).toEqual([true]);
-    expect(page.pagedPlayers()[0].bests[0]?.previousBest).toEqual({ keyLevel: 17, timed: true, score: 180 });
+    expect(page.pagedPlayers()[0].bests[0]?.previousBest).toEqual({ keyLevel: 17, timed: true, points: 90 });
 
     page.selectDungeon('cos');
     expect(page.pagedPlayers()[0].bests.map(best => best?.raisedScore)).toEqual([false]);
@@ -231,18 +231,18 @@ describe('MythicPlusPageComponent roles', () => {
     const page = await open('/mythic-plus?view=players&role=healer');
 
     expect(page.roleFilter()).toBe('healer');
-    expect(ladder(page)).toEqual([['Exkeito', 196], ['Napim', 160]]);
+    expect(ladder(page)).toEqual([['Exkeito', 98], ['Napim', 80]]);
 
     page.setRole('tank');
-    expect(ladder(page)).toEqual([['Napim', 196]]);
+    expect(ladder(page)).toEqual([['Napim', 98]]);
   });
 
   it('ranks the melee or the ranged damage dealers and keeps the role in the address bar', async () => {
     const page = await open('/mythic-plus?view=players&role=melee');
-    expect(ladder(page)).toEqual([['Exkeito', 140]]);
+    expect(ladder(page)).toEqual([['Exkeito', 70]]);
 
     page.setRole('ranged');
-    expect(ladder(page)).toEqual([['Napim', 140]]);
+    expect(ladder(page)).toEqual([['Napim', 70]]);
     expect(TestBed.inject(Location).path()).toBe('/mythic-plus?view=players&role=ranged');
   });
 
@@ -263,17 +263,17 @@ describe('MythicPlusPageComponent roles', () => {
     const location = TestBed.inject(Location);
 
     page.setRole('healer');
-    expect([ladder(page), location.path()]).toEqual([[['Exkeito', 196], ['Napim', 160]], '/mythic-plus?view=players&role=healer']);
+    expect([ladder(page), location.path()]).toEqual([[['Exkeito', 98], ['Napim', 80]], '/mythic-plus?view=players&role=healer']);
 
     page.setRole(undefined);
-    expect([ladder(page), location.path()]).toEqual([[['Exkeito', 196], ['Napim', 196]], '/mythic-plus?view=players']);
+    expect([ladder(page), location.path()]).toEqual([[['Exkeito', 98], ['Napim', 98]], '/mythic-plus?view=players']);
   });
 
   it("fits the class and spec to the role, picking the class's only spec of it", async () => {
     const page = await open('/mythic-plus?view=players&class=11&spec=Feral');
 
     page.setRole('tank');
-    expect([page.classFilter(), page.specFilter(), ladder(page)]).toEqual([11, 'Guardian', [['Napim', 196]]]);
+    expect([page.classFilter(), page.specFilter(), ladder(page)]).toEqual([11, 'Guardian', [['Napim', 98]]]);
     expect(TestBed.inject(Location).path()).toBe('/mythic-plus?view=players&class=11&spec=Guardian&role=tank');
     expect(page.classOptions().map(option => option.label)).toEqual([
       'All classes', 'Death Knight', 'Demon Hunter', 'Druid', 'Monk', 'Paladin', 'Warrior'

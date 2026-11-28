@@ -20,13 +20,31 @@ public static class MythicPlusStandings
 
         foreach (var dungeon in dataset.Dungeons)
         {
+            var weeks = MythicPlusWeeks.Of(
+                dungeon
+                    .Runs.Select(scored =>
+                        (
+                            scored.Run.CompletedAt,
+                            (IReadOnlyList<int>)
+                                scored.Run.Affixes.Select(affix => affix.Id).ToList()
+                        )
+                    )
+                    .ToList()
+            );
             best.StartDungeon();
-            foreach (var scored in dungeon.Runs.Where(run => run.IsValid))
+            for (var position = 0; position < dungeon.Runs.Count; position++)
             {
+                var scored = dungeon.Runs[position];
+                if (!scored.IsValid)
+                {
+                    continue;
+                }
+
                 foreach (var member in scored.Run.Members)
                 {
                     best.Add(
                         playerIndexes[(member.Realm, member.Name)],
+                        weeks[position],
                         scored.Score,
                         scored.Run.ClearTimeMilliseconds
                     );
@@ -96,40 +114,55 @@ public static class MythicPlusStandings
 
     internal sealed class BestRuns(int playerCount)
     {
-        private readonly double[] _dungeonScores = new double[playerCount];
-        private readonly long[] _dungeonTimes = new long[playerCount];
-        private readonly bool[] _played = new bool[playerCount];
+        private static readonly MythicPlusWeek[] Weeks = Enum.GetValues<MythicPlusWeek>();
 
-        public double[] Scores { get; } = new double[playerCount];
+        private readonly double[,] _dungeonScores = new double[Weeks.Length, playerCount];
+        private readonly long[,] _dungeonTimes = new long[Weeks.Length, playerCount];
+        private readonly bool[,] _played = new bool[Weeks.Length, playerCount];
+        private readonly long[] _pointTenths = new long[playerCount];
+
+        public IReadOnlyList<double> Scores => _pointTenths.Select(tenths => tenths / 10d).ToList();
         public long[] Times { get; } = new long[playerCount];
 
         public void StartDungeon() => Array.Clear(_played);
 
-        public void Add(int playerIndex, double score, long clearTimeMilliseconds)
+        public void Add(
+            int playerIndex,
+            MythicPlusWeek week,
+            double score,
+            long clearTimeMilliseconds
+        )
         {
+            var slot = (int)week;
             if (
-                !_played[playerIndex]
-                || score > _dungeonScores[playerIndex]
+                !_played[slot, playerIndex]
+                || score > _dungeonScores[slot, playerIndex]
                 || (
-                    score == _dungeonScores[playerIndex]
-                    && clearTimeMilliseconds < _dungeonTimes[playerIndex]
+                    score == _dungeonScores[slot, playerIndex]
+                    && clearTimeMilliseconds < _dungeonTimes[slot, playerIndex]
                 )
             )
             {
-                _played[playerIndex] = true;
-                _dungeonScores[playerIndex] = score;
-                _dungeonTimes[playerIndex] = clearTimeMilliseconds;
+                _played[slot, playerIndex] = true;
+                _dungeonScores[slot, playerIndex] = score;
+                _dungeonTimes[slot, playerIndex] = clearTimeMilliseconds;
             }
         }
 
         public void EndDungeon()
         {
-            for (var playerIndex = 0; playerIndex < _played.Length; playerIndex++)
+            for (var playerIndex = 0; playerIndex < _pointTenths.Length; playerIndex++)
             {
-                if (_played[playerIndex])
+                foreach (var week in Weeks)
                 {
-                    Scores[playerIndex] += _dungeonScores[playerIndex];
-                    Times[playerIndex] += _dungeonTimes[playerIndex];
+                    var slot = (int)week;
+                    if (_played[slot, playerIndex])
+                    {
+                        _pointTenths[playerIndex] += MythicPlusScore.PointTenths(
+                            _dungeonScores[slot, playerIndex]
+                        );
+                        Times[playerIndex] += _dungeonTimes[slot, playerIndex];
+                    }
                 }
             }
         }

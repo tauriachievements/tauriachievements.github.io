@@ -1,6 +1,6 @@
-import { AffixWeek, MythicPlusDungeon, MythicPlusRun, keystoneUpgrades } from './mythic-plus';
+import { AffixWeekSpan, MythicPlusDungeon, MythicPlusRun, keystoneUpgrades, weekIndexAt } from './mythic-plus';
 
-type ActivityRun = Pick<MythicPlusRun, 'dungeon' | 'keyLevel' | 'clearTimeSeconds' | 'completedAt' | 'affixes' | 'roster'>;
+type ActivityRun = Pick<MythicPlusRun, 'dungeon' | 'keyLevel' | 'clearTimeSeconds' | 'completedAt' | 'affixes' | 'week' | 'roster'>;
 
 export type DungeonTimers = ReadonlyMap<string, number>;
 
@@ -22,70 +22,6 @@ export const LEVEL_BANDS: ReadonlyArray<{ band: LevelBand; label: string }> = [
 
 export function levelBand(keyLevel: number): LevelBand {
   return keyLevel >= 15 ? 'high' : keyLevel >= 10 ? 'mid' : 'low';
-}
-
-export type WeekType = 'fortified' | 'tyrannical';
-
-const FORTIFIED = 10;
-const TYRANNICAL = 9;
-
-function weekTypeOf(affixes: readonly number[]): WeekType | undefined {
-  return affixes.includes(FORTIFIED) ? 'fortified' : affixes.includes(TYRANNICAL) ? 'tyrannical' : undefined;
-}
-
-export function runWeekType(run: Pick<MythicPlusRun, 'affixes' | 'completedAt'>, weeks: readonly AffixWeekSpan[]): WeekType | undefined {
-  return weekTypeOf(run.affixes) ?? weekTypeOf(weeks[weekIndexAt(weeks, Date.parse(run.completedAt))]?.affixes ?? []);
-}
-
-export interface AffixWeekSpan extends AffixWeek {
-  until?: number;
-}
-
-const sameAffixes = (a: readonly number[], b: readonly number[]) =>
-  a.length === b.length && a.every((id, slot) => id === b[slot]);
-
-export function affixWeeks(runs: readonly Pick<MythicPlusRun, 'affixes' | 'completedAt'>[]): AffixWeekSpan[] {
-  const timed = runs.map(run => ({ affixes: run.affixes, at: Date.parse(run.completedAt) }));
-  const full = timed.filter(run => run.affixes.length === 3).sort((a, b) => a.at - b.at);
-
-  const segments: Array<{ affixes: number[]; first: number }> = [];
-  for (const run of full) {
-    const last = segments[segments.length - 1];
-    if (!last || !sameAffixes(last.affixes, run.affixes)) {
-      segments.push({ affixes: [...run.affixes], first: run.at });
-    }
-  }
-
-  const weeks: AffixWeekSpan[] = segments.map((segment, index) => {
-    if (index === 0) {
-      return { affixes: segment.affixes, since: 0 };
-    }
-
-    let lastOther = segments[index - 1].first;
-    for (const run of timed) {
-      if (run.at < segment.first && run.at > lastOther
-        && run.affixes.some((id, slot) => id !== segment.affixes[slot])) {
-        lastOther = run.at;
-      }
-    }
-    return { affixes: segment.affixes, since: lastOther + 1 };
-  });
-
-  weeks.forEach((week, index) => {
-    if (index + 1 < weeks.length) {
-      week.until = weeks[index + 1].since;
-    }
-  });
-  return weeks;
-}
-
-export function weekIndexAt(weeks: readonly AffixWeekSpan[], at: number): number {
-  for (let index = weeks.length - 1; index >= 0; index--) {
-    if (at >= weeks[index].since) {
-      return index;
-    }
-  }
-  return -1;
 }
 
 export interface DayActivity {
@@ -159,8 +95,7 @@ export interface DungeonActivity {
   highestTyrannical: number;
 }
 
-export function runsPerDungeon(runs: readonly ActivityRun[], dungeons: readonly MythicPlusDungeon[],
-  weeks: readonly AffixWeekSpan[] = []): DungeonActivity[] {
+export function runsPerDungeon(runs: readonly ActivityRun[], dungeons: readonly MythicPlusDungeon[]): DungeonActivity[] {
   const timers = dungeonTimers(dungeons);
   const rows = new Map(dungeons.map(dungeon => [dungeon.id, {
     dungeon, runs: 0, timed: 0, depleted: 0, highestTimed: 0, fortified: 0, tyrannical: 0, highestFortified: 0, highestTyrannical: 0
@@ -179,11 +114,10 @@ export function runsPerDungeon(runs: readonly ActivityRun[], dungeons: readonly 
     } else {
       row.depleted++;
     }
-    const type = runWeekType(run, weeks);
-    if (type === 'fortified') {
+    if (run.week === 'fortified') {
       row.fortified++;
       row.highestFortified = timed ? Math.max(row.highestFortified, run.keyLevel) : row.highestFortified;
-    } else if (type === 'tyrannical') {
+    } else {
       row.tyrannical++;
       row.highestTyrannical = timed ? Math.max(row.highestTyrannical, run.keyLevel) : row.highestTyrannical;
     }
@@ -201,8 +135,7 @@ export interface LevelActivity {
   tyrannical: number;
 }
 
-export function keyLevelSpread(runs: readonly ActivityRun[], timers: DungeonTimers,
-  weeks: readonly AffixWeekSpan[] = []): LevelActivity[] {
+export function keyLevelSpread(runs: readonly ActivityRun[], timers: DungeonTimers): LevelActivity[] {
   if (runs.length === 0) {
     return [];
   }
@@ -223,10 +156,7 @@ export function keyLevelSpread(runs: readonly ActivityRun[], timers: DungeonTime
     } else {
       row.depleted++;
     }
-    const type = runWeekType(run, weeks);
-    if (type) {
-      row[type]++;
-    }
+    row[run.week]++;
   }
   return rows;
 }

@@ -189,7 +189,8 @@ whose score changed, not the whole dataset.
   updated in place, and a character missing from this export keeps their row too (the API can
   leave a character out for a while, or the name was renamed or deleted).
 - `scores` is aligned with `players`: `[score, timeMs, scoreChange, timeChangeMs]`, the
-  character's score and the summed clear time of the best runs it counts, each with its change
+  character's score ([scoring.md](scoring.md#mythic): half their best Fortified and half their
+  best Tyrannical key in each dungeon) and the summed clear time of the keys it counts, each with its change
   since the previous export. A character new since then, and every character on a first export,
   has `[score, timeMs]`. A character not in this export has `[]`, so code that lists characters
   goes through `currentPlayers()`, never `index.players` on its own.

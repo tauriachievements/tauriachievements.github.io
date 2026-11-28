@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
+import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -19,22 +19,28 @@ import {
   MythicPlusIndex,
   MythicPlusRun,
   PlayerScore,
+  WEEK_AFFIX_IDS,
+  WEEK_LABELS,
+  WEEK_TYPES,
+  affixWeeks,
   characterKey,
   exportedAt,
+  keyPoints,
   keystoneUpgrades,
   latestFirst,
   rankPlayers,
   rankRuns,
   runIncludesCharacter,
+  runScoreColor,
   seasonScoreColors,
+  splitScore,
   upgradeStars,
   ROLE_LABELS
 } from './mythic-plus';
 import { scoreColor } from '../../shared/score-quality';
-import { affixWeeks, localDay } from './mythic-plus-activity';
+import { localDay } from './mythic-plus-activity';
 import {
   CharacterLink,
-  DungeonRank,
   ScopeRank,
   characterParam,
   dungeonRankLabel,
@@ -56,6 +62,7 @@ import {
   toCharacterLink
 } from './mythic-plus-profile';
 import { MythicPlusCharacterSearchComponent } from './mythic-plus-character-search.component';
+import { DungeonBest, MythicPlusDungeonBestsComponent, WeekColumn } from './mythic-plus-dungeon-bests.component';
 import { guildLadderLink, guildOf, inGuild } from './mythic-plus-guild';
 import { MythicPlusRunsListComponent } from './mythic-plus-runs-list.component';
 import {
@@ -64,7 +71,6 @@ import {
   MYTHIC_PLUS_PAGE_SIZE,
   MemberView,
   RunRow,
-  RunView,
   toMemberView,
   toRunView
 } from './mythic-plus-views';
@@ -100,13 +106,6 @@ interface RankTile {
   newSinceLastScan?: boolean;
 }
 
-interface DungeonBest {
-  dungeon: RunView['dungeon'];
-  run?: RunView;
-  rank?: DungeonRank;
-  rankLabel: string;
-}
-
 interface TeammateView {
   key: string;
   member: MemberView;
@@ -125,10 +124,10 @@ interface TeammateView {
     ScrollToEndDirective,
     MythicPlusRunsListComponent,
     MythicPlusCharacterSearchComponent,
+    MythicPlusDungeonBestsComponent,
     CountUpDirective,
     RevealDirective,
     SpotlightDirective,
-    DatePipe,
     DecimalPipe,
     NgTemplateOutlet,
     LoadStateComponent
@@ -327,19 +326,37 @@ export class MythicPlusProfilePageComponent implements OnInit {
     ];
   });
 
+  readonly weekColumns = computed<WeekColumn[]>(() => {
+    const affixes = this.affixesById();
+    return WEEK_TYPES.map(week => ({ week, label: WEEK_LABELS[week], icon: affixes.get(WEEK_AFFIX_IDS[week])?.icon }));
+  });
+
   readonly dungeonBests = computed<DungeonBest[]>(() => {
-    const bestRuns = this.shownScore()?.bestRuns;
+    const weekBests = this.shownScore()?.weekBests;
     const affixes = this.affixesById();
     const colors = this.scoreColors();
-    const ranks = dungeonRanks(this.allRuns(), bestRuns?.values() ?? []);
+    const counted = [...(weekBests?.values() ?? [])].flatMap(bests => WEEK_TYPES.flatMap(week => bests[week] ?? []));
+    const ranks = dungeonRanks(this.allRuns(), counted);
     return this.dungeons().map(dungeon => {
-      const run = bestRuns?.get(dungeon.id);
-      const rank = run && ranks.get(run.id);
+      const bests = weekBests?.get(dungeon.id) ?? {};
+      const points = splitScore([bests]);
       return {
         dungeon,
-        run: run && toRunView(run, dungeon, affixes, colors),
-        rank,
-        rankLabel: rank ? dungeonRankLabel(rank, dungeon.name) : ''
+        points,
+        color: runScoreColor(points, colors),
+        played: WEEK_TYPES.some(week => bests[week]),
+        weeks: WEEK_TYPES.map(week => {
+          const run = bests[week];
+          const rank = run && ranks.get(run.id);
+          return {
+            week,
+            label: WEEK_LABELS[week],
+            run: run && toRunView(run, dungeon, affixes, colors),
+            points: run ? keyPoints(run.score) : 0,
+            rank,
+            rankLabel: rank ? dungeonRankLabel(rank, dungeon.name) : ''
+          };
+        })
       };
     });
   });

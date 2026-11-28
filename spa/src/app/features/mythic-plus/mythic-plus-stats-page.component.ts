@@ -7,6 +7,7 @@ import {
   MythicPlusAffix,
   MythicPlusIndex,
   MythicPlusRun,
+  affixWeeks,
   currentAffixWeek,
   exportedAt
 } from './mythic-plus';
@@ -14,7 +15,6 @@ import {
   DayActivity,
   LEVEL_BANDS,
   LevelBand,
-  affixWeeks,
   countTicks,
   dungeonTimers,
   isTimed,
@@ -242,7 +242,7 @@ export class MythicPlusStatsPageComponent implements OnInit {
   });
 
   readonly dungeons = computed(() => {
-    const rows = runsPerDungeon(this.runs(), this.index()?.dungeons ?? [], this.weeks());
+    const rows = runsPerDungeon(this.runs(), this.index()?.dungeons ?? []);
     const top = Math.max(1, ...rows.map(row => row.runs));
     const split = this.dungeonSplit();
     return rows.map(row => ({
@@ -256,7 +256,7 @@ export class MythicPlusStatsPageComponent implements OnInit {
   readonly levels = computed(() => {
     const dungeon = this.levelDungeon();
     const runs = dungeon ? this.runs().filter(run => run.dungeon === dungeon) : this.runs();
-    return keyLevelSpread(runs, this.timers(), this.weeks());
+    return keyLevelSpread(runs, this.timers());
   });
   readonly levelTicks = computed(() => countTicks(Math.max(0, ...this.levels().map(level => level.runs))));
   readonly levelGridlines = computed(() => this.gridlines(this.levelTicks()));

@@ -344,7 +344,7 @@ export class MythicPlusPageComponent implements OnInit {
         color: playerColor(player.score),
         change,
         newSinceLastScan: showChanges && !change,
-        bests: bestRunCells(player.bestRuns, dungeons, gains.get(player.key))
+        bests: bestRunCells(player, dungeons, gains.get(player.key))
       };
     });
   });
