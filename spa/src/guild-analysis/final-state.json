@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-28 04:23:13 CET",
+  "timestamp": "2026-11-29 04:29:12 CET",
   "guild": {
     "name": "Final State",
     "realm": "Evermoon",
@@ -24,8 +24,8 @@
       "guildRank": 0,
       "guildRankName": "Guild Master",
       "specialization": "Shadow",
-      "playedTime": 22546867,
-      "achievementPoints": 20640,
+      "playedTime": 22570471,
+      "achievementPoints": 20650,
       "artifactWeapon": "Xal\u0027atath, Blade of the Black Empire",
       "artifactRelics": 3,
       "artifactTraits": 44,
@@ -148,7 +148,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Marksmanship",
-      "playedTime": 1338766,
+      "playedTime": 1338778,
       "achievementPoints": 3680,
       "artifactWeapon": "Thas\u0027dorah, Legacy of the Windrunners",
       "artifactRelics": 3,
@@ -185,16 +185,16 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Frost",
-      "playedTime": 485549,
-      "achievementPoints": 1825,
+      "playedTime": 502275,
+      "achievementPoints": 1890,
       "artifactWeapon": "Ebonchill",
-      "artifactRelics": 2,
-      "artifactTraits": 20,
+      "artifactRelics": 3,
+      "artifactTraits": 23,
       "artifacts": [
         {
           "specialization": "Frost",
           "name": "Ebonchill",
-          "traits": 20
+          "traits": 23
         },
         {
           "specialization": "Fire",
@@ -203,8 +203,15 @@
         }
       ],
       "artifactKnowledge": 17,
-      "itemLevel": 830,
-      "legendaries": []
+      "itemLevel": 842.2,
+      "legendaries": [
+        {
+          "id": 132455,
+          "name": "Norgannon\u0027s Foresight",
+          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_boots_cloth_31.png",
+          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003ENorgannon\u0027s Foresight\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EFeet\u003C/td\u003E\u003Cth\u003ECloth\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022ia\u0022\u003E222 Armor\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2680 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s2\u0022\u003E\u002B1786 Intellect\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1359 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,1359)\u0022\u003E3.2%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s4\u0022\u003E\u002B1019 Mastery\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,49,1019)\u0022\u003E1.7%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s5\u0022\u003E\u002B1019 Critical Strike\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,32,1019)\u0022\u003E1.7%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=236373\u0022 class=\u0022q2\u0022\u003EStanding still for 5 sec grants you Foresight, allowing you to cast while moving for 0.005 sec. This duration begins when you start moving.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003C!--sockets--\u003EDurability 95 / 95\u003Cbr /\u003EClasses: \u003Cspan class=\u0022c5\u0022\u003EPriest\u003C/span\u003E, \u003Cspan class=\u0022c8\u0022\u003EMage\u003C/span\u003E, \u003Cspan class=\u0022c9\u0022\u003EWarlock\u003C/span\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022Magic must be regulated, managed, and controlled. But it must also be appreciated and valued, not hoarded. Such is the paradox that you must comprehend.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E66\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E82\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E30\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
+        }
+      ]
     },
     {
       "name": "Xyhopmonk",
@@ -214,16 +221,16 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Windwalker",
-      "playedTime": 145574,
+      "playedTime": 146495,
       "achievementPoints": 395,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 3,
-      "artifactTraits": 16,
+      "artifactTraits": 17,
       "artifacts": [
         {
           "specialization": "Windwalker",
           "name": "Fists of the Heavens",
-          "traits": 16
+          "traits": 17
         },
         {
           "specialization": "Brewmaster",
@@ -236,8 +243,8 @@
           "traits": 1
         }
       ],
-      "artifactKnowledge": 14,
-      "itemLevel": 828.38,
+      "artifactKnowledge": 15,
+      "itemLevel": 829.69,
       "legendaries": []
     },
     {
@@ -248,7 +255,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Assassination",
-      "playedTime": 450041,
+      "playedTime": 450205,
       "achievementPoints": 1555,
       "artifactWeapon": "The Kingslayers",
       "artifactRelics": 3,
@@ -260,8 +267,8 @@
           "traits": 28
         }
       ],
-      "artifactKnowledge": 19,
-      "itemLevel": 854.25,
+      "artifactKnowledge": 20,
+      "itemLevel": 855.5,
       "legendaries": [
         {
           "id": 137030,
@@ -279,7 +286,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Destruction",
-      "playedTime": 2318400,
+      "playedTime": 2318483,
       "achievementPoints": 4460,
       "artifactWeapon": "Scepter of Sargeras",
       "artifactRelics": 3,
@@ -315,19 +322,19 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Arms",
-      "playedTime": 247133,
+      "playedTime": 247784,
       "achievementPoints": 1370,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 2,
-      "artifactTraits": 19,
+      "artifactTraits": 20,
       "artifacts": [
         {
           "specialization": "Arms",
           "name": "Strom\u0027kar, the Warbreaker",
-          "traits": 19
+          "traits": 20
         }
       ],
-      "artifactKnowledge": 18,
+      "artifactKnowledge": 19,
       "itemLevel": 825.13,
       "legendaries": []
     }
