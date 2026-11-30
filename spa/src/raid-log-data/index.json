@@ -1,6 +1,6 @@
-{"version":4,"generatedAt":"2026-11-29T22:38:54Z","previousGeneratedAt":"2026-11-29T22:04:18Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
+{"version":4,"generatedAt":"2026-11-29T23:22:03Z","previousGeneratedAt":"2026-11-29T22:38:54Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
 {"id":17,"slug":"lfr","name":"Looking For Raid","shortName":"LFR","kills":0},
-{"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":6547},
+{"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":6548},
 {"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":8140},
 {"id":16,"slug":"mythic","name":"Mythic","shortName":"M","kills":1317}],"bosses":[
 {"id":1853,"slug":"nythendra","name":"Nythendra"},
@@ -16206,10 +16206,9 @@
 ["Tauri",2020721,2,14,1795989331,217581,-1,1,0,6,18],
 ["Tauri",2020786,1,14,1795989750,189057,-1,1,0,0,18],
 ["Tauri",2020867,5,14,1795990295,220865,-1,1,0,4,18],
-["Tauri",2020942,1,15,1795990854,258206,125,0,5,0,10]],"newLogs":[
-["Tauri",2020786],
-["Tauri",2020867],
-["Tauri",2020942]],"invalidLogs":[
+["Tauri",2020942,1,15,1795990854,258206,125,0,5,0,10],
+["Tauri",2021064,6,14,1795991917,340191,-1,1,0,3,16]],"newLogs":[
+["Tauri",2021064]],"invalidLogs":[
 ["Tauri",1565371,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684227,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684463,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
@@ -18138,7 +18137,8 @@
 ["Tauri",14,"Evermoon",[2019316,133,101,61,71,299,72]],
 ["Tauri",16,"Evermoon",[2019061,77,77,141,234,475,270]],
 ["Tauri",15,"Evermoon",[2019718,212,59,88,87,126,195]],
-["Tauri",15,"Evermoon",[2020009,147,94,87,93,108,78]]],"top":[
+["Tauri",15,"Evermoon",[2020009,147,94,87,93,108,78]],
+["Tauri",14,"Evermoon",[2020530,85,54,52,65,81,197]]],"top":[
 {"boss":"nythendra","difficulty":"normal","dps":["Deadofbones","Evermoon",4,259,658345,"Tauri",1922966],"hps":["Larahh","Tauri",11,105,356564,"Tauri",1333561]},
 {"boss":"nythendra","difficulty":"heroic","dps":["Sósa","Evermoon",8,64,750230,"Tauri",1852781],"hps":["Sunjaytzu","Evermoon",10,270,581470,"Tauri",1505655]},
 {"boss":"nythendra","difficulty":"mythic","dps":["Waffel","Evermoon",1,71,762372,"Tauri",2011524],"hps":["Dabelle","Evermoon",5,256,713729,"Tauri",1948486]},
