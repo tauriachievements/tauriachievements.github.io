@@ -281,6 +281,46 @@ describe('RatedBgPickerPageComponent', () => {
     expect(button(element, '.shuffle')?.disabled).toBe(false);
   });
 
+  it('ignores the dropdown counts for twenty people and keeps that choice in the shared link', async () => {
+    const file: RatedBgRosterFile = {
+      version: 1,
+      generatedAt: '2026-11-24T12:29:26Z',
+      players: Array.from({ length: 20 }, (_, index) =>
+        index < 6
+          ? entry(index, { class: 5, spec: 'Holy' })
+          : index < 9
+            ? entry(index, { class: 3, spec: 'Marksmanship' })
+            : entry(index))
+    };
+    const { harness, element, location } = await openPage('/rated-bg-picker', file);
+    await tick(harness, element, 20);
+
+    expect(barText(element)).toBe('20 ticked · tick 3 more ranged');
+    expect(button(element, '.shuffle')?.disabled).toBe(true);
+    expect(button(element, '.ignore-composition')?.getAttribute('aria-pressed')).toBe('false');
+
+    await press(harness, element, '.ignore-composition');
+
+    expect(button(element, '.ignore-composition')?.getAttribute('aria-pressed')).toBe('true');
+    expect(button(element, '#ratedBgMeleeTrigger')?.disabled).toBe(true);
+    expect(button(element, '.shuffle')?.disabled).toBe(false);
+    expect(barText(element)).toBe('20 ticked');
+    expect(location.path()).toMatch(/^\/rated-bg-picker\?t=2P433/);
+
+    await press(harness, element, '.shuffle');
+
+    expect(teamListSizes(element).map(groups => groups.join(',')).sort()).toEqual([
+      'Healers 3,Ranged 1,Melee 6',
+      'Healers 3,Ranged 2,Melee 5'
+    ].sort());
+    expect(location.path()).toMatch(/^\/rated-bg-picker\?t=2T433/);
+
+    const reopened = await reopen(location, file);
+
+    expect(button(reopened.element, '.ignore-composition')?.getAttribute('aria-pressed')).toBe('true');
+    expect(button(reopened.element, '.shuffle-again')?.disabled).toBe(false);
+  });
+
   it('counts two ticked characters of one person once on the bench, and puts only one of them in the match', async () => {
     const file = roster(24);
     const { harness, element } = await openPage('/rated-bg-picker', {

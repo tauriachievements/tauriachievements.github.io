@@ -31,6 +31,7 @@ import {
   RatedBgRosterFile,
   RosterGroupId,
   RosterPlayer,
+  ShuffleRule,
   TeamComposition,
   averageItemLevel,
   benchSize,
@@ -99,6 +100,7 @@ export class RatedBgPickerPageComponent implements OnInit {
   readonly players = signal<readonly RosterPlayer[]>([]);
   readonly picked = signal<ReadonlySet<string>>(new Set());
   readonly composition = signal<TeamComposition>(DEFAULT_COMPOSITION);
+  readonly ignoreComposition = signal(false);
   readonly match = signal<Match | undefined>(undefined);
   readonly flagCarriers = signal<ReadonlySet<string>>(new Set());
   readonly linkNote = signal<string | undefined>(undefined);
@@ -116,8 +118,12 @@ export class RatedBgPickerPageComponent implements OnInit {
     const picked = this.picked();
     return this.players().filter(player => picked.has(player.key));
   });
-  readonly shuffleWarning = computed(() => shuffleWarning(this.pickedPlayers(), this.composition()));
-  readonly readyToShuffle = computed(() => canShuffle(this.pickedPlayers(), this.composition()));
+  private readonly shuffleRule = computed<ShuffleRule>(() =>
+    this.ignoreComposition() ? 'ignore-composition' : 'composition');
+  readonly shuffleWarning = computed(() =>
+    shuffleWarning(this.pickedPlayers(), this.composition(), this.shuffleRule()));
+  readonly readyToShuffle = computed(() =>
+    canShuffle(this.pickedPlayers(), this.composition(), this.shuffleRule()));
   readonly benchCount = computed(() => this.readyToShuffle() ? benchSize(this.pickedPlayers()) : 0);
   readonly compositionOpen = computed(() =>
     this.compositionChoices.some(choice => this.dropdowns.isOpen(choice.dropdownId)));
@@ -210,6 +216,12 @@ export class RatedBgPickerPageComponent implements OnInit {
     }
   }
 
+  toggleIgnoreComposition(): void {
+    this.dropdowns.closeAll();
+    this.ignoreComposition.update(ignored => !ignored);
+    this.writeUrl();
+  }
+
   isFlagCarrier(player: RosterPlayer): boolean {
     return this.flagCarriers().has(player.key);
   }
@@ -246,11 +258,19 @@ export class RatedBgPickerPageComponent implements OnInit {
 
   shuffle(): void {
     const players = this.pickedPlayers();
-    if (!canShuffle(players, this.composition())) {
+    const rule = this.shuffleRule();
+    if (!canShuffle(players, this.composition(), rule)) {
       return;
     }
 
-    const { match, history } = playMatch(players, this.composition(), this.benchHistory(), this.flagCarriers());
+    const { match, history } = playMatch(
+      players,
+      this.composition(),
+      this.benchHistory(),
+      this.flagCarriers(),
+      Math.random,
+      rule
+    );
     this.match.set(match);
     this.benchHistory.set(history);
     this.linkNote.set(undefined);
@@ -289,9 +309,10 @@ export class RatedBgPickerPageComponent implements OnInit {
     this.writeUrl();
   }
 
-  private showState({ picked, composition, flagCarriers, match, history }: PickerState): void {
+  private showState({ picked, composition, ignoreComposition, flagCarriers, match, history }: PickerState): void {
     this.picked.set(picked);
     this.composition.set(composition);
+    this.ignoreComposition.set(ignoreComposition);
     this.flagCarriers.set(flagCarriers);
     this.match.set(match);
     this.benchHistory.set(history);
@@ -308,6 +329,7 @@ export class RatedBgPickerPageComponent implements OnInit {
     const state: PickerState = {
       picked: this.picked(),
       composition: this.composition(),
+      ignoreComposition: this.ignoreComposition(),
       flagCarriers: this.flagCarriers(),
       match: this.match(),
       history: this.benchHistory()

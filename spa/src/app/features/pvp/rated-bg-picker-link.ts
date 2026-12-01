@@ -21,6 +21,7 @@ export const PICKER_LINK_PARAM = 't';
 export interface PickerState {
   readonly picked: ReadonlySet<string>;
   readonly composition: TeamComposition;
+  readonly ignoreComposition: boolean;
   readonly flagCarriers: ReadonlySet<string>;
   readonly match: Match | undefined;
   readonly history: BenchHistory;
@@ -33,6 +34,7 @@ export interface OpenedLink {
 }
 
 const LINK_VERSION = '1';
+const IGNORE_COMPOSITION_LINK_VERSION = '2';
 const TEAMS_MODE = 'T';
 const PICKING_MODE = 'P';
 const HEADER_LENGTH = 2 + COMPOSITION_CHOICES.length;
@@ -80,13 +82,14 @@ export function playerCode(key: string): string {
 
 export function pickerLink(state: PickerState, players: readonly RosterPlayer[]): string | null {
   const tokens = linkTokens(state, players);
-  if (!state.match && !tokens.size && sameComposition(state.composition, DEFAULT_COMPOSITION)) {
+  if (!state.match && !tokens.size && !state.ignoreComposition && sameComposition(state.composition, DEFAULT_COMPOSITION)) {
     return null;
   }
 
   const mode = state.match ? TEAMS_MODE : PICKING_MODE;
   const composition = COMPOSITION_CHOICES.map(({ id }) => state.composition[id]).join('');
-  return `${LINK_VERSION}${mode}${composition}${[...tokens].map(([key, token]) => written(key, token)).join('')}`;
+  const version = state.ignoreComposition ? IGNORE_COMPOSITION_LINK_VERSION : LINK_VERSION;
+  return `${version}${mode}${composition}${[...tokens].map(([key, token]) => written(key, token)).join('')}`;
 }
 
 export function openPickerLink(value: string, players: readonly RosterPlayer[]): OpenedLink | undefined {
@@ -129,6 +132,7 @@ export function openPickerLink(value: string, players: readonly RosterPlayer[]):
     state: {
       picked,
       composition: header.composition,
+      ignoreComposition: header.ignoreComposition,
       flagCarriers: new Set(found.filter(({ token }) => token.flagCarrier && token.ticked).map(({ player }) => player.key)),
       match,
       history: {
@@ -157,6 +161,7 @@ export function openLegacyLink(
       state: {
         picked: new Set([...teams[0], ...teams[1]].map(player => player.key)),
         composition: compositionOf(teams) ?? DEFAULT_COMPOSITION,
+        ignoreComposition: false,
         flagCarriers: new Set(),
         match,
         history
@@ -173,6 +178,7 @@ export function openLegacyLink(
     state: {
       picked: new Set(found.map(player => player.key)),
       composition: DEFAULT_COMPOSITION,
+      ignoreComposition: false,
       flagCarriers: new Set(),
       match: undefined,
       history: { ...NO_BENCH_HISTORY, lastMatch: new Set(found.map(player => player.person)) }
@@ -248,9 +254,18 @@ function written(key: string, token: Token): string {
   return `${playerCode(key)}${ALPHABET[state]}${counts}`;
 }
 
-function readHeader(value: string): { readonly teamsShown: boolean; readonly composition: TeamComposition } | undefined {
+function readHeader(value: string): {
+  readonly teamsShown: boolean;
+  readonly composition: TeamComposition;
+  readonly ignoreComposition: boolean;
+} | undefined {
   const mode = value[1];
-  if (value.length < HEADER_LENGTH || value[0] !== LINK_VERSION || (mode !== TEAMS_MODE && mode !== PICKING_MODE)) {
+  const version = value[0];
+  if (
+    value.length < HEADER_LENGTH
+    || (version !== LINK_VERSION && version !== IGNORE_COMPOSITION_LINK_VERSION)
+    || (mode !== TEAMS_MODE && mode !== PICKING_MODE)
+  ) {
     return undefined;
   }
 
@@ -258,7 +273,7 @@ function readHeader(value: string): { readonly teamsShown: boolean; readonly com
     COMPOSITION_CHOICES.map(({ id }, index) => [id, Number(value[2 + index])])
   ) as unknown as TeamComposition;
   return COMPOSITION_CHOICES.every(({ id, counts }) => counts.includes(composition[id]))
-    ? { teamsShown: mode === TEAMS_MODE, composition }
+    ? { teamsShown: mode === TEAMS_MODE, composition, ignoreComposition: version === IGNORE_COMPOSITION_LINK_VERSION }
     : undefined;
 }
 

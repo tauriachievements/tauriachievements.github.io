@@ -332,6 +332,14 @@ describe('shuffleWarning and canShuffle', () => {
     expect(shuffleWarning(ticked(7, 8, 11), DEFAULT_COMPOSITION)).toBeUndefined();
   });
 
+  it(`ignores the dropdown counts only when at least ${MATCH_SIZE} different people are ticked`, () => {
+    expect(shuffleWarning(ticked(6, 3, 10), DEFAULT_COMPOSITION, 'ignore-composition')).toBe('tick 1 more player');
+    expect(canShuffle(ticked(6, 3, 10), DEFAULT_COMPOSITION, 'ignore-composition')).toBe(false);
+    expect(canShuffle(ticked(6, 3, 11), DEFAULT_COMPOSITION, 'ignore-composition')).toBe(true);
+    expect(canShuffle(withAlts(6, 3, 9, FIRE_ALTS), DEFAULT_COMPOSITION, 'ignore-composition')).toBe(false);
+    expect(canShuffle(withAlts(6, 3, 10, FIRE_ALTS), DEFAULT_COMPOSITION, 'ignore-composition')).toBe(true);
+  });
+
   it('counts tanks and characters without a known spec as melee', () => {
     const picked = rosterPlayers(roster([
       ...ticked(6, 6, 6).map(player => entry(player.name, { class: player.classId, spec: player.spec })),
@@ -643,6 +651,53 @@ describe('playMatch', () => {
       expect(groupCounts(match.bench)).toEqual({ healers: 1, ranged: 2, melee: 3 });
       expect(keysOf([...match.teams[0], ...match.teams[1], ...match.bench])).toEqual(keysOf(picked));
     }
+  });
+
+  it('plays twenty people and balances their groups when the dropdown counts are ignored', () => {
+    const picked = ticked(6, 3, 11);
+
+    for (let seed = 0; seed < 30; seed++) {
+      const { match } = playMatch(
+        picked,
+        DEFAULT_COMPOSITION,
+        NO_BENCH_HISTORY,
+        noFlagCarriers,
+        seeded(seed),
+        'ignore-composition'
+      );
+      const counts = match.teams.map(groupCounts);
+
+      expect(match.teams.map(team => team.length)).toEqual([TEAM_SIZE, TEAM_SIZE]);
+      expect(match.bench).toEqual([]);
+      expect(counts.map(count => count['healers'])).toEqual([3, 3]);
+      expect(Math.abs(counts[0]['ranged'] - counts[1]['ranged'])).toBe(1);
+      expect(Math.abs(counts[0]['melee'] - counts[1]['melee'])).toBe(1);
+    }
+  });
+
+  it('benches everyone beyond twenty when the dropdown counts are ignored', () => {
+    const picked = ticked(7, 4, 12);
+    const first = playMatch(
+      picked,
+      DEFAULT_COMPOSITION,
+      NO_BENCH_HISTORY,
+      noFlagCarriers,
+      seeded(1),
+      'ignore-composition'
+    );
+    const second = playMatch(
+      picked,
+      DEFAULT_COMPOSITION,
+      first.history,
+      noFlagCarriers,
+      seeded(2),
+      'ignore-composition'
+    );
+
+    expect(first.match.teams.map(team => team.length)).toEqual([TEAM_SIZE, TEAM_SIZE]);
+    expect(first.match.bench).toHaveLength(3);
+    expect(keysOf([...first.match.teams[0], ...first.match.teams[1], ...first.match.bench])).toEqual(keysOf(picked));
+    expect(second.match.backFromBench).toEqual(new Set(first.match.bench.map(player => player.key)));
   });
 
   it('follows any composition that adds up to a team', () => {

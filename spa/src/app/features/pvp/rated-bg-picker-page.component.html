@@ -100,9 +100,17 @@
               [selectedValue]="composition()[choice.id]"
               [widthLabels]="choice.widthLabels"
               [compact]="true"
+              [disabled]="ignoreComposition()"
               (selectionChange)="setComposition(choice.id, $event)" />
           </div>
         }
+        <button
+          type="button"
+          class="ignore-composition"
+          [class.active]="ignoreComposition()"
+          [attr.aria-pressed]="ignoreComposition()"
+          title="Shuffle any 20 ticked people and balance their roles as evenly as possible"
+          (click)="toggleIgnoreComposition()">Ignore role counts</button>
       </div>
       <p class="pick-count" aria-live="polite">{{ pickedCount() }} ticked@if (shuffleWarning(); as warning) {<span class="shuffle-warning"> · {{ warning }}</span>} @else if (benchCount()) {<span class="bench-count"> · {{ benchCount() }} on the bench</span>}</p>
       <div class="toolbar-buttons">

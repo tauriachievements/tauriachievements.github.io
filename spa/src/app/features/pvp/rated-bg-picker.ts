@@ -103,6 +103,7 @@ export function teamGroups(team: readonly RosterPlayer[]): TeamGroup[] {
 }
 
 export type TeamComposition = Readonly<Record<RosterGroupId, number>>;
+export type ShuffleRule = 'composition' | 'ignore-composition';
 
 export interface CompositionChoice {
   readonly id: RosterGroupId;
@@ -118,7 +119,16 @@ export const COMPOSITION_CHOICES: readonly CompositionChoice[] = [
 
 export const DEFAULT_COMPOSITION: TeamComposition = { healers: 3, ranged: 3, melee: 4 };
 
-export function shuffleWarning(picked: readonly RosterPlayer[], composition: TeamComposition): string | undefined {
+export function shuffleWarning(
+  picked: readonly RosterPlayer[],
+  composition: TeamComposition,
+  rule: ShuffleRule = 'composition'
+): string | undefined {
+  if (rule === 'ignore-composition') {
+    const missing = Math.max(0, MATCH_SIZE - new Set(picked.map(player => player.person)).size);
+    return picked.length && missing ? `tick ${missing} more ${missing === 1 ? 'player' : 'players'}` : undefined;
+  }
+
   const perTeam = COMPOSITION_CHOICES.reduce((sum, { id }) => sum + composition[id], 0);
   if (perTeam !== TEAM_SIZE) {
     return `${perTeam} per team, a team is ${TEAM_SIZE}`;
@@ -174,8 +184,12 @@ export function benchSize(picked: readonly RosterPlayer[]): number {
   return Math.max(0, new Set(picked.map(player => player.person)).size - MATCH_SIZE);
 }
 
-export function canShuffle(picked: readonly RosterPlayer[], composition: TeamComposition): boolean {
-  return picked.length > 0 && shuffleWarning(picked, composition) === undefined;
+export function canShuffle(
+  picked: readonly RosterPlayer[],
+  composition: TeamComposition,
+  rule: ShuffleRule = 'composition'
+): boolean {
+  return picked.length > 0 && shuffleWarning(picked, composition, rule) === undefined;
 }
 
 export function compositionOf(teams: Teams): TeamComposition | undefined {
@@ -242,10 +256,11 @@ export function playMatch(
   composition: TeamComposition,
   history: BenchHistory,
   flagCarriers: ReadonlySet<string>,
-  random: () => number = Math.random
+  random: () => number = Math.random,
+  rule: ShuffleRule = 'composition'
 ): MatchResult {
-  const lineup = lineupOf(picked, composition, history, flagCarriers, random);
-  const bench = benchOf(lineup, composition, history, flagCarriers, random);
+  const lineup = lineupOf(picked, composition, history, flagCarriers, random, rule);
+  const bench = benchOf(lineup, composition, history, flagCarriers, random, rule);
   const benchKeys = new Set(bench.map(player => player.key));
   const playing = lineup.filter(player => !benchKeys.has(player.key));
   const teams = shuffleTeams(playing, random, flagCarriers);
@@ -311,6 +326,7 @@ export function shuffleTeams(
 interface BenchGroup {
   readonly candidates: readonly RosterPlayer[];
   readonly classSizes: ReadonlyMap<string, number>;
+  readonly classKey: (player: RosterPlayer) => string;
   readonly seats: number;
 }
 
@@ -319,16 +335,19 @@ function lineupOf(
   composition: TeamComposition,
   history: BenchHistory,
   flagCarriers: ReadonlySet<string>,
-  random: () => number
+  random: () => number,
+  rule: ShuffleRule
 ): readonly RosterPlayer[] {
   const lineups = lineupsOf(picked);
   if (lineups.length === 1) {
     return lineups[0];
   }
 
-  const filling = lineups.filter(lineup => totalShort(missingFrom(lineup, composition)) === 0);
+  const filling = rule === 'composition'
+    ? lineups.filter(lineup => totalShort(missingFrom(lineup, composition)) === 0)
+    : lineups;
   const candidates = filling.length ? filling : lineups;
-  const costs = candidates.map(lineup => lineupCost(lineup, composition, history, flagCarriers));
+  const costs = candidates.map(lineup => lineupCost(lineup, composition, history, flagCarriers, rule));
   const least = costs.reduce((best, cost) => compareCosts(cost, best) < 0 ? cost : best);
   return atRandom(candidates.filter((_, index) => compareCosts(costs[index], least) === 0), random);
 }
@@ -337,9 +356,10 @@ function lineupCost(
   lineup: readonly RosterPlayer[],
   composition: TeamComposition,
   history: BenchHistory,
-  flagCarriers: ReadonlySet<string>
+  flagCarriers: ReadonlySet<string>,
+  rule: ShuffleRule
 ): readonly number[] {
-  const groups = benchGroups(lineup, composition, history, players => [...players]);
+  const groups = benchGroups(lineup, composition, history, players => [...players], rule);
   const carriers = flagCarriersIn(lineup, flagCarriers);
   const [cheapest] = cheapestSplits(groups, carriers, history, flagCarriers);
   return [PLAYING_FLAG_CARRIERS - Math.min(carriers, PLAYING_FLAG_CARRIERS), ...cheapest.cost];
@@ -350,9 +370,10 @@ function benchOf(
   composition: TeamComposition,
   history: BenchHistory,
   flagCarriers: ReadonlySet<string>,
-  random: () => number
+  random: () => number,
+  rule: ShuffleRule
 ): RosterPlayer[] {
-  const groups = benchGroups(lineup, composition, history, players => shuffled(players, random));
+  const groups = benchGroups(lineup, composition, history, players => shuffled(players, random), rule);
   const { counts } = atRandom(cheapestSplits(groups, flagCarriersIn(lineup, flagCarriers), history, flagCarriers), random);
   return groups.flatMap((group, index) => benchFrom(group, counts[index], history, flagCarriers));
 }
@@ -365,13 +386,25 @@ function benchGroups(
   lineup: readonly RosterPlayer[],
   composition: TeamComposition,
   history: BenchHistory,
-  order: (players: readonly RosterPlayer[]) => RosterPlayer[]
+  order: (players: readonly RosterPlayer[]) => RosterPlayer[],
+  rule: ShuffleRule
 ): BenchGroup[] {
+  if (rule === 'ignore-composition') {
+    const classKey = (player: RosterPlayer) => `${rosterGroupOf(player)}:${classKeyOf(player)}`;
+    return [{
+      candidates: order(lineup).sort((a, b) => compareCosts(sitOutCost(history, a), sitOutCost(history, b))),
+      classSizes: classSizesOf(lineup, classKey),
+      classKey,
+      seats: Math.max(0, lineup.length - MATCH_SIZE)
+    }];
+  }
+
   return COMPOSITION_CHOICES.map(({ id }) => {
     const players = lineup.filter(player => rosterGroupOf(player) === id);
     return {
       candidates: order(players).sort((a, b) => compareCosts(sitOutCost(history, a), sitOutCost(history, b))),
       classSizes: classSizesOf(players),
+      classKey: classKeyOf,
       seats: Math.max(0, players.length - 2 * composition[id])
     };
   });
@@ -465,8 +498,8 @@ function leastBenchCosts(
   least[0][bench.filter(isCarrier).length] = NO_COST;
 
   for (const [classKey, size] of group.classSizes) {
-    const benched = bench.filter(player => classKeyOf(player) === classKey);
-    const choices = rest.filter(player => classKeyOf(player) === classKey);
+    const benched = bench.filter(player => group.classKey(player) === classKey);
+    const choices = rest.filter(player => group.classKey(player) === classKey);
     const options = benchOptions(benched, choices.filter(player => !isCarrier(player)), choices.filter(isCarrier), size, history);
     least = cheapestCombinations(least, options, toFill);
   }
@@ -546,10 +579,13 @@ function sameCost(a: BenchCost | undefined, b: BenchCost | undefined): boolean {
   return a === undefined || b === undefined ? a === b : compareCosts(a, b) === 0;
 }
 
-function classSizesOf(players: readonly RosterPlayer[]): Map<string, number> {
+function classSizesOf(
+  players: readonly RosterPlayer[],
+  classKey: (player: RosterPlayer) => string = classKeyOf
+): Map<string, number> {
   const sizes = new Map<string, number>();
   for (const player of players) {
-    sizes.set(classKeyOf(player), (sizes.get(classKeyOf(player)) ?? 0) + 1);
+    sizes.set(classKey(player), (sizes.get(classKey(player)) ?? 0) + 1);
   }
   return sizes;
 }

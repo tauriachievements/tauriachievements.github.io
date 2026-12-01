@@ -848,21 +848,30 @@ puts everyone else on the bench, taking turns from match to match.
   how many melee (1 to 5), ranged (1 to 5) and healers (1 to 4) each team gets, in that order as
   in the list's columns, 4, 3 and 3 at first (`COMPOSITION_CHOICES`, `DEFAULT_COMPOSITION`).
   Melee, ranged and healers are the list's three groups. Clear and a reload keep the dropdowns;
-  the page opened without a link starts at 4, 3 and 3. The dropdowns,
-  ticked count, Shuffle and Clear actions and the link to How the shuffle works (below) share one
+  the page opened without a link starts at 4, 3 and 3. An Ignore role counts toggle after the
+  dropdowns disables all three while it is on. The dropdowns, toggle, ticked count, Shuffle and
+  Clear actions and the link to How the shuffle works (below) share one
   card, on one row from 1000 px, where the link is a square "?" button at the row's end. Below
   that, where the page is at most 760 px wide and the row with Shuffle again and Change players
-  needs about 907 px, the dropdowns take a row of their own above the count and the buttons, and
-  the link, a small "? How the shuffle works", sits at the right end of the Each team line, before
-  and after the shuffle alike, so the bar keeps its height.
+  needs about 907 px, the dropdowns take a row of their own and the toggle follows them above the
+  count and buttons. The link, a small "? How the shuffle works", sits at the right end of the
+  Each team line, before and after the shuffle alike, so the bar keeps its height.
 - **Shuffle needs the three to add up to 10, and enough ticked players in each group for both
   teams.** Until then Shuffle stays off and the bar says why after the count, on the same line, so
   the bar keeps its height: "11 per team, a team is 10", or "tick 2 more ranged and 1 more
   healer", naming the groups in the dropdowns' order. With nobody ticked it only checks the 10. Once Shuffle is on, the bar says how many
   will sit out: "24 ticked · 4 on the bench".
+- **Ignore role counts needs 20 different people ticked and does not use the three dropdowns.**
+  Shuffle then picks any 20 of them, and `shuffleTeams` splits melee, ranged and healers as evenly
+  as it can between the two teams. Two characters of one person still count once. With fewer than
+  20 people the bar says how many more players to tick; with more, it says how many sit out. The
+  toggle stays on through Shuffle again, Change players, Clear and a reload, and is part of the
+  shared link. Links written before the toggle existed open with it off.
 - **Each team gets exactly the healers, ranged and melee the dropdowns ask for, and the rest of the
-  ticked players sit out.** In each group, the bench is the one that does best on these, in this
-  order:
+  ticked players sit out while Ignore role counts is off.** In each group, the bench is the one
+  that does best on these, in this order. While Ignore role counts is on, the same priorities pick
+  20 from the whole list instead; class balance is still measured inside each player's melee,
+  ranged or healer group:
   1. at least two marked flag carriers play, counted over healers, ranged and melee together,
      and every marked one plays when fewer than two are ticked; beyond that, flag carriers sit
      out like anyone else;
@@ -896,7 +905,9 @@ puts everyone else on the bench, taking turns from match to match.
   4 Death Knights split 2 and 2, and an Arms and a Fury Warrior one each; 3 Unholy and 1 Frost
   Death Knight become Unholy + Frost against 2 Unholy. A tank counts with its class among the
   melee. The bench (above) leaves an odd number of a class playing only where it has to. Which team
-  gets the extra player of an odd-sized class or spec, and who plays on which side, is random. A character without a known spec is split with its class; one the armory
+  gets the extra player of an odd-sized group, class or spec, and who plays on which side, is
+  random. This also applies when Ignore role counts leaves an odd total such as 3 ranged: one team
+  gets 2 and the other 1 while both stay at 10 players. A character without a known spec is split with its class; one the armory
   doesn't know stays random. Item level is not balanced, and neither is a class across groups: a
   Restoration and a Feral Druid, or an Elemental and an Enhancement Shaman, can land on the same
   team.
@@ -915,7 +926,8 @@ puts everyone else on the bench, taking turns from match to match.
   Keilalt (both specs) and Nimphel, Ticho and Zbafromtemu. A person counts once: in the bench
   counts above, in "N on the bench" (the bar's "ticked" still counts ticks), and in the check that
   each group has enough ticked players, where they count in whichever group leaves the fewest
-  missing. Before the bench, the shuffle picks one character per person: it tries every
+  missing. Ignore role counts checks only the number of people instead. Before the bench, the
+  shuffle picks one character per person: it tries every
   combination of the people's ticked characters that fills both teams and keeps the one whose
   bench does best on the rules above, the most flag carriers kept playing (up to two) first. Equal
   ones are random. The person then plays or sits out as that character; their other characters
@@ -930,8 +942,9 @@ puts everyone else on the bench, taking turns from match to match.
   35% for healers. Each linked person doubles the combinations tried: a shuffle took 2.6 ms with
   the list's three, 41 ms with five more pairs and 319 ms with eight more.
 - **The address is the whole page, so anyone opening it sees and can carry on with exactly what
-  its sender had.** It holds the ticks, the Each team numbers, the FC marks, both teams and their
-  leaders, the bench, the back-from-the-bench marks and every person's sit-out counts, so a
+  its sender had.** It holds the ticks, the Each team numbers, the Ignore role counts choice, the
+  FC marks, both teams and their leaders, the bench, the back-from-the-bench marks and every
+  person's sit-out counts, so a
   Shuffle again on the link benches the same way the sender's would. Each player is a 4-character
   code made from their key, `Name-Realm` or `Name-Realm-Spec` for a character with more than one
   row (format: [frontend.md](frontend.md#url-state)). With 30 ticked and 10 on the bench after one

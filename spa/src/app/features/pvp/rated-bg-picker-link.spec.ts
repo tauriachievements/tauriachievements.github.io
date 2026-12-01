@@ -23,7 +23,14 @@ import { entry, roster, seeded, ticked, tickedEntries } from './rated-bg-picker.
 const keysOf = (players: readonly RosterPlayer[]) => new Set(players.map(player => player.key));
 
 function fresh(composition: TeamComposition = DEFAULT_COMPOSITION): PickerState {
-  return { picked: new Set(), composition, flagCarriers: new Set(), match: undefined, history: NO_BENCH_HISTORY };
+  return {
+    picked: new Set(),
+    composition,
+    ignoreComposition: false,
+    flagCarriers: new Set(),
+    match: undefined,
+    history: NO_BENCH_HISTORY
+  };
 }
 
 function shuffled(
@@ -78,6 +85,15 @@ describe('pickerLink', () => {
     expect(pickerLink(fresh({ melee: 5, ranged: 3, healers: 2 }), ticked(6, 6, 8))).toBe('1P532');
   });
 
+  it('writes and opens the persistent Ignore role counts choice', () => {
+    const players = ticked(6, 3, 11);
+    const state = { ...fresh(), picked: keysOf(players), ignoreComposition: true };
+    const link = pickerLink(state, players) as string;
+
+    expect(link.startsWith('2P433')).toBe(true);
+    expect(openPickerLink(link, players)).toEqual(opened(state));
+  });
+
   it('takes 5 characters per ticked player, and 2 more for each person who has sat out', () => {
     const players = ticked(9, 9, 12);
     const { match, history } = shuffled(players, 1);
@@ -97,6 +113,7 @@ describe('openPickerLink', () => {
     const state: PickerState = {
       picked,
       composition: { melee: 5, ranged: 2, healers: 3 },
+      ignoreComposition: false,
       flagCarriers: new Set([...picked].slice(0, 2)),
       match: undefined,
       history
@@ -118,6 +135,7 @@ describe('openPickerLink', () => {
     const state: PickerState = {
       picked: keysOf(picked),
       composition: DEFAULT_COMPOSITION,
+      ignoreComposition: false,
       flagCarriers,
       match: withLeader(match, match.teams[1][7].key),
       history
@@ -182,7 +200,7 @@ describe('openPickerLink', () => {
   it('reads nothing from a link it cannot read', () => {
     const players = ticked(6, 6, 8);
 
-    for (const value of ['', '1', '2P433', '1X433', '1P633', '1P43', '1P433lPpN', '1P433lPp*B', '1P433lPpNh', '1P433lPpNhB']) {
+    for (const value of ['', '1', '3P433', '1X433', '1P633', '1P43', '1P433lPpN', '1P433lPp*B', '1P433lPpNh', '1P433lPpNhB']) {
       expect(openPickerLink(value, players)).toBeUndefined();
     }
   });
@@ -199,6 +217,7 @@ describe('openLegacyLink', () => {
     expect(openLegacyLink(first, second, leaders, players)).toEqual(opened({
       picked: keysOf(players),
       composition: DEFAULT_COMPOSITION,
+      ignoreComposition: false,
       flagCarriers: new Set(),
       match: expected.match,
       history: expected.history
@@ -214,6 +233,7 @@ describe('openLegacyLink', () => {
     expect(openLegacyLink(['Gone-Evermoon', ...first.slice(1)].join(','), second.join(','), null, players)).toEqual(opened({
       picked: keysOf(kept),
       composition: DEFAULT_COMPOSITION,
+      ignoreComposition: false,
       flagCarriers: new Set(),
       match: undefined,
       history: { ...NO_BENCH_HISTORY, lastMatch: new Set(kept.map(player => player.person)) }
@@ -221,6 +241,7 @@ describe('openLegacyLink', () => {
     expect(openLegacyLink([second[0], ...first.slice(1)].join(','), second.join(','), null, players)).toEqual(opened({
       picked: keysOf(kept),
       composition: DEFAULT_COMPOSITION,
+      ignoreComposition: false,
       flagCarriers: new Set(),
       match: undefined,
       history: { ...NO_BENCH_HISTORY, lastMatch: new Set(kept.map(player => player.person)) }

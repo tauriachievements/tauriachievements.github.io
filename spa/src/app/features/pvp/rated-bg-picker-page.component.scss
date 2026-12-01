@@ -288,6 +288,24 @@ $text: #e0e0e0;
 
 .composition-choice-label { color: $text; }
 
+.ignore-composition {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  background: #111;
+  color: #bdbdbd;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover { border-color: $gold; color: #fff; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
+  &.active { border-color: $gold; background: #2e2716; color: #fff; }
+}
+
 .flag-carrier {
   display: grid;
   place-items: center;
@@ -484,6 +502,7 @@ $text: #e0e0e0;
 
 @media (pointer: coarse) {
   .action { min-height: 40px; }
+  .ignore-composition { min-height: 40px; }
   .pick-row { min-height: 40px; }
   .flag-carrier,
   .copy-invites { min-height: 32px; }
@@ -542,6 +561,12 @@ $text: #e0e0e0;
   .info-link-icon { width: 14px; height: 14px; font-size: 0.62rem; }
 
   .composition-label { grid-column: 1 / -1; }
+
+  .ignore-composition {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 4px;
+  }
 
   .toolbar {
     display: grid;
