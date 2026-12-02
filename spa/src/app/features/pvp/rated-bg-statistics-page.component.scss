@@ -8,6 +8,7 @@ $panel: #191919;
 :host { display: block; width: 100%; }
 
 @include back-link;
+@include phone-columns;
 
 .statistics-page {
   display: grid;
@@ -105,7 +106,7 @@ $panel: #191919;
 
 .statistics-row {
   display: grid;
-  grid-template-columns: minmax(150px, 1fr) repeat(4, minmax(68px, 90px));
+  grid-template-columns: minmax(150px, 1fr) repeat(6, minmax(60px, 88px));
   align-items: center;
   gap: 8px;
   min-height: 52px;
@@ -195,7 +196,7 @@ $panel: #191919;
   .session-options button { padding: 9px 10px; }
   .statistics-heading { display: block; padding: 14px 10px; }
   .statistics-heading p { margin-top: 5px; font-size: .76rem; text-align: left; }
-  .statistics-row { grid-template-columns: minmax(76px, 1fr) repeat(4, minmax(42px, 54px)); gap: 4px; padding-inline: 10px; }
+  .statistics-row { grid-template-columns: minmax(0, 1fr) 38px 20px 20px 34px 36px 40px; gap: 4px; padding-inline: 10px; }
   .table-head { font-size: .62rem; letter-spacing: 0; }
   .number { font-size: .75rem; }
   .player strong { font-size: .82rem; }
@@ -204,6 +205,5 @@ $panel: #191919;
 
 @media (max-width: 350px) {
   .session-total span { display: none; }
-  .statistics-row { grid-template-columns: minmax(70px, 1fr) repeat(4, minmax(38px, 47px)); }
   .table-head { font-size: .58rem; }
 }

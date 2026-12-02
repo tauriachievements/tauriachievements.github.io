@@ -34,6 +34,7 @@ export interface RatedBgStatisticsRow {
   readonly classId: number;
   readonly games: number;
   readonly wins: number;
+  readonly losses: number;
   readonly winRate: number;
   readonly currentMmr?: number;
   readonly currentRating?: number;
@@ -44,7 +45,7 @@ export interface RatedBgStatistics {
   readonly rows: readonly RatedBgStatisticsRow[];
 }
 
-export type RatedBgStatisticsSortKey = 'games' | 'winRate' | 'currentMmr' | 'currentRating';
+export type RatedBgStatisticsSortKey = 'games' | 'wins' | 'losses' | 'winRate' | 'currentMmr' | 'currentRating';
 export type RatedBgStatisticsSortDirection = 'asc' | 'desc';
 
 export function sortRatedBgStatisticsRows(
@@ -126,11 +127,11 @@ export function buildRatedBgStatistics(
   roster: readonly RosterPlayer[],
   ladder: RatedBgLadderFile,
   matches: readonly RatedBattlegroundMatch[],
-  session?: RatedBgSession
+  sessions: readonly RatedBgSession[]
 ): RatedBgStatistics {
   const seasonStart = Date.parse(ladder.seasonStart) / 1000;
   const seasonMatches = matches.filter(match => match.starttime >= seasonStart);
-  const selectedMatches = session ? matchesInSession(seasonMatches, session) : seasonMatches;
+  const selectedMatches = matchesInSessions(seasonMatches, sessions);
   const ladderPlayers = new Map(ladder.players.map(player => [characterKey(player.name, player.realm), player]));
   const latestMembers = latestMembersByCharacter(seasonMatches);
   const sessionAppearances = appearancesByCharacter(selectedMatches);
@@ -147,10 +148,8 @@ export function buildRatedBgStatistics(
     const standing = ladderPlayers.get(key);
     const latest = latestMembers.get(key)?.member;
     const appearances = sessionAppearances.get(key) ?? [];
-    const games = session ? appearances.length : standing?.games ?? 0;
-    const wins = session
-      ? appearances.filter(appearance => appearance.member.side === getWinningSide(appearance.match)).length
-      : standing?.wins ?? 0;
+    const games = appearances.length;
+    const wins = appearances.filter(appearance => appearance.member.side === getWinningSide(appearance.match)).length;
     const currentMmr = latest && latest.mmr_rating > 0
       ? latest.mmr_rating + latest.mmr_rating_change
       : undefined;
@@ -165,6 +164,7 @@ export function buildRatedBgStatistics(
       classId: player.classId || standing?.class || latest?.['character-minimal-data'].class || 0,
       games,
       wins,
+      losses: games - wins,
       winRate: games ? wins / games : 0,
       currentMmr,
       currentRating: standing?.rating ?? matchRating

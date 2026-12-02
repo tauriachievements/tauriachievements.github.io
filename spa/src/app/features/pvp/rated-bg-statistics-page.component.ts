@@ -26,11 +26,13 @@ import {
   sortRatedBgStatisticsRows
 } from './rated-bg-statistics';
 
-const SORT_COLUMNS: ReadonlyArray<{ key: RatedBgStatisticsSortKey; label: string }> = [
-  { key: 'games', label: 'Games' },
-  { key: 'winRate', label: 'Win rate' },
-  { key: 'currentMmr', label: 'MMR' },
-  { key: 'currentRating', label: 'Rating' }
+const SORT_COLUMNS: ReadonlyArray<{ key: RatedBgStatisticsSortKey; label: string; phoneLabel: string }> = [
+  { key: 'games', label: 'Games', phoneLabel: 'Games' },
+  { key: 'wins', label: 'Wins', phoneLabel: 'W' },
+  { key: 'losses', label: 'Losses', phoneLabel: 'L' },
+  { key: 'winRate', label: 'Win rate', phoneLabel: 'Win%' },
+  { key: 'currentMmr', label: 'MMR', phoneLabel: 'MMR' },
+  { key: 'currentRating', label: 'Rating', phoneLabel: 'Rating' }
 ];
 
 @Component({
@@ -65,19 +67,21 @@ export class RatedBgStatisticsPageComponent {
   readonly totalSessionMatches = computed(() => matchesInSessions(this.matches(), this.sessions()).length);
   readonly statistics = computed(() => {
     const ladder = this.ladder();
+    const session = this.selectedSession();
     return ladder
-      ? buildRatedBgStatistics(this.roster(), ladder, this.matches(), this.selectedSession())
+      ? buildRatedBgStatistics(this.roster(), ladder, this.matches(), session ? [session] : this.sessions())
       : { matches: 0, rows: [] };
   });
   readonly sortedRows = computed(() =>
     sortRatedBgStatisticsRows(this.statistics().rows, this.sortKey(), this.sortDirection())
   );
-  readonly viewTitle = computed(() => this.selectedSession()?.label ?? 'Global');
+  readonly viewTitle = computed(() => this.selectedSession()?.label ?? 'Every session');
   readonly viewNote = computed(() => {
     const session = this.selectedSession();
+    const matches = `${this.statistics().matches} ${this.statistics().matches === 1 ? 'match' : 'matches'}`;
     return session
-      ? `${this.statistics().matches} ${this.statistics().matches === 1 ? 'match' : 'matches'} · ${formatSessionRange(session)}`
-      : 'Full-season games, wins and current rating from the Rated BG ladder';
+      ? `${matches} · ${formatSessionRange(session)}`
+      : `${matches} across ${this.sessions().length} ${this.sessions().length === 1 ? 'session' : 'sessions'}`;
   });
   readonly lastEdited = computed(() => {
     const generatedAt = this.ladder()?.generatedAt;

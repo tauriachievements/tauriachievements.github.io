@@ -71,27 +71,50 @@ describe('matchesInSession', () => {
 });
 
 describe('buildRatedBgStatistics', () => {
-  it('lists each roster character once with full-season ladder figures and current MMR', () => {
+  it('lists each roster character once with games from every session, the ladder rating and current MMR', () => {
     const players = rosterPlayers(roster([
       entry('Alpha', { spec: 'Arms' }),
       entry('Alpha', { spec: 'Fury' }),
       entry('Bravo', { class: 2, spec: 'Holy' })
     ]));
-    const latest = match({
+    const later = {
+      id: 'session-2', label: 'Session 2',
+      start: '2026-11-27T18:40:00+01:00', end: '2026-11-27T19:40:00+01:00'
+    };
+    const firstSessionWin = match({
+      matchid: 1,
+      starttime: Date.parse('2026-11-26T19:00:00+01:00') / 1000,
+      winner: 1,
+      members: [ratedMember('Alpha', { side: 0 })]
+    });
+    const secondSessionLoss = match({
       matchid: 2,
+      starttime: Date.parse('2026-11-27T19:00:00+01:00') / 1000,
+      winner: 0,
+      members: [ratedMember('Alpha', { side: 0 })]
+    });
+    const outsideEverySession = match({
+      matchid: 3,
       starttime: Date.parse('2026-12-01T20:00:00+01:00') / 1000,
-      members: [ratedMember('Alpha', { mmr_rating: 1500, mmr_rating_change: 25 })]
+      winner: 1,
+      members: [ratedMember('Alpha', { side: 0, mmr_rating: 1500, mmr_rating_change: 25 })]
     });
 
-    const statistics = buildRatedBgStatistics(players, ladder([ladderPlayer('Alpha')]), [latest]);
+    const statistics = buildRatedBgStatistics(
+      players,
+      ladder([ladderPlayer('Alpha')]),
+      [firstSessionWin, secondSessionLoss, outsideEverySession],
+      [SESSION, later]
+    );
 
+    expect(statistics.matches).toBe(2);
     expect(statistics.rows).toEqual([
-      expect.objectContaining({ name: 'Alpha', games: 15, wins: 9, winRate: 0.6, currentRating: 1400, currentMmr: 1525 }),
-      expect.objectContaining({ name: 'Bravo', games: 0, wins: 0, winRate: 0, currentRating: undefined, currentMmr: undefined })
+      expect.objectContaining({ name: 'Alpha', games: 2, wins: 1, losses: 1, winRate: 0.5, currentRating: 1400, currentMmr: 1525 }),
+      expect.objectContaining({ name: 'Bravo', games: 0, wins: 0, losses: 0, winRate: 0, currentRating: undefined, currentMmr: undefined })
     ]);
   });
 
-  it('uses only the selected session for games, wins and match count while keeping current ratings', () => {
+  it('uses only the selected session for games, wins, losses and match count while keeping current ratings', () => {
     const players = rosterPlayers(roster([entry('Alpha'), entry('Bravo', { class: 2, spec: 'Holy' })]));
     const insideWin = match({
       matchid: 1,
@@ -115,27 +138,31 @@ describe('buildRatedBgStatistics', () => {
       players,
       ladder([ladderPlayer('Alpha'), ladderPlayer('Bravo', { guid: 2 })]),
       [insideWin, insideLoss, outside],
-      SESSION
+      [SESSION]
     );
 
     expect(statistics.matches).toBe(2);
-    expect(statistics.rows.map(row => [row.name, row.games, row.wins, row.winRate])).toEqual([
-      ['Alpha', 2, 1, 0.5],
-      ['Bravo', 1, 0, 0]
+    expect(statistics.rows.map(row => [row.name, row.games, row.wins, row.losses, row.winRate])).toEqual([
+      ['Alpha', 2, 1, 1, 0.5],
+      ['Bravo', 1, 0, 1, 0]
     ]);
   });
 });
 
 describe('sortRatedBgStatisticsRows', () => {
   const rows: RatedBgStatisticsRow[] = [
-    statisticsRow('Alpha', { games: 2, wins: 1, winRate: 0.5, currentMmr: 1400, currentRating: 1200 }),
-    statisticsRow('Bravo', { games: 4, wins: 2, winRate: 0.5, currentRating: 1300 }),
-    statisticsRow('Charlie', { games: 3, wins: 3, winRate: 1, currentMmr: 1500 })
+    statisticsRow('Alpha', { games: 2, wins: 1, losses: 1, winRate: 0.5, currentMmr: 1400, currentRating: 1200 }),
+    statisticsRow('Bravo', { games: 4, wins: 2, losses: 2, winRate: 0.5, currentRating: 1300 }),
+    statisticsRow('Charlie', { games: 3, wins: 3, losses: 0, winRate: 1, currentMmr: 1500 })
   ];
 
   it('sorts every numeric column ascending and descending without moving missing values above real ones', () => {
     expect(sortedNames('games', 'asc')).toEqual(['Alpha', 'Charlie', 'Bravo']);
     expect(sortedNames('games', 'desc')).toEqual(['Bravo', 'Charlie', 'Alpha']);
+    expect(sortedNames('wins', 'asc')).toEqual(['Alpha', 'Bravo', 'Charlie']);
+    expect(sortedNames('wins', 'desc')).toEqual(['Charlie', 'Bravo', 'Alpha']);
+    expect(sortedNames('losses', 'asc')).toEqual(['Charlie', 'Alpha', 'Bravo']);
+    expect(sortedNames('losses', 'desc')).toEqual(['Bravo', 'Alpha', 'Charlie']);
     expect(sortedNames('winRate', 'asc')).toEqual(['Alpha', 'Bravo', 'Charlie']);
     expect(sortedNames('winRate', 'desc')).toEqual(['Charlie', 'Alpha', 'Bravo']);
     expect(sortedNames('currentMmr', 'asc')).toEqual(['Alpha', 'Charlie', 'Bravo']);
@@ -202,6 +229,7 @@ function statisticsRow(name: string, overrides: Partial<RatedBgStatisticsRow>): 
     classId: 1,
     games: 0,
     wins: 0,
+    losses: 0,
     winRate: 0,
     ...overrides
   };

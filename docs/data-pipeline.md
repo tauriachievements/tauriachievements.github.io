@@ -531,9 +531,11 @@ ladder, the rated-match archive and a hand-kept list of session windows:
 - `spa/src/rated-bg-roster.json` decides which characters have a row. Two spec rows for the
   same character become one statistics row; linked alternate characters stay separate.
 - `spa/src/rated-bg-ladder.json` is the `arena-ladder` endpoint with `ts=10`, exported through
-  the existing `ArenaLadderExporter` parser and atomic writer. It supplies the Global view's
-  season games, wins and current rating.
-- `spa/src/rated-battlegrounds.json` supplies each session's matches, wins and the latest MMR.
+  the existing `ArenaLadderExporter` parser and atomic writer. It supplies each character's
+  current rating; its season games and wins aren't shown, because they include Rated BGs played
+  outside the sessions.
+- `spa/src/rated-battlegrounds.json` supplies each session's matches, wins, losses and the
+  latest MMR.
 - `spa/src/rated-bg-sessions.json` is edited by hand. Its version 1 shape is:
 
   ```json
