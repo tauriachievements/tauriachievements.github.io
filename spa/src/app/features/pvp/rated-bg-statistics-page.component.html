@@ -58,12 +58,21 @@
       <div class="statistics-table" role="table" [attr.aria-label]="viewTitle() + ' Rated BG statistics'">
         <div class="statistics-row table-head" role="row">
           <span role="columnheader">Player</span>
-          <span role="columnheader">Games</span>
-          <span role="columnheader">Win rate</span>
-          <span role="columnheader">MMR</span>
-          <span role="columnheader">Rating</span>
+          @for (column of sortColumns; track column.key) {
+            <span role="columnheader" [attr.aria-sort]="ariaSort(column.key)">
+              <button
+                type="button"
+                class="sort-button"
+                [class.is-active]="sortKey() === column.key"
+                [attr.aria-label]="'Sort by ' + column.label + ' ' + (sortKey() === column.key && sortDirection() === 'desc' ? 'ascending' : 'descending')"
+                (click)="sortBy(column.key)">
+                <span class="sort-arrow" aria-hidden="true">{{ sortKey() === column.key && sortDirection() === 'asc' ? '▲' : '▼' }}</span>
+                {{ column.label }}
+              </button>
+            </span>
+          }
         </div>
-        @for (row of statistics().rows; track row.character) {
+        @for (row of sortedRows(); track row.character) {
           <div class="statistics-row" role="row">
             <div class="player" role="cell">
               <strong [style.color]="classColor(row.classId)">{{ row.name }}</strong>

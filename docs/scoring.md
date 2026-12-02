@@ -1031,6 +1031,8 @@ window in `rated-bg-sessions.json`.
 - Current MMR is the latest archived Rated BG appearance's `mmr_rating` plus
   `mmr_rating_change`, even in a past session view; the column is explicitly current, not the
   MMR at the end of that session. A missing value is shown as a dash.
-- Rows sort by games, then wins, both descending, then name. Session match totals count a match
-  once; overlapping session windows are rejected rather than double-counted.
+- Rows start sorted by games, then wins, both descending, then name. Games, win rate, MMR and
+  rating headers switch between descending and ascending; selecting another header starts it
+  descending. Missing MMR or rating stays below real values in either direction. Session match
+  totals count a match once; overlapping session windows are rejected rather than double-counted.
 - **Tests:** `rated-bg-statistics.spec.ts`, `ArenaLadderExportServiceTests`.

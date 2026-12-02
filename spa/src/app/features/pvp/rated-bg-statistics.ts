@@ -44,6 +44,36 @@ export interface RatedBgStatistics {
   readonly rows: readonly RatedBgStatisticsRow[];
 }
 
+export type RatedBgStatisticsSortKey = 'games' | 'winRate' | 'currentMmr' | 'currentRating';
+export type RatedBgStatisticsSortDirection = 'asc' | 'desc';
+
+export function sortRatedBgStatisticsRows(
+  rows: readonly RatedBgStatisticsRow[],
+  key: RatedBgStatisticsSortKey,
+  direction: RatedBgStatisticsSortDirection
+): RatedBgStatisticsRow[] {
+  const multiplier = direction === 'asc' ? 1 : -1;
+  return [...rows].sort((left, right) => {
+    const leftValue = left[key];
+    const rightValue = right[key];
+    if (leftValue === undefined || rightValue === undefined) {
+      if (leftValue === rightValue) {
+        return compareCharacter(left, right);
+      }
+      return leftValue === undefined ? 1 : -1;
+    }
+
+    const valueDifference = (leftValue - rightValue) * multiplier;
+    if (valueDifference !== 0) {
+      return valueDifference;
+    }
+    if (key === 'games' && left.wins !== right.wins) {
+      return (left.wins - right.wins) * multiplier;
+    }
+    return compareCharacter(left, right);
+  });
+}
+
 export function readRatedBgSessions(file: RatedBgSessionsFile): RatedBgSession[] {
   if (file.version !== RATED_BG_SESSIONS_VERSION) {
     throw new Error(`The session list is in format ${file.version}, and this page reads format ${RATED_BG_SESSIONS_VERSION}.`);
@@ -139,9 +169,9 @@ export function buildRatedBgStatistics(
       currentMmr,
       currentRating: standing?.rating ?? matchRating
     };
-  }).sort((left, right) => right.games - left.games || right.wins - left.wins || left.name.localeCompare(right.name));
+  });
 
-  return { matches: selectedMatches.length, rows };
+  return { matches: selectedMatches.length, rows: sortRatedBgStatisticsRows(rows, 'games', 'desc') };
 }
 
 interface RatedBgAppearance {
@@ -181,6 +211,10 @@ function memberKey(member: RatedBattlegroundMember): string {
 
 function characterKey(name: string, realm: string): string {
   return `${name.trim().toLocaleLowerCase('en-US')}@${realmKey(realm)}`;
+}
+
+function compareCharacter(left: RatedBgStatisticsRow, right: RatedBgStatisticsRow): number {
+  return left.name.localeCompare(right.name) || left.realm.localeCompare(right.realm);
 }
 
 function realmKey(realm: string): string {

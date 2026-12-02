@@ -124,7 +124,46 @@ $panel: #191919;
   letter-spacing: .04em;
   text-transform: uppercase;
 
-  span:not(:first-child) { text-align: right; }
+  > span:not(:first-child) {
+    display: flex;
+    min-width: 0;
+    justify-content: flex-end;
+    text-align: right;
+  }
+}
+
+.sort-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+
+  &.is-active { color: $gold; }
+  &:focus-visible { border-radius: 2px; outline: 2px solid $gold; outline-offset: 3px; }
+}
+
+.sort-arrow {
+  position: absolute;
+  right: 100%;
+  margin-right: 3px;
+  font-size: .55rem;
+  visibility: hidden;
+}
+
+.is-active .sort-arrow { visibility: visible; }
+
+@media (hover: hover) {
+  .sort-button:not(.is-active):hover { color: #f5f2ea; }
+  .sort-button:hover .sort-arrow { visibility: visible; }
 }
 
 .player {

@@ -17,11 +17,21 @@ import {
   RatedBgLadderFile,
   RatedBgSession,
   RatedBgSessionsFile,
+  RatedBgStatisticsSortDirection,
+  RatedBgStatisticsSortKey,
   buildRatedBgStatistics,
   matchesInSession,
   matchesInSessions,
-  readRatedBgSessions
+  readRatedBgSessions,
+  sortRatedBgStatisticsRows
 } from './rated-bg-statistics';
+
+const SORT_COLUMNS: ReadonlyArray<{ key: RatedBgStatisticsSortKey; label: string }> = [
+  { key: 'games', label: 'Games' },
+  { key: 'winRate', label: 'Win rate' },
+  { key: 'currentMmr', label: 'MMR' },
+  { key: 'currentRating', label: 'Rating' }
+];
 
 @Component({
   selector: 'app-rated-bg-statistics-page',
@@ -43,6 +53,9 @@ export class RatedBgStatisticsPageComponent {
   readonly ladder = signal<RatedBgLadderFile | undefined>(undefined);
   readonly matches = signal<ReturnType<typeof normalizeRatedBattlegrounds>>([]);
   readonly selectedSessionId = signal<string | undefined>(this.route.snapshot.queryParamMap.get('session') ?? undefined);
+  readonly sortColumns = SORT_COLUMNS;
+  readonly sortKey = signal<RatedBgStatisticsSortKey>('games');
+  readonly sortDirection = signal<RatedBgStatisticsSortDirection>('desc');
   readonly selectedSession = computed(() => this.sessions().find(session => session.id === this.selectedSessionId()));
   readonly sessionSummaries = computed(() => this.sessions().map(session => ({
     ...session,
@@ -56,6 +69,9 @@ export class RatedBgStatisticsPageComponent {
       ? buildRatedBgStatistics(this.roster(), ladder, this.matches(), this.selectedSession())
       : { matches: 0, rows: [] };
   });
+  readonly sortedRows = computed(() =>
+    sortRatedBgStatisticsRows(this.statistics().rows, this.sortKey(), this.sortDirection())
+  );
   readonly viewTitle = computed(() => this.selectedSession()?.label ?? 'Global');
   readonly viewNote = computed(() => {
     const session = this.selectedSession();
@@ -108,6 +124,22 @@ export class RatedBgStatisticsPageComponent {
   selectSession(sessionId: string | undefined): void {
     this.selectedSessionId.set(sessionId);
     this.writeUrl();
+  }
+
+  sortBy(key: RatedBgStatisticsSortKey): void {
+    if (this.sortKey() === key) {
+      this.sortDirection.update(direction => direction === 'desc' ? 'asc' : 'desc');
+      return;
+    }
+    this.sortKey.set(key);
+    this.sortDirection.set('desc');
+  }
+
+  ariaSort(key: RatedBgStatisticsSortKey): 'ascending' | 'descending' | null {
+    if (this.sortKey() !== key) {
+      return null;
+    }
+    return this.sortDirection() === 'desc' ? 'descending' : 'ascending';
   }
 
   className(classId: number): string {

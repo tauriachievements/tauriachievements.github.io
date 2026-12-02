@@ -6,10 +6,12 @@ import { rosterPlayers } from './rated-bg-picker';
 import {
   RatedBgLadderFile,
   RatedBgSession,
+  RatedBgStatisticsRow,
   buildRatedBgStatistics,
   matchesInSession,
   matchesInSessions,
-  readRatedBgSessions
+  readRatedBgSessions,
+  sortRatedBgStatisticsRows
 } from './rated-bg-statistics';
 
 const SESSION: RatedBgSession = {
@@ -124,6 +126,33 @@ describe('buildRatedBgStatistics', () => {
   });
 });
 
+describe('sortRatedBgStatisticsRows', () => {
+  const rows: RatedBgStatisticsRow[] = [
+    statisticsRow('Alpha', { games: 2, wins: 1, winRate: 0.5, currentMmr: 1400, currentRating: 1200 }),
+    statisticsRow('Bravo', { games: 4, wins: 2, winRate: 0.5, currentRating: 1300 }),
+    statisticsRow('Charlie', { games: 3, wins: 3, winRate: 1, currentMmr: 1500 })
+  ];
+
+  it('sorts every numeric column ascending and descending without moving missing values above real ones', () => {
+    expect(sortedNames('games', 'asc')).toEqual(['Alpha', 'Charlie', 'Bravo']);
+    expect(sortedNames('games', 'desc')).toEqual(['Bravo', 'Charlie', 'Alpha']);
+    expect(sortedNames('winRate', 'asc')).toEqual(['Alpha', 'Bravo', 'Charlie']);
+    expect(sortedNames('winRate', 'desc')).toEqual(['Charlie', 'Alpha', 'Bravo']);
+    expect(sortedNames('currentMmr', 'asc')).toEqual(['Alpha', 'Charlie', 'Bravo']);
+    expect(sortedNames('currentMmr', 'desc')).toEqual(['Charlie', 'Alpha', 'Bravo']);
+    expect(sortedNames('currentRating', 'asc')).toEqual(['Alpha', 'Bravo', 'Charlie']);
+    expect(sortedNames('currentRating', 'desc')).toEqual(['Bravo', 'Alpha', 'Charlie']);
+    expect(rows.map(row => row.name)).toEqual(['Alpha', 'Bravo', 'Charlie']);
+  });
+
+  function sortedNames(
+    key: Parameters<typeof sortRatedBgStatisticsRows>[1],
+    direction: Parameters<typeof sortRatedBgStatisticsRows>[2]
+  ): string[] {
+    return sortRatedBgStatisticsRows(rows, key, direction).map(row => row.name);
+  }
+});
+
 function ratedMember(name: string, overrides: Partial<ReturnType<typeof member>> = {}): ReturnType<typeof member> {
   const base = member();
   return {
@@ -161,6 +190,19 @@ function ladderPlayer(name: string, overrides: Partial<ArenaPlayer> = {}): Arena
     rating: 1400,
     peakRating: 1450,
     weekPeakRating: 0,
+    ...overrides
+  };
+}
+
+function statisticsRow(name: string, overrides: Partial<RatedBgStatisticsRow>): RatedBgStatisticsRow {
+  return {
+    character: `${name}-Evermoon`,
+    name,
+    realm: 'Evermoon',
+    classId: 1,
+    games: 0,
+    wins: 0,
+    winRate: 0,
     ...overrides
   };
 }
