@@ -45,7 +45,7 @@ workflow and its output contract.
 | `MissingPlayerFinder` | Backfills characters absent from an existing export. |
 | `RealmFirstAchievements` | Rebuilds and validates realm-first character sources. |
 | `BattlegroundCollector` | Collects sequential PvP matches with resumable state and appends complete ranked responses to the frontend archive. |
-| `ArenaLadderExporter` | Exports the rated 2v2 and 3v3 arena ladders (season games and wins, current and best rating, latest spec) for the `/arena` page. |
+| `ArenaLadderExporter` | Exports the rated 2v2 and 3v3 arena ladders, and with `--include-rated-bg` the 10v10 ladder, using one shared parser and writer. |
 | `MythicPlusExporter` | Merges every realm's Mythic+ leaderboards into scored, ranked per-dungeon files for the `/mythic-plus` page. |
 | `MythicPlusGuildAndCharScan` | Adds the guilds and guildless characters seen on the Mythic+ leaderboards to the scan inputs. |
 | `RaidLogExporter` | Exports every Emerald Nightmare boss kill with per-player damage, healing, talents, trinkets and loot for the `/raid-logs` pages, reading only kills the last export lacks, plus every spec's talent tiers and each talent's tooltip from TauriShoot. |
@@ -116,6 +116,7 @@ concurrency, timeouts, and retry behavior; see
 | Collect guilds and guildless characters from Emerald Nightmare raiders | `dotnet run --project RaidLogGuildAndCharScan` |
 | Export one guild's statistics | `dotnet run --project GuildAnalysisExporter -- Evermoon Endless` |
 | Refresh the Rated BG Picker's players and publish them | `Run-RatedBgRoster.cmd` (`dotnet run --project RatedBgRosterExporter` only writes the file) |
+| Refresh Rated BG Picker statistics and publish them | `Run-RatedBgStatistics.cmd` |
 | Export the Endless workbook | `dotnet run --project EndlessGuildExporter` |
 
 Commands with additional options expose usage through `--help` or document their arguments

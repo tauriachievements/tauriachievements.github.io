@@ -51,7 +51,8 @@ public sealed class ArenaLadderExportService(
     )
     {
         var ladders = new List<(ArenaBracket Bracket, ArenaLadder Ladder)>();
-        foreach (var bracket in ArenaSeason.Brackets)
+        var brackets = options.IncludeRatedBg ? ArenaSeason.Brackets : ArenaSeason.ArenaBrackets;
+        foreach (var bracket in brackets)
         {
             ladders.Add((bracket, await ReadLadderAsync(bracket, cancellationToken)));
         }

@@ -1,0 +1,81 @@
+<main class="statistics-page">
+  <a class="back-link" routerLink="/rated-bg-picker"><span aria-hidden="true">‹</span>Back to the picker</a>
+
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">Rated BG Picker</p>
+      <h1>Statistics</h1>
+      <p class="intro">Every character on the picker list, from the full season or one configured play session.</p>
+    </div>
+    @if (!isLoading() && !loadError()) {
+      <div class="session-total" aria-label="Configured session total">
+        <strong>{{ totalSessionMatches() }}</strong>
+        <span>matches across {{ sessions().length }} sessions</span>
+      </div>
+    }
+  </header>
+
+  <app-load-state
+    [loading]="isLoading()"
+    [error]="loadError()"
+    [skeleton]="['rows:12']"
+    loadingText="Loading Rated BG statistics..."
+    (retry)="loadData()" />
+
+  @if (!isLoading() && !loadError()) {
+    <section class="session-strip" aria-labelledby="session-heading">
+      <div class="session-heading">
+        <div>
+          <p class="eyebrow">View</p>
+          <h2 id="session-heading">Global or by session</h2>
+        </div>
+        <p>The session windows come from <span class="file-name">rated-bg-sessions.json</span>.</p>
+      </div>
+      <div class="session-options" role="group" aria-label="Statistics period">
+        <button type="button" [class.active]="selectedSessionId() === undefined" [attr.aria-pressed]="selectedSessionId() === undefined" (click)="selectSession(undefined)">
+          <strong>Global</strong>
+          <span>Full season</span>
+        </button>
+        @for (session of sessionSummaries(); track session.id) {
+          <button type="button" [class.active]="selectedSessionId() === session.id" [attr.aria-pressed]="selectedSessionId() === session.id" (click)="selectSession(session.id)">
+            <strong>{{ session.label }}</strong>
+            <span>{{ session.matches }} {{ session.matches === 1 ? 'match' : 'matches' }}</span>
+            <small>{{ session.range }}</small>
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="statistics-card" aria-labelledby="statistics-title">
+      <header class="statistics-heading">
+        <div>
+          <p class="eyebrow">Players</p>
+          <h2 id="statistics-title">{{ viewTitle() }}</h2>
+        </div>
+        <p>{{ viewNote() }}</p>
+      </header>
+
+      <div class="statistics-table" role="table" [attr.aria-label]="viewTitle() + ' Rated BG statistics'">
+        <div class="statistics-row table-head" role="row">
+          <span role="columnheader">Player</span>
+          <span role="columnheader">Games</span>
+          <span role="columnheader">Win rate</span>
+          <span role="columnheader">MMR</span>
+          <span role="columnheader">Rating</span>
+        </div>
+        @for (row of statistics().rows; track row.character) {
+          <div class="statistics-row" role="row">
+            <div class="player" role="cell">
+              <strong [style.color]="classColor(row.classId)">{{ row.name }}</strong>
+              <span>{{ row.realm }} · {{ className(row.classId) }}</span>
+            </div>
+            <span class="number" role="cell">{{ row.games | number }}</span>
+            <span class="number" role="cell">{{ row.games ? (row.winRate | percent: '1.0-0') : '—' }}</span>
+            <span class="number" role="cell">{{ row.currentMmr !== undefined ? (row.currentMmr | number) : '—' }}</span>
+            <span class="number rating" role="cell">{{ row.currentRating !== undefined ? (row.currentRating | number) : '—' }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</main>

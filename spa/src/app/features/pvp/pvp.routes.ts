@@ -35,5 +35,10 @@ export const PVP_ROUTES: Routes = [
     path: 'rated-bg-picker/info',
     loadComponent: () => import('./rated-bg-picker-info-page.component')
       .then(module => module.RatedBgPickerInfoPageComponent)
+  },
+  {
+    path: 'rated-bg-picker/statistics',
+    loadComponent: () => import('./rated-bg-statistics-page.component')
+      .then(module => module.RatedBgStatisticsPageComponent)
   }
 ];

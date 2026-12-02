@@ -1014,3 +1014,23 @@ puts everyone else on the bench, taking turns from match to match.
 - **Tests:** `rated-bg-picker.spec.ts`, `rated-bg-picker-link.spec.ts`,
   `rated-bg-picker-page.component.spec.ts`, `RatedBgRosterExportServiceTests`,
   `CharacterArtifactReaderTests`.
+
+## Rated BG Picker statistics
+
+The unlisted `/rated-bg-picker/statistics` page has a full-season Global view and one view per
+window in `rated-bg-sessions.json`.
+
+- **Code:** `readRatedBgSessions`, `matchesInSession`, `matchesInSessions` and
+  `buildRatedBgStatistics` in `rated-bg-statistics.ts`.
+- It lists every unique `Name-Realm` character in the picker roster, including characters with
+  no games. Two roster specs for one character make one row. Linked alternate characters remain
+  separate because the API rates characters, not people.
+- Global games, wins, win rate and current rating come from the `ts=10` ladder. A session's games
+  and wins count only archived matches whose `starttime` is inside its inclusive start/end
+  window. A win means the member's side is the match's winning side, as on Rated Battlegrounds.
+- Current MMR is the latest archived Rated BG appearance's `mmr_rating` plus
+  `mmr_rating_change`, even in a past session view; the column is explicitly current, not the
+  MMR at the end of that session. A missing value is shown as a dash.
+- Rows sort by games, then wins, both descending, then name. Session match totals count a match
+  once; overlapping session windows are rejected rather than double-counted.
+- **Tests:** `rated-bg-statistics.spec.ts`, `ArenaLadderExportServiceTests`.
