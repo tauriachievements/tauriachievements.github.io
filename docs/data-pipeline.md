@@ -24,6 +24,8 @@ Tauri API ──► api/ console apps ──► spa/src/ data files ──► co
 | `elite-pvp-items.json` | built once from TauriShoot, then kept by hand ([below](#elite-pvp-items)) | `feat:` / `chore:` | Rare Items page, `AchievementLadder` |
 | `battlegrounds.json`, `battleground-collector-state.json`, `rated-battlegrounds.json` | `BattlegroundCollector` | `sync data` | Battleground and Rated Battleground pages |
 | `rated-bg-roster.json` | `RatedBgRosterExporter`, from `Run-RatedBgRoster.cmd` only ([below](#rated-bg-roster)) | `sync rated bg roster data` | the unlisted Rated BG Picker |
+| `rated-bg-ladder.json` | `ArenaLadderExporter --include-rated-bg`, from `Run-RatedBgStatistics.cmd` only ([below](#rated-bg-statistics)) | `sync rated bg statistics data` | Rated BG Picker Statistics |
+| `rated-bg-sessions.json` | kept by hand ([below](#rated-bg-statistics)) | feature commits, or `sync rated bg statistics data` | Rated BG Picker Statistics |
 | `arena-ladder-2v2.json`, `arena-ladder-3v3.json` | `ArenaLadderExporter` | `sync data`, `sync arena data` from `Run-Arena.cmd`, or the `Run-QuickUpdate.cmd` commit ([below](#the-daily-update)) | Arena and Arena Statistics pages |
 | `mythic-plus-data/` | `MythicPlusExporter` | `sync data`, `sync mythic plus data` from `Run-MythicPlus.cmd`, or the `Run-QuickUpdate.cmd` commit | `/mythic-plus/*` |
 | `raid-log-data/` | `RaidLogExporter` | `sync data`, `sync raid logs data` from `Run-RaidLogs.cmd`, or the `Run-QuickUpdate.cmd` commit | `/raid-logs/*` |
@@ -101,6 +103,9 @@ So a night's run is one commit and one Pages deploy, the guild pages included.
   reset).
 - `Run-RatedBgRoster.cmd` refreshes the Rated BG Picker's players ([below](#rated-bg-roster)).
   It isn't a step of the daily update, so the roster changes only when you run it.
+- `Run-RatedBgStatistics.cmd` refreshes the Rated BG match archive, `ts=10` ladder and roster,
+  then commits those files with `rated-bg-sessions.json` as `sync rated bg statistics data`.
+  It isn't a step of the daily update.
 - `Run-QuickUpdate.cmd` is the refresh to run during the day. It runs the `QuickUpdate` console
   app, which runs the Mythic+, raid log and arena ladder exports, in that order, in one process,
   and publishes what changed in one commit. The message names the changed datasets in the same
@@ -517,6 +522,44 @@ a named spec both are as on the guild pages (`CharacterArtifactReader`). `itemLe
 doesn't know is `{ name, realm, notFound: true }`, with `person` after `realm` when it has one.
 The page reads the file with `rosterPlayers` (`rated-bg-picker.ts`), which refuses another
 `version`; its rules are in [scoring.md](scoring.md#rated-bg-picker-teams).
+
+## Rated BG statistics
+
+The unlisted `/rated-bg-picker/statistics` page joins the picker roster, the full Rated BG
+ladder, the rated-match archive and a hand-kept list of session windows:
+
+- `spa/src/rated-bg-roster.json` decides which characters have a row. Two spec rows for the
+  same character become one statistics row; linked alternate characters stay separate.
+- `spa/src/rated-bg-ladder.json` is the `arena-ladder` endpoint with `ts=10`, exported through
+  the existing `ArenaLadderExporter` parser and atomic writer. It supplies each character's
+  current rating; its season games and wins aren't shown, because they include Rated BGs played
+  outside the sessions.
+- `spa/src/rated-battlegrounds.json` supplies each session's matches, wins, losses and the
+  latest MMR.
+- `spa/src/rated-bg-sessions.json` is edited by hand. Its version 1 shape is:
+
+  ```json
+  {
+    "version": 1,
+    "sessions": [
+      {
+        "id": "session-1",
+        "label": "Session 1",
+        "start": "2026-11-26T18:30:00+01:00",
+        "end": "2026-11-26T21:00:00+01:00"
+      }
+    ]
+  }
+  ```
+
+  Start and end are ISO timestamps with the local UTC offset. Match starts on either boundary
+  count. Ids must be unique, every end must be after its start, and windows may not overlap.
+  The initial three windows contain 7, 4 and 4 matches, 15 altogether.
+
+Run `api/Run-RatedBgStatistics.cmd` after editing the sessions or after a play night. Like the
+other publishing cmd files, it requires `main` level with `origin/main`, writes everything or
+commits nothing, pushes the data commit, and leaves GitHub Pages to deploy it. The normal daily
+update still exports only the 2v2 and 3v3 ladders.
 
 ## Rare item findings
 

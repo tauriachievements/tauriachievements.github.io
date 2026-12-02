@@ -39,6 +39,8 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'rated-bg-picker-ignore-role-counts', path: '/rated-bg-picker?t=2P433', wide: true },
   { name: 'rated-bg-picker-teams', path: RATED_BG_TEAMS, wide: true },
   { name: 'rated-bg-picker-info', path: '/rated-bg-picker/info', wide: true },
+  { name: 'rated-bg-picker-statistics', path: '/rated-bg-picker/statistics', wide: true },
+  { name: 'rated-bg-picker-statistics-session', path: '/rated-bg-picker/statistics?session=session-1', wide: true },
   { name: 'raid-logs', path: '/raid-logs' },
   { name: 'raid-logs-heroic', path: '/raid-logs?difficulty=heroic' },
   { name: 'raid-logs-guilds', path: '/raid-logs/guilds' },

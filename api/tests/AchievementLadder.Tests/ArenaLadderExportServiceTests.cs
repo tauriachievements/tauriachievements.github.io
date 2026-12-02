@@ -13,6 +13,15 @@ public sealed class ArenaLadderExportServiceTests
     private static readonly DateTimeOffset Now = new(2026, 10, 26, 0, 1, 12, TimeSpan.Zero);
 
     [Fact]
+    public void Brackets_IncludeTheRatedBattlegroundLadder()
+    {
+        var bracket = Assert.Single(ArenaSeason.Brackets, bracket => bracket.TeamSize == 10);
+
+        Assert.Equal("rated-bg", bracket.Name);
+        Assert.Equal("rated-bg-ladder.json", bracket.FileName);
+    }
+
+    [Fact]
     public void Parse_ReadsEveryFieldAndSkipsEntriesThatCannotBeListed()
     {
         var ladder = ArenaLadderParser.Parse(
@@ -101,6 +110,9 @@ public sealed class ArenaLadderExportServiceTests
                     [3] = LadderJson(
                         Entry(4, Evermoon, "Delta", classId: 5, games: 55, wins: 30, rating: 1900)
                     ),
+                    [10] = LadderJson(
+                        Entry(5, Evermoon, "Echo", classId: 10, games: 15, wins: 9, rating: 1400)
+                    ),
                 }
             );
             var service = new ArenaLadderExportService(
@@ -110,12 +122,12 @@ public sealed class ArenaLadderExportServiceTests
             );
 
             var result = await service.ExportAsync(
-                new ArenaLadderExporterOptions(false),
+                new ArenaLadderExporterOptions(false, IncludeRatedBg: true),
                 CancellationToken.None
             );
 
             Assert.Equal(
-                [("2v2", 3, 160), ("3v3", 1, 55)],
+                [("2v2", 3, 160), ("3v3", 1, 55), ("rated-bg", 1, 15)],
                 result.Brackets.Select(bracket =>
                     (bracket.Bracket.Name, bracket.PlayerCount, bracket.GamesPlayed)
                 )
@@ -146,6 +158,15 @@ public sealed class ArenaLadderExportServiceTests
             Assert.Equal(
                 "Delta",
                 threes.RootElement.GetProperty("players")[0].GetProperty("name").GetString()
+            );
+
+            using var ratedBg = JsonDocument.Parse(
+                await File.ReadAllTextAsync(Path.Combine(outputDirectory, "rated-bg-ladder.json"))
+            );
+            Assert.Equal("rated-bg", ratedBg.RootElement.GetProperty("bracket").GetString());
+            Assert.Equal(
+                "Echo",
+                ratedBg.RootElement.GetProperty("players")[0].GetProperty("name").GetString()
             );
         }
         finally

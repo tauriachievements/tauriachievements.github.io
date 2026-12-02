@@ -211,8 +211,9 @@ Tooltip quirks, observed 2026-10-22 over the 603 talent spells. The exporter cle
 
 Code: `ArenaLadderExporter` (`ArenaLadderParser`).
 
-- `params`: a realm `r` and the team size `ts`, 2 or 3. Without `ts` the API answers
-  errorcode 1, "invalid request". Observed 2026-10-25: `ts` 5 returns an empty ladder.
+- `params`: a realm `r` and the team size `ts`: 2 or 3 for arenas, 10 for Rated BGs. Without
+  `ts` the API answers errorcode 1, "invalid request". Observed 2026-10-25: `ts` 5 returns an
+  empty ladder. Checked 2026-12-02: `ts` 10 returns the Rated BG ladder.
 - **One ladder for all three realms.** Asking Evermoon, Tauri or WoD returns the same list,
   holding every realm's players (`realmName`, `RealmId` 9, 11 or 12). The exporter asks
   Evermoon. Observed 2026-10-25.
@@ -221,7 +222,10 @@ Code: `ArenaLadderExporter` (`ArenaLadderParser`).
 - Each entry has `Guid`, `realmName`, `character-minimal-data` (name, class, race, gender,
   guild, faction), `played_season` and `wons_season`, `played_week` and `wons_week`,
   `personal_rating`, `rating_best_season`, `rating_best_weekly`, `lastspecid` (0 for a few) and
-  `Slot` (0 = 2v2, 1 = 3v3, as the response's `laddertype` says too).
+  `Slot` (0 = 2v2, 1 = 3v3; the `ts=10` entries use 3).
+- The `ts=10` ladder has the same season fields and current personal rating, but no MMR.
+  Rated BG Statistics takes current MMR from the character's latest `pvp-match` appearance.
+  Checked 2026-12-02.
 - `prev_personal_rating` is always 0, so the ladder alone can't show rating movement.
   Observed 2026-10-25.
 - The ladder keeps a character's season through a transfer or restore that gives it a new

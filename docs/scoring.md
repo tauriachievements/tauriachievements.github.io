@@ -1014,3 +1014,29 @@ puts everyone else on the bench, taking turns from match to match.
 - **Tests:** `rated-bg-picker.spec.ts`, `rated-bg-picker-link.spec.ts`,
   `rated-bg-picker-page.component.spec.ts`, `RatedBgRosterExportServiceTests`,
   `CharacterArtifactReaderTests`.
+
+## Rated BG Picker statistics
+
+The unlisted `/rated-bg-picker/statistics` page has an Every session view and one view per
+window in `rated-bg-sessions.json`.
+
+- **Code:** `readRatedBgSessions`, `matchesInSession`, `matchesInSessions` and
+  `buildRatedBgStatistics` in `rated-bg-statistics.ts`.
+- It lists every unique `Name-Realm` character in the picker roster, including characters with
+  no games. Two roster specs for one character make one row. Linked alternate characters remain
+  separate because the API rates characters, not people.
+- Games, wins, losses and win rate count only archived matches whose `starttime` is inside a
+  session's inclusive start/end window: the selected session's, or every session's in the Every
+  session view. Rated BGs played outside the sessions never count, so the ladder's season games
+  and wins aren't used. A win means the member's side is the match's winning side, as on Rated
+  Battlegrounds; every match has a winning side, so losses are games minus wins.
+- Current rating comes from the `ts=10` ladder, or the latest archived appearance's personal
+  rating when the ladder lacks the character.
+- Current MMR is the latest archived Rated BG appearance's `mmr_rating` plus
+  `mmr_rating_change`, even in a past session view; the column is explicitly current, not the
+  MMR at the end of that session. A missing value is shown as a dash.
+- Rows start sorted by games, then wins, both descending, then name. Games, wins, losses, win
+  rate, MMR and rating headers switch between descending and ascending; selecting another header starts it
+  descending. Missing MMR or rating stays below real values in either direction. Session match
+  totals count a match once; overlapping session windows are rejected rather than double-counted.
+- **Tests:** `rated-bg-statistics.spec.ts`, `ArenaLadderExportServiceTests`.

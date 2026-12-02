@@ -8,3 +8,5 @@ spa/src/arena-ladder-*.json text eol=lf
 spa/src/RareItemFindings.json text eol=lf
 # RatedBgRosterExporter writes LF as well.
 spa/src/rated-bg-roster.json text eol=lf
+spa/src/rated-bg-ladder.json text eol=lf
+spa/src/rated-bg-sessions.json text eol=lf

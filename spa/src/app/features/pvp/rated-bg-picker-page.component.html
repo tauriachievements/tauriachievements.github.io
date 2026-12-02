@@ -114,6 +114,7 @@
       </div>
       <p class="pick-count" aria-live="polite">{{ pickedCount() }} ticked@if (shuffleWarning(); as warning) {<span class="shuffle-warning"> · {{ warning }}</span>} @else if (benchCount()) {<span class="bench-count"> · {{ benchCount() }} on the bench</span>}</p>
       <div class="toolbar-buttons">
+        <a class="action statistics-link" routerLink="/rated-bg-picker/statistics">Statistics</a>
         @if (teams()) {
           <button type="button" class="action primary shuffle-again" [disabled]="!readyToShuffle()" (click)="shuffle()">Shuffle again</button>
           <button type="button" class="action change-players" (click)="changePlayers()">Change players</button>

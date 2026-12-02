@@ -374,6 +374,8 @@ $text: #e0e0e0;
 }
 
 .action {
+  display: grid;
+  place-items: center;
   min-height: 36px;
   padding: 0 14px;
   border: 1px solid #3a3a3a;
@@ -383,6 +385,7 @@ $text: #e0e0e0;
   font: inherit;
   font-size: 0.85rem;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
 
   &.primary {
@@ -620,6 +623,11 @@ $text: #e0e0e0;
 
   .toolbar {
     padding: 8px 10px;
+  }
+
+  .toolbar-buttons {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
   }
 
   @media (pointer: coarse) {
