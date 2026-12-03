@@ -1,6 +1,6 @@
-{"version":4,"generatedAt":"2026-12-03T13:06:06Z","previousGeneratedAt":"2026-12-03T06:03:30Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
+{"version":4,"generatedAt":"2026-12-03T17:07:54Z","previousGeneratedAt":"2026-12-03T13:06:06Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
 {"id":17,"slug":"lfr","name":"Looking For Raid","shortName":"LFR","kills":0},
-{"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":6675},
+{"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":6683},
 {"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":8372},
 {"id":16,"slug":"mythic","name":"Mythic","shortName":"M","kills":1380}],"bosses":[
 {"id":1853,"slug":"nythendra","name":"Nythendra"},
@@ -16631,18 +16631,23 @@
 ["Tauri",2046303,3,15,1796299112,158191,-1,1,0,8,27],
 ["Tauri",2046335,4,15,1796299511,169614,-1,1,0,0,27],
 ["Tauri",2046380,5,15,1796299948,195892,-1,1,0,1,26],
-["Tauri",2046446,6,15,1796300553,274935,-1,1,0,2,25]],"newLogs":[
-["Tauri",2044930],
-["Tauri",2044975],
-["Tauri",2045022],
-["Tauri",2045104],
-["Tauri",2046161],
-["Tauri",2046225],
-["Tauri",2046270],
-["Tauri",2046303],
-["Tauri",2046335],
-["Tauri",2046380],
-["Tauri",2046446]],"invalidLogs":[
+["Tauri",2046446,6,15,1796300553,274935,-1,1,0,2,25],
+["Tauri",2047469,0,14,1796312355,157169,-1,0,1,4,13],
+["Tauri",2047531,3,14,1796312985,102243,-1,0,0,0,15],
+["Tauri",2047572,4,14,1796313333,100221,-1,0,0,0,15],
+["Tauri",2047628,2,14,1796313678,150424,-1,0,0,1,15],
+["Tauri",2047686,1,14,1796314063,166895,-1,0,0,0,15],
+["Tauri",2047765,5,14,1796314741,166416,-1,0,1,3,16],
+["Tauri",2047800,6,14,1796315194,220300,-1,0,0,0,16],
+["Tauri",2047845,0,14,1796315900,190171,-1,1,0,3,25]],"newLogs":[
+["Tauri",2047469],
+["Tauri",2047531],
+["Tauri",2047572],
+["Tauri",2047628],
+["Tauri",2047686],
+["Tauri",2047765],
+["Tauri",2047800],
+["Tauri",2047845]],"invalidLogs":[
 ["Tauri",1565371,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684227,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684463,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
@@ -18624,7 +18629,8 @@
 ["Tauri",15,"Evermoon",[2044227,97,59,53,36,37,57]],
 ["Tauri",15,"Evermoon",[2044369,173,45,47,76,32,44]],
 ["Tauri",14,"Evermoon",[2044743,87,72,28,45,47,82]],
-["Tauri",15,"Evermoon",[2046161,64,45,33,32,45,66]]],"top":[
+["Tauri",15,"Evermoon",[2046161,64,45,33,32,45,66]],
+["Tauri",14,"Tauri",[2047469,62,41,56,58,79,35]]],"top":[
 {"boss":"nythendra","difficulty":"normal","dps":["Deadofbones","Evermoon",4,259,658345,"Tauri",1922966],"hps":["Larahh","Tauri",11,105,356564,"Tauri",1333561]},
 {"boss":"nythendra","difficulty":"heroic","dps":["Sósa","Evermoon",8,64,750230,"Tauri",1852781],"hps":["Sunjaytzu","Evermoon",10,270,581470,"Tauri",1505655]},
 {"boss":"nythendra","difficulty":"mythic","dps":["Waffel","Evermoon",1,71,762372,"Tauri",2011524],"hps":["Dabelle","Evermoon",5,256,713729,"Tauri",1948486]},
