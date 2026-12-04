@@ -116,7 +116,8 @@ the page's store. The component keeps the URL, the filters and the event handler
   redirect, and the owner sends the guild its new link.
 - Unlisted routes are unlisted on purpose: a raid's exact full run (`/raid-logs/run/:realm/:id`,
   linked from its final boss log), the guild pages (`<key>-<guid>`), the Rare Items page and its
-  New findings page (`<rare items path>/new-findings`, linked only from the Rare Items page), and
+  New findings page (`<rare items path>/new-findings`, linked only from the Rare Items page), the
+  Rare mounts page (`/a1e0d70a-aab3-42da-8aac-d2c3a755d459`, linked from nowhere), and
   the Rated BG Picker (`/rated-bg-picker`, one group's team picker), its How the shuffle works
   page (`/rated-bg-picker/info`) and its Statistics page (`/rated-bg-picker/statistics`), both
   linked only from the picker. Don't add them to the nav; link them only from the flow they
@@ -324,8 +325,8 @@ loads, and a placeholder in each image until it downloads.
   skeleton until that data arrives.
 - Its colours, sweep, header height, header background and breakpoints copy the app's.
   `scripts/boot-skeleton.test.js` fails when they drift, so change both together.
-- It never names an unlisted page's path, since `index.html` is public. The Rare Items pages,
-  which have no header, show the boot header until they render.
+- It never names an unlisted page's path, since `index.html` is public. The Rare Items and Rare
+  mounts pages, which have no header, show the boot header until they render.
 
 ### Page skeletons
 
@@ -475,8 +476,8 @@ decision (ask first).
   (`getLocalTimeZoneLabel`). Pass `timeZone` and `timeZoneLabel` only for a time that isn't
   local (the guild pages show the scan's own zone). The header shows a timestamp only while
   `lastEdited` is set, and it clears when the page is destroyed.
-- Route `data` can switch the shell off for one page: `header: false` (the Rare Items pages have
-  no header) and `backToTop: false` (the guild pages and the Hall of Fame).
+- Route `data` can switch the shell off for one page: `header: false` (the Rare Items and Rare
+  mounts pages have no header) and `backToTop: false` (the guild pages and the Hall of Fame).
 - The header persists across navigation, so it closes its dropdown and drawer on every
   `NavigationStart`.
 - The header names the current page from the router's URL, which is `/` until the first
@@ -740,7 +741,8 @@ loading states are in, because their skeletons have to fit a phone like any page
 - a box that scrolls sideways, unless `SIDEWAYS_BY_DESIGN` lists it (an entry marked
   `phonesOnly` only at 320 to 412 px);
 - an element that runs past a box that clips it (cropped icons and text ending in an ellipsis
-  pass);
+  pass). For text it measures where the text ends, not the element's own box: a table header
+  wider than its fixed-width cell spills past the cell while the cell stays inside the table;
 - text cut off without an ellipsis;
 - a link or button that sits under a bar fixed to the bottom of the screen at the end of the
   page.

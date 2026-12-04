@@ -69,7 +69,8 @@ export class LeaderboardTableComponent {
       metric('Honorable kills', player.honorableKills.toLocaleString(), player.honorableKillsDelta, this.formatSignedValue(player.honorableKillsDelta)),
       metric('Time played', this.formatPlayedTime(player), player.playedTimeDelta, this.formatPlayedTimeDelta(player)),
       metric('Item level', player.ilvl.toLocaleString(undefined, { maximumFractionDigits: 2 }), 0, ''),
-      metric('Appearances', player.appearanceCount.toLocaleString(), player.appearanceCountDelta, this.formatSignedValue(player.appearanceCountDelta))
+      metric('Appearances', player.appearanceCount.toLocaleString(), player.appearanceCountDelta, this.formatSignedValue(player.appearanceCountDelta)),
+      metric('Mounts', this.formatMountCount(player), this.showMountDelta(player) ? player.mountCountDelta : 0, this.formatSignedValue(player.mountCountDelta))
     ];
   }
 
@@ -95,6 +96,38 @@ export class LeaderboardTableComponent {
 
   showAppearanceRank(player: LadderPlayerView): boolean {
     return this.currentSort() === 'appearanceCount' && player.appearanceRankDelta !== 0;
+  }
+
+  hasMountCountValue(player: LadderPlayerView): boolean {
+    return player.mountCount >= 0;
+  }
+
+  formatMountCount(player: LadderPlayerView): string {
+    return this.hasMountCountValue(player) ? player.mountCount.toLocaleString() : '-';
+  }
+
+  showMountDelta(player: LadderPlayerView): boolean {
+    return this.hasMountCountValue(player) && player.mountCountDelta !== 0;
+  }
+
+  showMountRank(player: LadderPlayerView): boolean {
+    return this.currentSort() === 'mountCount' && this.hasMountCountValue(player) && player.mountRankDelta !== 0;
+  }
+
+  getMountDeltaClass(player: LadderPlayerView): string {
+    return this.getDeltaClass(player.mountCountDelta);
+  }
+
+  getMountRankClass(player: LadderPlayerView): string {
+    return this.getDeltaClass(player.mountRankDelta);
+  }
+
+  getMountRankLabel(player: LadderPlayerView): string {
+    return this.formatSignedValue(player.mountRankDelta);
+  }
+
+  getMountRankTitle(player: LadderPlayerView): string {
+    return this.buildRankTitle(player.name, player.mountRankDelta);
   }
 
   hasAchievementsTotalValue(player: LadderPlayerView): boolean {

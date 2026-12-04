@@ -28,5 +28,11 @@ export const ACHIEVEMENTS_ROUTES: Routes = [
     loadComponent: () => import('./rare-item-findings-page.component')
       .then(module => module.RareItemFindingsPageComponent),
     data: { header: false }
+  },
+  {
+    path: 'a1e0d70a-aab3-42da-8aac-d2c3a755d459',
+    loadComponent: () => import('./rare-mounts-page.component')
+      .then(module => module.RareMountsPageComponent),
+    data: { header: false }
   }
 ];

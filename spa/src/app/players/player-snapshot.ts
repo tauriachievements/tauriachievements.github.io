@@ -48,6 +48,9 @@ export function readPlayerSnapshot(snapshot: PlayerSnapshot): Player[] {
   const achievementsTotalRankDelta = column('achievementsTotalRankDelta');
   const playedTimeDelta = column('playedTimeDelta');
   const playedTimeRankDelta = column('playedTimeRankDelta');
+  const mountCount = column('mountCount');
+  const mountCountDelta = column('mountCountDelta');
+  const mountRankDelta = column('mountRankDelta');
 
   if (missing.length > 0) {
     console.warn(`Player snapshot is missing columns: ${missing.join(', ')}`);
@@ -87,7 +90,10 @@ export function readPlayerSnapshot(snapshot: PlayerSnapshot): Player[] {
       achievementsTotalDelta: numberAt(row, achievementsTotalDelta),
       achievementsTotalRankDelta: numberAt(row, achievementsTotalRankDelta),
       playedTimeDelta: numberAt(row, playedTimeDelta) * SECONDS_PER_MINUTE,
-      playedTimeRankDelta: numberAt(row, playedTimeRankDelta)
+      playedTimeRankDelta: numberAt(row, playedTimeRankDelta),
+      mountCount: numberAt(row, mountCount),
+      mountCountDelta: numberAt(row, mountCountDelta),
+      mountRankDelta: numberAt(row, mountRankDelta)
     });
   }
 

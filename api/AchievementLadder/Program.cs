@@ -48,6 +48,9 @@ internal static class Program
             Console.WriteLine(
                 $"RareItemFindings.json: {result.RareItemFindingsPath} ({result.NewRareItemFindingCount} new this scan)"
             );
+            Console.WriteLine(
+                $"RareMounts.json: {result.RareMountsPath} ({result.RareMountOwnerCount} owners)"
+            );
             Console.WriteLine($"lastUpdated.txt: {result.LastUpdatedPath}");
             Console.WriteLine($"MissingPlayersToScan.txt: {result.RetryOutputPath}");
 

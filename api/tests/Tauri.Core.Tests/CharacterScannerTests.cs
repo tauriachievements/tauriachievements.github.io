@@ -9,6 +9,12 @@ public sealed class CharacterScannerTests
     private static readonly IReadOnlyDictionary<int, RareItemDefinition> NoRareItems =
         new Dictionary<int, RareItemDefinition>();
 
+    private static readonly IReadOnlyDictionary<int, RareItemDefinition> NoRareMounts =
+        new Dictionary<int, RareItemDefinition>();
+
+    private const string TwoMounts =
+        """{ "mounts": [{ "spellid": 458, "itementry": 0 }, { "spellid": 6648, "itementry": 0 }] }""";
+
     [Fact]
     public async Task ScanAsync_AllEndpointsSucceed_ReturnsCompletePlayer()
     {
@@ -35,6 +41,7 @@ public sealed class CharacterScannerTests
                 ["character-itemappearances"] = Success(
                     """{ "itemappearances": { "owned": [[1, 2], [3]] } }"""
                 ),
+                ["character-mounts"] = Success(TwoMounts),
             }
         );
 
@@ -44,6 +51,7 @@ public sealed class CharacterScannerTests
             "[EN] Evermoon",
             "Evermoon",
             NoRareItems,
+            NoRareMounts,
             CharacterScanMode.Full,
             CancellationToken.None
         );
@@ -52,14 +60,16 @@ public sealed class CharacterScannerTests
         Assert.NotNull(result.Player);
         Assert.Equal("Examplemage", result.Player.Name);
         Assert.Equal(3, result.Player.AppearanceCount);
+        Assert.Equal(2, result.Player.MountCount);
         Assert.Empty(result.RareItems);
+        Assert.Empty(result.RareMounts);
         Assert.Equal(9000, result.Player.PlayedTime);
         Assert.Equal(321, result.Player.AchievementsTotal);
         Assert.Equal(856m, result.Player.ItemLevel);
         Assert.Equal(new DateOnly(2020, 1, 1), result.Player.Level10Date);
         Assert.Contains(result.RareAchievements, achievement => achievement.Id == 416);
         Assert.Equal(
-            ["character-achievements", "character-itemappearances"],
+            ["character-achievements", "character-itemappearances", "character-mounts"],
             client.RequestedEndpoints
         );
     }
@@ -74,6 +84,7 @@ public sealed class CharacterScannerTests
                 ["character-itemappearances"] = Success(
                     """{ "itemappearances": { "owned": [[22818, 123], [23075]] } }"""
                 ),
+                ["character-mounts"] = Success(TwoMounts),
             }
         );
         var targets = new Dictionary<int, RareItemDefinition>
@@ -88,6 +99,7 @@ public sealed class CharacterScannerTests
             "[EN] Evermoon",
             "Evermoon",
             targets,
+            NoRareMounts,
             CharacterScanMode.Full,
             CancellationToken.None
         );
@@ -148,6 +160,7 @@ public sealed class CharacterScannerTests
                 ["character-itemappearances"] = Success(
                     """{ "itemappearances": { "owned": [] } }"""
                 ),
+                ["character-mounts"] = Success(TwoMounts),
             }
         );
 
@@ -157,7 +170,7 @@ public sealed class CharacterScannerTests
         Assert.Equal(110, result.Player!.Level);
         Assert.Equal(856m, result.Player.ItemLevel);
         Assert.Equal(
-            ["character-achievements", "character-itemappearances"],
+            ["character-achievements", "character-itemappearances", "character-mounts"],
             client.RequestedEndpoints
         );
     }
@@ -184,6 +197,72 @@ public sealed class CharacterScannerTests
     }
 
     [Fact]
+    public async Task ScanAsync_OwnedRareMounts_ReturnsTheirItems()
+    {
+        var client = new FakeTauriApiClient(
+            new Dictionary<string, TauriApiResponseResult>
+            {
+                ["character-achievements"] = Success("""{ "Achievements": {} }"""),
+                ["character-itemappearances"] = Success(
+                    """{ "itemappearances": { "owned": [] } }"""
+                ),
+                ["character-mounts"] = Success(
+                    """{ "mounts": [{ "spellid": 458 }, { "spellid": 17450 }] }"""
+                ),
+            }
+        );
+        var mounts = new Dictionary<int, RareItemDefinition>
+        {
+            [17450] = new(13317, "Whistle of the Ivory Raptor"),
+            [16084] = new(8586, "Whistle of the Mottled Red Raptor"),
+        };
+
+        var result = await CharacterScanner.ScanAsync(
+            client,
+            "Example",
+            "[EN] Evermoon",
+            "Evermoon",
+            NoRareItems,
+            mounts,
+            CharacterScanMode.Full,
+            CancellationToken.None
+        );
+
+        Assert.True(result.Succeeded);
+        Assert.Equal(2, result.Player!.MountCount);
+        Assert.Equal(
+            [new RareItemDefinition(13317, "Whistle of the Ivory Raptor")],
+            result.RareMounts
+        );
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ScanAsync_MountRequestFailsOrHasNoList_FailsSync(bool answersWithoutList)
+    {
+        var client = new FakeTauriApiClient(
+            new Dictionary<string, TauriApiResponseResult>
+            {
+                ["character-achievements"] = Success("""{ "Achievements": {} }"""),
+                ["character-itemappearances"] = Success(
+                    """{ "itemappearances": { "owned": [] } }"""
+                ),
+                ["character-mounts"] = answersWithoutList
+                    ? Success("""{ "name": "Example" }""")
+                    : TauriApiResponseResult.Failure("Unavailable"),
+            }
+        );
+
+        var result = await FetchAsync(client);
+
+        Assert.False(result.Succeeded);
+        Assert.False(result.CharacterNotFound);
+        Assert.Null(result.Player);
+        Assert.Empty(result.RareMounts);
+    }
+
+    [Fact]
     public async Task ScanAsync_AchievementsOnly_SkipsAppearanceRequest()
     {
         var client = new FakeTauriApiClient(
@@ -199,6 +278,7 @@ public sealed class CharacterScannerTests
             "[EN] Evermoon",
             "Evermoon",
             NoRareItems,
+            NoRareMounts,
             CharacterScanMode.AchievementsOnly,
             CancellationToken.None
         );
@@ -215,6 +295,7 @@ public sealed class CharacterScannerTests
             "[EN] Evermoon",
             "Evermoon",
             NoRareItems,
+            NoRareMounts,
             CharacterScanMode.Full,
             CancellationToken.None
         );

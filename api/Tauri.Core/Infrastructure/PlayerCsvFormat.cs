@@ -25,6 +25,7 @@ public static class PlayerCsvFormat
         "PlayedTime",
         "AchievementsTotal",
         "ilvl",
+        "MountCount",
     ];
 
     public static string Header { get; } = string.Join(",", Columns.Select(Quote));
@@ -49,7 +50,8 @@ public static class PlayerCsvFormat
             Quote(player.Level10Date?.ToString(Level10DateFormat, CultureInfo.InvariantCulture)),
             player.PlayedTime.ToString(CultureInfo.InvariantCulture),
             Format(player.AchievementsTotal),
-            player.ItemLevel?.ToString(CultureInfo.InvariantCulture) ?? string.Empty
+            player.ItemLevel?.ToString(CultureInfo.InvariantCulture) ?? string.Empty,
+            Format(player.MountCount)
         );
     }
 

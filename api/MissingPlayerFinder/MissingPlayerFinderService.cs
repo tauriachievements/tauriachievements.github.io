@@ -389,6 +389,7 @@ public sealed class MissingPlayerFinderService(
             target.Character.ApiRealm,
             target.Character.DisplayRealm,
             NoRareItems,
+            NoRareItems,
             target.RequiresPlayerBackfill
                 ? CharacterScanMode.Full
                 : CharacterScanMode.AchievementsOnly,

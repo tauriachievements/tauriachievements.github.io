@@ -57,6 +57,16 @@ test("appearances rank first by appearance count", () => {
   assert.deepEqual(names(sortByRanking(players, "appearanceCount")), ["Collector", "Rich"]);
 });
 
+test("mounts rank first by mount count, then by achievement points", () => {
+  const players = sortByAchievementPoints([
+    ranked("Rich", 99999, 99999, { mountCount: 100 }),
+    ranked("Stable", 0, 0, { mountCount: 300 }),
+    ranked("SameMountsMorePoints", 500, 0, { mountCount: 100 }),
+  ]);
+
+  assert.deepEqual(names(sortByRanking(players, "mountCount")), ["Stable", "Rich", "SameMountsMorePoints"]);
+});
+
 test("a full tie falls back to player key, exactly like the achievement-point order", () => {
   const players = sortByAchievementPoints([
     ranked("Charlie", 100, 5, { playedTime: 60 }),

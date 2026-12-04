@@ -27,6 +27,16 @@ function findLayoutProblems(sidewaysByDesign: readonly string[]): Finding[] {
   const textOf = (element: Element) => (element.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 40);
   const clips = (style: CSSStyleDeclaration) => /(hidden|clip)/.test(style.overflowX);
   const scrolls = (style: CSSStyleDeclaration) => /(auto|scroll)/.test(style.overflowX);
+  const extentOf = (element: Element, style: CSSStyleDeclaration) => {
+    const box = element.getBoundingClientRect();
+    if (element.children.length > 0 || clips(style) || !textOf(element)) {
+      return box;
+    }
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const text = range.getBoundingClientRect();
+    return { left: Math.min(box.left, text.left), right: Math.max(box.right, text.right) };
+  };
 
   for (const element of Array.from(document.querySelectorAll('body *'))) {
     if (!isShown(element)) {
@@ -45,7 +55,7 @@ function findLayoutProblems(sidewaysByDesign: readonly string[]): Finding[] {
       findings.push({ rule: 'text-cut', where: describe(element), detail: `"${textOf(element)}"` });
     }
 
-    const box = element.getBoundingClientRect();
+    const box = extentOf(element, style);
     for (let ancestor = element.parentElement; ancestor && ancestor !== document.documentElement; ancestor = ancestor.parentElement) {
       const ancestorStyle = getComputedStyle(ancestor);
       if (scrolls(ancestorStyle)) {

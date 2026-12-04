@@ -1,0 +1,100 @@
+<main class="rare-items-page">
+  <section class="rare-items-header mounts-intro">
+    <h1>Rare mounts</h1>
+    <p>Who has each of these mounts, from the nightly scan of every character on the ladder.</p>
+    @if (view(); as view) {
+      <p class="scan">Scanned <time [attr.datetime]="view.scannedAt.toISOString()">{{ view.scannedAt | date:'MMM d, y, HH:mm' }}</time> <span class="zone">{{ timeZoneLabel() }}</span></p>
+    }
+  </section>
+
+  @if (isLoading()) {
+    <app-skeleton [blocks]="['rows:14']" label="Loading the rare mounts..." />
+  }
+
+  @if (loadError()) {
+    <section class="feedback error">
+      <p>{{ loadError() }}</p>
+      <button type="button" (click)="retryLoad()">Try again</button>
+    </section>
+  }
+
+  @if (notScanned()) {
+    <p class="feedback">No scan yet. The mounts appear after the next nightly scan.</p>
+  }
+
+  @if (view(); as view) {
+    <section class="results">
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">Overview</p>
+          <h2>{{ view.groups.length }} mounts</h2>
+        </div>
+        <strong>{{ view.ownerCount }}</strong>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Mount</th>
+            <th class="pieces">Owners</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (group of view.groups; track group.id) {
+            <tr>
+              <td><button type="button" class="mount-link" (click)="showMount(group)">{{ group.name }}</button></td>
+              <td class="pieces">{{ group.count }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+    @for (group of view.groups; track group.id) {
+      <section class="results" [id]="group.anchor">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">Item {{ group.id }}</p>
+            <h2>{{ group.name }}</h2>
+          </div>
+          <strong>{{ group.countLabel }}</strong>
+        </div>
+
+        @if (group.owners.length) {
+          <table>
+            <thead>
+              <tr>
+                <th>Character</th>
+                <th class="realm">Realm</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of group.owners; track row.key) {
+                <tr>
+                  <td class="character">
+                    <div class="identity">
+                      <img class="icon" [src]="row.raceIcon" [alt]="row.raceName" [title]="row.raceName" width="20" height="20" loading="lazy" />
+                      <img class="icon" [src]="row.classIcon" [alt]="row.className" [title]="row.className" width="20" height="20" loading="lazy" />
+                      <div class="name">
+                        <a
+                          [href]="armoryUrl(row)"
+                          [style.color]="classColor(row)"
+                          target="_blank"
+                          rel="noopener noreferrer">{{ row.character.name }}</a>
+                        @if (row.character.guild) {
+                          <span class="detail">{{ row.character.guild }}</span>
+                        }
+                      </div>
+                    </div>
+                  </td>
+                  <td class="realm">{{ row.character.realm }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="empty">Nobody has this mount yet.</p>
+        }
+      </section>
+    }
+  }
+</main>

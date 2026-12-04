@@ -34,21 +34,21 @@ public static class RareItemFindings
     private static readonly StringComparer KeyComparer = StringComparer.OrdinalIgnoreCase;
 
     public static IReadOnlyList<CharacterRareItemEntry> KeepUnscannedOwners(
-        RareItemExport? previous,
+        IReadOnlyList<CharacterRareItemEntry>? previousOwners,
         IReadOnlyList<CharacterRareItemEntry> current,
         IReadOnlyCollection<(string Name, string Realm)> unscanned,
         IReadOnlyDictionary<int, RareItemDefinition> watchedItems
     )
     {
-        if (previous is null || unscanned.Count == 0)
+        if (previousOwners is null || unscanned.Count == 0)
         {
             return current;
         }
 
         var unscannedKeys = unscanned.Select(target => Key(target.Name, target.Realm)).ToHashSet();
         var scannedKeys = current.Select(owner => Key(owner.Name, owner.Realm)).ToHashSet();
-        var kept = previous
-            .Characters.Where(owner =>
+        var kept = previousOwners
+            .Where(owner =>
                 unscannedKeys.Contains(Key(owner.Name, owner.Realm))
                 && !scannedKeys.Contains(Key(owner.Name, owner.Realm))
             )

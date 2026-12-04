@@ -252,7 +252,7 @@ public sealed class RareItemFindingsTests
         var previous = Export(LastNight, failedOwner, Owner("Scanned", PlagueBearer));
 
         var kept = RareItemFindings.KeepUnscannedOwners(
-            previous,
+            previous.Characters,
             [Owner("Scanned", PlagueBearer)],
             [("EMOTIONS", "evermoon")],
             watched
@@ -267,7 +267,12 @@ public sealed class RareItemFindingsTests
     {
         var previous = Export(LastNight, Owner("Sold", PlagueBearer));
 
-        var kept = RareItemFindings.KeepUnscannedOwners(previous, [], [], Watched(PlagueBearer));
+        var kept = RareItemFindings.KeepUnscannedOwners(
+            previous.Characters,
+            [],
+            [],
+            Watched(PlagueBearer)
+        );
 
         Assert.Empty(kept);
     }
@@ -279,7 +284,7 @@ public sealed class RareItemFindingsTests
         var renamed = new RareItemDefinition(PlagueBearer.Id, "The Plague Bearer (renamed)");
 
         var kept = RareItemFindings.KeepUnscannedOwners(
-            previous,
+            previous.Characters,
             [],
             [("Failed", "Evermoon")],
             Watched(renamed)
@@ -294,7 +299,7 @@ public sealed class RareItemFindingsTests
         var previous = Export(LastNight, Owner("Failed", NewlyWatched));
 
         var kept = RareItemFindings.KeepUnscannedOwners(
-            previous,
+            previous.Characters,
             [],
             [("Failed", "Evermoon")],
             Watched(PlagueBearer)

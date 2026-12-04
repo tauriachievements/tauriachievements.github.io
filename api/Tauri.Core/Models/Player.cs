@@ -18,5 +18,6 @@ namespace Tauri.Core.Models
         public decimal? ItemLevel { get; set; }
         public long PlayedTime { get; set; }
         public int AchievementsTotal { get; set; }
+        public int MountCount { get; set; }
     }
 }

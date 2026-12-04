@@ -31,6 +31,7 @@ const PLAYER_COLUMNS = [
   ["achievementsTotal", (row) => row.player.achievementsTotal],
   ["playedTime", (row) => toMinutes(row.player.playedTime)],
   ["ilvl", (row) => row.player.ilvl],
+  ["mountCount", (row) => row.player.mountCount],
   ["level10Day", (row) => row.player.level10Day],
   ["isNewCharacter", (row) => (row.isNewCharacter ? 1 : 0)],
   ["achievementPointsDelta", (row) => row.achievementPointsDelta],
@@ -43,6 +44,8 @@ const PLAYER_COLUMNS = [
   ["achievementsTotalRankDelta", (row) => row.achievementsTotalRankDelta],
   ["playedTimeDelta", (row) => toMinutes(row.playedTimeDelta)],
   ["playedTimeRankDelta", (row) => row.playedTimeRankDelta],
+  ["mountCountDelta", (row) => row.mountCountDelta],
+  ["mountRankDelta", (row) => row.mountRankDelta],
 ];
 
 function buildPlayerSnapshots(currentPlayers, previousPlayers, previousScanTimestamp) {
@@ -78,6 +81,7 @@ function buildPlayerRows(rankedPlayers, previousPlayers, previousScanTimestamp) 
     appearanceCount: buildRankMap(rankedPlayers, "appearanceCount"),
     achievementsTotal: buildRankMap(rankedPlayers, "achievementsTotal"),
     playedTime: buildRankMap(rankedPlayers, "playedTime"),
+    mountCount: buildRankMap(rankedPlayers.filter((player) => player.hasMountCount), "mountCount"),
   };
   const previous = {
     achievementPoints: buildRankMap(rankedPrevious, "achievementPoints"),
@@ -85,6 +89,7 @@ function buildPlayerRows(rankedPlayers, previousPlayers, previousScanTimestamp) 
     appearanceCount: buildRankMap(rankedPrevious.filter((player) => player.hasAppearanceCount), "appearanceCount"),
     achievementsTotal: buildRankMap(rankedPrevious.filter((player) => player.hasAchievementsTotal), "achievementsTotal"),
     playedTime: buildRankMap(rankedPrevious.filter((player) => player.hasPlayedTime), "playedTime"),
+    mountCount: buildRankMap(rankedPrevious.filter((player) => player.hasMountCount), "mountCount"),
   };
   const rankDelta = (ranking, key) => {
     const previousRank = previous[ranking].get(key) ?? 0;
@@ -101,6 +106,7 @@ function buildPlayerRows(rankedPlayers, previousPlayers, previousScanTimestamp) 
       && previousPlayer.achievementsTotal >= 0
       && player.achievementsTotal >= 0;
     const canComparePlayedTime = previousPlayer?.hasPlayedTime === true;
+    const canCompareMounts = previousPlayer?.hasMountCount === true && player.hasMountCount === true;
 
     return {
       player,
@@ -117,6 +123,8 @@ function buildPlayerRows(rankedPlayers, previousPlayers, previousScanTimestamp) 
       achievementsTotalRankDelta: canCompareAchievementsTotal ? rankDelta("achievementsTotal", key) : 0,
       playedTimeDelta: canComparePlayedTime ? player.playedTime - previousPlayer.playedTime : 0,
       playedTimeRankDelta: canComparePlayedTime ? rankDelta("playedTime", key) : 0,
+      mountCountDelta: canCompareMounts ? player.mountCount - previousPlayer.mountCount : 0,
+      mountRankDelta: canCompareMounts ? rankDelta("mountCount", key) : 0,
     };
   });
 }

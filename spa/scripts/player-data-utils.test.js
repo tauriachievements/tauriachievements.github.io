@@ -56,6 +56,26 @@ test("parsePlayersCsv marks legacy scans without appearance data", () => {
   assert.equal(player.hasAppearanceCount, false);
 });
 
+test("parsePlayersCsv reads mount counts when the column exists", () => {
+  const [player] = parsePlayersCsv([
+    '"Name","Race","Gender","Class","Realm","Guild","AchievementPoints","HonorableKills","Faction","ilvl","MountCount"',
+    '"Rider",1,0,2,"Tauri","Guild",1000,500,"Alliance",880,281'
+  ].join("\n"));
+
+  assert.equal(player.mountCount, 281);
+  assert.equal(player.hasMountCount, true);
+});
+
+test("parsePlayersCsv marks a scan without mount data as unknown", () => {
+  const [player] = parsePlayersCsv([
+    '"Name","Race","Gender","Class","Realm","Guild","AchievementPoints","HonorableKills","Faction","ilvl"',
+    '"Walker",1,0,2,"Tauri","Guild",1000,500,"Alliance",880'
+  ].join("\n"));
+
+  assert.equal(player.mountCount, -1);
+  assert.equal(player.hasMountCount, false);
+});
+
 test("parsePlayersCsv reads account-wide achievements and played time when the columns exist", () => {
   const [player] = parsePlayersCsv([
     '"Name","Race","Gender","Class","Realm","Guild","AchievementPoints","HonorableKills","Faction","AchievementsTotal","PlayedTime"',

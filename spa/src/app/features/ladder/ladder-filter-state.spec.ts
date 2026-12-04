@@ -68,6 +68,10 @@ describe('parseLadderFilterState', () => {
   it('accepts appearances as a sort metric', () => {
     expect(parseLadderFilterState(paramMap({ sort: 'appearanceCount' })).sort).toBe('appearanceCount');
   });
+
+  it('accepts mounts as a sort metric', () => {
+    expect(parseLadderFilterState(paramMap({ sort: 'mountCount' })).sort).toBe('mountCount');
+  });
 });
 
 describe('toLadderQueryParams', () => {

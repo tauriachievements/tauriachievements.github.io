@@ -11,12 +11,14 @@ public static class CharacterScanner
         string apiRealm,
         string displayRealm,
         IReadOnlyDictionary<int, RareItemDefinition> rareItemsById,
+        IReadOnlyDictionary<int, RareItemDefinition> rareMountsBySpellId,
         CharacterScanMode mode,
         CancellationToken cancellationToken
     )
     {
         ArgumentNullException.ThrowIfNull(apiClient);
         ArgumentNullException.ThrowIfNull(rareItemsById);
+        ArgumentNullException.ThrowIfNull(rareMountsBySpellId);
 
         var requestParameters = new { r = apiRealm, n = name };
         var requestLabel = $"{name}-{displayRealm}";
@@ -53,7 +55,7 @@ public static class CharacterScanner
 
         if (mode == CharacterScanMode.AchievementsOnly)
         {
-            return CharacterScanResult.Success(player, rareAchievements, []);
+            return CharacterScanResult.Success(player, rareAchievements, [], []);
         }
 
         var appearanceResponseResult = await apiClient.FetchResponseElementAsync(
@@ -77,9 +79,36 @@ public static class CharacterScanner
             return CharacterScanResult.Failure();
         }
 
-        player.AppearanceCount = appearanceCount;
+        var mountResponseResult = await apiClient.FetchResponseElementAsync(
+            "character-mounts",
+            requestParameters,
+            requestLabel,
+            cancellationToken
+        );
 
-        return CharacterScanResult.Success(player, rareAchievements, foundRareItems);
+        if (
+            !mountResponseResult.Succeeded
+            || mountResponseResult.ResponseElement is not { } mountResponse
+            || !MountCollectionReader.TryRead(
+                mountResponse,
+                rareMountsBySpellId,
+                out var mountCount,
+                out var foundRareMounts
+            )
+        )
+        {
+            return CharacterScanResult.Failure();
+        }
+
+        player.AppearanceCount = appearanceCount;
+        player.MountCount = mountCount;
+
+        return CharacterScanResult.Success(
+            player,
+            rareAchievements,
+            foundRareItems,
+            foundRareMounts
+        );
     }
 }
 
@@ -94,6 +123,7 @@ public readonly record struct CharacterScanResult(
     Player? Player,
     IReadOnlyList<CharacterRareAchievement> RareAchievements,
     IReadOnlyList<RareItemDefinition> RareItems,
+    IReadOnlyList<RareItemDefinition> RareMounts,
     bool Succeeded,
     bool CharacterNotFound = false
 )
@@ -101,10 +131,11 @@ public readonly record struct CharacterScanResult(
     public static CharacterScanResult Success(
         Player player,
         IReadOnlyList<CharacterRareAchievement> rareAchievements,
-        IReadOnlyList<RareItemDefinition> rareItems
-    ) => new(player, rareAchievements, rareItems, true);
+        IReadOnlyList<RareItemDefinition> rareItems,
+        IReadOnlyList<RareItemDefinition> rareMounts
+    ) => new(player, rareAchievements, rareItems, rareMounts, true);
 
-    public static CharacterScanResult Failure() => new(null, [], [], false);
+    public static CharacterScanResult Failure() => new(null, [], [], [], false);
 
-    public static CharacterScanResult NotFound() => new(null, [], [], false, true);
+    public static CharacterScanResult NotFound() => new(null, [], [], [], false, true);
 }

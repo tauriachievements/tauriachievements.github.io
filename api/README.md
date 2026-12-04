@@ -40,7 +40,7 @@ workflow and its output contract.
 
 | Project | Purpose |
 | --- | --- |
-| `AchievementLadder` | Builds the player leaderboard and the rare-achievement and rare-item exports (the items in `Data/rare-items.txt` and every elite PvP piece in `spa/src/elite-pvp-items.json`), and the last 7 scans' new rare-item finds (`spa/src/RareItemFindings.json`). |
+| `AchievementLadder` | Builds the player leaderboard (with each character's mount count) and the rare-achievement and rare-item exports (the items in `Data/rare-items.txt` and every elite PvP piece in `spa/src/elite-pvp-items.json`), the last 7 scans' new rare-item finds (`spa/src/RareItemFindings.json`), and the owners of the mounts in `Data/rare-mounts.txt` (`spa/src/RareMounts.json`). |
 | `GuildCharacterExporter` | Expands configured guilds into character sources. |
 | `MissingPlayerFinder` | Backfills characters absent from an existing export. |
 | `RealmFirstAchievements` | Rebuilds and validates realm-first character sources. |
@@ -149,6 +149,7 @@ The solution's focused tests cover:
 
 - Rare-achievement parsing across valid, missing, and malformed payloads
 - Item-appearance counting and character mapping, including the Level 10 date
+- Mount counting, the hand-kept rare mount list, and the `RareMounts.json` format
 - Realm normalization
 - The Players.csv format: header/row round-trip, escaping, and JSON serialization
 - Atomic file writes, including a failed write leaving the previous file intact

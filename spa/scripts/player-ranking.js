@@ -5,6 +5,7 @@ const RANKINGS = Object.freeze({
   playedTime: Object.freeze(["playedTime", "achievementPoints", "honorableKills"]),
   appearanceCount: Object.freeze(["appearanceCount", "achievementPoints", "honorableKills"]),
   ilvl: Object.freeze(["ilvl", "achievementPoints", "honorableKills"]),
+  mountCount: Object.freeze(["mountCount", "achievementPoints", "honorableKills"]),
 });
 
 for (const [name, fields] of Object.entries(RANKINGS)) {

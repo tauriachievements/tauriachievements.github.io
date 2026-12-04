@@ -12,7 +12,9 @@ decision: ask first.** When a rule does change, change its tests first and see t
   rules.
 - Each ranking compares numeric fields from highest to lowest: achievement points, then
   honorable kills; or honorable kills, then achievement points; or achievements, played time,
-  appearances or item level, then achievement points and honorable kills.
+  appearances, item level or mounts, then achievement points and honorable kills.
+- A character whose scan has no mount count (-1, shown as "-") sorts after every character
+  with one under Mounts, and has no mounts rank to move from or to.
 - What's still tied falls back to the achievement-point order, which ends on the player key
   (`realm::name`). That's only correct because every ranking also compares achievement points
   and honorable kills, and the module asserts this when it loads.
@@ -40,8 +42,8 @@ decision: ask first.** When a rule does change, change its tests first and see t
   without the Level10Date column compares the class only.
 - Played time ranks on whole minutes, in the build and in the browser, so players in the same
   minute tie in both places and the rank changes agree with the ladder.
-- An earlier scan that lacks a column (appearances, account-wide achievements, played time)
-  gives no value or rank change for that ranking.
+- An earlier scan that lacks a column (appearances, account-wide achievements, played time,
+  mounts) gives no value or rank change for that ranking.
 - Top Gainers on appearances skips a character whose earlier count was 0: the data may have
   been missing in that scan, so the first positive count is a baseline, not a one-day gain.
 - **A new character** is one whose name and class no earlier scan had (the name ignoring case).

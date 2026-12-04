@@ -13,7 +13,8 @@ const RANKINGS: PlayerRankings = {
   achievementsTotal: ['achievementsTotal', 'achievementPoints', 'honorableKills'],
   playedTime: ['playedTime', 'achievementPoints', 'honorableKills'],
   appearanceCount: ['appearanceCount', 'achievementPoints', 'honorableKills'],
-  ilvl: ['ilvl', 'achievementPoints', 'honorableKills']
+  ilvl: ['ilvl', 'achievementPoints', 'honorableKills'],
+  mountCount: ['mountCount', 'achievementPoints', 'honorableKills']
 };
 
 function serviceWith(players: Player[]): LadderService {
@@ -121,6 +122,18 @@ describe('LadderService rank movement', () => {
 
     expect(rows.map((row) => row.name)).toEqual(['A', 'B', 'C']);
     expect(Object.fromEntries(rows.map((row) => [row.name, row.appearanceRankDelta]))).toEqual({ A: 0, B: 1, C: -1 });
+  });
+
+  it('sorts mounts and recomputes mount rank delta within a class filter', () => {
+    const players = [
+      makePlayer({ name: 'A', class: 2, achievementPoints: 900, mountCount: 120, mountCountDelta: 0, mountRankDelta: 7 }),
+      makePlayer({ name: 'M', class: 8, achievementPoints: 950, mountCount: 400, mountCountDelta: 0, mountRankDelta: 7 }),
+      makePlayer({ name: 'B', class: 2, achievementPoints: 1000, mountCount: 300, mountCountDelta: 200, mountRankDelta: 7 })
+    ];
+    const rows = collect(serviceWith(players), 'mountCount', { playerClass: 2 });
+
+    expect(rows.map((row) => row.name)).toEqual(['B', 'A']);
+    expect(Object.fromEntries(rows.map((row) => [row.name, row.mountRankDelta]))).toEqual({ B: 1, A: -1 });
   });
 });
 

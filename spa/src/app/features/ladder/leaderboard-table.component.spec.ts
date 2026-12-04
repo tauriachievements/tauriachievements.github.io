@@ -30,6 +30,9 @@ function createPlayer(overrides: Partial<LadderPlayerView> = {}): LadderPlayerVi
     achievementsTotalRankDelta: 0,
     playedTimeDelta: 110,
     playedTimeRankDelta: 0,
+    mountCount: 281,
+    mountCountDelta: 2,
+    mountRankDelta: 0,
     rank: 1,
     raceIcon: '',
     classIcon: '11',
@@ -95,7 +98,8 @@ describe('LeaderboardTableComponent row details', () => {
       'Honorable kills',
       'Time played',
       'Item level',
-      'Appearances'
+      'Appearances',
+      'Mounts'
     ]);
     expect(fixture.nativeElement.querySelector('.player-details a.guild-name')?.textContent?.trim()).toBe('Outlaws');
   });
@@ -107,6 +111,7 @@ describe('LeaderboardTableComponent row details', () => {
 
     expect(byLabel.get('Character achievements')).toMatchObject({ delta: '+20', deltaClass: 'positive' });
     expect(byLabel.get('Appearances')).toMatchObject({ delta: '-3', deltaClass: 'negative' });
+    expect(byLabel.get('Mounts')).toEqual({ label: 'Mounts', value: '281', delta: '+2', deltaClass: 'positive' });
     expect(byLabel.get('Honorable kills')?.delta).toBeUndefined();
     expect(byLabel.get('Item level')).toEqual({ label: 'Item level', value: (873.5).toLocaleString() });
   });
@@ -143,6 +148,40 @@ describe('LeaderboardTableComponent row details', () => {
       .find((item) => item.label === 'Account wide achievements');
 
     expect(metric).toEqual({ label: 'Account wide achievements', value: '-' });
+  });
+
+  it('shows no mount count or change before a scan has counted mounts', () => {
+    const component = TestBed.createComponent(LeaderboardTableComponent).componentInstance;
+    const metric = component
+      .getDetailMetrics(createPlayer({ mountCount: -1, mountCountDelta: 5 }))
+      .find((item) => item.label === 'Mounts');
+
+    expect(metric).toEqual({ label: 'Mounts', value: '-' });
+  });
+
+  it('shows the mount count in its own column after Appearances, with a "-" when it is unknown', async () => {
+    const fixture = await render([createPlayer(), createPlayer({ name: 'Walker', rank: 2, mountCount: -1, mountCountDelta: 0 })]);
+    const element: HTMLElement = fixture.nativeElement;
+    const headers = [...element.querySelectorAll('thead th')].map((th) => th.textContent?.trim());
+    const mountColumn = headers.indexOf('Mounts');
+    const mountCell = (row: number) => element.querySelectorAll('tbody tr')[row].querySelectorAll('td')[mountColumn];
+
+    expect(headers.at(-1)).toBe('Mounts');
+    expect(mountCell(0).querySelector('.metric-value')?.textContent?.trim()).toBe('281');
+    expect(mountCell(0).querySelector('.metric-delta')?.textContent?.trim()).toBe('+2');
+    expect(mountCell(1).querySelector('.metric-value')?.textContent?.trim()).toBe('-');
+  });
+
+  it('shows the mount rank change only while sorted by mounts', async () => {
+    const fixture = await render([createPlayer({ mountRankDelta: 4 })]);
+    const element: HTMLElement = fixture.nativeElement;
+    const pills = () => [...element.querySelectorAll('.metric-rank-pill')].map((pill) => pill.textContent?.trim());
+
+    expect(pills()).toEqual(['+1']);
+    fixture.componentRef.setInput('currentSort', 'mountCount');
+    fixture.detectChanges();
+    expect(pills()).toEqual(['+4']);
+    expect(element.querySelector('table')?.classList.contains('sort-mounts')).toBe(true);
   });
 
   it('toggles from a row tap on phones, but not from links or on wider screens', () => {
