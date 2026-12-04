@@ -8,6 +8,8 @@ public sealed record SyncResult(
     string RareItemsPath,
     string RareItemFindingsPath,
     int NewRareItemFindingCount,
+    string RareMountsPath,
+    int RareMountOwnerCount,
     string LastUpdatedPath,
     string RetryOutputPath
 );

@@ -6,7 +6,8 @@
       'sort-honorable-kills': currentSort() === 'honorableKills',
       'sort-played-time': currentSort() === 'playedTime',
       'sort-item-level': currentSort() === 'ilvl',
-      'sort-appearances': currentSort() === 'appearanceCount'
+      'sort-appearances': currentSort() === 'appearanceCount',
+      'sort-mounts': currentSort() === 'mountCount'
     }">
     <thead>
       <tr>
@@ -21,6 +22,7 @@
         <th>Time Played</th>
         <th>Item Level</th>
         <th>Appearances</th>
+        <th>Mounts</th>
       </tr>
     </thead>
     <tbody>
@@ -238,12 +240,36 @@
               </span>
             </span>
           </td>
+          <td>
+            <span class="metric-inline">
+              <span class="metric-side metric-side-start">
+                @if (showMountDelta(player)) {
+                  <span
+                    class="metric-delta"
+                    [class]="getMountDeltaClass(player)">
+                    {{ formatSignedValue(player.mountCountDelta) }}
+                  </span>
+                }
+              </span>
+              <span class="metric-value" [class.metric-value--missing]="!hasMountCountValue(player)">{{ formatMountCount(player) }}</span>
+              <span class="metric-side metric-side-end">
+                @if (showMountRank(player)) {
+                  <span
+                    class="metric-rank-pill"
+                    [class]="getMountRankClass(player)"
+                    [title]="getMountRankTitle(player)">
+                    {{ getMountRankLabel(player) }}
+                  </span>
+                }
+              </span>
+            </span>
+          </td>
         </tr>
         @if (isExpanded(player)) {
           <tr
             class="player-details-row"
             [class]="player.faction">
-            <td colspan="11" [id]="getDetailsId(player)">
+            <td colspan="12" [id]="getDetailsId(player)">
               <dl class="player-details">
                 <div>
                   <dt>Realm</dt>

@@ -25,11 +25,11 @@ interface IndexedLadderPlayer {
 
 type DeltaField = keyof Pick<
   Player,
-  'achievementPointsDelta' | 'honorableKillsDelta' | 'appearanceCountDelta' | 'achievementsTotalDelta' | 'playedTimeDelta'
+  'achievementPointsDelta' | 'honorableKillsDelta' | 'appearanceCountDelta' | 'achievementsTotalDelta' | 'playedTimeDelta' | 'mountCountDelta'
 >;
 type RankDeltaField = keyof Pick<
   Player,
-  'achievementRankDelta' | 'honorableKillsRankDelta' | 'appearanceRankDelta' | 'achievementsTotalRankDelta' | 'playedTimeRankDelta'
+  'achievementRankDelta' | 'honorableKillsRankDelta' | 'appearanceRankDelta' | 'achievementsTotalRankDelta' | 'playedTimeRankDelta' | 'mountRankDelta'
 >;
 
 const DELTA_FIELD: Readonly<Record<PlayerRankingField, DeltaField | undefined>> = {
@@ -38,7 +38,8 @@ const DELTA_FIELD: Readonly<Record<PlayerRankingField, DeltaField | undefined>> 
   appearanceCount: 'appearanceCountDelta',
   achievementsTotal: 'achievementsTotalDelta',
   playedTime: 'playedTimeDelta',
-  ilvl: undefined
+  ilvl: undefined,
+  mountCount: 'mountCountDelta'
 };
 
 const RANK_DELTA_FIELD: Readonly<Record<LadderSort, RankDeltaField | undefined>> = {
@@ -47,7 +48,8 @@ const RANK_DELTA_FIELD: Readonly<Record<LadderSort, RankDeltaField | undefined>>
   appearanceCount: 'appearanceRankDelta',
   achievementsTotal: 'achievementsTotalRankDelta',
   playedTime: 'playedTimeRankDelta',
-  ilvl: undefined
+  ilvl: undefined,
+  mountCount: 'mountRankDelta'
 };
 
 @Injectable({ providedIn: 'root' })

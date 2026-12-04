@@ -21,6 +21,7 @@ Tauri API ──► api/ console apps ──► spa/src/ data files ──► co
 | `Players.csv`, `lastUpdated.txt`, `RareAchievements.json` | `AchievementLadder`, `MissingPlayerFinder` | `sync data` | `prepare-app.js`, the ladder pages |
 | `RareItems.json` | `AchievementLadder` | `sync data` | Rare Items page |
 | `RareItemFindings.json` | `AchievementLadder` ([below](#rare-item-findings)) | `sync data` | Rare Items' New findings page |
+| `RareMounts.json` | `AchievementLadder` ([below](#rare-mounts)) | `sync data` | the unlisted Rare mounts page |
 | `elite-pvp-items.json` | built once from TauriShoot, then kept by hand ([below](#elite-pvp-items)) | `feat:` / `chore:` | Rare Items page, `AchievementLadder` |
 | `battlegrounds.json`, `battleground-collector-state.json`, `rated-battlegrounds.json` | `BattlegroundCollector` | `sync data` | Battleground and Rated Battleground pages |
 | `rated-bg-roster.json` | `RatedBgRosterExporter`, from `Run-RatedBgRoster.cmd` only ([below](#rated-bg-roster)) | `sync rated bg roster data` | the unlisted Rated BG Picker |
@@ -39,13 +40,16 @@ new guilds and guildless characters to the realm lists;
 `valid-realm-first-characters.txt`. `sync data` commits these lists too. The scans only append,
 and skip a name already listed, ignoring case. `guildless-characters.txt` holds one
 `Name-[EN] Evermoon` line per character, always with the API realm name, whatever spelling the
-source used (`GuildListFiles`). Three files there are kept
+source used (`GuildListFiles`). Four files there are kept
 by hand: `invalid-raid-logs.txt`, the raid kills that don't count ([below](#invalid-raid-logs)),
-`rated-bg-players.txt`, the Rated BG Picker's players ([below](#rated-bg-roster)), and
-`rare-items.txt`, the rare items that aren't elite PvP pieces, as `Name - ID` lines.
+`rated-bg-players.txt`, the Rated BG Picker's players ([below](#rated-bg-roster)),
+`rare-items.txt`, the rare items that aren't elite PvP pieces, as `Name - ID` lines, and
+`rare-mounts.txt`, the mounts of the Rare mounts page ([below](#rare-mounts)).
 AchievementLadder looks for those items and every piece in `spa/src/elite-pvp-items.json` in each
 character's appearance collection, and writes the owners to `RareItems.json` and what's new
-since the last scan to `RareItemFindings.json` ([below](#rare-item-findings)).
+since the last scan to `RareItemFindings.json` ([below](#rare-item-findings)). It reads each
+character's mount collection too, for the `MountCount` column of Players.csv and the owners in
+`RareMounts.json`.
 
 ## The daily update
 
@@ -603,6 +607,38 @@ oldest one past 7 together with its characters.
   the same code. Git doesn't record which scans failed, so that first build treated an owner
   missing from a night's file as still holding their last known items.
 
+## Rare mounts
+
+AchievementLadder asks `character-mounts` for every character in a full scan
+([tauri-api.md](tauri-api.md#characters-and-guilds)). It counts the distinct mounts into
+Players.csv's last column, `MountCount`, and writes the owners of the mounts in
+`api/AchievementLadder/Data/rare-mounts.txt` to `spa/src/RareMounts.json`, for the unlisted page
+at `/a1e0d70a-aab3-42da-8aac-d2c3a755d459`.
+
+`rare-mounts.txt` is kept by hand, one `Name - ItemId - SpellId` line per mount, in the page's
+order. The API names a mount by its summon spell and always gives item 0, so the spell id is
+what's matched; the item id and name are what the page shows. TauriShoot gives the spell of an
+item: its tooltip (`?item=<id>&xml`) links `?spell=<id>`. `RareMountCatalog` refuses a line
+that isn't in that shape, has no name, or repeats an item or spell id.
+
+```
+{ "version": 1, "generatedAt": "...",
+  "items":      [{ id, name }, ...],                                   the list, in its order
+  "characters": [{ name, realm, race, gender, class, guild, items: [{ id, name }, ...] }, ...] }
+```
+
+One item or character per line, LF, characters by name, then realm. Bump `version` in
+`RareMountsFile` (AchievementLadder) and `RARE_MOUNTS_VERSION` (`rare-mounts.ts`) together.
+
+- A failed `character-mounts` call fails the character's scan, as a failed appearances call
+  does, so its row keeps last night's values.
+- An owner whose scan failed for any reason other than "character not found" keeps their
+  previous entry, minus any mounts no longer listed, by the same rule as `RareItems.json`
+  ([above](#rare-item-findings)).
+- `RareMounts.json` isn't committed until the first daily update that writes it. Until then
+  the page gets a 404 and says the mounts appear after the next nightly scan, and the ladder
+  shows "-" for every mount count.
+
 ## Elite PvP items
 
 `spa/src/elite-pvp-items.json` lists every elite PvP piece a character can collect as an
@@ -684,7 +720,9 @@ git-ignored and regenerated on every build:
   rules from `scripts/player-ranking.js`), in achievement-point order, with each player's rank
   and value changes since the previous day's scan. `realm` and `faction` are indexes into the
   file's own lists, played time is in whole minutes (the app works in seconds), and a "Level 10"
-  date is days since 1970-01-01 (0 when unknown). `readPlayerSnapshot` reads rows by column
+  date is days since 1970-01-01 (0 when unknown). `mountCount` is -1 in a scan without the
+  `MountCount` column (the ladder shows "-"), and its change and rank change are 0 unless both
+  scans have it. `readPlayerSnapshot` reads rows by column
   name, never by position, so a column the build adds, drops or moves can't land in the wrong
   field; a column it expects but the file lacks reads as 0 or `''` and is reported once.
 - `players.head.snapshot.json`: exactly the first 25,000 rows of the full snapshot. The ladder

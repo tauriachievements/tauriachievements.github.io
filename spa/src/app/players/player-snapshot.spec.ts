@@ -12,7 +12,8 @@ function snapshot(columns: string[], rows: (string | number)[][]): PlayerSnapsho
       achievementsTotal: ['achievementsTotal', 'achievementPoints', 'honorableKills'],
       playedTime: ['playedTime', 'achievementPoints', 'honorableKills'],
       appearanceCount: ['appearanceCount', 'achievementPoints', 'honorableKills'],
-      ilvl: ['ilvl', 'achievementPoints', 'honorableKills']
+      ilvl: ['ilvl', 'achievementPoints', 'honorableKills'],
+      mountCount: ['mountCount', 'achievementPoints', 'honorableKills']
     },
     r: ['Evermoon', 'Tauri'],
     f: ['Alliance', 'Horde', 'Neutral'],
@@ -56,6 +57,17 @@ describe('readPlayerSnapshot', () => {
 
     expect(player.playedTime).toBe(1444 * 60);
     expect(player.playedTimeDelta).toBe(-90 * 60);
+  });
+
+  it('reads the mount count and its changes', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const [player] = readPlayerSnapshot(
+      snapshot(['name', 'realm', 'mountCount', 'mountCountDelta', 'mountRankDelta'], [['Rider', 1, 281, 3, -2]])
+    );
+
+    expect(player.mountCount).toBe(281);
+    expect(player.mountCountDelta).toBe(3);
+    expect(player.mountRankDelta).toBe(-2);
   });
 
   it('defaults missing columns and reports them once', () => {

@@ -38,6 +38,17 @@ public class PlayerService(
             )
         );
         var rareItemsById = rareItems.ToDictionary(item => item.Id);
+        var rareMounts = RareMountCatalog.Load(
+            Path.Combine(projectRoot, "Data", "rare-mounts.txt")
+        );
+        var rareMountsBySpellId = rareMounts.ToDictionary(
+            mount => mount.SpellId,
+            mount => mount.ToItem()
+        );
+        var rareMountItems = rareMounts.Select(mount => mount.ToItem()).ToList();
+        var rareMountItemsById = rareMountItems.ToDictionary(item => item.Id);
+        var rareMountsPath = csvStore.PathOf(RareMountsFile.FileName);
+        var previousRareMounts = await RareMountsFile.ReadAsync(rareMountsPath, cancellationToken);
         var previousRareItems = await csvStore.ReadJsonOrDefaultAsync<RareItemExport>(
             RareItemsFileName,
             cancellationToken
@@ -73,6 +84,7 @@ public class PlayerService(
         var players = new ConcurrentBag<Player>();
         var rareAchievementEntries = new ConcurrentBag<CharacterRareAchievementEntry>();
         var rareItemEntries = new ConcurrentBag<CharacterRareItemEntry>();
+        var rareMountEntries = new ConcurrentBag<CharacterRareItemEntry>();
         var retryCharacters =
             new ConcurrentBag<(string Name, string ApiRealm, string DisplayRealm)>();
         var unscannedCharacters = new ConcurrentBag<(string Name, string Realm)>();
@@ -95,6 +107,7 @@ public class PlayerService(
                     character.ApiRealm,
                     character.DisplayRealm,
                     rareItemsById,
+                    rareMountsBySpellId,
                     CharacterScanMode.Full,
                     ct
                 );
@@ -129,6 +142,21 @@ public class PlayerService(
                                 player.Class,
                                 player.Guild,
                                 syncResult.RareItems
+                            )
+                        );
+                    }
+
+                    if (syncResult.RareMounts.Count > 0)
+                    {
+                        rareMountEntries.Add(
+                            new CharacterRareItemEntry(
+                                player.Name,
+                                player.Realm,
+                                player.Race,
+                                player.Gender,
+                                player.Class,
+                                player.Guild,
+                                syncResult.RareMounts
                             )
                         );
                     }
@@ -176,10 +204,20 @@ public class PlayerService(
             .ToList();
         var orderedRareItemEntries = RareItemFindings
             .KeepUnscannedOwners(
-                previousRareItems,
+                previousRareItems?.Characters,
                 [.. rareItemEntries],
                 [.. unscannedCharacters],
                 rareItemsById
+            )
+            .OrderBy(entry => entry.Name, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(entry => entry.Realm, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        var orderedRareMountEntries = RareItemFindings
+            .KeepUnscannedOwners(
+                previousRareMounts?.Characters,
+                [.. rareMountEntries],
+                [.. unscannedCharacters],
+                rareMountItemsById
             )
             .OrderBy(entry => entry.Name, StringComparer.OrdinalIgnoreCase)
             .ThenBy(entry => entry.Realm, StringComparer.OrdinalIgnoreCase)
@@ -212,6 +250,16 @@ public class PlayerService(
             generatedAt
         );
         await RareItemFindingsFile.WriteAsync(findingsPath, findings, cancellationToken);
+        await RareMountsFile.WriteAsync(
+            rareMountsPath,
+            new RareMountExport(
+                RareMountsFile.FormatVersion,
+                generatedAt,
+                rareMountItems,
+                orderedRareMountEntries
+            ),
+            cancellationToken
+        );
         var newFindingCount = findings.Characters.Count(finding => finding.Scan == generatedAt);
         var lastUpdatedPath = await csvStore.WriteTextAsync(
             "lastUpdated.txt",
@@ -235,6 +283,8 @@ public class PlayerService(
             rareItemsPath,
             findingsPath,
             newFindingCount,
+            rareMountsPath,
+            orderedRareMountEntries.Count,
             lastUpdatedPath,
             retryOutputPath
         );

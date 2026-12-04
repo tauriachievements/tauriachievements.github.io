@@ -46,12 +46,13 @@
     display: none;
   }
 
-  .wow-table:not(.sort-achievements-total, .sort-honorable-kills, .sort-played-time, .sort-item-level, .sort-appearances) :is(th, td):nth-child(6),
+  .wow-table:not(.sort-achievements-total, .sort-honorable-kills, .sort-played-time, .sort-item-level, .sort-appearances, .sort-mounts) :is(th, td):nth-child(6),
   .wow-table.sort-achievements-total :is(th, td):nth-child(7),
   .wow-table.sort-honorable-kills :is(th, td):nth-child(8),
   .wow-table.sort-played-time :is(th, td):nth-child(9),
   .wow-table.sort-item-level :is(th, td):nth-child(10),
-  .wow-table.sort-appearances :is(th, td):nth-child(11) {
+  .wow-table.sort-appearances :is(th, td):nth-child(11),
+  .wow-table.sort-mounts :is(th, td):nth-child(12) {
     display: table-cell;
   }
 

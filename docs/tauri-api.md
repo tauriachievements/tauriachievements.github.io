@@ -18,7 +18,7 @@ response first.
   realm ids in raid responses (`rid`, `guildrid`) are 9 = Evermoon, 11 = WoD and 12 = Tauri.
   Code: `RaidCatalog`.
 - Methods in use: `character-sheet`, `character-achievements`, `character-itemappearances`,
-  `character-artifact`, `character-minimal-data`, `guild-info`, `achievement-firsts`,
+  `character-mounts`, `character-artifact`, `character-minimal-data`, `guild-info`, `achievement-firsts`,
   `challenge-index`, `challenge-leaderboard`, `raid-rank-encounter`, `raid-log`, `pvp-match`,
   `arena-ladder`.
 
@@ -68,6 +68,13 @@ response first.
   (`itemappearances.owned`, an array of arrays). Code: `ItemAppearanceCounter`. Observed
   2026-10-26: all 85 owners of a tracked elite piece in `RareItems.json` were the piece's own
   class, which suggests the list is the character's, not the account's (not checked further).
+- `character-mounts` gives the character-sheet fields plus `mounts`, an array of
+  `{ spellid, spellname, spellicon, itementry, quality, creatureid, modelid, model_url }`. A
+  mount is its summon spell: observed 2026-12-04, `itementry` was 0 on every mount read, so
+  `rare-mounts.txt` lists each mount's spell id next to its item id
+  ([data-pipeline.md](data-pipeline.md#rare-mounts)). Code: `MountCollectionReader`, which
+  counts distinct spell ids above 0 and treats a response without a `mounts` array as a failed
+  scan.
 
 ## Mythic+ (`challenge-index`, `challenge-leaderboard`)
 

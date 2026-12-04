@@ -25,6 +25,7 @@ public sealed class PlayerCsvFormatTests
             PlayedTime = 9_000_000_000,
             AchievementsTotal = 321,
             ItemLevel = 883.33m,
+            MountCount = 281,
         };
 
         var header = PlayerCsvFormat.ParseLine(PlayerCsvFormat.Header);
@@ -48,6 +49,16 @@ public sealed class PlayerCsvFormatTests
         Assert.Equal("9000000000", Column("PlayedTime"));
         Assert.Equal("321", Column("AchievementsTotal"));
         Assert.Equal("883.33", Column("ilvl"));
+        Assert.Equal("281", Column("MountCount"));
+    }
+
+    [Fact]
+    public void Header_AddsMountCountAfterTheEarlierColumns()
+    {
+        var header = PlayerCsvFormat.ParseLine(PlayerCsvFormat.Header);
+
+        Assert.Equal("ilvl", header[^2]);
+        Assert.Equal("MountCount", header[^1]);
     }
 
     [Fact]

@@ -11,5 +11,6 @@ export const SORT_OPTIONS: ReadonlyArray<LadderSelectOption<LadderSort>> = [
   { value: 'honorableKills', label: 'Honorable Kills' },
   { value: 'playedTime', label: 'Time Played' },
   { value: 'ilvl', label: 'Item Level' },
-  { value: 'appearanceCount', label: 'Appearances' }
+  { value: 'appearanceCount', label: 'Appearances' },
+  { value: 'mountCount', label: 'Mounts' }
 ];

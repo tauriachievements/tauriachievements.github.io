@@ -27,6 +27,9 @@ export function makePlayer(overrides: Partial<Player> = {}): Player {
     achievementsTotalRankDelta: 0,
     playedTimeDelta: 0,
     playedTimeRankDelta: 0,
+    mountCount: 0,
+    mountCountDelta: 0,
+    mountRankDelta: 0,
     ...overrides
   };
 }

@@ -15,6 +15,8 @@ function player(overrides) {
     honorableKills: 10,
     appearanceCount: 0,
     hasAppearanceCount: true,
+    mountCount: 0,
+    hasMountCount: true,
     achievementsTotal: 0,
     hasAchievementsTotal: true,
     playedTime: 0,
@@ -116,6 +118,44 @@ test("a name taken over by another character gets no value or rank change", () =
   assert.equal(heaven.honorableKillsRankDelta, 0);
   assert.equal(heaven.playedTimeDelta, 0);
   assert.equal(heaven.playedTimeRankDelta, 0);
+});
+
+test("mount counts carry their change and rank change since the previous scan", () => {
+  const previous = [
+    player({ name: "Collector", mountCount: 100 }),
+    player({ name: "Stable", mountCount: 150 }),
+  ];
+  const current = [
+    player({ name: "Collector", mountCount: 160 }),
+    player({ name: "Stable", mountCount: 150 }),
+  ];
+
+  const rows = readRows(buildPlayerSnapshots(current, previous).full);
+  const collector = rows.find((row) => row.name === "Collector");
+  const stable = rows.find((row) => row.name === "Stable");
+
+  assert.equal(collector.mountCount, 160);
+  assert.equal(collector.mountCountDelta, 60);
+  assert.equal(collector.mountRankDelta, 1);
+  assert.equal(stable.mountCountDelta, 0);
+  assert.equal(stable.mountRankDelta, -1);
+});
+
+test("the first scan with mount counts shows no mount change", () => {
+  const previous = [player({ name: "Collector", mountCount: -1, hasMountCount: false })];
+  const current = [player({ name: "Collector", mountCount: 160 })];
+
+  const [collector] = readRows(buildPlayerSnapshots(current, previous).full);
+
+  assert.equal(collector.mountCount, 160);
+  assert.equal(collector.mountCountDelta, 0);
+  assert.equal(collector.mountRankDelta, 0);
+});
+
+test("a scan without mount counts writes them as unknown", () => {
+  const [walker] = readRows(buildPlayerSnapshots([player({ name: "Walker", mountCount: -1, hasMountCount: false })], []).full);
+
+  assert.equal(walker.mountCount, -1);
 });
 
 test("played time and its delta are written in whole minutes", () => {

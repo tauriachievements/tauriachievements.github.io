@@ -147,6 +147,7 @@ function parsePlayersCsv(csvText) {
   const hasAchievementsTotal = index.AchievementsTotal !== undefined;
   const hasPlayedTime = index.PlayedTime !== undefined;
   const hasLevel10Date = index.Level10Date !== undefined;
+  const hasMountCount = index.MountCount !== undefined;
   const players = [];
 
   for (let i = 1; i < rows.length; i++) {
@@ -179,6 +180,8 @@ function parsePlayersCsv(csvText) {
       playedTime: toWholeMinuteSeconds(getField(row, index, "PlayedTime")),
       hasPlayedTime,
       ilvl: toNumber(getField(row, index, "ilvl")),
+      mountCount: hasMountCount ? toNumber(getField(row, index, "MountCount")) : -1,
+      hasMountCount,
       level10Day: toEpochDay(getField(row, index, "Level10Date")),
       hasLevel10Date,
       faction: getField(row, index, "Faction") || "Neutral",

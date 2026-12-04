@@ -26,6 +26,9 @@ export interface Player {
   achievementsTotalRankDelta: number;
   playedTimeDelta: number;
   playedTimeRankDelta: number;
+  mountCount: number;
+  mountCountDelta: number;
+  mountRankDelta: number;
 }
 
 export type PlayerRankingField =
@@ -34,7 +37,8 @@ export type PlayerRankingField =
   | 'appearanceCount'
   | 'achievementsTotal'
   | 'playedTime'
-  | 'ilvl';
+  | 'ilvl'
+  | 'mountCount';
 
 export type PlayerRankings = Readonly<Record<PlayerRankingField, readonly PlayerRankingField[]>>;
 
