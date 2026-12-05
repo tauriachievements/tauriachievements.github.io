@@ -613,7 +613,9 @@ AchievementLadder asks `character-mounts` for every character in a full scan
 ([tauri-api.md](tauri-api.md#characters-and-guilds)). It counts the distinct mounts into
 Players.csv's last column, `MountCount`, and writes the owners of the mounts in
 `api/AchievementLadder/Data/rare-mounts.txt` to `spa/src/RareMounts.json`, for the unlisted page
-at `/a1e0d70a-aab3-42da-8aac-d2c3a755d459`.
+at `/a1e0d70a-aab3-42da-8aac-d2c3a755d459`. The page lists the mounts with their owner counts;
+picking one opens its owners under its row and closes the mount that was open
+([frontend.md](frontend.md#shared-building-blocks), `app-pager`).
 
 `rare-mounts.txt` is kept by hand, one `Name - ItemId - SpellId` line per mount, in the page's
 order. The API names a mount by its summon spell and always gives item 0, so the spell id is
