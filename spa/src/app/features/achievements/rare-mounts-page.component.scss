@@ -1,3 +1,8 @@
+@use '../../shared/mythic-plus-shared' as *;
+
+@include caret;
+@include details-reveal;
+
 .mounts-intro {
   display: flex;
   flex-direction: column;
@@ -11,7 +16,19 @@
 .scan { color: #8d9585; }
 .zone { margin-left: 0.4em; color: #8d9585; font-size: 0.8rem; font-weight: 600; }
 
-.mount-link {
+.mount-row {
+  scroll-margin-top: 8px;
+  cursor: pointer;
+
+  &.expanded td { background: rgba(159, 201, 108, 0.08); }
+  &.expanded .mount-toggle { color: #d7ff9f; }
+}
+
+.mount-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
   padding: 0;
   border: 0;
   background: none;
@@ -21,15 +38,36 @@
   text-align: left;
   cursor: pointer;
 
-  &:hover { color: #d7ff9f; text-decoration: underline; }
+  .caret { flex: none; color: #9fc96c; }
+
   &:focus-visible { outline: 2px solid #9fc96c; outline-offset: 2px; }
 }
 
+@media (hover: hover) {
+  .mount-toggle:hover { color: #d7ff9f; text-decoration: underline; }
+}
+
+tbody tr.owners-row,
+tbody tr.owners-row:hover { background: rgba(0, 0, 0, 0.28); }
+
+.owners-row > td { padding: 0; }
+
+.owners {
+  th:first-child,
+  td:first-child { padding-left: 34px; }
+}
+
 @media (pointer: coarse) {
-  .mount-link { padding: 10px 0; margin: -10px 0; }
+  .mount-toggle { padding: 10px 0; margin: -10px 0; }
 }
 
 @media (max-width: 600px) {
   .mounts-intro { padding: 12px 14px; }
   .pieces { width: 74px; }
+  .mount-toggle { gap: 8px; }
+
+  .owners {
+    th:first-child,
+    td:first-child { padding-left: 22px; }
+  }
 }

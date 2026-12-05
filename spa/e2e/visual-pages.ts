@@ -166,6 +166,12 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'state-rare-items-other', path: '/k7m2q9v4x8p3n6z?item=22691&realm=tauri' },
   { name: 'state-rare-items-weapons', path: '/k7m2q9v4x8p3n6z?weapons=warmongering' },
   { name: 'state-rare-items-other-menu', path: '/k7m2q9v4x8p3n6z', clicks: ['#rareItemsOtherTrigger'] },
+  {
+    name: 'state-rare-mounts-open',
+    path: '/a1e0d70a-aab3-42da-8aac-d2c3a755d459',
+    clicks: ['.mount-toggle:has-text("Ancient Frostsaber")'],
+    wide: true
+  },
   { name: 'state-raid-log-pickup', path: '/raid-logs/log/tauri/1329435' },
   { name: 'state-raid-logs-guilds-week', path: '/raid-logs/guilds?period=week' },
   { name: 'state-raid-logs-clears-all', path: '/raid-logs/clears?difficulty=normal&groups=all' },
