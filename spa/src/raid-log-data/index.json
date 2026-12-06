@@ -1,7 +1,7 @@
-{"version":4,"generatedAt":"2026-12-06T21:46:12Z","previousGeneratedAt":"2026-12-06T21:27:42Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
+{"version":4,"generatedAt":"2026-12-06T23:11:03Z","previousGeneratedAt":"2026-12-06T21:46:12Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
 {"id":17,"slug":"lfr","name":"Looking For Raid","shortName":"LFR","kills":0},
 {"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":6811},
-{"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":8770},
+{"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":8778},
 {"id":16,"slug":"mythic","name":"Mythic","shortName":"M","kills":1496}],"bosses":[
 {"id":1853,"slug":"nythendra","name":"Nythendra"},
 {"id":1873,"slug":"ilgynoth","name":"Il'gynoth, The Heart of Corruption"},
@@ -177,7 +177,8 @@
 ["E Amigos Horda","Evermoon",1,8684],
 ["Order of the Filth","Evermoon",1,4221],
 ["Luna Polaris","Evermoon",1,8997],
-["Indestructible","Tauri",1,35447]],"formerCharacters":[
+["Indestructible","Tauri",1,35447],
+["Ordem Brasileira","Evermoon",1,9180]],"formerCharacters":[
 ["Catmus","Evermoon",10,[11]],
 ["Chalz","Evermoon",5,[8]],
 ["Cheeptricks","Evermoon",4,[12]],
@@ -17284,11 +17285,23 @@
 ["Tauri",2071895,6,16,1796591127,331197,28,1,1,5,20],
 ["Tauri",2071972,0,15,1796591651,253435,-1,1,0,8,25],
 ["Tauri",2072083,6,15,1796592419,379321,-1,1,2,11,17],
-["Tauri",2072121,3,15,1796592673,186837,-1,0,0,4,25]],"newLogs":[
-["Tauri",2071895],
-["Tauri",2071972],
-["Tauri",2072083],
-["Tauri",2072121]],"invalidLogs":[
+["Tauri",2072121,3,15,1796592673,186837,-1,0,0,4,25],
+["Tauri",2072263,4,15,1796593817,243865,-1,0,1,5,23],
+["Tauri",2072399,2,15,1796595097,340666,-1,0,2,18,26],
+["Tauri",2072413,0,15,1796595177,268468,132,1,0,6,12],
+["Tauri",2072457,1,15,1796595773,192408,-1,0,0,1,24],
+["Tauri",2072469,3,15,1796595953,151745,132,1,0,0,11],
+["Tauri",2072505,4,15,1796596418,186781,132,1,0,0,11],
+["Tauri",2072511,5,15,1796596472,227067,-1,0,0,5,25],
+["Tauri",2072555,2,15,1796597117,225413,132,1,0,5,12]],"newLogs":[
+["Tauri",2072263],
+["Tauri",2072399],
+["Tauri",2072413],
+["Tauri",2072457],
+["Tauri",2072469],
+["Tauri",2072505],
+["Tauri",2072511],
+["Tauri",2072555]],"invalidLogs":[
 ["Tauri",1565371,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684227,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684463,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
