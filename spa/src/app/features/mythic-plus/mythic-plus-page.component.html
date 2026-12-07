@@ -80,6 +80,17 @@
             <span>Page {{ currentPage() }} of {{ totalPages() }} · {{ resultCount() | number }} {{ resultUnit() }}</span>
           </div>
           <div class="toolbar-actions">
+            @if (view() === 'guilds') {
+              <div class="view-switch guild-orders" role="group" aria-label="Order guilds" appGlide>
+                @for (order of guildOrders; track order.value) {
+                  <button
+                    type="button"
+                    [class.active]="guildOrder() === order.value"
+                    [attr.aria-pressed]="guildOrder() === order.value"
+                    (click)="setGuildOrder(order.value)">{{ order.label }}</button>
+                }
+              </div>
+            }
             @if (view() === 'runs') {
               <div class="view-switch" role="group" aria-label="Order runs" appGlide>
                 <button
@@ -94,7 +105,7 @@
                   (click)="setRunOrder('latest')">Latest</button>
               </div>
             }
-            <div class="view-switch" role="group" aria-label="Rank runs or players" appGlide>
+            <div class="view-switch" role="group" aria-label="Rank runs, players or guilds" appGlide>
               <button
                 type="button"
                 [class.active]="view() === 'runs'"
@@ -105,6 +116,11 @@
                 [class.active]="view() === 'players'"
                 [attr.aria-pressed]="view() === 'players'"
                 (click)="setView('players')">Players</button>
+              <button
+                type="button"
+                [class.active]="view() === 'guilds'"
+                [attr.aria-pressed]="view() === 'guilds'"
+                (click)="setView('guilds')">Guilds</button>
             </div>
           </div>
         </div>
@@ -181,6 +197,19 @@
                   (selectionChange)="setSpecFilter($event)" />
               </div>
             }
+            @if (view() === 'guilds') {
+              <div class="filter-slot realm-slot">
+                <app-filter-dropdown
+                  dropdownId="mythicPlusRealm"
+                  triggerId="mythicPlusRealmTrigger"
+                  ariaLabel="Filter guilds by realm"
+                  [options]="realmOptions()"
+                  [selectedValue]="realmFilter()"
+                  [compact]="true"
+                  [highlightWhenSelected]="true"
+                  (selectionChange)="setRealmFilter($event)" />
+              </div>
+            }
             @if (view() === 'runs' && characterFilter(); as character) {
               <div class="character-chip">
                 <span class="character-chip-name" [style.color]="character.color">{{ character.name }}</span>
@@ -197,10 +226,10 @@
               </div>
             }
             <label class="player-search">
-              <span class="visually-hidden">Search by player name</span>
+              <span class="visually-hidden">{{ view() === 'guilds' ? 'Search by guild name' : 'Search by player name' }}</span>
               <input
                 type="search"
-                placeholder="Search player..."
+                [placeholder]="view() === 'guilds' ? 'Search guild...' : 'Search player...'"
                 autocomplete="off"
                 enterkeyhint="search"
                 [value]="search()"
@@ -224,11 +253,21 @@
         @if (view() === 'players') {
           <app-mythic-plus-players-list
             [rows]="pagedPlayers()"
-            [dungeons]="playerDungeons()"
+            [dungeons]="dungeonColumns()"
             [singleDungeon]="!!selectedDungeon()"
             [emptyMessage]="emptyMessage()"
             [cards]="cards()"
             [highlightKey]="characterFilter()?.key" />
+        }
+
+        @if (view() === 'guilds') {
+          <app-mythic-plus-guilds-list
+            [rows]="pagedGuilds()"
+            [dungeons]="dungeonColumns()"
+            [singleDungeon]="!!selectedDungeon()"
+            [order]="guildOrder()"
+            [emptyMessage]="emptyMessage()"
+            [cards]="cards()" />
         }
 
         <app-pager

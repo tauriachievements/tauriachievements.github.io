@@ -1,0 +1,132 @@
+@if (cards()) {
+  @if (rows().length) {
+    <ol class="guild-cards" [attr.aria-label]="caption()">
+      @for (row of rows(); track row.key) {
+        <li>
+          <div class="guild-card" [class.linked]="!!row.link" (click)="openGuild(row)">
+            <span class="card-rank" [style.color]="row.color"><span class="visually-hidden">Rank </span>{{ row.rank }}</span>
+            <span class="card-body">
+              <span class="card-line">
+                @if (row.link) {
+                  <a class="card-name guild-name" [routerLink]="row.link" (click)="$event.stopPropagation()">{{ row.name }}</a>
+                } @else {
+                  <span class="card-name guild-name">{{ row.name }}</span>
+                }
+                <span class="card-realm">{{ row.realm }}</span>
+              </span>
+              <span class="card-stats">
+                @if (row.topKey; as top) {
+                  <span>Highest <b>+{{ top.keyLevel }}</b>@if (!singleDungeon()) { {{ top.dungeon.shortName }}}</span>
+                }
+                <span [title]="runsTitle(row)"><b>{{ row.runs | number }}</b> {{ row.runs === 1 ? 'run' : 'runs' }}</span>
+              </span>
+              @if (singleDungeon()) {
+                <span class="card-bests">
+                  @if (row.bests[0]; as best) {
+                    <span class="best-label">Best</span>
+                    <span class="level" [class.over-time]="!best.timed">
+                      <span class="level-value">+{{ best.keyLevel }}</span>
+                      @if (best.timed) {
+                        <span class="level-star">{{ upgradeStars(best.upgrades) }}<span class="visually-hidden"> timed +{{ best.upgrades }}</span></span>
+                      }
+                    </span>
+                    <span class="card-time" [class.over-time]="!best.timed">{{ best.clearTime }}</span>
+                  }
+                </span>
+              } @else {
+                <span class="card-bests">
+                  @for (best of playedBests(row); track best) {
+                    <span class="best-chip" [class.over-time]="!best.timed">{{ best.dungeon.shortName }} <b>+{{ best.keyLevel }}</b>@if (!best.timed) {<span class="visually-hidden"> over time</span>}</span>
+                  }
+                </span>
+              }
+            </span>
+            <span class="card-score"><span class="visually-hidden">Score </span>{{ row.score | number:'1.1-1' }}</span>
+          </div>
+        </li>
+      }
+    </ol>
+  } @else {
+    <p class="empty-cards">{{ emptyMessage() }}</p>
+  }
+} @else {
+  <div class="table-scroll">
+    <table class="guilds-table">
+      <caption class="visually-hidden">{{ caption() }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Rank</th>
+          <th scope="col" class="col-guild">Guild</th>
+          @if (singleDungeon()) {
+            <th scope="col">Best key</th>
+            <th scope="col">Time</th>
+          } @else {
+            @for (dungeon of dungeons(); track dungeon.id) {
+              <th scope="col" class="col-best" [title]="dungeon.name">{{ dungeon.shortName }}</th>
+            }
+          }
+          <th scope="col" class="col-top" title="The highest key the guild timed as a guild">Highest key</th>
+          <th scope="col" class="col-runs" title="Guild runs">Runs</th>
+          <th scope="col">Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.key; let odd = $odd) {
+          <tr class="guild-row" [class.alt]="odd" [class.linked]="!!row.link" (click)="openGuild(row)">
+            <td class="col-rank" [style.color]="row.color">{{ row.rank }}</td>
+            <td class="col-guild">
+              @if (row.link) {
+                <a
+                  class="guild-name"
+                  [routerLink]="row.link"
+                  [title]="'Open the guild page of ' + row.name"
+                  (click)="$event.stopPropagation()">{{ row.name }}</a>
+              } @else {
+                <span class="guild-name">{{ row.name }}</span>
+              }
+              <span class="guild-realm">{{ row.realm }}</span>
+            </td>
+            @if (singleDungeon()) {
+              @if (row.bests[0]; as best) {
+                <td class="col-level" [class.over-time]="!best.timed">
+                  <span class="level">
+                    <span class="level-value">+{{ best.keyLevel }}</span>
+                    @if (best.timed) {
+                      <span class="level-star" [title]="'Timed, +' + best.upgrades">{{ upgradeStars(best.upgrades) }}<span class="visually-hidden"> timed +{{ best.upgrades }}</span></span>
+                    }
+                  </span>
+                </td>
+                <td class="col-time" [class.over-time]="!best.timed">{{ best.clearTime }}</td>
+              }
+            } @else {
+              @for (best of row.bests; track best) {
+                <td class="col-best" [class.over-time]="!best?.timed" [title]="bestTitle(best)">{{ best ? '+' + best.keyLevel : '–' }}</td>
+              }
+            }
+            @if (row.topKey; as top) {
+              <td class="col-top" [title]="topKeyTitle(top)">
+                <span class="level">
+                  <span class="level-value">+{{ top.keyLevel }}</span>
+                  <span class="level-star">{{ upgradeStars(top.upgrades) }}<span class="visually-hidden"> timed +{{ top.upgrades }}</span></span>
+                </span>
+                @if (!singleDungeon()) {
+                  <span class="top-dungeon"><span class="visually-hidden"> in </span>{{ top.dungeon.shortName }}</span>
+                }
+              </td>
+            } @else {
+              <td class="col-top" title="No key timed as a guild">–</td>
+            }
+            <td class="col-runs" [title]="runsTitle(row)">{{ row.runs | number }}</td>
+            <td class="col-score">{{ row.score | number:'1.1-1' }}</td>
+          </tr>
+        }
+
+        @if (rows().length === 0) {
+          <tr class="empty-row">
+            <td [attr.colspan]="(singleDungeon() ? 2 : dungeons().length) + 5">{{ emptyMessage() }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

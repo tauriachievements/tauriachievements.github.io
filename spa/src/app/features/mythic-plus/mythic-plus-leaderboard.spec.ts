@@ -5,6 +5,8 @@ import {
   filterRuns,
   fitFiltersToRole,
   memberFilter,
+  parseGuildOrder,
+  parseLeaderboardView,
   realmFilterOptions,
   runsInScope
 } from './mythic-plus-leaderboard';
@@ -34,6 +36,14 @@ describe('realmFilterOptions', () => {
       { value: undefined, label: 'All realms' },
       { value: 'evermoon', label: 'Evermoon' },
       { value: 'tauri', label: 'Tauri' }
+    ]);
+  });
+
+  it('counts guilds the same way', () => {
+    expect(realmFilterOptions([['Outlaws', 'Tauri'], ['Miracle', 'Tauri'], ['Outlaws', 'Evermoon']])).toEqual([
+      { value: undefined, label: 'All realms' },
+      { value: 'tauri', label: 'Tauri' },
+      { value: 'evermoon', label: 'Evermoon' }
     ]);
   });
 });
@@ -156,5 +166,31 @@ describe('emptyLeaderboardMessage', () => {
     expect(emptyLeaderboardMessage({ ...base, period: 'week', dungeon: cos })).toBe('No Court of Stars runs yet this week.');
     expect(emptyLeaderboardMessage(base)).toBe('No runs recorded yet this season.');
     expect(emptyLeaderboardMessage({ ...base, dungeon: cos })).toBe('No Court of Stars runs recorded yet.');
+  });
+
+  it('speaks of guilds and guild runs on Guilds, leaving out the player filters', () => {
+    const guilds = { ...base, view: 'guilds' as const };
+    expect(emptyLeaderboardMessage({ ...guilds, query: ' out ', dungeon: cos })).toBe('No guilds matching "out" in Court of Stars.');
+    expect(emptyLeaderboardMessage({ ...guilds, realmName: 'Tauri', classId: 10, role: 'healer' }))
+      .toBe('No guild on Tauri has a guild run yet.');
+    expect(emptyLeaderboardMessage({ ...guilds, realmName: 'Tauri', dungeon: cos }))
+      .toBe('No guild on Tauri has a guild run in Court of Stars yet.');
+    expect(emptyLeaderboardMessage({ ...guilds, classId: 10, period: 'week' })).toBe('No guild runs yet this week.');
+    expect(emptyLeaderboardMessage({ ...guilds, period: 'week', dungeon: cos })).toBe('No Court of Stars guild runs yet this week.');
+    expect(emptyLeaderboardMessage(guilds)).toBe('No guild runs recorded yet this season.');
+    expect(emptyLeaderboardMessage({ ...guilds, dungeon: cos })).toBe('No Court of Stars guild runs recorded yet.');
+  });
+});
+
+describe('parseLeaderboardView', () => {
+  it('reads Runs, Players and Guilds from the address bar, and Runs from anything else', () => {
+    expect(['players', 'guilds', 'runs', 'Guilds', null].map(parseLeaderboardView))
+      .toEqual(['players', 'guilds', 'runs', 'runs', 'runs']);
+  });
+});
+
+describe('parseGuildOrder', () => {
+  it('reads Highest key and Most runs from the address bar, and the score from anything else', () => {
+    expect(['key', 'runs', 'score', 'latest', null].map(parseGuildOrder)).toEqual(['key', 'runs', 'score', 'score', 'score']);
   });
 });

@@ -326,6 +326,41 @@ decision: ask first.** When a rule does change, change its tests first and see t
 - The header counts members in the leaderboard's top 100 (`TOP_OVERALL`).
 - **Tests:** `mythic-plus-guild.spec.ts`, `mythic-plus-guild-page.component.spec.ts`.
 
+## Mythic+ guild leaderboard
+
+The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choices of
+7 December 2026.
+
+- **Code:** `rankGuilds`, `guildRanks` and `guildsWithMembers` in `mythic-plus-guild.ts`,
+  `toGuildRow` in `mythic-plus-views.ts`, `parseGuildOrder` in `mythic-plus-leaderboard.ts`.
+- **Which runs count:** each run counts for the guild the armory credits it to (the run's
+  `guild`, [data-pipeline.md](data-pipeline.md#mythic-files)), and only for it. The credit is
+  fixed when the run ends ([tauri-api.md](tauri-api.md#mythic-challenge-index-challenge-leaderboard)),
+  so a player who leaves takes nothing with them. A run without a credit counts for no guild,
+  and an invalid run counts nowhere.
+- **Guild score:** the player score's rule over the guild's runs: in every dungeon, half the best
+  Fortified and half the best Tyrannical guild key, in the same points (`keyPoints`). It shares
+  `addWeekBest` and `weekBestTotals` with `rankPlayers`.
+- **Orders** (`?sort=`): **Score**, the default; **Highest key** (`key`), the highest key the
+  guild timed, the better run at the same level (`isBetterRun`), with guilds that never timed one
+  last; **Most runs** (`runs`), every guild run, timed or not. Equal values fall back to the
+  score, then the shorter total time.
+- **Ties:** two guilds share a place only when the order's value, the score and the total time
+  all match, in competition ranking (1, 1, 3).
+- **Scope:** a dungeon tile scores the guilds on that dungeon's runs and "This week" on this
+  week's. The realm filter keeps the guilds of that realm and counts the ranks again. The search
+  hides rows and never renumbers them.
+- **Colours:** `scoreTiers` over the guild scores in the scope, every realm included: the
+  players' stops, taken among guilds. Fewer than 20 guilds give no stops, and everything is grey.
+- **Guild page link:** a row opens `/mythic-plus/guild/:realm/:name` only while a character on
+  the leaderboard is in that guild on that realm (`guildsWithMembers`). That page lists a
+  guild's members by their guild today, so a guild without any would open empty.
+- No rank or score changes since the last scan.
+- **Tests:** `mythic-plus-guild.spec.ts`, `mythic-plus-views.spec.ts` (`toGuildRow`),
+  `mythic-plus-leaderboard.spec.ts`, `mythic-plus-lists.spec.ts` (`MythicPlusGuildsListComponent`),
+  `mythic-plus-page.component.spec.ts` (guilds), and `MythicPlusExportServiceTests`
+  (`ExportAsync_WritesEachRunsCreditedGuildIntoAGuildTable`).
+
 ## Mythic+ records
 
 - **Code:** `mythic-plus-records.ts`. Every realm shares one records board.

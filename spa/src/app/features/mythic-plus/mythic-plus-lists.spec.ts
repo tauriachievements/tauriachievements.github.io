@@ -2,10 +2,11 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MythicPlusAffix, MythicPlusDungeon, MythicPlusMember, MythicPlusRun } from './mythic-plus';
+import { MythicPlusGuildsListComponent } from './mythic-plus-guilds-list.component';
 import { MythicPlusPlayersListComponent } from './mythic-plus-players-list.component';
 import { MythicPlusRunsListComponent } from './mythic-plus-runs-list.component';
 import { MythicPlusWeekAffixesComponent } from './mythic-plus-week-affixes.component';
-import { PlayerRow, RunRow, toMemberView, toRunView } from './mythic-plus-views';
+import { GuildRow, PlayerRow, RunRow, toMemberView, toRunView } from './mythic-plus-views';
 
 const dungeon: MythicPlusDungeon = {
   id: 'brh', challengeId: 199, shortName: 'BRH', name: 'Black Rook Hold',
@@ -427,6 +428,77 @@ describe('MythicPlusPlayersListComponent', () => {
 
     expect([...fixture.nativeElement.querySelectorAll('.player-new')].map((node: Element) => node.textContent?.trim()))
       .toEqual(['new', 'new']);
+  });
+});
+
+describe('MythicPlusGuildsListComponent', () => {
+  const best = {
+    dungeon, week: 'fortified' as const, keyLevel: 15, timed: true, upgrades: 2, clearTime: '00:30:00', score: 150, raisedScore: false,
+    weeks: [{ week: 'fortified' as const, keyLevel: 15, timed: true, points: 75 }]
+  };
+  function guildRow(name: string, link?: string[]): GuildRow {
+    return {
+      key: `${name}|Evermoon`, rank: 1, name, realm: 'Evermoon', ...(link ? { link } : {}), score: 150, color: '#fff',
+      runs: 12, timedRuns: 9, topKey: { dungeon, keyLevel: 17, upgrades: 1, clearTime: '00:37:00' }, bests: [best, undefined]
+    };
+  }
+  const outlaws = guildRow('Outlaws', ['/mythic-plus', 'guild', 'evermoon', 'Outlaws']);
+
+  function render(cards: boolean, rows: GuildRow[] = [outlaws, guildRow('Gone')], singleDungeon = false) {
+    const fixture = TestBed.createComponent(MythicPlusGuildsListComponent);
+    fixture.componentRef.setInput('rows', rows);
+    fixture.componentRef.setInput('dungeons', singleDungeon ? [dungeon] : [dungeon, otherDungeon]);
+    fixture.componentRef.setInput('singleDungeon', singleDungeon);
+    fixture.componentRef.setInput('cards', cards);
+    fixture.componentRef.setInput('emptyMessage', 'No guild runs recorded yet this season.');
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  }
+  const texts = (element: HTMLElement, selector: string) =>
+    [...element.querySelectorAll(selector)].map(node => node.textContent?.replace(/\s+/g, ' ').trim());
+
+  it('shows a column per dungeon, then the highest timed key, the guild runs and the score', () => {
+    const element = render(false);
+
+    expect(texts(element, 'thead th')).toEqual(['Rank', 'Guild', 'BRH', 'COS', 'Highest key', 'Runs', 'Score']);
+    expect(texts(element, '.guild-row:first-child td')).toEqual(['1', 'OutlawsEvermoon', '+15', '–', '+17★ timed +1 in BRH', '12', '150.0']);
+    expect(element.querySelector('.guild-row .col-runs')?.getAttribute('title')).toBe('9 of 12 guild runs in time');
+  });
+
+  it('shows the best key and its time when one dungeon is picked', () => {
+    const element = render(false, [outlaws], true);
+
+    expect(texts(element, 'thead th')).toEqual(['Rank', 'Guild', 'Best key', 'Time', 'Highest key', 'Runs', 'Score']);
+    expect(element.querySelector('.guild-row .col-time')?.textContent).toBe('00:30:00');
+    expect(element.querySelector('.guild-row .top-dungeon')).toBeNull();
+  });
+
+  it('opens the guild page from a row or a card only when the guild has one', () => {
+    for (const cards of [false, true]) {
+      const element = render(cards);
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+      const rows = element.querySelectorAll<HTMLElement>(cards ? '.guild-card' : '.guild-row');
+
+      rows[1].click();
+      expect(navigate).not.toHaveBeenCalled();
+      rows[0].click();
+      expect(navigate).toHaveBeenCalledWith(['/mythic-plus', 'guild', 'evermoon', 'Outlaws']);
+      expect([...element.querySelectorAll('.guild-name')].map(name => name.getAttribute('href')))
+        .toEqual(['/mythic-plus/guild/evermoon/Outlaws', null]);
+      vi.restoreAllMocks();
+    }
+  });
+
+  it('sums up a guild on a card with its highest key, runs and the dungeons it has run', () => {
+    const element = render(true);
+
+    expect(texts(element, 'li:first-child .card-stats > span')).toEqual(['Highest +17 BRH', '12 runs']);
+    expect(texts(element, 'li:first-child .best-chip')).toEqual(['BRH +15']);
+  });
+
+  it('shows the empty message instead of an empty list', () => {
+    expect(render(true, []).querySelector('.empty-cards')?.textContent).toBe('No guild runs recorded yet this season.');
+    expect(render(false, []).querySelector('.empty-row td')?.getAttribute('colspan')).toBe('7');
   });
 });
 

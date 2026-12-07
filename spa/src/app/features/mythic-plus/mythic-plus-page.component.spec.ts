@@ -311,7 +311,7 @@ describe('MythicPlusPageComponent roles', () => {
     expect([page.roleFilter(), location.path()]).toEqual(['healer', '/mythic-plus?view=players&role=healer']);
   });
 
-  it('shows Runs and Players, and the role dropdown right after Reset', async () => {
+  it('shows Runs, Players and Guilds, and the role dropdown right after Reset', async () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: 'mythic-plus', component: MythicPlusPageComponent }]),
@@ -324,7 +324,7 @@ describe('MythicPlusPageComponent roles', () => {
     const element = harness.routeNativeElement as HTMLElement;
 
     expect([...element.querySelectorAll('.toolbar-actions .view-switch button')].map(button => button.textContent?.trim()))
-      .toEqual(['Runs', 'Players']);
+      .toEqual(['Runs', 'Players', 'Guilds']);
     expect([...element.querySelectorAll('#mythic-plus-filters .filter-reset, #mythic-plus-filters [id$="Trigger"]')]
       .map(node => node.id || node.textContent?.trim()))
       .toEqual(['Reset', 'mythicPlusRoleTrigger', 'mythicPlusRealmTrigger', 'mythicPlusClassTrigger', 'mythicPlusSpecTrigger']);
@@ -445,5 +445,100 @@ describe('MythicPlusPageComponent seasons', () => {
     expect(dataFiles.fetches).toBe(1);
     expect(page.dungeonRuns().length).toBe(1);
     expect(element.querySelector('.dungeon-picker')).not.toBeNull();
+  });
+});
+
+describe('MythicPlusPageComponent guilds', () => {
+  const guilds = exportOf('gggggggggggg', [
+    ['Exkeito', 'Evermoon', 'Outlaws', 11, 4, 0],
+    ['Napim', 'Tauri', '', 11, 4, 0],
+    ['Larahh', 'Tauri', 'Miracle', 11, 4, 0]
+  ]);
+  guilds.index.guilds = [['Outlaws', 'Evermoon'], ['Gone', 'Tauri'], ['Miracle', 'Tauri']];
+  guilds.cos.runs = [
+    [20, 1900000, 1791293804, 200, [], [[1, 0]], 1],
+    [18, 1297289, 1791293904, 180, [], [[0, 0]], 0],
+    [17, 1297289, 1791294004, 170, [], [[2, 0]], 2],
+    [16, 1297289, 1791294104, 160, [], [[2, 0]], 2],
+    [15, 1297289, 1791294204, 150, [], [[1, 0]]]
+  ];
+
+  async function open(url: string) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: 'mythic-plus', component: MythicPlusPageComponent }]),
+        { provide: DataFileService, useValue: new FakeDataFiles(guilds.index, guilds) }
+      ]
+    });
+    const harness = await RouterTestingHarness.create();
+    const page = await harness.navigateByUrl(url, MythicPlusPageComponent);
+    harness.detectChanges();
+    return { harness, page, element: harness.routeNativeElement as HTMLElement, location: TestBed.inject(Location) };
+  }
+
+  const ladder = (page: MythicPlusPageComponent) =>
+    page.pagedGuilds().map(row => [row.rank, row.name, row.score]);
+  const texts = (element: HTMLElement, selector: string) =>
+    [...element.querySelectorAll(selector)].map(node => node.textContent?.trim());
+
+  it('ranks the guilds by the score of their guild runs', async () => {
+    const { page } = await open('/mythic-plus?view=guilds');
+
+    expect(page.view()).toBe('guilds');
+    expect(ladder(page)).toEqual([[1, 'Gone', 100], [2, 'Outlaws', 90], [3, 'Miracle', 85]]);
+    expect([page.resultCount(), page.resultUnit()]).toEqual([3, 'guilds']);
+  });
+
+  it('orders by the highest timed key or the most guild runs, keeping the order in the address bar', async () => {
+    const { page, location } = await open('/mythic-plus?view=guilds&sort=key');
+    expect(ladder(page).map(([, name]) => name)).toEqual(['Outlaws', 'Miracle', 'Gone']);
+
+    page.setGuildOrder('runs');
+    expect(ladder(page).map(([, name]) => name)).toEqual(['Miracle', 'Gone', 'Outlaws']);
+    expect(location.path()).toBe('/mythic-plus?view=guilds&sort=runs');
+
+    page.setGuildOrder('score');
+    expect(location.path()).toBe('/mythic-plus?view=guilds');
+  });
+
+  it('filters by realm and guild name', async () => {
+    const { page, location } = await open('/mythic-plus?view=guilds&realm=tauri');
+    expect(ladder(page)).toEqual([[1, 'Gone', 100], [2, 'Miracle', 85]]);
+
+    page.onSearch({ target: { value: 'MIR' } } as unknown as Event);
+    expect(ladder(page)).toEqual([[2, 'Miracle', 85]]);
+    expect(location.path()).toBe('/mythic-plus?view=guilds&realm=tauri');
+  });
+
+  it('keeps the realm from Players and leaves the guild order behind on Runs', async () => {
+    const { page, location } = await open('/mythic-plus?view=players&realm=evermoon&role=healer');
+
+    page.setView('guilds');
+    expect([ladder(page), location.path()]).toEqual([[[1, 'Outlaws', 90]], '/mythic-plus?view=guilds&realm=evermoon']);
+
+    page.setGuildOrder('key');
+    page.setView('runs');
+    expect(location.path()).toBe('/mythic-plus');
+
+    page.setView('guilds');
+    expect(location.path()).toBe('/mythic-plus?view=guilds&sort=key&realm=evermoon');
+  });
+
+  it('shows Runs, Players and Guilds, the three orders, the realm and a guild search', async () => {
+    const { element } = await open('/mythic-plus?view=guilds');
+
+    expect(texts(element, '.toolbar-actions .view-switch button'))
+      .toEqual(['Score', 'Highest key', 'Most runs', 'Runs', 'Players', 'Guilds']);
+    expect([...element.querySelectorAll('#mythic-plus-filters [id$="Trigger"]')].map(node => node.id))
+      .toEqual(['mythicPlusRealmTrigger']);
+    expect(element.querySelector<HTMLInputElement>('.player-search input')?.placeholder).toBe('Search guild...');
+    expect(texts(element, 'app-mythic-plus-guilds-list .guild-name')).toEqual(['Gone', 'Outlaws', 'Miracle']);
+  });
+
+  it('links a guild to its page only while its characters are on the leaderboard', async () => {
+    const { element } = await open('/mythic-plus?view=guilds');
+
+    expect([...element.querySelectorAll('app-mythic-plus-guilds-list .guild-name')].map(node => node.getAttribute('href')))
+      .toEqual([null, '/mythic-plus/guild/evermoon/Outlaws', '/mythic-plus/guild/tauri/Miracle']);
   });
 });

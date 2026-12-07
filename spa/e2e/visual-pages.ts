@@ -67,6 +67,8 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'raid-history', path: '/raid-history' },
   { name: 'mythic-plus', path: '/mythic-plus' },
   { name: 'mythic-plus-players', path: '/mythic-plus?view=players' },
+  { name: 'mythic-plus-guilds', path: '/mythic-plus?view=guilds', wide: true },
+  { name: 'mythic-plus-guilds-dungeon', path: '/mythic-plus?view=guilds&dungeon=nl&sort=key' },
   { name: 'mythic-plus-filtered', path: '/mythic-plus?dungeon=arc&class=8&period=week' },
   { name: 'mythic-plus-season-2', path: '/mythic-plus?season=legion-s2', wide: true },
   { name: 'mythic-plus-scoring', path: '/mythic-plus/scoring' },
@@ -125,6 +127,7 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
     only: 'phone'
   },
   { name: 'state-mythic-plus-filters-open', path: '/mythic-plus?view=players', clicks: ['.mobile-filter-toggle'], only: 'phone' },
+  { name: 'state-mythic-plus-guilds-realm-menu', path: '/mythic-plus?view=guilds&realm=tauri', clicks: ['#mythicPlusRealmTrigger'] },
   { name: 'state-mythic-plus-guild-week', path: '/mythic-plus/guild/evermoon/Miracle?period=week&role=healer' },
   { name: 'state-mythic-plus-guild-season-2', path: '/mythic-plus/guild/evermoon/Miracle?season=legion-s2' },
   { name: 'state-mythic-plus-season-menu', path: '/mythic-plus?period=week', clicks: ['#mythicPlusSeasonTrigger'] },

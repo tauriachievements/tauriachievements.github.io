@@ -3,6 +3,7 @@ import { CLASS_NAMES, RoleFilter, matchesRoleFilter, realmSlug } from '../../gam
 import { fitClassAndSpecTo, specById, specFor, specsForRole } from '../../game/wow-specs';
 import {
   MythicPlusDungeon,
+  MythicPlusGuildEntry,
   MythicPlusMember,
   MythicPlusPlayerEntry,
   MythicPlusRun,
@@ -10,8 +11,17 @@ import {
   runIncludesCharacter,
   runIncludesPlayer
 } from './mythic-plus';
+import { GuildOrder } from './mythic-plus-guild';
 
-export type LeaderboardView = 'runs' | 'players';
+export type LeaderboardView = 'runs' | 'players' | 'guilds';
+
+export function parseLeaderboardView(value: string | null): LeaderboardView {
+  return value === 'players' || value === 'guilds' ? value : 'runs';
+}
+
+export function parseGuildOrder(value: string | null): GuildOrder {
+  return value === 'key' || value === 'runs' ? value : 'score';
+}
 
 export type LeaderboardPeriod = 'season' | 'week';
 
@@ -41,7 +51,7 @@ export interface EmptyLeaderboard {
   role?: RoleFilter;
 }
 
-export function realmFilterOptions(players: readonly MythicPlusPlayerEntry[]): FilterDropdownOption[] {
+export function realmFilterOptions(players: readonly MythicPlusPlayerEntry[] | readonly MythicPlusGuildEntry[]): FilterDropdownOption[] {
   const counts = new Map<string, number>();
   for (const [, realm] of players) {
     counts.set(realm, (counts.get(realm) ?? 0) + 1);
@@ -142,6 +152,10 @@ export function emptyLeaderboardMessage(state: EmptyLeaderboard): string {
     return `No runs with ${character.name} (${character.realm})${dungeon ? ` in ${dungeon.name}` : ''}.`;
   }
 
+  if (view === 'guilds') {
+    return emptyGuildsMessage(state, query);
+  }
+
   if (query) {
     const subject = view === 'players' ? 'No players matching' : 'No runs with a player matching';
     return `${subject} "${query}"${dungeon ? ` in ${dungeon.name}` : ''}.`;
@@ -156,4 +170,21 @@ export function emptyLeaderboardMessage(state: EmptyLeaderboard): string {
   }
 
   return dungeon ? `No ${dungeon.name} runs recorded yet.` : 'No runs recorded yet this season.';
+}
+
+function emptyGuildsMessage({ period, dungeon, realmName }: EmptyLeaderboard, query: string): string {
+  const inDungeon = dungeon ? ` in ${dungeon.name}` : '';
+  if (query) {
+    return `No guilds matching "${query}"${inDungeon}.`;
+  }
+
+  if (realmName) {
+    return `No guild on ${realmName} has a guild run${inDungeon} yet.`;
+  }
+
+  if (period === 'week') {
+    return dungeon ? `No ${dungeon.name} guild runs yet this week.` : 'No guild runs yet this week.';
+  }
+
+  return dungeon ? `No ${dungeon.name} guild runs recorded yet.` : 'No guild runs recorded yet this season.';
 }
