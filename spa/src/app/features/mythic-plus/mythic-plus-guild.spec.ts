@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { MythicPlusMember, MythicPlusRun, rankPlayers } from './mythic-plus';
+import { MythicPlusGuild, MythicPlusMember, MythicPlusRun, WeekType, keyPoints, rankPlayers } from './mythic-plus';
 import {
   findGuild,
   guildLadder,
   guildLadderLink,
   guildOf,
   guildRankChanges,
-  inGuild
+  guildRanks,
+  guildsWithMembers,
+  inGuild,
+  rankGuilds
 } from './mythic-plus-guild';
 
 function member(name: string, overrides: Partial<MythicPlusMember> = {}): MythicPlusMember {
@@ -168,5 +171,97 @@ describe('guildRankChanges', () => {
   it('is empty without any previous ranks', () => {
     expect(guildRankChanges([{ key: 'A', rank: 1 }]).size).toBe(0);
     expect(guildRankChanges([]).size).toBe(0);
+  });
+});
+
+describe('rankGuilds', () => {
+  const outlaws: MythicPlusGuild = { name: 'Outlaws', realm: 'Tauri' };
+  const miracle: MythicPlusGuild = { name: 'Miracle', realm: 'Evermoon' };
+  const apex: MythicPlusGuild = { name: 'Apex', realm: 'Evermoon' };
+  const timers = new Map([['nl', 2000], ['dht', 2000]]);
+  const guildRun = (
+    guild: MythicPlusGuild | undefined,
+    dungeon: string,
+    keyLevel: number,
+    score: number,
+    { week = 'fortified', clearTimeSeconds = 1500 }: { week?: WeekType; clearTimeSeconds?: number } = {}
+  ): MythicPlusRun => ({ ...run(dungeon, score, [member('Dksmus')], clearTimeSeconds), keyLevel, week, ...(guild ? { guild } : {}) });
+
+  it('scores a guild on its guild runs like a player: half its best Fortified and half its best Tyrannical key in each dungeon', () => {
+    const [guild, ...others] = rankGuilds([
+      guildRun(outlaws, 'nl', 16, 150),
+      guildRun(outlaws, 'nl', 15, 140, { week: 'tyrannical' }),
+      guildRun(outlaws, 'nl', 14, 120),
+      guildRun(outlaws, 'dht', 12, 100.3),
+      guildRun(outlaws, 'dht', 13, 90, { clearTimeSeconds: 2100 }),
+      guildRun(undefined, 'dht', 20, 210)
+    ], timers);
+
+    expect(others).toEqual([]);
+    expect(guild.guild).toBe(outlaws);
+    expect(guild.key).toBe('Outlaws|Tauri');
+    expect(guild.score).toBe(keyPoints(150) + keyPoints(140) + keyPoints(100.3));
+    expect(guild.totalTime).toBe(4500);
+    expect([guild.runs, guild.timedRuns]).toEqual([5, 4]);
+    expect(guild.topKey?.keyLevel).toBe(16);
+  });
+
+  it('ranks by score, then by the summed time of the keys that count, sharing a place only on both', () => {
+    const ranking = rankGuilds([
+      guildRun(outlaws, 'nl', 15, 150, { clearTimeSeconds: 1400 }),
+      guildRun(miracle, 'nl', 15, 150, { clearTimeSeconds: 1300 }),
+      guildRun(apex, 'nl', 15, 150, { clearTimeSeconds: 1300 }),
+      guildRun({ name: 'Weak', realm: 'WoD' }, 'nl', 14, 140)
+    ], timers);
+
+    expect(ranking.map(guild => guild.guild.name)).toEqual(['Apex', 'Miracle', 'Outlaws', 'Weak']);
+    expect(guildRanks(ranking, 'score')).toEqual([1, 1, 3, 4]);
+  });
+
+  it('puts the highest timed key first for Highest key, then the score', () => {
+    const ranking = rankGuilds([
+      guildRun(outlaws, 'nl', 20, 190, { clearTimeSeconds: 2100 }),
+      guildRun(outlaws, 'dht', 17, 177),
+      guildRun(miracle, 'nl', 18, 180),
+      guildRun(apex, 'nl', 16, 160, { clearTimeSeconds: 2100 })
+    ], timers, 'key');
+
+    expect(ranking.map(guild => [guild.guild.name, guild.topKey?.keyLevel])).toEqual([
+      ['Miracle', 18],
+      ['Outlaws', 17],
+      ['Apex', undefined]
+    ]);
+  });
+
+  it('puts the most guild runs first for Most runs, then the score', () => {
+    const ranking = rankGuilds([
+      guildRun(outlaws, 'nl', 20, 200),
+      guildRun(miracle, 'nl', 10, 120),
+      guildRun(miracle, 'dht', 10, 120),
+      guildRun(apex, 'nl', 11, 125),
+      guildRun(apex, 'dht', 9, 110)
+    ], timers, 'runs');
+
+    expect(ranking.map(guild => [guild.guild.name, guild.runs])).toEqual([['Miracle', 2], ['Apex', 2], ['Outlaws', 1]]);
+    expect(guildRanks(ranking, 'runs')).toEqual([1, 2, 3]);
+  });
+
+  it('shares a place under Highest key and Most runs only when the score and time match too', () => {
+    const runs = [guildRun(outlaws, 'nl', 18, 180), guildRun(miracle, 'nl', 18, 180), guildRun(apex, 'dht', 18, 175)];
+
+    expect(guildRanks(rankGuilds(runs, timers, 'key'), 'key')).toEqual([1, 1, 3]);
+    expect(guildRanks(rankGuilds(runs, timers, 'runs'), 'runs')).toEqual([1, 1, 3]);
+  });
+});
+
+describe('guildsWithMembers', () => {
+  it('names the guilds of the characters on the leaderboard, each on its realm', () => {
+    const guilds = guildsWithMembers([
+      ['Larahh', 'Tauri', 'Outlaws', 7, 1, 0],
+      ['Twin', 'Evermoon', 'Outlaws', 7, 1, 0],
+      ['Solo', 'Evermoon', '', 7, 1, 0]
+    ]);
+
+    expect([...guilds].sort()).toEqual(['Outlaws|Evermoon', 'Outlaws|Tauri']);
   });
 });

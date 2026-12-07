@@ -179,7 +179,7 @@ Keep these guards in any new exporter ([guides/howto-add-exporter.md](guides/how
 
 ## Mythic+ files
 
-MythicPlusExporter writes `mythic-plus-data/` (format 2) for the `/mythic-plus` pages, which
+MythicPlusExporter writes `mythic-plus-data/` (format 3) for the `/mythic-plus` pages, which
 decode it in `mythic-plus.ts`. Every entry goes on its own line, and the tables only grow, so a
 sync adds its new runs and players as new lines and changes the score lines of the characters
 whose score changed, not the whole dataset.
@@ -189,14 +189,22 @@ whose score changed, not the whole dataset.
   `season` (`MythicPlusCatalog.Season`: `id`, `name` ("Season 1 - Patch 7.0.3"; the pages show
   the name `MYTHIC_PLUS_SEASONS` gives the id, [frontend.md](frontend.md#mythic-seasons)), `raid`
   and `startDate`), `dungeons` and `affixes`, and the tables the dungeon files point into: `specs` as
-  objects and `players` as `[name, realm, guild, class, race, gender]`. A dungeon's `runCount`
+  objects, `players` as `[name, realm, guild, class, race, gender]` and `guilds` as
+  `[name, realm]`. A dungeon's `runCount`
   and `bestScore` count only the valid runs; `invalidRunCount` is there when it has invalid ones
   ([below](#invalid-mythic-runs)).
-- The two tables keep the order of the export that started them (specs by class, then name;
-  players by realm, then name) and add each new entry at the end, sorted the same way among the
-  export's new ones. A known character's row never moves: a new guild, class, race or gender is
-  updated in place, and a character missing from this export keeps their row too (the API can
-  leave a character out for a while, or the name was renamed or deleted).
+- The tables keep the order of the export that started them (specs by class, then name;
+  players and guilds by realm, then name) and add each new entry at the end, sorted the same way
+  among the export's new ones. A known character's row never moves: a new guild, class, race or
+  gender is updated in place, and a character missing from this export keeps their row too (the
+  API can leave a character out for a while, or the name was renamed or deleted). A guild's row
+  never changes; a renamed guild's runs come back under the new name, which gets a new row.
+- `guilds` holds the guilds the armory credits runs to ([tauri-api.md](tauri-api.md#mythic-challenge-index-challenge-leaderboard)).
+  The API names the guild but not its realm, so `MythicPlusGuilds` gives it one per leaderboard
+  (Evermoon's, which holds Tauri's runs too, and WoD's): the realm most of its credited runs'
+  players in a guild of that name play on, else the realm most of those runs' players play on, the
+  realm name first in ordinal order on a tie. So two guilds of one name on Evermoon and Tauri
+  stay apart as long as their own members ran with them.
 - `scores` is aligned with `players`: `[score, timeMs, scoreChange, timeChangeMs]`, the
   character's score ([scoring.md](scoring.md#mythic): half their best Fortified and half their
   best Tyrannical key in each dungeon) and the summed clear time of the keys it counts, each with its change
@@ -211,22 +219,27 @@ whose score changed, not the whole dataset.
   shift for everyone below a single new score.
 - `<dungeon>.json`, named by the dungeon's slug: `version`, `dungeon`, `tables` and the
   dungeon's `runs`, best first (the higher score, then the faster clear, then the earlier
-  finish), each `[keyLevel, clearTimeMs, completedAtUnix, score, [affixId, ...], [[player, spec], ...]]`
-  with player and spec as positions in the index's tables, and an invalid run's reason as a
-  seventh element ([below](#invalid-mythic-runs)). A dungeon nobody has run yet has no
-  file and no tile.
+  finish), each `[keyLevel, clearTimeMs, completedAtUnix, score, [affixId, ...], [[player, spec], ...], guild, reason]`
+  with player, spec and guild as positions in the index's tables. `guild` is there when the
+  armory credits the run to a guild, and is `null` when an invalid run has none; `reason` is
+  there only on an invalid run ([below](#invalid-mythic-runs)). So a valid run without a guild
+  ends at its roster. A dungeon nobody has run yet has no file and no tile.
 - `tables` is a short hash of the spec table and the players' realms and names, in order, taken
   when the tables started (`MythicPlusTables.FingerprintOf`). Every export that only adds to them
   keeps it, so an unchanged run stays byte for byte the same, and a dungeon file reads correctly
-  against any index with the same `tables` that holds every player and spec it names: an older
-  file against a newer index, not the other way round. The page checks both
-  (`sharesTables`, [below](#caching-the-data-manifest)).
+  against any index with the same `tables` that holds every player, spec and guild it names: an
+  older file against a newer index, not the other way round. The guilds don't change `tables`.
+  The page checks both (`sharesTables`, [below](#caching-the-data-manifest)).
 - The exporter reads the previous export to grow its tables and work out the changes: a format 2
-  index gives the previous scores from `scores`; a format 1 index (players sorted, `standings`
-  with ranks) gives them from its dungeon files, and its tables and `tables` carry on. A new
-  season, or an index of a newer format, starts new tables with a new `tables`. The first export
-  in format 2 rewrote `index.json` once; its dungeon files changed only by their new runs and the
-  version line.
+  or 3 index gives the previous scores from `scores`; a format 1 index (players sorted,
+  `standings` with ranks) gives them from its dungeon files, and its tables and `tables` carry
+  on. A format 2 index has no `guilds`, so the first format 3 export starts that table and adds
+  the guild to every guild run's line. A new season, or an index of a newer format, starts new
+  tables with a new `tables`.
+- `createRunDecoder` reads a run's seventh element by its type: a number or `null` is a format 3
+  guild, a string a format 2 reason. A page left open from before format 3 that loads a format 3
+  dungeon file reads a guild run's guild as an unknown reason and sets the run apart as invalid,
+  until the page reloads.
 
 ## Invalid Mythic+ runs
 
@@ -238,7 +251,7 @@ a key won by abusing a bug that the server has since fixed. What they are is in
   and no extra API reads: it shows on the site after the next export (the daily update,
   `Run-MythicPlus.cmd` or `Run-QuickUpdate.cmd`).
 - An invalid run stays in its dungeon file, in its place by score, with the first broken rule's
-  reason as its seventh element. The exporter leaves it out of `scores`, the dungeon's `runCount`
+  reason as its last element, after its guild (`null` without one). The exporter leaves it out of `scores`, the dungeon's `runCount`
   and `bestScore`, and counts it in `invalidRunCount`. The summary at the end of an export says
   how many runs were invalid. The shrink check and "New runs since last export" still count every
   run the API listed.

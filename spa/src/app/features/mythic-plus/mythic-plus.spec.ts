@@ -427,6 +427,32 @@ describe('createRunDecoder', () => {
     expect(valid.id).toBe('brh-2');
     expect('invalid' in valid).toBe(false);
   });
+
+  it('gives a format 3 run the guild the armory credits it to, one shared object per guild', () => {
+    const reason = '+17 or higher with a Brewmaster Monk, before the 9 November fixes';
+    const runs = createRunDecoder({ ...index, guilds: [['Outlaws', 'Tauri'], ['Miracle', 'Evermoon']] })({
+      version: 3,
+      dungeon: 'eoa',
+      runs: [
+        [18, 1, 0, 200, [], [[0, 1]], 0, reason],
+        [17, 1, 0, 190, [], [[0, 1]], null, reason],
+        [15, 1, 0, 170, [], [[0, 1]], 1],
+        [14, 1, 0, 160, [], [[0, 1]]],
+        [13, 1, 0, 150, [], [[0, 1]], 0]
+      ]
+    });
+
+    expect(runs.map(run => run.guild)).toEqual([
+      { name: 'Outlaws', realm: 'Tauri' },
+      undefined,
+      { name: 'Miracle', realm: 'Evermoon' },
+      undefined,
+      { name: 'Outlaws', realm: 'Tauri' }
+    ]);
+    expect(runs[4].guild).toBe(runs[0].guild);
+    expect(runs.map(run => run.invalid)).toEqual([reason, reason, undefined, undefined, undefined]);
+    expect('guild' in runs[3]).toBe(false);
+  });
 });
 
 describe('splitInvalidRuns', () => {
@@ -463,6 +489,18 @@ describe('sharesTables', () => {
     expect(sharesTables(index, file('aaa', [[0, 1]]))).toBe(false);
     expect(sharesTables(index, file('bbb', [[0, 0]]))).toBe(false);
     expect(sharesTables({ ...index, tables: undefined }, file('bbb', [[0, 0]]))).toBe(false);
+  });
+
+  it('needs the index to hold every guild a format 3 file names', () => {
+    const withGuilds = { ...index, guilds: [['Outlaws', 'Tauri']] as Array<[string, string]> };
+    const credited = (guild: number | null) =>
+      ({ tables: 'aaa', runs: [[10, 1500000, 0, 100, [], [[0, 0]], guild, 'reason'] as MythicPlusRunEntry] });
+
+    expect(sharesTables(withGuilds, credited(0))).toBe(true);
+    expect(sharesTables(withGuilds, credited(null))).toBe(true);
+    expect(sharesTables(withGuilds, credited(1))).toBe(false);
+    expect(sharesTables(index, credited(0))).toBe(false);
+    expect(sharesTables(index, { tables: 'aaa', runs: [[10, 1500000, 0, 100, [], [[0, 0]], 'reason']] })).toBe(true);
   });
 });
 

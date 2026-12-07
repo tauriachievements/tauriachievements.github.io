@@ -8,43 +8,16 @@
 
 .over-time { color: #8a8a8a; }
 
-.table-scroll {
-  @include table-scroll;
-  border-radius: 4px;
-  background: #1b1b1b;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
-}
+.table-scroll { @include leaderboard-table-frame; }
 
 .players-table {
-  width: 100%;
-  min-width: 860px;
-  border-collapse: collapse;
-  font-size: .875rem;
-
-  th {
-    padding: 12px 8px;
-    background: #141414;
-    color: #fff;
-    font-size: .95rem;
-    font-weight: 600;
-    text-align: center;
-    white-space: nowrap;
-  }
-
-  td { height: 42px; padding: 0 8px; text-align: center; white-space: nowrap; }
+  @include leaderboard-table;
 
   .col-player, .col-guild, .col-overall { text-align: left; }
   .col-player { padding-left: 40px; }
 }
 
-.player-row {
-  border-bottom: 1px solid #141414;
-  background: #2b2b2b;
-  cursor: pointer;
-
-  &.alt { background: #262626; }
-  &:hover { background: #333; }
-}
+.player-row { @include leaderboard-row; }
 
 .player-row.highlighted,
 .player-cards li.highlighted {
@@ -205,32 +178,9 @@ td.raised-score { color: #7ef0a1; font-weight: 700; }
 
 .empty-row td { height: 120px; color: #9a9a9a; white-space: normal; }
 
-.player-cards {
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  border-radius: 4px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
-  list-style: none;
+.player-cards { @include leaderboard-cards; }
 
-  li { border-bottom: 1px solid #141414; background: #2b2b2b; }
-  li:nth-child(even) { background: #262626; }
-}
-
-.player-card {
-  display: grid;
-  width: 100%;
-  min-height: 56px;
-  grid-template-columns: minmax(32px, max-content) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px 8px 8px;
-  color: #e0e0e0;
-  cursor: pointer;
-
-  &:active { background: #333; }
-  &:has(.card-name:focus-visible) { outline: 2px solid $gold; outline-offset: -2px; }
-}
+.player-card { @include leaderboard-card; }
 
 .card-rank { font-size: 1.05rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
 
@@ -250,26 +200,7 @@ td.raised-score { color: #7ef0a1; font-weight: 700; }
   margin: 2px 0 0;
 }
 
-.card-body { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
-
-.card-line {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.card-name {
-  overflow: hidden;
-  font-size: .95rem;
-  font-weight: 700;
-  text-decoration: none;
-  text-overflow: ellipsis;
-
-  &:focus-visible { outline: none; }
-}
-.card-realm { color: #8a8a8a; font-size: .75rem; }
+@include leaderboard-card-text;
 
 .card-guild,
 .card-overall {
@@ -293,31 +224,11 @@ a.card-guild {
 
 .card-overall { font-variant-numeric: tabular-nums; }
 
-.card-bests {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  margin-top: 2px;
-  color: #fff;
-  font-size: .8rem;
-
-  .level { font-size: .95rem; font-weight: 600; }
-}
-
-.card-time { color: #bdbdbd; font-variant-numeric: tabular-nums; }
+@include leaderboard-card-bests;
 
 .best-chip {
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: #1b1b1b;
-  color: #bdbdbd;
-  font-size: .75rem;
-  font-weight: 700;
-  white-space: nowrap;
+  @include best-chip;
 
-  b { color: #fff; font-variant-numeric: tabular-nums; }
-  &.over-time b { color: #8a8a8a; }
   &.raised-score {
     background: rgba(97, 216, 135, .18);
     box-shadow: inset 0 0 0 1px rgba(97, 216, 135, .55), 0 0 10px rgba(97, 216, 135, .45);
@@ -328,10 +239,4 @@ a.card-guild {
 
 .card-score { position: relative; color: #fff; font-size: .95rem; text-align: right; font-variant-numeric: tabular-nums; }
 
-.empty-cards {
-  padding: 48px 16px;
-  border-radius: 4px;
-  background: #1b1b1b;
-  color: #9a9a9a;
-  text-align: center;
-}
+.empty-cards { @include empty-cards; }

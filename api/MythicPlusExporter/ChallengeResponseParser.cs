@@ -32,8 +32,11 @@ public sealed record ChallengeRun(
     long ClearTimeMilliseconds,
     long CompletedAt,
     IReadOnlyList<ChallengeAffix> Affixes,
-    IReadOnlyList<ChallengeMember> Members
+    IReadOnlyList<ChallengeMember> Members,
+    ChallengeGuild? Guild = null
 );
+
+public sealed record ChallengeGuild(string Name, string Leaderboard);
 
 public static class ChallengeResponseParser
 {
@@ -86,6 +89,7 @@ public static class ChallengeResponseParser
             return [];
         }
 
+        var leaderboard = DisplayRealm(GetString(response, "realm"));
         var runs = new List<ChallengeRun>();
         foreach (var run in EnumerateItems(runsElement))
         {
@@ -104,12 +108,27 @@ public static class ChallengeResponseParser
                     clearTime,
                     GetLong(run, "completedtime"),
                     ParseAffixes(run),
-                    members
+                    members,
+                    ParseGuild(run, leaderboard)
                 )
             );
         }
 
         return runs;
+    }
+
+    private static ChallengeGuild? ParseGuild(JsonElement run, string leaderboard)
+    {
+        if (
+            GetInt(run, "guildrank") <= 0
+            || !run.TryGetProperty("guildinfo", out var info)
+            || GetString(info, "name") is not { Length: > 0 } name
+        )
+        {
+            return null;
+        }
+
+        return new ChallengeGuild(name, leaderboard);
     }
 
     private static List<ChallengeAffix> ParseAffixes(JsonElement run)
@@ -175,10 +194,7 @@ public static class ChallengeResponseParser
                 continue;
             }
 
-            var rawRealm = GetString(info, "realm");
-            var realm = CharacterHelpers.TryResolveRealm(rawRealm, out _, out var displayRealm)
-                ? displayRealm
-                : rawRealm;
+            var realm = DisplayRealm(GetString(info, "realm"));
             var roleIndex = GetInt(player, "specializationrole");
 
             members.Add(
@@ -198,6 +214,9 @@ public static class ChallengeResponseParser
 
         return members;
     }
+
+    private static string DisplayRealm(string realm) =>
+        CharacterHelpers.TryResolveRealm(realm, out _, out var displayRealm) ? displayRealm : realm;
 
     private static IEnumerable<JsonElement> EnumerateItems(JsonElement element) =>
         element.ValueKind == JsonValueKind.Array

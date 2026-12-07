@@ -37,10 +37,12 @@ import {
   MYTHIC_PLUS_CARDS_PAGE_SIZE,
   MYTHIC_PLUS_CARDS_QUERY,
   MYTHIC_PLUS_PAGE_SIZE,
+  GuildRow,
   PlayerRow,
   RunRow,
   bestRunCells,
   scoreGains,
+  toGuildRow,
   toMemberView,
   toRunView
 } from './mythic-plus-views';
@@ -53,6 +55,9 @@ import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-c
 import { FilterDropdownValue } from '../../shared/filter-dropdown.types';
 import { MobileFilterToggleComponent } from '../../shared/mobile-filter-toggle.component';
 import { MythicPlusPageStore } from './mythic-plus-page.store';
+import { GuildOrder, GuildScore, guildRanks, guildsWithMembers, rankGuilds } from './mythic-plus-guild';
+import { MythicPlusGuildsListComponent } from './mythic-plus-guilds-list.component';
+import { dungeonTimers } from './mythic-plus-activity';
 import {
   LeaderboardPeriod,
   LeaderboardView,
@@ -63,12 +68,14 @@ import {
   filterRuns,
   fitFiltersToRole,
   memberFilter,
+  parseGuildOrder,
+  parseLeaderboardView,
   realmFilterOptions,
   runsInScope
 } from './mythic-plus-leaderboard';
 import { getClassColor } from '../../game/class-colors';
 import { GlideDirective } from '../../shared/motion/glide.directive';
-import { CLASS_NAMES, ROLE_FILTER_LABELS, RoleFilter, parseClassId, parseRoleFilter } from '../../game/wow';
+import { CLASS_NAMES, ROLE_FILTER_LABELS, RoleFilter, parseClassId, parseRoleFilter, realmSlug } from '../../game/wow';
 import { RoleFilterComponent } from '../../shared/role-filter.component';
 import { classOptionsFor, parseSpecName, specFilterOptions, specsForRole } from '../../game/wow-specs';
 import { injectReplaceUrl, parsePage } from '../../core/url-state';
@@ -83,6 +90,23 @@ interface RankedPlayer {
   player: PlayerScore;
   rank: number;
 }
+
+interface RankedGuild {
+  guild: GuildScore;
+  rank: number;
+}
+
+const RESULT_UNITS: Readonly<Record<LeaderboardView, readonly [one: string, many: string]>> = {
+  runs: ['run', 'runs'],
+  players: ['player', 'players'],
+  guilds: ['guild', 'guilds']
+};
+
+const GUILD_ORDERS: ReadonlyArray<{ value: GuildOrder; label: string }> = [
+  { value: 'score', label: 'Score' },
+  { value: 'key', label: 'Highest key' },
+  { value: 'runs', label: 'Most runs' }
+];
 
 function linkClassFilters(query: ParamMap, role: RoleFilter | undefined): PlayerClassFilters {
   const classId = parseClassId(query.get('class'));
@@ -107,6 +131,7 @@ interface CharacterFilter {
     MythicPlusSeasonWaitingComponent,
     MythicPlusRunsListComponent,
     MythicPlusPlayersListComponent,
+    MythicPlusGuildsListComponent,
     FilterDropdownComponent,
     RoleFilterComponent,
     MobileFilterToggleComponent,
@@ -149,9 +174,11 @@ export class MythicPlusPageComponent implements OnInit {
     source: this.store.restarts,
     computation: () => undefined
   });
-  readonly view = signal<LeaderboardView>(
-    this.route.snapshot.queryParamMap.get('view') === 'players' ? 'players' : 'runs');
+  readonly view = signal<LeaderboardView>(parseLeaderboardView(this.route.snapshot.queryParamMap.get('view')));
   readonly runOrder = signal<RunOrder>(this.route.snapshot.queryParamMap.get('sort') === 'latest' ? 'latest' : 'best');
+  readonly guildOrder = signal<GuildOrder>(
+    this.view() === 'guilds' ? parseGuildOrder(this.route.snapshot.queryParamMap.get('sort')) : 'score');
+  readonly guildOrders = GUILD_ORDERS;
   readonly realmFilter = signal<string | undefined>(this.route.snapshot.queryParamMap.get('realm')?.toLowerCase() || undefined);
   readonly roleFilter = signal<RoleFilter | undefined>(
     this.view() === 'players' ? parseRoleFilter(this.route.snapshot.queryParamMap.get('role')) : undefined);
@@ -166,7 +193,8 @@ export class MythicPlusPageComponent implements OnInit {
 
   readonly specOptions = computed(() => specFilterOptions(this.classFilter(), this.roleFilter()));
 
-  readonly realmOptions = computed(() => realmFilterOptions(currentPlayers(this.index())));
+  readonly realmOptions = computed(() =>
+    realmFilterOptions(this.view() === 'guilds' ? this.index()?.guilds ?? [] : currentPlayers(this.index())));
 
   private readonly realmName = computed(() => {
     const realm = this.realmFilter();
@@ -284,12 +312,36 @@ export class MythicPlusPageComponent implements OnInit {
   private readonly standingChanges = computed<ReadonlyMap<string, StandingChange>>(() =>
     standingChanges(this.index()));
 
-  readonly resultCount = computed(() =>
-    this.view() === 'players' ? this.filteredPlayers().length : this.filteredRows().length);
-  readonly resultUnit = computed(() => {
-    const single = this.resultCount() === 1;
-    return this.view() === 'players' ? (single ? 'player' : 'players') : (single ? 'run' : 'runs');
+  private readonly guildRanking = computed(() =>
+    rankGuilds(this.dungeonRuns(), dungeonTimers(this.dungeons()), this.guildOrder()));
+
+  private readonly rankedGuilds = computed<RankedGuild[]>(() => {
+    const realm = this.realmFilter();
+    const order = this.guildOrder();
+    const ranking = realm === undefined
+      ? this.guildRanking()
+      : this.guildRanking().filter(guild => realmSlug(guild.guild.realm) === realm);
+    const ranks = guildRanks(ranking, order);
+    return ranking.map((guild, index) => ({ guild, rank: ranks[index] }));
   });
+
+  readonly filteredGuilds = computed<RankedGuild[]>(() => {
+    const query = this.search();
+    const ranked = this.rankedGuilds();
+    return query.trim() ? ranked.filter(entry => memberNameMatches(entry.guild.guild, query)) : ranked;
+  });
+
+  readonly resultCount = computed(() => {
+    switch (this.view()) {
+      case 'players':
+        return this.filteredPlayers().length;
+      case 'guilds':
+        return this.filteredGuilds().length;
+      default:
+        return this.filteredRows().length;
+    }
+  });
+  readonly resultUnit = computed(() => RESULT_UNITS[this.view()][this.resultCount() === 1 ? 0 : 1]);
 
   readonly totalPages = computed(() => pageCount(this.resultCount(), this.pageSize()));
   readonly currentPage = computed(() => Math.min(this.page(), this.totalPages()));
@@ -317,13 +369,13 @@ export class MythicPlusPageComponent implements OnInit {
     });
   });
 
-  readonly playerDungeons = computed(() => {
+  readonly dungeonColumns = computed(() => {
     const dungeon = this.selectedDungeon();
     return dungeon ? [dungeon] : this.dungeons();
   });
 
   readonly pagedPlayers = computed<PlayerRow[]>(() => {
-    const dungeons = this.playerDungeons();
+    const dungeons = this.dungeonColumns();
     const showChanges = this.showStandingChanges();
     const changes = this.standingChanges();
     const changeOf = (key: string) => showChanges ? changes.get(key) : undefined;
@@ -347,6 +399,21 @@ export class MythicPlusPageComponent implements OnInit {
         bests: bestRunCells(player, dungeons, gains.get(player.key))
       };
     });
+  });
+
+  private readonly guildsOnLeaderboard = computed(() => guildsWithMembers(currentPlayers(this.index())));
+  private readonly guildTiers = computed(() => scoreTiers(this.guildRanking().map(guild => guild.score)));
+
+  readonly pagedGuilds = computed<GuildRow[]>(() => {
+    const tiers = this.guildTiers();
+    const context = {
+      columns: this.dungeonColumns(),
+      dungeons: this.dungeonsById(),
+      color: (score: number) => scoreColor(score, tiers),
+      withMembers: this.guildsOnLeaderboard()
+    };
+    return pageSlice(this.filteredGuilds(), this.currentPage(), this.pageSize())
+      .map(({ guild, rank }) => toGuildRow(guild, rank, context));
   });
 
   readonly characterSummary = computed(() => {
@@ -478,6 +545,16 @@ export class MythicPlusPageComponent implements OnInit {
     this.syncQueryParams();
   }
 
+  setGuildOrder(order: GuildOrder): void {
+    if (order === this.guildOrder()) {
+      return;
+    }
+
+    this.guildOrder.set(order);
+    this.page.set(1);
+    this.syncQueryParams();
+  }
+
   setRole(role: RoleFilter | undefined): void {
     if (role === this.roleFilter()) {
       return;
@@ -535,16 +612,28 @@ export class MythicPlusPageComponent implements OnInit {
     this.expandedRunId.update(current => current === runId ? undefined : runId);
   }
 
+  private sortParam(): string | null {
+    switch (this.view()) {
+      case 'runs':
+        return this.runOrder() === 'latest' ? 'latest' : null;
+      case 'guilds':
+        return this.guildOrder() === 'score' ? null : this.guildOrder();
+      default:
+        return null;
+    }
+  }
+
   private syncQueryParams(): void {
-    const players = this.view() === 'players';
+    const view = this.view();
+    const players = view === 'players';
     const character = this.characterFilter();
     this.replaceUrl({
       season: seasonParam(this.season()),
       dungeon: this.selectedDungeon()?.id ?? null,
       period: this.period() === 'week' && !this.upcomingSeason() ? 'week' : null,
-      view: players ? 'players' : null,
-      sort: !players && this.runOrder() === 'latest' ? 'latest' : null,
-      realm: players ? this.realmFilter() ?? null : null,
+      view: view === 'runs' ? null : view,
+      sort: this.sortParam(),
+      realm: view === 'runs' ? null : this.realmFilter() ?? null,
       class: players ? this.classFilter() ?? null : null,
       spec: players ? this.specFilter() ?? null : null,
       role: players ? this.roleFilter() ?? null : null,

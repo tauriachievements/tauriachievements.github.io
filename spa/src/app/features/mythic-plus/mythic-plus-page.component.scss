@@ -297,6 +297,7 @@
 
     .view-switch { order: 0; flex: 1 1 100%; }
     .view-switch button { flex: 1 1 0; }
+    .guild-orders button { padding-inline: 6px; white-space: nowrap; }
   }
 
   .pager-row { flex-direction: column; align-items: stretch; }

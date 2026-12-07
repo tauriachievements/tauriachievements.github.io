@@ -9,6 +9,7 @@ import {
   MythicPlusMember,
   MythicPlusRun,
   PlayerScore,
+  WEEK_LABELS,
   WEEK_TYPES,
   WeekBests,
   WeekType,
@@ -23,7 +24,7 @@ import {
   sortRoster,
   upgradeCutoffs
 } from './mythic-plus';
-import { guildLadderLink, guildOf } from './mythic-plus-guild';
+import { GuildScore, guildLadderLink, guildOf } from './mythic-plus-guild';
 import { RUN_VIDEOS, RunVideo, runVideoUrl } from './mythic-plus-videos';
 import { CLASS_NAMES, RACE_NAMES } from '../../game/wow';
 import { specIconFor } from '../../game/wow-specs';
@@ -106,6 +107,21 @@ export function keyLabel({ keyLevel, timed, points }: PreviousBest): string {
   return `+${keyLevel}${timed ? '' : ' over time'} (${points.toFixed(1)} points)`;
 }
 
+export function bestRunTitle(best: BestRunCell | undefined): string {
+  return best
+    ? [best.dungeon.name, ...best.weeks.map(key => `${WEEK_LABELS[key.week]} ${keyLabel(key)}`)].join(' · ')
+      + (best.raisedScore ? ` · +${best.keyLevel} ${raisedScoreLabel(best)}` : '')
+    : '';
+}
+
+export function raisedScoreLabel(best: BestRunCell): string {
+  const week = WEEK_LABELS[best.week];
+  const previous = best.previousBest;
+  return `raised the score since the last scan, ${previous
+    ? `previous ${week} best ${keyLabel(previous)}`
+    : `first ${week} key in this dungeon`}`;
+}
+
 export interface ScoreGain {
   since: string;
   earlierBests: ReadonlyMap<string, Readonly<WeekBests>>;
@@ -121,6 +137,58 @@ export interface PlayerRow {
   newSinceLastScan?: boolean;
   overall?: { rank: number; queryParams: Params };
   bests: Array<BestRunCell | undefined>;
+}
+
+export interface GuildRow {
+  key: string;
+  rank: number;
+  name: string;
+  realm: string;
+  link?: string[];
+  score: number;
+  color: string;
+  runs: number;
+  timedRuns: number;
+  topKey?: TopKeyCell;
+  bests: Array<BestRunCell | undefined>;
+}
+
+export interface TopKeyCell {
+  dungeon: MythicPlusDungeon;
+  keyLevel: number;
+  upgrades: number;
+  clearTime: string;
+}
+
+export interface GuildRowContext {
+  columns: readonly MythicPlusDungeon[];
+  dungeons: ReadonlyMap<string, MythicPlusDungeon>;
+  color: (score: number) => string;
+  withMembers: ReadonlySet<string>;
+}
+
+export function toGuildRow(guild: GuildScore, rank: number, context: GuildRowContext): GuildRow {
+  const topDungeon = guild.topKey && context.dungeons.get(guild.topKey.dungeon);
+  return {
+    key: guild.key,
+    rank,
+    name: guild.guild.name,
+    realm: guild.guild.realm,
+    ...(context.withMembers.has(guild.key) ? { link: guildLadderLink(guild.guild) } : {}),
+    score: guild.score,
+    color: context.color(guild.score),
+    runs: guild.runs,
+    timedRuns: guild.timedRuns,
+    ...(guild.topKey && topDungeon ? {
+      topKey: {
+        dungeon: topDungeon,
+        keyLevel: guild.topKey.keyLevel,
+        upgrades: keystoneUpgrades(guild.topKey.clearTimeSeconds, topDungeon.timerSeconds),
+        clearTime: formatDuration(guild.topKey.clearTimeSeconds)
+      }
+    } : {}),
+    bests: bestRunCells(guild, context.columns)
+  };
 }
 
 export function toMemberView(member: MythicPlusMember): MemberView {

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { MythicPlusDungeon, MythicPlusMember, MythicPlusRun, WeekType } from './mythic-plus';
-import { bestRunCells, keyLabel, scoreGains, toMemberView, toRunView } from './mythic-plus-views';
+import { dungeonTimers } from './mythic-plus-activity';
+import { rankGuilds } from './mythic-plus-guild';
+import { bestRunCells, bestRunTitle, keyLabel, scoreGains, toGuildRow, toMemberView, toRunView } from './mythic-plus-views';
 
 function dungeon(id: string): MythicPlusDungeon {
   return { id, challengeId: 1, shortName: id.toUpperCase(), name: id, timerSeconds: 1800, icon: '', runCount: 1, bestScore: 0 };
@@ -99,6 +101,51 @@ describe('bestRunCells', () => {
       [{ week: 'fortified', keyLevel: 20, timed: true, points: 60 }],
       undefined
     ]);
+  });
+});
+
+describe('toGuildRow', () => {
+  const dungeons = [dungeon('nl'), dungeon('dht'), dungeon('cos')];
+  const outlaws = { name: 'Outlaws', realm: 'Tauri' };
+  const guildRuns = [
+    { ...run('nl', 21, '2026-10-30T20:11:37.000Z', [], 1900), guild: outlaws },
+    { ...run('dht', 19, '2026-10-30T17:41:00.000Z', [], 1250), guild: outlaws },
+    { ...run('nl', 18, '2026-10-29T20:00:00.000Z', [], 1700, 'tyrannical'), guild: outlaws }
+  ];
+  const [ranked] = rankGuilds(guildRuns, dungeonTimers(dungeons));
+  const context = {
+    columns: dungeons,
+    dungeons: new Map(dungeons.map(entry => [entry.id, entry])),
+    color: (score: number) => (score > 100 ? 'orange' : 'white'),
+    withMembers: new Set(['Outlaws|Tauri'])
+  };
+
+  it('shows the guild with its score, runs, best key in each dungeon and highest timed key', () => {
+    const row = toGuildRow(ranked, 4, context);
+
+    expect(row).toMatchObject({
+      key: 'Outlaws|Tauri', rank: 4, name: 'Outlaws', realm: 'Tauri', score: ranked.score, color: 'orange', runs: 3, timedRuns: 2
+    });
+    expect(row.topKey).toEqual({ dungeon: dungeons[1], keyLevel: 19, upgrades: 2, clearTime: '00:20:50' });
+    expect(row.bests.map(best => best && [best.keyLevel, best.timed])).toEqual([[21, false], [19, true], undefined]);
+  });
+
+  it('links to the guild page only when characters of the guild are on the leaderboard', () => {
+    expect(toGuildRow(ranked, 1, context).link).toEqual(['/mythic-plus', 'guild', 'tauri', 'Outlaws']);
+    expect(toGuildRow(ranked, 1, { ...context, withMembers: new Set<string>() }).link).toBeUndefined();
+  });
+});
+
+describe('bestRunTitle', () => {
+  it('names the dungeon and the best key of each week, and what a raised key replaced', () => {
+    const [nl] = bestRunCells(
+      { weekBests: new Map([['nl', { fortified: run('nl', 21, '2026-10-30T20:11:37.000Z'), tyrannical: run('nl', 18, '2026-10-29T20:00:00.000Z', [], 1900, 'tyrannical') }]]) },
+      [dungeon('nl')],
+      { since: '2026-10-30T17:43:31Z', earlierBests: new Map() });
+
+    expect(bestRunTitle(nl)).toBe(
+      'nl · Fortified +21 (60.5 points) · Tyrannical +18 over time (59.0 points) · +21 raised the score since the last scan, first Fortified key in this dungeon');
+    expect(bestRunTitle(undefined)).toBe('');
   });
 });
 

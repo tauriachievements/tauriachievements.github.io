@@ -105,6 +105,24 @@ response first.
   all 8 tries (5m 38s each), and Halls of Valor took 5m 24s; the 00:01 daily update had failed
   on the same step. The exporter reads failed leaderboards again in later rounds
   ([data-pipeline.md](data-pipeline.md#publishing-safety)).
+- A run's `guildrank` and `guildinfo` name the guild the armory credits it to: `guildinfo.name`
+  when `guildrank` is above 0. A run that isn't a guild run has `guildrank` 0 and
+  `guildinfo: {}`. Observed 2026-12-07: about 400 credited runs of the season have an empty
+  `guildinfo` (the guild is gone); the exporter counts them as runs without a guild. Code:
+  `ChallengeResponseParser`.
+- The credit is set when the run ends and doesn't follow the members. Observed 2026-12-07 over
+  the last 3 days of runs: 93 credited runs had only one or two members in the credited guild
+  by then, and 15 runs with three of five members in one guild had no credit, so the rule isn't
+  "three of the five members now". The guild's name does follow a rename (WARSONG's runs from
+  before it was renamed from Voidlords come back as WARSONG).
+- `guildinfo` has no realm. The response's `realm` names the leaderboard: `[HU] Tauri WoW Server`
+  on Evermoon's (which holds Tauri's runs too), `[HU] Warriors of Darkness` on WoD's. The
+  exporter puts a guild on a realm from the realms of its runs' players
+  ([data-pipeline.md](data-pipeline.md#mythic-files)).
+- `challenge-leaderboard-guild` (`{r, id}`) returns exactly the runs of `challenge-leaderboard`
+  whose `guildrank` is above 0, with the same fields (observed 2026-12-07 on every dungeon of
+  both leaderboards). It adds nothing, so the exporter doesn't call it: reading it for every
+  dungeon took 51 s and 120 MB.
 
 ## Raid logs (`raid-rank-encounter`, `raid-log`)
 

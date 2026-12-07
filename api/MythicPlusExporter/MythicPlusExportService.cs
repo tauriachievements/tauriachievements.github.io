@@ -28,6 +28,8 @@ public sealed class MythicPlusExportService(
 
     private const double MaxShrinkFraction = 0.02;
 
+    private const int FirstFormatWithScores = 2;
+
     private static readonly TimeSpan DefaultRetryPause = TimeSpan.FromMinutes(1);
 
     private readonly ChallengeLeaderboardReader _reader = new(
@@ -142,7 +144,7 @@ public sealed class MythicPlusExportService(
             }
 
             var standings =
-                version == MythicPlusFileWriter.FormatVersion
+                version >= FirstFormatWithScores
                     ? ReadScores(root, tables.Players)
                     : ReadLegacyStandings(root, tables.Players);
             return new PreviousMythicPlusSnapshot(
@@ -221,12 +223,28 @@ public sealed class MythicPlusExportService(
             return null;
         }
 
+        var guilds =
+            root.TryGetProperty("guilds", out var guildRows)
+            && guildRows.ValueKind == JsonValueKind.Array
+                ? guildRows
+                    .EnumerateArray()
+                    .Select(row => new MythicPlusGuild(
+                        row[0].GetString() ?? "",
+                        row[1].GetString() ?? ""
+                    ))
+                    .ToList()
+                : [];
+        if (guilds.Distinct().Count() != guilds.Count)
+        {
+            return null;
+        }
+
         var fingerprint =
             root.TryGetProperty("tables", out var tables)
             && tables.GetString() is { Length: > 0 } stored
                 ? stored
                 : MythicPlusTables.FingerprintOf(specs, players);
-        return new MythicPlusTables(fingerprint, specs, players);
+        return new MythicPlusTables(fingerprint, specs, players, guilds);
     }
 
     private static Dictionary<(string Realm, string Name), MythicPlusStanding> ReadScores(

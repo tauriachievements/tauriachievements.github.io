@@ -1,6 +1,11 @@
 namespace MythicPlusExporter;
 
-public sealed record ScoredRun(ChallengeRun Run, double Score, string? InvalidReason = null)
+public sealed record ScoredRun(
+    ChallengeRun Run,
+    double Score,
+    string? InvalidReason = null,
+    MythicPlusGuild? Guild = null
+)
 {
     public bool IsValid => InvalidReason is null;
 }
@@ -35,6 +40,7 @@ public sealed record MythicPlusDataset(
     IReadOnlyList<ChallengeAffix> Affixes,
     IReadOnlyList<MythicPlusSpec> Specs,
     IReadOnlyList<MythicPlusPlayer> Players,
+    IReadOnlyList<MythicPlusGuild> Guilds,
     int DuplicateRunCount
 )
 {
@@ -50,7 +56,7 @@ public static class MythicPlusDatasetBuilder
         IReadOnlyDictionary<int, IReadOnlyList<ChallengeRun>> runsByChallengeId
     )
     {
-        var dungeons = new List<MythicPlusDungeon>();
+        var unique = new List<(ChallengeMap Map, DungeonInfo Info, List<ChallengeRun> Runs)>();
         var duplicateRunCount = 0;
 
         foreach (var map in index.Maps)
@@ -62,34 +68,45 @@ public static class MythicPlusDatasetBuilder
 
             var info = MythicPlusCatalog.GetDungeon(map.ChallengeId, map.Name);
             var seen = new HashSet<string>(StringComparer.Ordinal);
-            var ranked = new List<ScoredRun>(runs.Count);
+            var kept = new List<ChallengeRun>(runs.Count);
             foreach (
                 var run in runs.Select(MythicPlusRenames.Apply)
                     .Select(run => MythicPlusSpecCorrections.Apply(info.Slug, run))
             )
             {
-                if (!seen.Add(RunKey(run)))
+                if (seen.Add(RunKey(run)))
+                {
+                    kept.Add(run);
+                }
+                else
                 {
                     duplicateRunCount++;
-                    continue;
                 }
+            }
 
-                ranked.Add(
-                    new ScoredRun(
+            unique.Add((map, info, kept));
+        }
+
+        var guildsByCredit = MythicPlusGuilds.Resolve(unique.SelectMany(dungeon => dungeon.Runs));
+        var dungeons = unique
+            .Select(dungeon =>
+            {
+                var ranked = dungeon
+                    .Runs.Select(run => new ScoredRun(
                         run,
                         MythicPlusScore.Calculate(
                             run.KeyLevel,
                             run.ClearTimeMilliseconds,
-                            map.TimerSeconds
+                            dungeon.Map.TimerSeconds
                         ),
-                        MythicPlusInvalidRuns.ReasonFor(info.Slug, run)
-                    )
-                );
-            }
-
-            ranked.Sort(CompareRanked);
-            dungeons.Add(new MythicPlusDungeon(map, info, ranked));
-        }
+                        MythicPlusInvalidRuns.ReasonFor(dungeon.Info.Slug, run),
+                        run.Guild is { } guild ? guildsByCredit[guild] : null
+                    ))
+                    .ToList();
+                ranked.Sort(CompareRanked);
+                return new MythicPlusDungeon(dungeon.Map, dungeon.Info, ranked);
+            })
+            .ToList();
 
         var members = dungeons
             .SelectMany(dungeon => dungeon.Runs)
@@ -126,12 +143,19 @@ public static class MythicPlusDatasetBuilder
             .ThenBy(affix => affix.Id)
             .ToList();
 
+        var guilds = guildsByCredit
+            .Values.Distinct()
+            .OrderBy(guild => guild.Realm, StringComparer.Ordinal)
+            .ThenBy(guild => guild.Name, StringComparer.Ordinal)
+            .ToList();
+
         return new MythicPlusDataset(
             index.DataUrlPrefix,
             dungeons,
             affixes,
             specs,
             players,
+            guilds,
             duplicateRunCount
         );
     }

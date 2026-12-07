@@ -43,6 +43,11 @@ export interface MythicPlusMember {
   range?: DamageRange;
 }
 
+export interface MythicPlusGuild {
+  name: string;
+  realm: string;
+}
+
 export interface MythicPlusRun {
   id: string;
   dungeon: string;
@@ -53,6 +58,7 @@ export interface MythicPlusRun {
   affixes: number[];
   week: WeekType;
   roster: MythicPlusMember[];
+  guild?: MythicPlusGuild;
   invalid?: string;
 }
 
@@ -66,6 +72,8 @@ export interface MythicPlusSpecEntry {
 
 export type MythicPlusPlayerEntry = [name: string, realm: string, guild: string, classId: number, race: number, gender: number];
 
+export type MythicPlusGuildEntry = [name: string, realm: string];
+
 export type MythicPlusScoreEntry =
   | []
   | [score: number, timeMs: number]
@@ -73,15 +81,18 @@ export type MythicPlusScoreEntry =
 
 export type MythicPlusDepartedEntry = [player: number, score: number, timeMs: number];
 
-export type MythicPlusRunEntry = [
+type MythicPlusRunFields = [
   keyLevel: number,
   clearTimeMs: number,
   completedAtUnix: number,
   score: number,
   affixIds: number[],
-  roster: Array<[player: number, spec: number]>,
-  invalidReason?: string
+  roster: Array<[player: number, spec: number]>
 ];
+
+export type MythicPlusRunEntry =
+  | [...MythicPlusRunFields, invalidReason?: string]
+  | [...MythicPlusRunFields, guild: number | null, invalidReason?: string];
 
 export interface MythicPlusIndex {
   version: number;
@@ -93,6 +104,7 @@ export interface MythicPlusIndex {
   affixes: MythicPlusAffix[];
   specs: MythicPlusSpecEntry[];
   players: MythicPlusPlayerEntry[];
+  guilds?: MythicPlusGuildEntry[];
   scores?: MythicPlusScoreEntry[];
   departed?: MythicPlusDepartedEntry[];
 }
@@ -190,22 +202,39 @@ export interface MythicPlusDungeonFile {
 }
 
 export function sharesTables(
-  index: Pick<MythicPlusIndex, 'tables' | 'players' | 'specs'>,
+  index: Pick<MythicPlusIndex, 'tables' | 'players' | 'specs' | 'guilds'>,
   file: Pick<MythicPlusDungeonFile, 'tables' | 'runs'>
 ): boolean {
   const players = index.players.length;
   const specs = index.specs.length;
+  const guilds = index.guilds?.length ?? 0;
   return index.tables === file.tables
-    && file.runs.every(run => run[5].every(([player, spec]) => player < players && spec < specs));
+    && file.runs.every(run => {
+      const { guild } = creditAndReason(run);
+      return (guild === undefined || guild < guilds) && run[5].every(([player, spec]) => player < players && spec < specs);
+    });
+}
+
+function creditAndReason(entry: MythicPlusRunEntry): { guild?: number; invalidReason?: string } {
+  const extras: readonly unknown[] = entry;
+  const [credit, reason] = [extras[6], extras[7]];
+  if (typeof credit === 'string') {
+    return { invalidReason: credit };
+  }
+  return {
+    guild: typeof credit === 'number' ? credit : undefined,
+    invalidReason: typeof reason === 'string' ? reason : undefined
+  };
 }
 
 export const NEWER_DATA_MESSAGE = 'The Mythic+ leaderboard is being updated. Try again in a minute.';
 
 export function createRunDecoder(
-  index: Pick<MythicPlusIndex, 'players' | 'specs'>
+  index: Pick<MythicPlusIndex, 'players' | 'specs' | 'guilds'>
 ): (file: MythicPlusDungeonFile) => MythicPlusRun[] {
   const members = new Map<number, MythicPlusMember>();
   const specCount = Math.max(1, index.specs.length);
+  const guilds = (index.guilds ?? []).map(([name, realm]): MythicPlusGuild => ({ name, realm }));
 
   const member = (playerIndex: number, specIndex: number): MythicPlusMember | undefined => {
     const key = playerIndex * specCount + specIndex;
@@ -230,20 +259,26 @@ export function createRunDecoder(
 
   return file => {
     const weeks = entryWeeks(file.runs);
-    return file.runs.map(([keyLevel, clearTimeMs, completedAt, score, affixes, roster, invalidReason], position) => ({
-      id: `${file.dungeon}-${position + 1}`,
-      dungeon: file.dungeon,
-      keyLevel,
-      clearTimeSeconds: clearTimeMs / 1000,
-      score,
-      completedAt: new Date(completedAt * 1000).toISOString(),
-      affixes,
-      week: weeks[position],
-      roster: roster
-        .map(([playerIndex, specIndex]) => member(playerIndex, specIndex))
-        .filter((decoded): decoded is MythicPlusMember => decoded !== undefined),
-      ...(invalidReason === undefined ? {} : { invalid: invalidReason })
-    }));
+    return file.runs.map((entry, position) => {
+      const [keyLevel, clearTimeMs, completedAt, score, affixes, roster] = entry;
+      const { guild, invalidReason } = creditAndReason(entry);
+      const credited = guild === undefined ? undefined : guilds[guild];
+      return {
+        id: `${file.dungeon}-${position + 1}`,
+        dungeon: file.dungeon,
+        keyLevel,
+        clearTimeSeconds: clearTimeMs / 1000,
+        score,
+        completedAt: new Date(completedAt * 1000).toISOString(),
+        affixes,
+        week: weeks[position],
+        roster: roster
+          .map(([playerIndex, specIndex]) => member(playerIndex, specIndex))
+          .filter((decoded): decoded is MythicPlusMember => decoded !== undefined),
+        ...(credited === undefined ? {} : { guild: credited }),
+        ...(invalidReason === undefined ? {} : { invalid: invalidReason })
+      };
+    });
   };
 }
 
@@ -548,10 +583,13 @@ function tallyRun(players: Map<string, PlayerTally>, run: MythicPlusRun, member:
     player.topRun = run;
   }
   player.specRuns.set(member.spec, (player.specRuns.get(member.spec) ?? 0) + 1);
+  addWeekBest(player.weekBests, run);
+}
 
-  const bests = player.weekBests.get(run.dungeon);
+export function addWeekBest(weekBests: Map<string, WeekBests>, run: MythicPlusRun): void {
+  const bests = weekBests.get(run.dungeon);
   if (!bests) {
-    player.weekBests.set(run.dungeon, run.week === 'fortified'
+    weekBests.set(run.dungeon, run.week === 'fortified'
       ? { fortified: run, tyrannical: undefined }
       : { fortified: undefined, tyrannical: run });
   } else {
@@ -560,6 +598,22 @@ function tallyRun(players: Map<string, PlayerTally>, run: MythicPlusRun, member:
       bests[run.week] = run;
     }
   }
+}
+
+export function weekBestTotals(weekBests: ReadonlyMap<string, Readonly<WeekBests>>): Pick<PlayerScore, 'score' | 'totalTime'> {
+  let tenths = 0;
+  let time = 0;
+  for (const { fortified, tyrannical } of weekBests.values()) {
+    if (fortified) {
+      tenths += pointTenths(fortified.score);
+      time += fortified.clearTimeSeconds;
+    }
+    if (tyrannical) {
+      tenths += pointTenths(tyrannical.score);
+      time += tyrannical.clearTimeSeconds;
+    }
+  }
+  return { score: tenths / 10, totalTime: Math.round(time * 1000) / 1000 };
 }
 
 export function rankPlayers(
@@ -603,19 +657,6 @@ export function rankPlayersBySpec(runs: readonly MythicPlusRun[]): Map<LegionSpe
 
 function rankTallies(players: ReadonlyMap<string, PlayerTally>): PlayerScore[] {
   return [...players].map(([key, player]) => {
-    let tenths = 0;
-    let time = 0;
-    for (const { fortified, tyrannical } of player.weekBests.values()) {
-      if (fortified) {
-        tenths += pointTenths(fortified.score);
-        time += fortified.clearTimeSeconds;
-      }
-      if (tyrannical) {
-        tenths += pointTenths(tyrannical.score);
-        time += tyrannical.clearTimeSeconds;
-      }
-    }
-
     let primarySpec = player.member.spec;
     let primarySpecRuns = player.specRuns.get(primarySpec) ?? 0;
     for (const [spec, count] of player.specRuns) {
@@ -625,10 +666,7 @@ function rankTallies(players: ReadonlyMap<string, PlayerTally>): PlayerScore[] {
       }
     }
 
-    return {
-      key, member: player.member, primarySpec, score: tenths / 10,
-      totalTime: Math.round(time * 1000) / 1000, weekBests: player.weekBests
-    };
+    return { key, member: player.member, primarySpec, ...weekBestTotals(player.weekBests), weekBests: player.weekBests };
   }).sort((a, b) => comparePlaces(a, b) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
 }
 
@@ -636,7 +674,7 @@ function roundScore(score: number): number {
   return Math.round(score * 10) / 10;
 }
 
-function comparePlaces(a: Pick<PlayerScore, 'score' | 'totalTime'>, b: Pick<PlayerScore, 'score' | 'totalTime'>): number {
+export function comparePlaces(a: Pick<PlayerScore, 'score' | 'totalTime'>, b: Pick<PlayerScore, 'score' | 'totalTime'>): number {
   return b.score - a.score || a.totalTime - b.totalTime;
 }
 
