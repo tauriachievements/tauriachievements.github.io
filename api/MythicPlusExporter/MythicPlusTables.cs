@@ -7,7 +7,8 @@ namespace MythicPlusExporter;
 public sealed record MythicPlusTables(
     string Fingerprint,
     IReadOnlyList<MythicPlusSpec> Specs,
-    IReadOnlyList<MythicPlusPlayer> Players
+    IReadOnlyList<MythicPlusPlayer> Players,
+    IReadOnlyList<MythicPlusGuild> Guilds
 )
 {
     public static MythicPlusTables Extend(MythicPlusTables? previous, MythicPlusDataset dataset)
@@ -17,7 +18,8 @@ public sealed record MythicPlusTables(
             return new(
                 FingerprintOf(dataset.Specs, dataset.Players),
                 dataset.Specs,
-                dataset.Players
+                dataset.Players,
+                dataset.Guilds
             );
         }
 
@@ -30,8 +32,9 @@ public sealed record MythicPlusTables(
             .Concat(dataset.Players.Where(player => !known.Contains((player.Realm, player.Name))))
             .ToList();
         var specs = previous.Specs.Concat(dataset.Specs.Except(previous.Specs)).ToList();
+        var guilds = previous.Guilds.Concat(dataset.Guilds.Except(previous.Guilds)).ToList();
 
-        return new(previous.Fingerprint, specs, players);
+        return new(previous.Fingerprint, specs, players, guilds);
     }
 
     public static string FingerprintOf(

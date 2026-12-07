@@ -7,7 +7,7 @@ namespace MythicPlusExporter;
 
 public static class MythicPlusFileWriter
 {
-    public const int FormatVersion = 2;
+    public const int FormatVersion = 3;
     public const string IndexFileName = "index.json";
     public const string DataDirectoryName = "mythic-plus-data";
 
@@ -35,6 +35,9 @@ public static class MythicPlusFileWriter
         var specIndexes = tables
             .Specs.Select((spec, index) => (spec, index))
             .ToDictionary(entry => entry.spec, entry => entry.index);
+        var guildIndexes = tables
+            .Guilds.Select((guild, index) => (guild, index))
+            .ToDictionary(entry => entry.guild, entry => entry.index);
 
         foreach (var dungeon in dataset.Dungeons)
         {
@@ -47,6 +50,7 @@ public static class MythicPlusFileWriter
                         tables.Fingerprint,
                         playerIndexes,
                         specIndexes,
+                        guildIndexes,
                         token
                     ),
                 cancellationToken
@@ -193,6 +197,22 @@ public static class MythicPlusFileWriter
         }
         writer.WriteEndArray();
 
+        writer.WriteStartArray("guilds");
+        foreach (var guild in tables.Guilds)
+        {
+            line.WriteTo(
+                writer,
+                item =>
+                {
+                    item.WriteStartArray();
+                    item.WriteStringValue(guild.Name);
+                    item.WriteStringValue(guild.Realm);
+                    item.WriteEndArray();
+                }
+            );
+        }
+        writer.WriteEndArray();
+
         var standingsByPlayer = standings.ToDictionary(standing => (standing.Realm, standing.Name));
         writer.WriteStartArray("scores");
         foreach (var player in tables.Players)
@@ -257,6 +277,7 @@ public static class MythicPlusFileWriter
         string tables,
         IReadOnlyDictionary<(string Realm, string Name), int> playerIndexes,
         IReadOnlyDictionary<MythicPlusSpec, int> specIndexes,
+        IReadOnlyDictionary<MythicPlusGuild, int> guildIndexes,
         CancellationToken cancellationToken
     )
     {
@@ -269,7 +290,7 @@ public static class MythicPlusFileWriter
         writer.WriteString("tables", tables);
         writer.WriteStartArray("runs");
 
-        foreach (var (run, score, invalidReason) in dungeon.Runs)
+        foreach (var (run, score, invalidReason, guild) in dungeon.Runs)
         {
             line.WriteTo(
                 writer,
@@ -301,6 +322,15 @@ public static class MythicPlusFileWriter
                         item.WriteEndArray();
                     }
                     item.WriteEndArray();
+
+                    if (guild is not null)
+                    {
+                        item.WriteNumberValue(guildIndexes[guild]);
+                    }
+                    else if (invalidReason is not null)
+                    {
+                        item.WriteNullValue();
+                    }
 
                     if (invalidReason is not null)
                     {

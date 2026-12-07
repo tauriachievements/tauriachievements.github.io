@@ -11,6 +11,7 @@ public sealed class MythicPlusExportServiceTests
 {
     internal const string Evermoon = "[EN] Evermoon";
     internal const string WoD = "[HU] Warriors of Darkness";
+    internal const string Tauri = "[HU] Tauri WoW Server";
 
     [Theory]
     [InlineData(18, 1_245_000, 1440, 186.7)]
@@ -99,6 +100,242 @@ public sealed class MythicPlusExportServiceTests
             },
             dps => Assert.Equal(("Swag", "Tauri", "dps"), (dps.Name, dps.Realm, dps.Role))
         );
+    }
+
+    [Fact]
+    public void ParseLeaderboard_ReadsTheGuildTheArmoryCreditsARunTo()
+    {
+        var member = Member("Larahh", Tauri, 7, "Restoration", 1, "Outlaws");
+        var response = Parse(
+            RealmLeaderboardJson(
+                Tauri,
+                CreditedRun("Outlaws", Run(19, 1_900_000, 300, [8, 3, 10], member)),
+                Run(18, 1_900_000, 200, [8, 3, 10], member),
+                CreditedRun(null, Run(17, 1_900_000, 100, [8, 3, 10], member))
+            )
+        );
+
+        var runs = ChallengeResponseParser.ParseLeaderboard(response);
+
+        Assert.Equal(
+            [new ChallengeGuild("Outlaws", "Tauri"), null, null],
+            runs.Select(run => run.Guild)
+        );
+    }
+
+    [Fact]
+    public async Task ExportAsync_WritesEachRunsCreditedGuildIntoAGuildTable()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var apiClient = new FakeChallengeApiClient(
+                IndexJson(),
+                new()
+                {
+                    [(Evermoon, 200)] = RealmLeaderboardJson(
+                        Tauri,
+                        CreditedRun(
+                            "Outlaws",
+                            Run(
+                                15,
+                                2_000_000,
+                                300,
+                                [8, 3, 10],
+                                Member("Larahh", Tauri, 7, "Restoration", 1, "Outlaws"),
+                                Member("Nimphel", Tauri, 2, "Holy", 1, "Outlaws"),
+                                Member("Waffel", Evermoon, 3, "Marksmanship", 2, "Impact")
+                            )
+                        ),
+                        CreditedRun(
+                            "Mythic",
+                            Run(
+                                14,
+                                2_000_000,
+                                200,
+                                [8, 3, 10],
+                                Member("Alpha", Evermoon, 6, "Blood", 0, "Mythic")
+                            )
+                        ),
+                        CreditedRun(
+                            "Gone",
+                            Run(
+                                13,
+                                2_000_000,
+                                100,
+                                [8, 3, 10],
+                                Member("Beta", Tauri, 6, "Blood", 0, ""),
+                                Member("Gamma", Tauri, 2, "Holy", 1, ""),
+                                Member("Delta", Evermoon, 3, "Marksmanship", 2, "Other")
+                            )
+                        ),
+                        Run(
+                            12,
+                            2_000_000,
+                            90,
+                            [8, 3, 10],
+                            Member("Alpha", Evermoon, 6, "Blood", 0, "Mythic")
+                        )
+                    ),
+                    [(WoD, 200)] = RealmLeaderboardJson(
+                        WoD,
+                        CreditedRun(
+                            "Mythic",
+                            Run(
+                                11,
+                                2_000_000,
+                                50,
+                                [8, 3, 10],
+                                Member("Omega", WoD, 6, "Blood", 0, "Mythic")
+                            )
+                        )
+                    ),
+                    [(Evermoon, 197)] = RealmLeaderboardJson(
+                        Tauri,
+                        CreditedRun(
+                            "Outlaws",
+                            Run(
+                                18,
+                                1_900_000,
+                                80,
+                                [8, 3, 10],
+                                Member("Csikimonk", Tauri, 10, "Brewmaster", 0, "Outlaws")
+                            )
+                        ),
+                        Run(
+                            17,
+                            1_900_000,
+                            70,
+                            [8, 3, 10],
+                            Member("Pretz", Evermoon, 10, "Brewmaster", 0, "")
+                        )
+                    ),
+                    [(WoD, 197)] = RealmLeaderboardJson(WoD),
+                }
+            );
+
+            await new MythicPlusExportService(
+                outputDirectory,
+                apiClient,
+                new FixedTimeProvider(new DateTimeOffset(2026, 10, 7, 9, 30, 0, TimeSpan.Zero))
+            ).ExportAsync(
+                new MythicPlusExporterOptions([Evermoon, WoD], AllowShrink: false),
+                CancellationToken.None
+            );
+
+            var index = ReadJson(outputDirectory, "index.json");
+            Assert.Equal(3, index.GetProperty("version").GetInt32());
+            Assert.Equal(
+                ["Mythic|Evermoon", "Gone|Tauri", "Outlaws|Tauri", "Mythic|WoD"],
+                GuildNames(index)
+            );
+
+            var halls = ReadJson(outputDirectory, "hov.json").GetProperty("runs");
+            Assert.Equal([2, 0, 1, null, 3], halls.EnumerateArray().Select(GuildOf));
+
+            var eye = RunLines(outputDirectory, "eoa");
+            Assert.EndsWith(
+                "]],2,\"+17 or higher with a Brewmaster Monk, before the 9 November fixes\"],",
+                eye[1]
+            );
+            Assert.EndsWith(
+                "]],null,\"+17 or higher with a Brewmaster Monk, before the 9 November fixes\"]]}",
+                eye[2]
+            );
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ExportAsync_KeepsEveryGuildInPlaceAndAddsNewGuildsAtTheEnd()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            File.WriteAllText(
+                Path.Combine(outputDirectory, "index.json"),
+                $$"""
+                {"version":3,"generatedAt":"2026-10-07T09:30:00Z","tables":"0123456789ab",
+                "season":{"id":"{{MythicPlusCatalog.Season.Id}}"},
+                "dungeons":[{"id":"hov","runCount":1}],
+                "specs":[{"class":6,"name":"Blood","role":"tank"}],
+                "players":[["Beta","Evermoon","Zed",6,1,0]],
+                "guilds":[["Zed","Evermoon"]],
+                "scores":[[100,2000000]]}
+                """
+            );
+
+            await ExportHallsAsync(
+                outputDirectory,
+                new DateTimeOffset(2026, 10, 8, 9, 30, 0, TimeSpan.Zero),
+                CreditedRun(
+                    "Apex",
+                    Run(12, 2_000_000, 102, [], Member("Alpha", Evermoon, 6, "Blood", 0, "Apex"))
+                ),
+                CreditedRun(
+                    "Zed",
+                    Run(10, 2_000_000, 100, [], Member("Beta", Evermoon, 6, "Blood", 0, "Zed"))
+                )
+            );
+
+            var index = ReadJson(outputDirectory, "index.json");
+            Assert.Equal("0123456789ab", index.GetProperty("tables").GetString());
+            Assert.Equal(["Zed|Evermoon", "Apex|Evermoon"], GuildNames(index));
+            var halls = ReadJson(outputDirectory, "hov.json").GetProperty("runs");
+            Assert.Equal([1, 0], halls.EnumerateArray().Select(GuildOf));
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ExportAsync_ContinuesTheTablesAndScoresOfAFormatTwoExport()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var betaScore = HallsScore(10, 2_000_000);
+            File.WriteAllText(
+                Path.Combine(outputDirectory, "index.json"),
+                $$"""
+                {"version":2,"generatedAt":"2026-10-07T09:30:00Z","tables":"0123456789ab",
+                "season":{"id":"{{MythicPlusCatalog.Season.Id}}"},
+                "dungeons":[{"id":"hov","runCount":1}],
+                "specs":[{"class":6,"name":"Blood","role":"tank"}],
+                "players":[["Beta","Evermoon","",6,1,0]],
+                "scores":[[{{Invariant(Points(betaScore))}},2000000]]}
+                """
+            );
+
+            await ExportHallsAsync(
+                outputDirectory,
+                new DateTimeOffset(2026, 10, 8, 9, 30, 0, TimeSpan.Zero),
+                Run(10, 2_000_000, 100, [], Member("Beta", Evermoon, 6, "Blood", 0, ""))
+            );
+
+            var index = ReadJson(outputDirectory, "index.json");
+            Assert.Equal(3, index.GetProperty("version").GetInt32());
+            Assert.Equal("0123456789ab", index.GetProperty("tables").GetString());
+            Assert.Empty(index.GetProperty("guilds").EnumerateArray());
+            Assert.Equal(
+                "2026-10-07T09:30:00Z",
+                index.GetProperty("previousGeneratedAt").GetString()
+            );
+            Assert.Equal([Points(betaScore), 2_000_000, 0, 0], Values(ScoresOf(index, "Beta")));
+            Assert.Contains(
+                $"[10,2000000,100,{Invariant(betaScore)},[],[[0,0]]]]}}",
+                RunLines(outputDirectory, "hov")
+            );
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
     }
 
     [Fact]
@@ -223,7 +460,7 @@ public sealed class MythicPlusExportServiceTests
             await ExportHallsAsync(outputDirectory, firstAt, alpha, beta);
 
             var first = ReadJson(outputDirectory, "index.json");
-            Assert.Equal(2, first.GetProperty("version").GetInt32());
+            Assert.Equal(3, first.GetProperty("version").GetInt32());
             Assert.False(first.TryGetProperty("previousGeneratedAt", out _));
             Assert.False(first.TryGetProperty("departed", out _));
             Assert.Equal(
@@ -371,7 +608,7 @@ public sealed class MythicPlusExportServiceTests
             var eoa = ReadJson(outputDirectory, "eoa.json").GetProperty("runs");
             Assert.Equal(
                 "+17 or higher with a Brewmaster Monk, before the 9 November fixes",
-                eoa[0][6].GetString()
+                eoa[0][7].GetString()
             );
             Assert.Equal(6, eoa[1].GetArrayLength());
 
@@ -648,7 +885,7 @@ public sealed class MythicPlusExportServiceTests
             );
 
             var index = ReadJson(outputDirectory, "index.json");
-            Assert.Equal(2, index.GetProperty("version").GetInt32());
+            Assert.Equal(3, index.GetProperty("version").GetInt32());
             Assert.Equal("0123456789ab", index.GetProperty("tables").GetString());
             Assert.Equal(["Beta", "Zeta", "Alpha"], PlayerNames(index));
             Assert.Equal(
@@ -932,6 +1169,27 @@ public sealed class MythicPlusExportServiceTests
 
     internal static string LeaderboardJson(params string[] runs) =>
         $$"""{ "challengesdata": [{{string.Join(",", runs)}}] }""";
+
+    internal static string RealmLeaderboardJson(string realm, params string[] runs) =>
+        $$"""{ "realm": "{{realm}}", "challengesdata": [{{string.Join(",", runs)}}] }""";
+
+    internal static string CreditedRun(string? guild, string run) =>
+        $$"""{ "guildrank": 1, "guildinfo": {{(
+            guild is null ? "{}" : $$"""{ "name": "{{guild}}", "faction": 1, "leadername": "Leader" }"""
+        )}}, """
+        + run.TrimStart()[1..];
+
+    private static List<string> GuildNames(JsonElement index) =>
+        index
+            .GetProperty("guilds")
+            .EnumerateArray()
+            .Select(guild => $"{guild[0].GetString()}|{guild[1].GetString()}")
+            .ToList();
+
+    private static int? GuildOf(JsonElement run) =>
+        run.GetArrayLength() > 6 && run[6].ValueKind == JsonValueKind.Number
+            ? run[6].GetInt32()
+            : null;
 
     internal static string Run(
         int level,
