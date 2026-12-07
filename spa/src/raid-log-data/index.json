@@ -1,7 +1,7 @@
-{"version":4,"generatedAt":"2026-12-07T06:07:29Z","previousGeneratedAt":"2026-12-07T00:08:25Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
+{"version":4,"generatedAt":"2026-12-07T13:32:08Z","previousGeneratedAt":"2026-12-07T06:07:29Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
 {"id":17,"slug":"lfr","name":"Looking For Raid","shortName":"LFR","kills":0},
 {"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":6811},
-{"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":8803},
+{"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":8806},
 {"id":16,"slug":"mythic","name":"Mythic","shortName":"M","kills":1498}],"bosses":[
 {"id":1853,"slug":"nythendra","name":"Nythendra"},
 {"id":1873,"slug":"ilgynoth","name":"Il'gynoth, The Heart of Corruption"},
@@ -17320,28 +17320,13 @@
 ["Tauri",2073545,1,15,1796612679,242386,124,0,0,0,15],
 ["Tauri",2073566,3,16,1796613596,288182,-1,1,3,10,20],
 ["Tauri",2073574,5,15,1796613727,222816,124,0,1,5,15],
-["Tauri",2073638,6,15,1796615569,373790,124,0,2,10,15]],"newLogs":[
-["Tauri",2072927],
-["Tauri",2072973],
-["Tauri",2073141],
-["Tauri",2073300],
-["Tauri",2073314],
-["Tauri",2073337],
-["Tauri",2073376],
-["Tauri",2073403],
-["Tauri",2073419],
-["Tauri",2073445],
-["Tauri",2073455],
-["Tauri",2073466],
-["Tauri",2073472],
-["Tauri",2073491],
-["Tauri",2073500],
-["Tauri",2073511],
-["Tauri",2073528],
-["Tauri",2073545],
-["Tauri",2073566],
-["Tauri",2073574],
-["Tauri",2073638]],"invalidLogs":[
+["Tauri",2073638,6,15,1796615569,373790,124,0,2,10,15],
+["Tauri",2074898,0,15,1796647689,216970,-1,1,1,5,25],
+["Tauri",2074951,3,15,1796648536,183797,-1,1,0,7,25],
+["Tauri",2074992,4,15,1796649475,262287,-1,1,0,14,25]],"newLogs":[
+["Tauri",2074898],
+["Tauri",2074951],
+["Tauri",2074992]],"invalidLogs":[
 ["Tauri",1565371,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684227,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684463,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
