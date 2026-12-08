@@ -85,6 +85,7 @@ import { pageCount, pageSlice } from '../../shared/pager';
 import { setPageHeader } from '../../core/page-header';
 import { formatClock } from '../../shared/time-format';
 import { mythicPlusProfileLink } from '../../core/page-links';
+import { ChartView, parseChartView } from '../../shared/spec-charts/spec-performance';
 
 interface RankedPlayer {
   player: PlayerScore;
@@ -185,6 +186,7 @@ export class MythicPlusPageComponent implements OnInit {
   private readonly linkFilters = linkClassFilters(this.route.snapshot.queryParamMap, this.roleFilter());
   readonly classFilter = signal<number | undefined>(this.linkFilters.classId);
   readonly specFilter = signal<string | undefined>(this.linkFilters.spec);
+  readonly chartView = signal<ChartView>(parseChartView(this.route.snapshot.queryParamMap.get('chart')));
   readonly chartRole = signal<RoleFilter | undefined>(parseRoleFilter(this.route.snapshot.queryParamMap.get('chartRole')));
   readonly period = signal<LeaderboardPeriod>(
     this.route.snapshot.queryParamMap.get('period') === 'week' ? 'week' : 'season');
@@ -577,6 +579,11 @@ export class MythicPlusPageComponent implements OnInit {
     this.syncQueryParams();
   }
 
+  setChartView(view: ChartView): void {
+    this.chartView.set(view);
+    this.syncQueryParams();
+  }
+
   selectDungeon(dungeonId: string | undefined): void {
     this.store.selectedDungeonId.set(dungeonId);
     this.page.set(1);
@@ -637,6 +644,7 @@ export class MythicPlusPageComponent implements OnInit {
       class: players ? this.classFilter() ?? null : null,
       spec: players ? this.specFilter() ?? null : null,
       role: players ? this.roleFilter() ?? null : null,
+      chart: this.chartView() === 'performance' ? 'performance' : null,
       chartRole: this.chartRole() ?? null,
       character: character ? characterParam(character) : null,
       page: this.currentPage() > 1 ? this.currentPage() : null
