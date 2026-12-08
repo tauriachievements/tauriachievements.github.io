@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-07 04:02:01 CET",
+  "timestamp": "2026-12-08 03:04:16 CET",
   "guild": {
     "name": "Final State",
     "realm": "Evermoon",
@@ -9,6 +9,10 @@
     {
       "order": 0,
       "name": "Guild Master"
+    },
+    {
+      "order": 1,
+      "name": "Officer"
     },
     {
       "order": 4,
@@ -122,10 +126,10 @@
       "race": 8,
       "gender": 0,
       "class": 3,
-      "guildRank": 0,
-      "guildRankName": "Guild Master",
+      "guildRank": 1,
+      "guildRankName": "Officer",
       "specialization": "Marksmanship",
-      "playedTime": 1343030,
+      "playedTime": 1343096,
       "achievementPoints": 3700,
       "artifactWeapon": "Thas\u0027dorah, Legacy of the Windrunners",
       "artifactRelics": 3,
@@ -203,7 +207,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Windwalker",
-      "playedTime": 156614,
+      "playedTime": 156643,
       "achievementPoints": 435,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 3,
@@ -237,7 +241,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Assassination",
-      "playedTime": 454845,
+      "playedTime": 455256,
       "achievementPoints": 1575,
       "artifactWeapon": "The Kingslayers",
       "artifactRelics": 3,
@@ -267,22 +271,22 @@
     },
     {
       "name": "Xyhopshaman",
-      "race": 8,
-      "gender": 1,
+      "race": 2,
+      "gender": 0,
       "class": 7,
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Enhancement",
-      "playedTime": 332079,
+      "playedTime": 333095,
       "achievementPoints": 1505,
       "artifactWeapon": "Doomhammer",
       "artifactRelics": 1,
-      "artifactTraits": 3,
+      "artifactTraits": 5,
       "artifacts": [
         {
           "specialization": "Enhancement",
           "name": "Doomhammer",
-          "traits": 3
+          "traits": 5
         },
         {
           "specialization": "Elemental",
@@ -291,7 +295,7 @@
         }
       ],
       "artifactKnowledge": 5,
-      "itemLevel": 771.44,
+      "itemLevel": 774.56,
       "legendaries": []
     },
     {
@@ -338,13 +342,13 @@
     },
     {
       "name": "Xyhopwarrior",
-      "race": 10,
-      "gender": 1,
+      "race": 2,
+      "gender": 0,
       "class": 1,
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Arms",
-      "playedTime": 259935,
+      "playedTime": 259997,
       "achievementPoints": 1430,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 2,

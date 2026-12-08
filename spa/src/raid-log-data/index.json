@@ -1,7 +1,7 @@
-{"version":4,"generatedAt":"2026-12-07T22:37:23Z","previousGeneratedAt":"2026-12-07T21:31:39Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
+{"version":4,"generatedAt":"2026-12-07T23:08:28Z","previousGeneratedAt":"2026-12-07T22:37:23Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
 {"id":17,"slug":"lfr","name":"Looking For Raid","shortName":"LFR","kills":0},
-{"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":6821},
-{"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":8824},
+{"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":6823},
+{"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":8825},
 {"id":16,"slug":"mythic","name":"Mythic","shortName":"M","kills":1502}],"bosses":[
 {"id":1853,"slug":"nythendra","name":"Nythendra"},
 {"id":1873,"slug":"ilgynoth","name":"Il'gynoth, The Heart of Corruption"},
@@ -17355,20 +17355,13 @@
 ["Tauri",2077945,4,16,1796681566,333381,-1,1,4,5,20],
 ["Tauri",2077975,2,15,1796681998,337689,-1,1,6,13,18],
 ["Tauri",2077988,3,14,1796682171,135105,-1,1,0,1,25],
-["Tauri",2078016,4,14,1796682688,180951,-1,1,0,0,30]],"newLogs":[
-["Tauri",2077562],
-["Tauri",2077599],
-["Tauri",2077650],
-["Tauri",2077665],
-["Tauri",2077701],
-["Tauri",2077715],
-["Tauri",2077755],
-["Tauri",2077821],
-["Tauri",2077923],
-["Tauri",2077945],
-["Tauri",2077975],
-["Tauri",2077988],
-["Tauri",2078016]],"invalidLogs":[
+["Tauri",2078016,4,14,1796682688,180951,-1,1,0,0,30],
+["Tauri",2078048,2,14,1796683269,236512,-1,1,0,12,30],
+["Tauri",2078066,5,15,1796683511,409453,-1,1,2,17,16],
+["Tauri",2078115,1,14,1796684020,251543,-1,1,2,0,30]],"newLogs":[
+["Tauri",2078048],
+["Tauri",2078066],
+["Tauri",2078115]],"invalidLogs":[
 ["Tauri",1565371,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684227,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684463,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
