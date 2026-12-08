@@ -417,6 +417,27 @@ describe('MythicPlusPageComponent seasons', () => {
     expect([page.period(), location.path()]).toEqual(['season', '/mythic-plus']);
   });
 
+  it('keeps the performance chart in the address bar and leaves popularity out', async () => {
+    const { harness, element, location } = await open('/mythic-plus');
+    const chartButtons = [...element.querySelectorAll<HTMLButtonElement>('.spec-chart .view-filter button')];
+
+    chartButtons.find(button => button.textContent?.trim() === 'Performance')?.click();
+    harness.detectChanges();
+    expect(location.path()).toBe('/mythic-plus?chart=performance');
+
+    chartButtons.find(button => button.textContent?.trim() === 'Popularity')?.click();
+    harness.detectChanges();
+    expect(location.path()).toBe('/mythic-plus');
+  });
+
+  it('opens a shared performance chart link', async () => {
+    const { element } = await open('/mythic-plus?chart=performance');
+
+    expect(element.querySelector('.spec-chart h2')?.textContent).toContain('Spec Performance');
+    expect(element.querySelector('.spec-chart .view-filter button[aria-pressed="true"]')?.textContent?.trim())
+      .toBe('Performance');
+  });
+
   it('opens the Season 2 waiting room from the address bar without downloading a dungeon file', async () => {
     const { element, dataFiles } = await open('/mythic-plus?season=legion-s2');
 

@@ -70,6 +70,8 @@
           [seasonName]="period() === 'week' ? 'This week' : season()?.name ?? ''"
           [selectedClassId]="view() === 'players' ? classFilter() : undefined"
           [selectedSpec]="view() === 'players' ? specFilter() : undefined"
+          [view]="chartView()"
+          (viewChange)="setChartView($event)"
           [role]="chartRole()"
           (roleChange)="setChartRole($event)"
           (specSelect)="showSpecPlayers($event)" />

@@ -51,7 +51,7 @@ export class MythicPlusSpecChartComponent {
   ];
 
   readonly role = model<RoleFilter>();
-  readonly view = signal<ChartView>('popularity');
+  readonly view = model<ChartView>('popularity');
   readonly countMode = signal<CountMode>('runs');
   readonly minLevel = signal(0);
 
