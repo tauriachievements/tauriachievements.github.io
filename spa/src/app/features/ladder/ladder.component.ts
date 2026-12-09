@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Subject, debounceTime, distinctUntilChanged, map } from 'rxjs';
+import { Subject, debounceTime, filter, map } from 'rxjs';
 import { FilterBarComponent } from './filter-bar.component';
 import {
   PAGE_SIZE_OPTIONS,
@@ -17,9 +17,12 @@ import { LadderPageStore } from './ladder-page.store';
 import { LeaderboardTableComponent } from './leaderboard-table.component';
 import { LadderFilterState, LadderSort } from './ladder.types';
 import { setPageHeader } from '../../core/page-header';
+import { injectQueryParamMap, injectReplaceUrl } from '../../core/url-state';
 import { CLASS_OPTIONS, FACTION_OPTIONS, REALM_OPTIONS } from '../../players/player-filter-options';
 import { SkeletonBlock } from '../../shared/skeleton';
 import { SkeletonComponent } from '../../shared/skeleton.component';
+
+export const SEARCH_DEBOUNCE_MS = 400;
 
 @Component({
   selector: 'app-achievement-ladder',
@@ -34,7 +37,9 @@ export class AchievementLadderComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly ladderPageStore = inject(LadderPageStore);
-  private readonly searchInput$ = new Subject<string>();
+  private readonly replaceUrl = injectReplaceUrl();
+  private readonly queryParamMap = injectQueryParamMap();
+  private readonly searchInput$ = new Subject<void>();
 
   readonly sortOptions = SORT_OPTIONS;
   readonly realmOptions = REALM_OPTIONS;
@@ -48,6 +53,7 @@ export class AchievementLadderComponent implements OnInit {
   readonly currentFaction = computed(() => this.filterState().faction);
   readonly currentClass = computed(() => this.filterState().playerClass);
   readonly pageSize = computed(() => this.filterState().pageSize);
+  readonly searchText = signal('');
   readonly searchTerm = computed(() => this.filterState().search);
   readonly players = this.ladderPageStore.players;
   readonly isLoading = this.ladderPageStore.isLoading;
@@ -122,31 +128,18 @@ export class AchievementLadderComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const initialFilterState = parseLadderFilterState(this.route.snapshot.queryParamMap);
-    this.applyFilterState(initialFilterState);
+    this.applyFilterState(parseLadderFilterState(this.route.snapshot.queryParamMap));
 
     this.searchInput$.pipe(
-      map((value) => value.trim()),
-      debounceTime(250),
-      distinctUntilChanged(),
+      debounceTime(SEARCH_DEBOUNCE_MS),
       takeUntilDestroyed(this.destroyRef)
-    ).subscribe(() => {
-      const nextState = {
-        ...this.filterState(),
-        search: this.filterState().search.trim()
-      };
+    ).subscribe(() => this.applySearch());
 
-      this.applyFilterState(nextState);
-      this.navigateToFilterState(nextState, true);
-    });
-
-    this.route.queryParamMap.pipe(
+    this.queryParamMap.pipe(
       map((params) => parseLadderFilterState(params)),
-      distinctUntilChanged(areLadderFilterStatesEqual),
+      filter((state) => !areLadderFilterStatesEqual(state, this.filterState())),
       takeUntilDestroyed(this.destroyRef)
-    ).subscribe((state) => {
-      this.applyFilterState(state);
-    });
+    ).subscribe((state) => this.applyFilterState(state));
 
     this.ladderPageStore.initialize();
   }
@@ -175,38 +168,48 @@ export class AchievementLadderComponent implements OnInit {
     this.updateFilterState({ pageSize });
   }
 
-  onSearchChange(search: string): void {
-    this.filterState.update((state) => ({
-      ...state,
-      search
-    }));
-    this.searchInput$.next(search);
+  onSearchChange(text: string): void {
+    this.searchText.set(text);
+    if (text.trim() === '') {
+      this.applySearch();
+    }
+    this.searchInput$.next();
+  }
+
+  applySearch(): void {
+    const search = this.searchText().trim();
+    if (search === this.filterState().search) {
+      return;
+    }
+
+    const nextState = { ...this.filterState(), search };
+    this.applyFilterState(nextState);
+    this.replaceUrl(toLadderQueryParams(nextState));
   }
 
   resetFilters(): void {
     this.updateFilterState(DEFAULT_LADDER_FILTER_STATE);
   }
 
-  private updateFilterState(patch: Partial<LadderFilterState>, replaceUrl: boolean = false): void {
+  private updateFilterState(patch: Partial<LadderFilterState>): void {
     const nextState = {
       ...this.filterState(),
+      search: this.searchText().trim(),
       ...patch
     };
 
     this.applyFilterState(nextState);
-    this.navigateToFilterState(nextState, replaceUrl);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: toLadderQueryParams(nextState)
+    });
   }
 
   private applyFilterState(state: LadderFilterState): void {
+    if (state.search !== this.searchText().trim()) {
+      this.searchText.set(state.search);
+    }
     this.filterState.set(state);
     this.ladderPageStore.setFilterState(state);
-  }
-
-  private navigateToFilterState(state: LadderFilterState, replaceUrl: boolean): void {
-    void this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: toLadderQueryParams(state),
-      replaceUrl
-    });
   }
 }

@@ -32,7 +32,8 @@
       [value]="searchTerm()"
       placeholder="Name or guild"
       aria-label="Search by character name or guild"
-      (input)="onSearchInput($event)" />
+      (input)="onSearchInput($event)"
+      (keydown.enter)="searchSubmit.emit()" />
   </div>
 
   <div class="filter-group filter-group--page-size collapsible-filter">
