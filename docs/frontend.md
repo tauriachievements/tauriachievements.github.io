@@ -155,9 +155,10 @@ difficulty, the page number. Defaults are left out of it.
   parameters the page doesn't name. Each page keeps one `writeUrl()` that names every
   parameter it owns. Read parameters with the shared parsers: `parseInteger`, `parsePage`
   (`url-state.ts`), `parseRoleFilter`, `parseClassId` (`wow.ts`), `parseSpecName` (`wow-specs.ts`).
-- The ladder, Compare and Rare Achievements pages, and the Arena page's bracket switch, still
-  write their filters with `router.navigate`, so some changes add a history entry and every
-  change scrolls to the top.
+- The ladder's dropdowns, page size and Reset, the Compare and Rare Achievements pages, and the
+  Arena page's bracket switch, still write their filters with `router.navigate`, so some
+  changes add a history entry and every change scrolls to the top. The ladder's search box
+  uses `replaceState` ([below](#the-ladders-search-box)).
 - **Real navigation** is only for a change the Back button should undo. For example, on the
   Talent Analytics page, opening a spec's card navigates, while difficulty, boss, role and class
   use `replaceState`. On a spec's page, picking a role or a class, or pressing Reset, navigates
@@ -168,8 +169,8 @@ difficulty, the page number. Defaults are left out of it.
 - For the same reason `route.queryParamMap` stays silent when the reader opens the address the
   router last opened, such as the page's own header link after a switch changed the URL. A page
   that its own link should reset reads its parameters through `injectQueryParamMap()`
-  (`url-state.ts`), which hands over the route's parameters after every navigation. Raid
-  Statistics, Tier List, Talent Analytics, Trinket Analytics, Realm Stats, Arena, Arena
+  (`url-state.ts`), which hands over the route's parameters after every navigation. The ladder,
+  Raid Statistics, Tier List, Talent Analytics, Trinket Analytics, Realm Stats, Arena, Arena
   Statistics and Played Since Legion do this.
 
 The query parameters each page reads:
@@ -296,6 +297,23 @@ rows of the achievement-point order, and loads every player only when a view nee
   head's rows on screen; only a failure with nothing to show is an error page.
 - `DataSyncService` shares one in-flight request between the components that ask on the same
   navigation, and a head response that arrives late never replaces the full set.
+
+### The ladder's search box
+
+One search scans up to the whole ladder and redraws the table, which blocks a phone for
+hundreds of milliseconds, so the box ("Name or guild", `AchievementLadderComponent`) doesn't
+search on every key:
+
+- It searches `SEARCH_DEBOUNCE_MS` (400 ms) after the last key, longer than the gap between
+  keys of someone typing on a phone (about 300 ms), so a name typed at that pace searches once.
+  Enter searches at once, and so does emptying the box, which shows the whole ladder again.
+  Picking a dropdown, a page size or Reset applies what the box holds at that moment.
+- The box keeps its own text (`searchText`); the applied search is `filterState().search`,
+  trimmed. A search never writes back into the box, so a space typed before a pause stays, and
+  only the address bar, Back, Forward and Reset replace its text.
+- The search writes the address with `replaceState`, not `router.navigate`: no history entry,
+  no view transition, no jump to the top. A navigation's echo, re-applying the search it carried,
+  would overwrite the keys typed while it ran.
 
 ## Loading skeletons
 
@@ -677,6 +695,9 @@ the `tr` toggles, and the links and the toggle button inside it stop the click f
   matches it while no filter is set. Check for `undefined` first.
 - In a TestBed, `location.back()` reaches the router only after
   `router.setUpLocationChangeListener()` and with `provideLocationMocks()`.
+- RxJS's `debounceTime` reschedules itself against `Date.now()`, so a spec that drives it with
+  fake timers fakes `Date` too (`vi.useFakeTimers({ toFake: [..., 'Date'] })`), or the debounce
+  never fires. See `ladder.component.spec.ts`.
 - A spec that renders counting numbers (`appCountUp`) stubs `matchMedia` to report reduced
   motion, so the numbers show their final values at once. See
   `mythic-plus-profile-page.component.spec.ts`.

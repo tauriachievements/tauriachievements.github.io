@@ -52,6 +52,7 @@ export class FilterBarComponent {
   readonly classChange = output<number | undefined>();
   readonly pageSizeChange = output<number>();
   readonly searchChange = output<string>();
+  readonly searchSubmit = output<void>();
   readonly reset = output<void>();
 
   private readonly dropdownCoordinator = inject(FilterDropdownCoordinatorService);
