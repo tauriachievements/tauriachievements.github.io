@@ -180,6 +180,21 @@ export function getTitle(rating: number, cutoffs: readonly TitleCutoff[]): Title
   return cutoffs.find(cutoff => cutoff.rating !== undefined && rating >= cutoff.rating);
 }
 
+export interface TitleHolders {
+  title: ArenaTitle;
+  holders: ArenaPlayerRow[];
+}
+
+export function topTitleHolders(players: readonly ArenaPlayer[], bracket: ArenaBracket): TitleHolders {
+  const titles = ARENA_TITLES[bracket];
+  const rows = toArenaRows(players, DEFAULT_MIN_GAMES);
+  const cutoffs = getTitleCutoffs(rows, titles);
+  const holders = rows
+    .filter(row => row.isActive && row.wins >= REWARD_MIN_WINS && getTitle(row.rating, cutoffs)?.title === titles[0])
+    .sort((a, b) => b.rating - a.rating);
+  return { title: titles[0], holders };
+}
+
 export type ArenaGroup =
   | { readonly kind: 'title'; readonly cutoff: TitleCutoff }
   | { readonly kind: 'untitled' }

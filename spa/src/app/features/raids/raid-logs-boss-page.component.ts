@@ -24,11 +24,11 @@ import {
   nameMatches,
   parseBossView,
   raidBossLink,
-  raidCharacterLink,
   raidGuildLink,
   raidLogLink,
   raidRaceIcon
 } from './raid-display';
+import { raidCharacterLink } from '../../core/page-links';
 import {
   RaidBoss,
   RaidCharacter,

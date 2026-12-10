@@ -1052,6 +1052,35 @@ puts everyone else on the bench, taking turns from match to match.
   `rated-bg-picker-page.component.spec.ts`, `RatedBgRosterExportServiceTests`,
   `CharacterArtifactReaderTests`.
 
+## Hall of Fame
+
+The Season Champions page, `/hall-of-fame` (issue #293): each season's best player of every
+spec, and its arena Gladiators.
+
+- **Code:** `specChampions` in `mythic-plus.ts` and in `raid-scores.ts`, `topTitleHolders` in
+  `arena-games.ts`. The build writes their results ([data-pipeline.md](data-pipeline.md#hall-of-fame))
+  and `hall-of-fame.ts` lays them out.
+- **Mythic+:** each spec's first place on the leaderboard with that class and spec picked: the
+  [player score](#mythic) over the runs played as that spec (`rankPlayersBySpec`), for the whole
+  season and every realm. Invalid runs count nowhere. Everyone who shares the first place, with
+  the same score and the same total time, is named.
+- **Raid:** each spec's highest score on the [raid leaderboard](#raid-leaderboard) on Mythic with
+  that spec picked (`scoresBySpec`): the kills played as that spec, each boss measured against
+  the best of the spec's role list. Former characters and invalid logs are left out, as on the
+  leaderboard. Everyone on the same highest score is named.
+- **Arena:** each bracket's best title, Gladiator in 2v2 and Season Gladiator in 3v3, under the
+  [arena titles](#arena-titles) rules with the default 50-game minimum. A holder also needs the 50
+  wins a season reward needs; a holder short of them is left out, and the place doesn't pass to
+  the next player.
+- A spec nobody played reads "Unclaimed". The specs are grouped Tanks, Healers and Damage, in the
+  game's spec order inside each group.
+- A live season's names link to the Mythic+ profile and the raid character page. A sealed
+  season's link to the armory, since the site's pages have moved on to a later season. Arena
+  names always link to the armory.
+- **Tests:** `mythic-plus.spec.ts` and `raid-scores.spec.ts` (`specChampions`),
+  `arena-games.spec.ts` (`topTitleHolders`), `hall-of-fame.spec.ts`,
+  `hall-of-fame-page.component.spec.ts`, `scripts/generate-hall-of-fame.test.js`.
+
 ## Rated BG Picker statistics
 
 The unlisted `/rated-bg-picker/statistics` page has an Every session view and one view per

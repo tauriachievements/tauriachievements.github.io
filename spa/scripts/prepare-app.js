@@ -1,6 +1,7 @@
 const { generateBattlegroundSnapshots } = require("./generate-battleground-snapshot");
 const { generateDataManifest } = require("./generate-data-manifest");
 const { generateGuildRankingsSnapshot } = require("./generate-guild-rankings");
+const { generateHallOfFame } = require("./generate-hall-of-fame");
 const { generatePlayedSinceLegionSnapshot } = require("./generate-played-since-legion");
 const { generatePlayerHistorySnapshot } = require("./generate-player-history");
 const { generatePlayerSnapshot } = require("./generate-player-snapshot");
@@ -18,4 +19,9 @@ generateGuildRankingsSnapshot(snapshots.currentPlayers);
 generateBattlegroundSnapshots();
 generateRaidGenders(snapshots.currentPlayers);
 
-generateDataManifest();
+generateHallOfFame()
+  .then(() => generateDataManifest())
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });

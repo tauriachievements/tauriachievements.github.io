@@ -31,7 +31,8 @@ Tauri API ──► api/ console apps ──► spa/src/ data files ──► co
 | `mythic-plus-data/` | `MythicPlusExporter` | `sync data`, `sync mythic plus data` from `Run-MythicPlus.cmd`, or the `Run-QuickUpdate.cmd` commit | `/mythic-plus/*` |
 | `raid-log-data/` | `RaidLogExporter` | `sync data`, `sync raid logs data` from `Run-RaidLogs.cmd`, or the `Run-QuickUpdate.cmd` commit | `/raid-logs/*` |
 | `guild-analysis/<key>.json` | `GuildAnalysisExporter`, once per guild in the daily update | `sync data` | the hidden guild pages |
-| `EmeraldNightmare.json`, `TrialOfValor.json`, `RealmFirstAchievements.json`, `ap-chest-looters.json` | edited by hand ([below](#raid-race-files) for the race files) | `chore:` / `feat:` | Race to Emerald Nightmare, Race to Trial of Valor, Realm First History, Hall of Fame |
+| `EmeraldNightmare.json`, `TrialOfValor.json`, `RealmFirstAchievements.json`, `ap-chest-looters.json` | edited by hand ([below](#raid-race-files) for the race files) | `chore:` / `feat:` | Race to Emerald Nightmare, Race to Trial of Valor, Realm First History, AP Chest Looters |
+| `hall-of-fame-seasons/<season>.json` | `npm run hall-of-fame:seal`, once a season is over ([below](#hall-of-fame)) | `chore:` | `prepare-app.js`, for the Season Champions page |
 
 The scan inputs live under `api/AchievementLadder/Data/`. `BattlegroundCollector` (from the
 members of every match it reads, arenas included) and the two `*GuildAndCharScan` jobs append
@@ -784,6 +785,8 @@ git-ignored and regenerated on every build:
   ladder's gender where the two disagree. A ladder character of another class is a different
   character with the same name and is left alone. The file is
   `{ v, female: { realm: [names] }, male: { realm: [names] } }`.
+- `hall-of-fame.snapshot.json`: every season's champions for the Season Champions page, worked out
+  with the site's own Mythic+, raid and arena code ([below](#hall-of-fame)).
 - `data-manifest.json`: a content hash for every data file, generated last.
 
 **The previous scans come from git history.** Every `sync data` commit is one scan.
@@ -799,6 +802,46 @@ fails.
   would turn a guild-only deploy into zero deltas.
 - `--name-status` records the path each commit had (the file moved from `src/` to `spa/src/`).
   A pure rename (`R100`) isn't a scan: counting it would compare the data with itself.
+
+## Hall of Fame
+
+The Season Champions page (`/hall-of-fame`) reads `assets/data/hall-of-fame.snapshot.json`,
+which `scripts/generate-hall-of-fame.js` writes on every build. It is
+`{ version: 1, seasons }`, newest season first, each season
+`{ id, name, startDate, generatedAt, sealedAt?, mythicPlus, raid?, arena }`:
+
+- `id`, `name` and `startDate` are the Mythic+ export's season (`index.json`'s `season`),
+  under the name `MYTHIC_PLUS_SEASONS` gives it ([frontend.md](frontend.md#mythic-seasons)).
+  `generatedAt` is the newest of the Mythic+, raid and arena exports the season was worked out from.
+- `mythicPlus`: one `{ spec, champions }` per spec someone played, in the game's spec order, with
+  `spec` a Legion spec id and each champion `{ name, realm, guild, classId, score }`.
+- `raid`: `{ name, difficulty, champions }` for the raid in `raid-log-data/` on Mythic, the
+  champions as above. It is left out while that raid has no Mythic difficulty.
+- `arena`: `{ bracket, title, holders }` for 2v2 and 3v3, each holder
+  `{ name, realm, guild, classId, spec, rating, wins, games }`.
+
+Who counts is in [scoring.md](scoring.md#hall-of-fame).
+
+**The site's own code works the champions out.** The script loads `mythic-plus.ts`,
+`mythic-plus-seasons.ts`, `raid-logs.ts`, `raid-scores.ts` and `arena-games.ts` through
+`importAppModule` (`scripts/app-modules.js`), which compiles each TypeScript file with the
+installed `typescript` as Node loads it (`app-typescript-hooks.mjs`). So the page can't disagree
+with the leaderboards, no feature imports another, and the page downloads 1.7 kB gzipped instead
+of every Mythic+ dungeon file, every Mythic boss file and both ladders (5.2 MB gzipped on
+10 December 2026). A file the script loads, and everything it imports, stays free of Angular; an import used
+only as a type is fine, since compiling drops it. Over the real data the step takes about a second.
+
+**The live season and sealed seasons.** The season the data files hold is live: its champions
+follow every deploy. A sealed season is a committed file, `spa/src/hall-of-fame-seasons/<id>.json`:
+the live season as it stood, with `sealedAt`. The build copies it in unchanged, and a sealed
+season wins over a live one with the same id. The folder isn't deployed (it has no `angular.json`
+asset entry), and its name keeps clear of the `/hall-of-fame` route.
+
+To seal a season, run `npm run hall-of-fame:seal` from `spa/` after the season's last sync and
+before the next season's first Mythic+ export, which starts new tables and drops the old season's
+runs from `mythic-plus-data/`. It refuses a season that's already sealed. Commit the file
+(`chore: seal <season> in the Hall of Fame`). The live season then takes whatever the data files
+hold, so check that the raid data and the arena ladders (`ArenaSeason.Start`) have moved on too.
 
 ## Caching: the data manifest
 

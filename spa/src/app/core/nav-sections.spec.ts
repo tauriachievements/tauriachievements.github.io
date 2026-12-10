@@ -62,7 +62,28 @@ describe('findNavLocation', () => {
     const paths = NAV_SECTIONS.flatMap((section) => section.pages.map((page) => page.path));
 
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths).toHaveLength(28);
+    expect(paths).toHaveLength(29);
+  });
+
+  it('files the Season Champions and the AP Chest Looters under Hall of Fame', () => {
+    expect(locate('/hall-of-fame')).toBe('Hall of Fame / Season Champions');
+    expect(locate('/hall-of-fame?season=legion-s1')).toBe('Hall of Fame / Season Champions');
+    expect(locate('/ap-chest-looters')).toBe('Hall of Fame / AP Chest Looters');
+  });
+});
+
+describe('NAV_SECTIONS order', () => {
+  it('puts Hall of Fame last, after Realm Stats', () => {
+    expect(NAV_SECTIONS.map((section) => section.label)).toEqual([
+      'Ladder', 'Achievements', 'PvP', 'Raids', 'Mythic+', 'Realm Stats', 'Hall of Fame'
+    ]);
+  });
+
+  it('lists the Season Champions first in Hall of Fame and leaves the Achievements without the AP Chest Looters', () => {
+    const pages = (id: string) => NAV_SECTIONS.find((section) => section.id === id)!.pages.map((page) => page.label);
+
+    expect(pages('hall-of-fame')).toEqual(['Season Champions', 'AP Chest Looters']);
+    expect(pages('achievements')).toEqual(['Rare Achievements', 'New Rare Characters']);
   });
 });
 

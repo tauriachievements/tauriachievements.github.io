@@ -217,7 +217,7 @@ describe('UpdateBarComponent drawer', () => {
 
     expect(drawer.open).toBe(true);
     expect(query(fixture, '.site-menu-toggle').getAttribute('aria-expanded')).toBe('true');
-    expect(drawer.querySelectorAll('.site-drawer-page')).toHaveLength(28);
+    expect(drawer.querySelectorAll('.site-drawer-page')).toHaveLength(29);
     expect(current).toHaveLength(1);
     expect(current[0].textContent).toContain('Statistics');
   });
@@ -234,10 +234,10 @@ describe('UpdateBarComponent drawer', () => {
   it('shows a page tag beside its name', async () => {
     const fixture = await render('/');
     const drawer = openDrawer(fixture);
-    const hallOfFame = Array.from(drawer.querySelectorAll('.site-drawer-page'))
-      .find((link) => link.textContent?.includes('Hall of Fame'));
+    const apChestLooters = Array.from(drawer.querySelectorAll('.site-drawer-page'))
+      .find((link) => link.textContent?.includes('AP Chest Looters'));
 
-    expect(hallOfFame?.querySelector('.site-drawer-tag')?.textContent).toBe('Archive');
+    expect(apChestLooters?.querySelector('.site-drawer-tag')?.textContent).toBe('Archive');
   });
 
   it('opens Raid Statistics, Tier List, Talent Analytics and Trinket Analytics on Mythic from both menus', async () => {

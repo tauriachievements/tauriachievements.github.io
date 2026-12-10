@@ -21,7 +21,8 @@ import {
   parseArenaBracket,
   parseMinGames,
   sortArenaRows,
-  toArenaRows
+  toArenaRows,
+  topTitleHolders
 } from './arena-games';
 
 function player(name: string, wins: number, losses: number, rating: number): ArenaPlayer {
@@ -284,6 +285,31 @@ describe('getTitle', () => {
     expect(getTitle(2400, cutoffs)?.title.name).toBe('Top');
     expect(getTitle(2300, cutoffs)?.title.name).toBe('Next');
     expect(getTitle(2100, cutoffs)).toBeUndefined();
+  });
+});
+
+describe('topTitleHolders', () => {
+  const field = (count: number) => Array.from({ length: count }, (_, index) => player(`Field${index}`, 60, 10, 1500 + index));
+
+  it("names the holders of the bracket's best title, highest rating first, ties included", () => {
+    const players = [player('Tie', 70, 5, 2800), ...field(7), player('Glad', 60, 10, 2810), player('Same', 55, 20, 2800)];
+
+    expect(topTitleHolders(players, '2v2').title.name).toBe('Gladiator');
+    expect(topTitleHolders(players, '3v3').title.name).toBe('Season Gladiator');
+    expect(topTitleHolders(field(10), '2v2').holders.map(row => row.name)).toEqual(['Field9']);
+    expect(topTitleHolders([...players, ...field(190)], '2v2').holders.map(row => row.name)).toEqual(['Glad', 'Tie', 'Same']);
+  });
+
+  it('counts only the active players, with 50 or more games', () => {
+    const players = [player('Inactive', 10, 5, 3000), player('Glad', 60, 10, 2800), ...field(9)];
+
+    expect(topTitleHolders(players, '2v2').holders.map(row => row.name)).toEqual(['Glad']);
+  });
+
+  it('leaves out a holder short of the 50 wins a season reward needs', () => {
+    const players = [player('Short', 40, 20, 2900), player('Glad', 60, 10, 2900), ...field(8)];
+
+    expect(topTitleHolders(players, '2v2').holders.map(row => row.name)).toEqual(['Glad']);
   });
 });
 

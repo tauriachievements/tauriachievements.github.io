@@ -114,10 +114,6 @@ export function guildSuggestion(row: RankedGuild, difficulty: string): SearchSug
   };
 }
 
-export function raidCharacterLink(character: Pick<RaidCharacter, 'name' | 'realm'>): string[] {
-  return ['/raid-logs', 'character', realmSlug(character.realm), character.name];
-}
-
 export function formatFightTime(milliseconds: number): string {
   return formatClock(Math.round(milliseconds / 1000));
 }
