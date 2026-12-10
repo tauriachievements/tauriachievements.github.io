@@ -1,11 +1,21 @@
 {"version":1,"scans":[
+{"generatedAt":"2026-12-10T02:01:22.7237622+00:00","previousGeneratedAt":"2026-12-08T01:52:49.0072075+00:00"},
 {"generatedAt":"2026-12-08T01:52:49.0072075+00:00","previousGeneratedAt":"2026-12-07T02:52:06.9156057+00:00"},
 {"generatedAt":"2026-12-07T02:52:06.9156057+00:00","previousGeneratedAt":"2026-12-06T03:58:50.2804247+00:00"},
 {"generatedAt":"2026-12-06T03:58:50.2804247+00:00","previousGeneratedAt":"2026-12-05T03:23:06.7035543+00:00"},
 {"generatedAt":"2026-12-05T03:23:06.7035543+00:00","previousGeneratedAt":"2026-12-04T01:46:43.4749495+00:00"},
 {"generatedAt":"2026-12-04T01:46:43.4749495+00:00","previousGeneratedAt":"2026-12-03T03:01:16.1069311+00:00"},
-{"generatedAt":"2026-12-03T03:01:16.1069311+00:00","previousGeneratedAt":"2026-12-02T01:40:31.2298289+00:00"},
-{"generatedAt":"2026-12-02T01:40:31.2298289+00:00","previousGeneratedAt":"2026-12-01T01:43:27.9545792+00:00"}],"characters":[
+{"generatedAt":"2026-12-03T03:01:16.1069311+00:00","previousGeneratedAt":"2026-12-02T01:40:31.2298289+00:00"}],"characters":[
+{"scan":"2026-12-10T02:01:22.7237622+00:00","name":"Essra","realm":"Tauri","race":2,"gender":0,"class":10,"guild":"","isNew":false,"items":[{"id":136189,"name":"Vindictive Gladiator's Ironskin Gloves"},{"id":136192,"name":"Vindictive Gladiator's Ironskin Spaulders"}]},
+{"scan":"2026-12-10T02:01:22.7237622+00:00","name":"Haewen","realm":"Tauri","race":4,"gender":1,"class":11,"guild":"Outlaws","isNew":true,"items":[{"id":136054,"name":"Vindictive Gladiator's Dragonhide Legguards"}]},
+{"scan":"2026-12-10T02:01:22.7237622+00:00","name":"Kiova","realm":"Evermoon","race":10,"gender":1,"class":12,"guild":"Skill Issue","isNew":true,"items":[{"id":136320,"name":"Vindictive Gladiator's Felskin Gloves"}]},
+{"scan":"2026-12-10T02:01:22.7237622+00:00","name":"Menguante","realm":"Evermoon","race":10,"gender":1,"class":12,"guild":"Skill Issue","isNew":true,"items":[{"id":136326,"name":"Vindictive Gladiator's Felskin Wristguards"}]},
+{"scan":"2026-12-10T02:01:22.7237622+00:00","name":"Sósa","realm":"Evermoon","race":10,"gender":1,"class":8,"guild":"Competence Optional","isNew":false,"items":[{"id":136183,"name":"Vindictive Gladiator's Silk Trousers"}]},
+{"scan":"2026-12-10T02:01:22.7237622+00:00","name":"Wwgest","realm":"WoD","race":1,"gender":1,"class":5,"guild":"WOD FOREVER","isNew":true,"items":[{"id":136096,"name":"Vindictive Gladiator's Satin Mantle"},{"id":136095,"name":"Vindictive Gladiator's Satin Robe"}]},
+{"scan":"2026-12-10T02:01:22.7237622+00:00","name":"Wzd","realm":"Tauri","race":6,"gender":1,"class":11,"guild":"","isNew":false,"items":[{"id":136168,"name":"Vindictive Gladiator's Dragonhide Robe"}]},
+{"scan":"2026-12-10T02:01:22.7237622+00:00","name":"Yodawar","realm":"Evermoon","race":2,"gender":0,"class":1,"guild":"Competence Optional","isNew":false,"items":[{"id":136241,"name":"Vindictive Gladiator's Plate Shoulders"}]},
+{"scan":"2026-12-10T02:01:22.7237622+00:00","name":"Zaw","realm":"Evermoon","race":3,"gender":1,"class":2,"guild":"Endless","isNew":false,"items":[{"id":136090,"name":"Vindictive Gladiator's Scaled Wristplates"}]},
+{"scan":"2026-12-10T02:01:22.7237622+00:00","name":"Zerololq","realm":"Evermoon","race":2,"gender":1,"class":6,"guild":"Endless","isNew":false,"items":[{"id":136162,"name":"Vindictive Gladiator's Dreadplate Girdle"}]},
 {"scan":"2026-12-08T01:52:49.0072075+00:00","name":"Cicámqu","realm":"Evermoon","race":8,"gender":1,"class":11,"guild":"","isNew":true,"items":[{"id":136170,"name":"Vindictive Gladiator's Dragonhide Belt"}]},
 {"scan":"2026-12-08T01:52:49.0072075+00:00","name":"Fämäøus","realm":"Evermoon","race":2,"gender":0,"class":1,"guild":"","isNew":false,"items":[{"id":136236,"name":"Vindictive Gladiator's Plate Chestpiece"},{"id":136242,"name":"Vindictive Gladiator's Plate Girdle"}]},
 {"scan":"2026-12-08T01:52:49.0072075+00:00","name":"Harqfistezxy","realm":"Evermoon","race":10,"gender":1,"class":10,"guild":"","isNew":false,"items":[{"id":136188,"name":"Vindictive Gladiator's Ironskin Slippers"}]},
@@ -58,8 +68,4 @@
 {"scan":"2026-12-03T03:01:16.1069311+00:00","name":"Swextor","realm":"Evermoon","race":2,"gender":0,"class":7,"guild":"Endless","isNew":true,"items":[{"id":136224,"name":"Vindictive Gladiator's Ringmail Kilt"}]},
 {"scan":"2026-12-03T03:01:16.1069311+00:00","name":"Whôa","realm":"Tauri","race":8,"gender":1,"class":9,"guild":"クリスは私たちの犬です","isNew":false,"items":[{"id":136231,"name":"Vindictive Gladiator's Felweave Trousers"}]},
 {"scan":"2026-12-03T03:01:16.1069311+00:00","name":"Widuxgodx","realm":"Evermoon","race":10,"gender":1,"class":10,"guild":"","isNew":false,"items":[{"id":136194,"name":"Vindictive Gladiator's Ironskin Belt"}]},
-{"scan":"2026-12-03T03:01:16.1069311+00:00","name":"Zbafromtemu","realm":"Evermoon","race":6,"gender":1,"class":2,"guild":"Endless","isNew":false,"items":[{"id":136197,"name":"Vindictive Gladiator's Scaled Sabatons"}]},
-{"scan":"2026-12-02T01:40:31.2298289+00:00","name":"Apadromanxd","realm":"WoD","race":2,"gender":1,"class":1,"guild":"classic mop ptr","isNew":true,"items":[{"id":102986,"name":"Prideful Gladiator's Greatsword"},{"id":103128,"name":"Prideful Gladiator's Plate Chestpiece"},{"id":103129,"name":"Prideful Gladiator's Plate Gauntlets"},{"id":103074,"name":"Prideful Gladiator's Plate Girdle"},{"id":103131,"name":"Prideful Gladiator's Plate Legguards"},{"id":103132,"name":"Prideful Gladiator's Plate Shoulders"},{"id":103075,"name":"Prideful Gladiator's Plate Warboots"}]},
-{"scan":"2026-12-02T01:40:31.2298289+00:00","name":"Lakmir","realm":"Evermoon","race":26,"gender":0,"class":10,"guild":"deeznuts","isNew":false,"items":[{"id":136188,"name":"Vindictive Gladiator's Ironskin Slippers"}]},
-{"scan":"2026-12-02T01:40:31.2298289+00:00","name":"Lythus","realm":"Evermoon","race":10,"gender":1,"class":2,"guild":"Competence Optional","isNew":false,"items":[{"id":136196,"name":"Vindictive Gladiator's Scaled Chestpiece"},{"id":136200,"name":"Vindictive Gladiator's Scaled Legguards"}]},
-{"scan":"2026-12-02T01:40:31.2298289+00:00","name":"Zbafromtemu","realm":"Evermoon","race":6,"gender":1,"class":2,"guild":"Endless","isNew":false,"items":[{"id":136198,"name":"Vindictive Gladiator's Scaled Gauntlets"}]}]}
+{"scan":"2026-12-03T03:01:16.1069311+00:00","name":"Zbafromtemu","realm":"Evermoon","race":6,"gender":1,"class":2,"guild":"Endless","isNew":false,"items":[{"id":136197,"name":"Vindictive Gladiator's Scaled Sabatons"}]}]}
