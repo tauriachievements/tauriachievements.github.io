@@ -17,23 +17,6 @@ import { DISCORD_INVITE_URL, NAV_SECTIONS, NavGroup, NavSection, findNavLocation
 import { PageHeaderService } from './page-header';
 
 const GROUP_SWITCH_DELAY_MS = 150;
-const GROUP_CHEVRON_WIDTH_PX = 24;
-
-function menuWidth(labels: readonly string[], extraPx = 0): string {
-  const longestLabel = Math.max(...labels.map((label) => Array.from(label).length));
-  return `calc(${28 + extraPx}px + ${Math.ceil(longestLabel * 1.2)}ch)`;
-}
-
-function sectionMenuWidths(section: NavSection): (readonly [string, string])[] {
-  if (!section.groups) {
-    return [[section.id, menuWidth(section.pages.map((page) => page.label))]];
-  }
-
-  return [
-    [section.id, menuWidth(section.groups.map((group) => group.label), GROUP_CHEVRON_WIDTH_PX)],
-    ...section.groups.map((group) => [group.id, menuWidth(group.pages.map((page) => page.label))] as const)
-  ];
-}
 
 @Component({
   selector: 'app-update-bar',
@@ -51,7 +34,6 @@ export class UpdateBarComponent {
 
   protected readonly sections = NAV_SECTIONS;
   protected readonly discordUrl = DISCORD_INVITE_URL;
-  protected readonly dropdownWidths = new Map(NAV_SECTIONS.flatMap(sectionMenuWidths));
   protected readonly openSectionId = signal<string | null>(null);
   protected readonly openGroupId = signal<string | null>(null);
   protected readonly drawerOpen = signal(false);

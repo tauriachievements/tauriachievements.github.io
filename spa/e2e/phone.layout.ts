@@ -120,6 +120,35 @@ for (const width of PHONE_WIDTHS) {
   });
 }
 
+function findCutMenuLabels(): string[] {
+  return Array.from(document.querySelectorAll('.site-nav-panel .site-nav-page-label'))
+    .filter(label => label.getBoundingClientRect().width > 0 && label.scrollWidth > label.clientWidth)
+    .map(label => (label.textContent ?? '').trim());
+}
+
+test.describe('desktop menus', () => {
+  test.use({ viewport: { width: 1280, height: 900 } });
+
+  test('show every label whole', async ({ page }) => {
+    await openPage(page, VISUAL_PAGES[0]);
+    const cut = new Set<string>();
+    const triggers = page.locator('button.site-nav-trigger');
+    for (let index = 0; index < (await triggers.count()); index++) {
+      await triggers.nth(index).click();
+      await page.waitForTimeout(300);
+      (await page.evaluate(findCutMenuLabels)).forEach(label => cut.add(label));
+      const groups = page.locator('.site-nav-panel:not([hidden]) .site-nav-group');
+      for (let groupIndex = 0; groupIndex < (await groups.count()); groupIndex++) {
+        await groups.nth(groupIndex).click();
+        await page.waitForTimeout(300);
+        (await page.evaluate(findCutMenuLabels)).forEach(label => cut.add(label));
+      }
+      await page.keyboard.press('Escape');
+    }
+    expect([...cut]).toEqual([]);
+  });
+});
+
 for (const width of WIDE_WIDTHS) {
   test.describe(`${width} px`, () => {
     test.use({ viewport: { width, height: 900 } });

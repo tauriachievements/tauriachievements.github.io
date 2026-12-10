@@ -62,7 +62,6 @@
                 [class.is-grouped]="section.groups"
                 [class.has-top-flyout]="openGroupId() === section.groups?.[0]?.id"
                 [id]="'nav-panel-' + section.id"
-                [style.--dropdown-width]="dropdownWidths.get(section.id)"
                 [hidden]="openSectionId() !== section.id">
                 @if (section.groups; as groups) {
                   <ul class="site-nav-groups">
@@ -85,7 +84,6 @@
                         <div
                           class="site-nav-flyout"
                           [id]="'nav-flyout-' + group.id"
-                          [style.--dropdown-width]="dropdownWidths.get(group.id)"
                           [hidden]="openGroupId() !== group.id">
                           <ng-container *ngTemplateOutlet="navPages; context: { $implicit: group.pages }"></ng-container>
                         </div>

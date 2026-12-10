@@ -778,5 +778,9 @@ browser without touch: the first width past the phone breakpoint, a tablet, and 
 check's desktop. Many pages still scroll sideways at 768 px, so a page is marked `wide` once it
 fits there.
 
+It also opens every menu and flyout of the desktop header at 1280 px and fails on a label cut
+short. The menus are `max-content` wide and never narrower than their trigger, so a
+longer page name widens its menu without a number to update.
+
 It needs no baseline, so it gives the same answer on every machine. Run it against
 `npm run build`, like the visual check, which shares its page setup (`e2e/page-setup.ts`).

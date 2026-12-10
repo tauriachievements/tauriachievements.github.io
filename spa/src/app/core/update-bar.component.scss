@@ -128,7 +128,8 @@
   position: absolute;
   top: 100%;
   left: 0;
-  width: max(100%, var(--dropdown-width));
+  min-width: 100%;
+  width: max-content;
   max-width: calc(100vw - 20px);
   padding: 4px 0;
   overflow: hidden;
@@ -159,7 +160,7 @@
   position: absolute;
   top: -5px;
   left: 100%;
-  width: var(--dropdown-width);
+  width: max-content;
   padding: 4px 0;
   overflow: hidden;
   border: 1px solid #242424;
