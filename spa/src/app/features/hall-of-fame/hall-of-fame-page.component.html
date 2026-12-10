@@ -100,8 +100,67 @@
         </div>
       </section>
     }
+
+    @if (records(); as records) {
+      <section class="hall-section" aria-labelledby="records-heading">
+        <h2 id="records-heading" class="section-heading">Fastest Guilds</h2>
+        <p class="section-note">{{ records.raid }} on {{ records.difficulty }}</p>
+        <div class="records">
+          <article class="record clear-record" appSpotlight>
+            <header class="record-head">
+              <svg class="record-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="14" r="8" />
+                <path d="M12 14V9.5M9 2.5h6M12 2.5v3.5M18.5 6.5l1.5-1.5" />
+              </svg>
+              <div class="record-title">
+                <p class="record-kicker">Fastest full clear</p>
+                <h3>{{ records.raid }}</h3>
+              </div>
+            </header>
+            @if (records.clear; as clear) {
+              <ng-container *ngTemplateOutlet="recordHolder; context: { $implicit: clear }" />
+              <p class="record-meta">{{ clear.wipes | number }} {{ clear.wipes === 1 ? 'wipe' : 'wipes' }} · {{ clear.date | date: 'd MMM y' }}</p>
+            } @else {
+              <p class="unclaimed">Unclaimed</p>
+            }
+          </article>
+          @for (boss of records.bosses; track boss.name) {
+            <article class="record boss-record" appSpotlight>
+              <header class="record-head">
+                <img class="boss-portrait" [src]="boss.portrait" alt="" width="44" height="44" loading="lazy" />
+                <h3>{{ boss.name }}</h3>
+              </header>
+              @if (boss.record; as record) {
+                <ng-container *ngTemplateOutlet="recordHolder; context: { $implicit: record }" />
+                <p class="record-meta">{{ record.date | date: 'd MMM y' }}</p>
+              } @else {
+                <p class="unclaimed">Unclaimed</p>
+              }
+            </article>
+          }
+        </div>
+      </section>
+    }
   }
 </main>
+
+<ng-template #recordHolder let-record>
+  <div class="record-holder">
+    <span class="record-who">
+      @if (record.guildLink.route) {
+        <a class="record-guild" [routerLink]="record.guildLink.route" [queryParams]="record.guildLink.queryParams">{{ record.guild.name }}</a>
+      } @else {
+        <a class="record-guild" [href]="record.guildLink.href" target="_blank" rel="noopener noreferrer">{{ record.guild.name }}</a>
+      }
+      <span class="record-realm">{{ record.guild.realm }}</span>
+    </span>
+    @if (record.timeLink?.route; as route) {
+      <a class="record-time" [routerLink]="route"><span class="visually-hidden">Time </span>{{ record.time }}</a>
+    } @else {
+      <span class="record-time"><span class="visually-hidden">Time </span>{{ record.time }}</span>
+    }
+  </div>
+</ng-template>
 
 <ng-template #champions let-champions let-format="format">
   @for (champion of champions; track champion.realm + '/' + champion.name) {

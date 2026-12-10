@@ -444,7 +444,7 @@ decision (ask first).
 | `class-colors.ts` | the one class-colour table: `getClassColor()` in code, `var(--class-<id>)` in SCSS |
 | `game/armory.ts` | `getArmoryUrl()` for every armory link |
 | `core/time-zone-label.ts` | the "GMT+2"-style label beside local times |
-| `mythicPlusProfileLink()`, `raidCharacterLink()` (`core/page-links.ts`) | the router link to a character's Mythic+ profile or raid character page, from any page |
+| `mythicPlusProfileLink()`, `raidCharacterLink()`, `raidGuildLink()`, `raidLogLink()`, `raidRunLink()` (`core/page-links.ts`) | the router link to a character's Mythic+ profile or raid character page, a raid guild page, a raid log or a full run, from any page |
 | `formatClock()`, `formatDuration()` (`shared/time-format.ts`) | seconds as `29:07` / `1:02:05`, or the fixed-width `00:29:07` |
 | `scoreQuality()` (`shared/score-quality.ts`) | a score's item-quality tier against the best score (`artifact` down to `uncommon`), for the `quality-colors` mixin |
 | `scoreTiers()`, `scoreColor()` (`shared/score-quality.ts`) | the Mythic+ and raid leaderboard score colours: `scoreTiers(scores)` gives the stops of a list of scores, `scoreColor(score, tiers)` the blended colour for `[style.color]` ([scoring.md](scoring.md#mythic)) |

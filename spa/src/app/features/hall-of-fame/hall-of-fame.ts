@@ -1,9 +1,10 @@
-import { mythicPlusProfileLink, raidCharacterLink } from '../../core/page-links';
-import { getArmoryUrl } from '../../game/armory';
+import { mythicPlusProfileLink, raidCharacterLink, raidGuildLink, raidLogLink, raidRunLink } from '../../core/page-links';
+import { getArmoryUrl, getGuildArmoryUrl } from '../../game/armory';
 import { getSpecArtPath } from '../../game/classIconHelper';
 import { CLASS_NAMES, Role } from '../../game/wow';
 import { LEGION_SPECS, LegionSpec, specById } from '../../game/wow-specs';
 import { FilterDropdownOption } from '../../shared/filter-dropdown.types';
+import { formatClock } from '../../shared/time-format';
 
 export const HALL_OF_FAME_FILE = 'assets/data/hall-of-fame.snapshot.json';
 
@@ -37,9 +38,44 @@ export interface ArenaTitleEntry {
   holders: ArenaHolderEntry[];
 }
 
+export interface RaidGuildEntry {
+  name: string;
+  realm: string;
+  faction: number;
+}
+
+export interface RaidLogEntry {
+  realm: string;
+  logId: number;
+}
+
+export interface FastestClearEntry {
+  guild: RaidGuildEntry;
+  clearMs: number;
+  wipes: number;
+  endedAt: string;
+  log: RaidLogEntry;
+}
+
+export interface FastestKillEntry {
+  guild: RaidGuildEntry;
+  fightMs: number;
+  killedAt: string;
+  log: RaidLogEntry;
+}
+
+export interface BossRecordEntry {
+  name: string;
+  portrait: string;
+  fastest?: FastestKillEntry;
+}
+
 export interface HallOfFameRaid {
   name: string;
   difficulty: string;
+  difficultySlug: string;
+  fastestClear?: FastestClearEntry;
+  bosses: BossRecordEntry[];
   specOrder: number[];
   champions: SpecChampionsEntry[];
 }
@@ -61,7 +97,8 @@ export interface HallOfFameFile {
 }
 
 export interface ChampionLink {
-  route?: string[];
+  route?: Array<string | number>;
+  queryParams?: Record<string, string>;
   href?: string;
 }
 
@@ -81,6 +118,31 @@ export interface ChampionGroup {
   role: Role;
   label: string;
   plaques: SpecPlaque[];
+}
+
+export interface SpeedRecord {
+  guild: RaidGuildEntry;
+  guildLink: ChampionLink;
+  time: string;
+  date: string;
+  timeLink?: ChampionLink;
+}
+
+export interface ClearRecord extends SpeedRecord {
+  wipes: number;
+}
+
+export interface BossRecord {
+  name: string;
+  portrait: string;
+  record?: SpeedRecord;
+}
+
+export interface SpeedRecords {
+  raid: string;
+  difficulty: string;
+  clear?: ClearRecord;
+  bosses: BossRecord[];
 }
 
 export interface ArenaHolder extends ArenaHolderEntry {
@@ -135,6 +197,35 @@ export function championGroups(season: HallOfFameSeason): ChampionGroup[] {
       };
     })
   }));
+}
+
+export function speedRecords(season: HallOfFameSeason): SpeedRecords | undefined {
+  const raid = season.raid;
+  if (!raid) {
+    return undefined;
+  }
+
+  const record = (guild: RaidGuildEntry, milliseconds: number, date: string, timeRoute: Array<string | number>): SpeedRecord => ({
+    guild,
+    guildLink: season.sealedAt
+      ? { href: getGuildArmoryUrl(guild.name, guild.realm) }
+      : { route: raidGuildLink(guild), queryParams: { difficulty: raid.difficultySlug } },
+    time: formatClock(Math.round(milliseconds / 1000)),
+    date,
+    ...(season.sealedAt ? {} : { timeLink: { route: timeRoute } })
+  });
+  const clear = raid.fastestClear;
+
+  return {
+    raid: raid.name,
+    difficulty: raid.difficulty,
+    clear: clear && { ...record(clear.guild, clear.clearMs, clear.endedAt, raidRunLink(clear.log)), wipes: clear.wipes },
+    bosses: raid.bosses.map(({ name, portrait, fastest }) => ({
+      name,
+      portrait,
+      record: fastest && record(fastest.guild, fastest.fightMs, fastest.killedAt, raidLogLink(fastest.log))
+    }))
+  };
 }
 
 export function arenaTitleCards(season: HallOfFameSeason): ArenaTitleCard[] {

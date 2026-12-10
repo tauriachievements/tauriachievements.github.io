@@ -68,8 +68,12 @@ function writeSourceData(srcDir) {
     ],
     bosses: [{ id: 1853, slug: "nythendra", name: "Nythendra" }],
     specs: [{ id: 63, class: 8, name: "Fire", role: "dps" }, { id: 65, class: 2, name: "Holy", role: "healer" }],
-    guilds: [],
-    logs: [],
+    guilds: [["Skill Issue", "Evermoon", 1, 764]],
+    logs: [
+      ["Evermoon", 1, 0, 16, 1795483125, 100000, 0, 1, 2, 0, 20],
+      ["Tauri", 2, 0, 16, 1795483200, 90000, -1, 0, 0, 0, 20],
+    ],
+    clears: [["Evermoon", 16, "Evermoon", [1]]],
     top: [],
     items: [],
     invalidLogs: [["Tauri", 2, "Invalid log, bug abusing"]],
@@ -133,6 +137,26 @@ test("buildLiveSeason names each spec's first place in Mythic+ and on Mythic, an
     raid: {
       name: "The Emerald Nightmare",
       difficulty: "Mythic",
+      difficultySlug: "mythic",
+      fastestClear: {
+        guild: { name: "Skill Issue", realm: "Evermoon", faction: 1 },
+        clearMs: 100000,
+        wipes: 2,
+        endedAt: new Date(1795483125000).toISOString(),
+        log: { realm: "Evermoon", logId: 1 },
+      },
+      bosses: [
+        {
+          name: "Nythendra",
+          portrait: "assets/emerald-nightmare/01-nythendra.png",
+          fastest: {
+            guild: { name: "Skill Issue", realm: "Evermoon", faction: 1 },
+            fightMs: 100000,
+            killedAt: new Date(1795483125000).toISOString(),
+            log: { realm: "Evermoon", logId: 1 },
+          },
+        },
+      ],
       specOrder: await tierListOrderOf(63, 65),
       champions: [
         { spec: 65, champions: [{ name: "Light", realm: "Tauri", guild: "", classId: 2, score: 6969 }] },

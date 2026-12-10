@@ -20,8 +20,17 @@ function loadModules() {
     importAppModule("features/raids/raid-logs.ts"),
     importAppModule("features/raids/raid-scores.ts"),
     importAppModule("features/raids/raid-tier-list.ts"),
+    importAppModule("features/raids/raid-clears.ts"),
     importAppModule("features/pvp/arena-games.ts"),
-  ]).then(([mythicPlus, seasons, raidLogs, raidScores, tierList, arena]) => ({ mythicPlus, seasons, raidLogs, raidScores, tierList, arena }));
+  ]).then(([mythicPlus, seasons, raidLogs, raidScores, tierList, raidClears, arena]) => ({
+    mythicPlus,
+    seasons,
+    raidLogs,
+    raidScores,
+    tierList,
+    raidClears,
+    arena,
+  }));
 }
 
 function mythicPlusChampions(srcDir, { mythicPlus }) {
@@ -43,7 +52,47 @@ function mythicPlusChampions(srcDir, { mythicPlus }) {
   return { index, champions };
 }
 
-function raidChampions(srcDir, { raidLogs, raidScores, tierList }) {
+function guildEntry(guild) {
+  return { name: guild.name, realm: guild.realm, faction: guild.faction };
+}
+
+function logEntry(kill) {
+  return { realm: kill.realm, logId: kill.logId };
+}
+
+function speedRecords(index, difficulty, { raidClears }) {
+  const { clear, bosses } = raidClears.guildSpeedRecords(index, difficulty);
+  return {
+    ...(clear
+      ? {
+          fastestClear: {
+            guild: guildEntry(clear.guild),
+            clearMs: clear.clearMs,
+            wipes: clear.wipes,
+            endedAt: new Date(clear.endedAt).toISOString(),
+            log: logEntry(clear.last),
+          },
+        }
+      : {}),
+    bosses: bosses.map(({ boss, kill }) => ({
+      name: boss.name,
+      portrait: boss.portrait,
+      ...(kill
+        ? {
+            fastest: {
+              guild: guildEntry(kill.guild),
+              fightMs: kill.fightMs,
+              killedAt: new Date(kill.killedAt).toISOString(),
+              log: logEntry(kill),
+            },
+          }
+        : {}),
+    })),
+  };
+}
+
+function raidChampions(srcDir, modules) {
+  const { raidLogs, raidScores, tierList } = modules;
   const file = readJson(srcDir, `${raidLogs.RAID_LOGS_DATA_DIR}/index.json`);
   const index = raidLogs.decodeIndex(file);
   const difficulty = index.difficulties.find((entry) => entry.slug === RAID_DIFFICULTY);
@@ -71,7 +120,17 @@ function raidChampions(srcDir, { raidLogs, raidScores, tierList }) {
     })),
   }));
   const specOrder = tierList.TIER_LIST_ROLES.flatMap(({ role }) => tierList.tierListOrder(scores, role));
-  return { generatedAt: file.generatedAt, raid: { name: index.raid.name, difficulty: difficulty.name, specOrder, champions } };
+  return {
+    generatedAt: file.generatedAt,
+    raid: {
+      name: index.raid.name,
+      difficulty: difficulty.name,
+      difficultySlug: difficulty.slug,
+      ...speedRecords(index, difficulty, modules),
+      specOrder,
+      champions,
+    },
+  };
 }
 
 function arenaTitles(srcDir, { arena }) {

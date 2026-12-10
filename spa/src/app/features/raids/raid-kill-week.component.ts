@@ -2,7 +2,8 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NamedKillWeek } from './raid-kill-weeks';
-import { formatFightTime, raidLogLink } from './raid-display';
+import { formatFightTime } from './raid-display';
+import { raidLogLink } from '../../core/page-links';
 
 @Component({
   selector: 'app-raid-kill-week',

@@ -54,7 +54,7 @@ Romania, Colombia, Russia and Germany round out the list.
 | Raids | Emerald Nightmare logs, guild progression, character rankings, a spec tier list, talent analytics, the races to realm first (Emerald Nightmare, Trial of Valor), realm-first history |
 | Mythic+ | Scored leaderboards with character and guild pages, statistics, records, and the LegionKeyHistory addon |
 | Realm Stats | Class, race and faction balance, item level and time played across the realms |
-| Hall of Fame | Each season's best player of every spec in Mythic+ and Mythic raiding, its arena Gladiators, and the AP Chest Looters |
+| Hall of Fame | Each season's best player of every spec in Mythic+ and Mythic raiding, its arena Gladiators and fastest raiding guilds, and the AP Chest Looters |
 
 ## How it works
 

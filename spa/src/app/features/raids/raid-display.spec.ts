@@ -10,9 +10,7 @@ import {
   formatPerSecond,
   nameMatches,
   parseBossView,
-  raidLogLink,
-  raidRaceIcon,
-  raidRunLink
+  raidRaceIcon
 } from './raid-display';
 
 describe('parseBossView', () => {
@@ -61,14 +59,6 @@ describe('formatting', () => {
     expect(nameMatches('Ørna', 'rna')).toBe(true);
     expect(nameMatches('Kael', 'x')).toBe(false);
     expect(nameMatches('Kael', '  ')).toBe(true);
-  });
-
-  it('links a log by its realm and id', () => {
-    expect(raidLogLink({ realm: 'WoD', logId: 283007 })).toEqual(['/raid-logs', 'log', 'wod', 283007]);
-  });
-
-  it('links a full run by the realm and id of its last kill', () => {
-    expect(raidRunLink({ realm: 'WoD', logId: 283007 })).toEqual(['/raid-logs', 'run', 'wod', 283007]);
   });
 });
 

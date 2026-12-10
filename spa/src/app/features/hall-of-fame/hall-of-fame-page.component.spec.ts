@@ -17,6 +17,27 @@ const live: HallOfFameSeason = {
   raid: {
     name: 'The Emerald Nightmare',
     difficulty: 'Mythic',
+    difficultySlug: 'mythic',
+    fastestClear: {
+      guild: { name: 'Outlaws', realm: 'Tauri', faction: 0 },
+      clearMs: 3_650_400,
+      wipes: 1,
+      endedAt: '2026-11-20T21:30:00.000Z',
+      log: { realm: 'Tauri', logId: 5120 }
+    },
+    bosses: [
+      {
+        name: 'Nythendra',
+        portrait: 'assets/emerald-nightmare/01-nythendra.png',
+        fastest: {
+          guild: { name: 'Miracle', realm: 'Evermoon', faction: 1 },
+          fightMs: 130_400,
+          killedAt: '2026-11-18T20:05:00.000Z',
+          log: { realm: 'Evermoon', logId: 777 }
+        }
+      },
+      { name: 'Xavius', portrait: 'assets/emerald-nightmare/07-xavious.png' }
+    ],
     specOrder: [581],
     champions: [{ spec: 581, champions: [{ name: 'Bea', realm: 'Tauri', guild: '', classId: 12, score: 6969 }] }]
   },
@@ -65,7 +86,7 @@ describe('HallOfFamePageComponent', () => {
     expect(texts(element, '.title-head h3')).toEqual(['Gladiator', 'Season Gladiator']);
     expect(texts(element, '.holder-name')).toEqual(['Zerololq']);
     expect(texts(element, '.title-season-gladiator .unclaimed')).toEqual(['Unclaimed']);
-    expect(texts(element, '.section-heading')).toEqual(['Gladiators', 'Damage', 'Healers', 'Tanks']);
+    expect(texts(element, '.section-heading')).toEqual(['Gladiators', 'Damage', 'Healers', 'Tanks', 'Fastest Guilds']);
     expect(element.querySelectorAll('.plaque')).toHaveLength(36);
   });
 
@@ -80,6 +101,22 @@ describe('HallOfFamePageComponent', () => {
     expect(Array.from(vengeance.querySelectorAll('.champion-name')).map(link => link.getAttribute('href')))
       .toEqual(['/mythic-plus/character/evermoon/Pashao', '/raid-logs/character/tauri/Bea']);
     expect(texts(arms, '.champion')).toEqual(['Unclaimed', 'Unclaimed']);
+  });
+
+  it("shows the fastest guild clear and each boss's fastest guild kill, linked to the run, the log and the guild", async () => {
+    const { element } = await open('/hall-of-fame');
+    const clear = element.querySelector<HTMLElement>('.clear-record')!;
+    const bosses = Array.from(element.querySelectorAll<HTMLElement>('.boss-record'));
+
+    expect(texts(clear, '.record-guild')).toEqual(['Outlaws']);
+    expect(texts(clear, '.record-time')).toEqual(['Time 1:00:50']);
+    expect(clear.querySelector('.record-time')?.getAttribute('href')).toBe('/raid-logs/run/tauri/5120');
+    expect(clear.querySelector('.record-guild')?.getAttribute('href')).toBe('/raid-logs/guild/tauri/Outlaws?difficulty=mythic');
+    expect(bosses.map(boss => boss.querySelector('h3')?.textContent?.trim())).toEqual(['Nythendra', 'Xavius']);
+    expect(texts(bosses[0], '.record-guild')).toEqual(['Miracle']);
+    expect(texts(bosses[0], '.record-time')).toEqual(['Time 2:10']);
+    expect(bosses[0].querySelector('.record-time')?.getAttribute('href')).toBe('/raid-logs/log/evermoon/777');
+    expect(texts(bosses[1], '.unclaimed')).toEqual(['Unclaimed']);
   });
 
   it('opens an older season from the address, and leaves the newest season out of it', async () => {

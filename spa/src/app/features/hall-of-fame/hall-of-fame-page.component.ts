@@ -17,7 +17,8 @@ import {
   championGroups,
   pickSeason,
   seasonOptions,
-  seasonParam
+  seasonParam,
+  speedRecords
 } from './hall-of-fame';
 
 @Component({
@@ -50,6 +51,10 @@ export class HallOfFamePageComponent {
   readonly groups = computed(() => {
     const season = this.season();
     return season ? championGroups(season) : [];
+  });
+  readonly records = computed(() => {
+    const season = this.season();
+    return season ? speedRecords(season) : undefined;
   });
   readonly arenaCards = computed(() => {
     const season = this.season();

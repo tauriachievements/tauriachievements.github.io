@@ -341,6 +341,146 @@ h1 {
   font-style: italic;
 }
 
+.section-note {
+  margin: -6px 0 0;
+  color: #8d8d8d;
+  font-size: 13px;
+  text-align: center;
+}
+
+.records {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 14px;
+}
+
+.record {
+  @include spotlight-card;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #262219;
+  border-top: 2px solid rgba($gold, .6);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba($gold, .06), #0a0a0a 72%);
+}
+
+.clear-record {
+  justify-content: center;
+  padding: 18px 22px;
+  border: 1px solid rgba($gold, .45);
+  background:
+    radial-gradient(120% 150% at 0 0, rgba($gold, .16), transparent 62%),
+    #0d0c09;
+  box-shadow: 0 0 28px rgba($gold, .12);
+
+  .record-guild { font-size: 22px; }
+
+  .record-time { font-size: 30px; }
+}
+
+.record-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  h3 {
+    margin: 0;
+    color: #f0e6cc;
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+
+.record-icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  fill: none;
+  filter: drop-shadow(0 0 10px rgba($gold, .45));
+  stroke: $gold;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.record-title { min-width: 0; }
+
+.record-kicker {
+  margin: 0;
+  color: $gold;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.boss-portrait {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid rgba($gold, .6);
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba($gold, .25);
+  object-fit: cover;
+}
+
+.record-holder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.record-who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.record-guild {
+  overflow: hidden;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible { text-decoration: underline; }
+}
+
+.record-realm {
+  color: #8d8d8d;
+  font-size: 12px;
+}
+
+.record-time {
+  color: #f3d27a;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.record-time {
+  &:hover,
+  &:focus-visible { text-decoration: underline; }
+}
+
+.record-meta {
+  margin: 0;
+  color: #8d8d8d;
+  font-size: 12px;
+}
+
+@media (min-width: $phone-breakpoint + 1) {
+  .clear-record { grid-column: span 2; }
+}
+
 @include motion-safe {
   h1 { animation: mp-sheen 7s ease-in-out 1s infinite; }
 
@@ -349,7 +489,9 @@ h1 {
 
 @media (pointer: coarse) {
   .holder-name,
-  .champion-name {
+  .champion-name,
+  .record-guild,
+  .record-time {
     margin-block: -8px;
     padding-block: 8px;
   }
@@ -373,5 +515,13 @@ h1 {
   .title-head h3 {
     font-size: 16px;
     letter-spacing: .04em;
+  }
+
+  .clear-record {
+    padding: 16px;
+
+    .record-guild { font-size: 18px; }
+
+    .record-time { font-size: 24px; }
   }
 }

@@ -24,10 +24,9 @@ import {
   formatPerSecond,
   iconSrcset,
   itemIconUrl,
-  raidLogLink,
   spellUrl
 } from './raid-display';
-import { raidCharacterLink } from '../../core/page-links';
+import { raidCharacterLink, raidLogLink } from '../../core/page-links';
 import { defaultDifficulty } from './raid-logs';
 import { scoresBySpecForKills, specMetric } from './raid-scores';
 import {

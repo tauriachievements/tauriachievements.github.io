@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getArmoryUrl } from '../../game/armory';
+import { getArmoryUrl, getGuildArmoryUrl } from '../../game/armory';
 import {
   ArenaHolderEntry,
   ChampionEntry,
@@ -9,7 +9,8 @@ import {
   championGroups,
   pickSeason,
   seasonOptions,
-  seasonParam
+  seasonParam,
+  speedRecords
 } from './hall-of-fame';
 
 const champion = (name: string, classId: number, score: number, realm = 'Evermoon'): ChampionEntry =>
@@ -30,6 +31,27 @@ const live: HallOfFameSeason = {
   raid: {
     name: 'The Emerald Nightmare',
     difficulty: 'Mythic',
+    difficultySlug: 'mythic',
+    fastestClear: {
+      guild: { name: 'Outlaws', realm: 'Tauri', faction: 0 },
+      clearMs: 3_650_400,
+      wipes: 1,
+      endedAt: '2026-11-20T21:30:00.000Z',
+      log: { realm: 'Tauri', logId: 5120 }
+    },
+    bosses: [
+      {
+        name: 'Nythendra',
+        portrait: 'assets/emerald-nightmare/01-nythendra.png',
+        fastest: {
+          guild: { name: 'Miracle', realm: 'Evermoon', faction: 1 },
+          fightMs: 130_400,
+          killedAt: '2026-11-18T20:05:00.000Z',
+          log: { realm: 'Evermoon', logId: 777 }
+        }
+      },
+      { name: 'Xavius', portrait: 'assets/emerald-nightmare/07-xavious.png' }
+    ],
     specOrder: [269, 259, 581, 250],
     champions: [{ spec: 581, champions: [champion('Bea', 12, 6969, 'Tauri')] }]
   },
@@ -118,6 +140,42 @@ describe('championGroups', () => {
     const noRaid: HallOfFameSeason = { ...live, raid: undefined };
 
     expect(championGroups(noRaid).flatMap(group => group.plaques).every(entry => entry.raid.length === 0)).toBe(true);
+  });
+});
+
+describe('speedRecords', () => {
+  it("gives the season's fastest guild clear and each boss's fastest guild kill, with their times", () => {
+    const records = speedRecords(live)!;
+
+    expect([records.raid, records.difficulty]).toEqual(['The Emerald Nightmare', 'Mythic']);
+    expect([records.clear?.guild.name, records.clear?.time, records.clear?.wipes, records.clear?.date])
+      .toEqual(['Outlaws', '1:00:50', 1, '2026-11-20T21:30:00.000Z']);
+    expect(records.bosses.map(boss => [boss.name, boss.portrait, boss.record?.guild.name, boss.record?.time])).toEqual([
+      ['Nythendra', 'assets/emerald-nightmare/01-nythendra.png', 'Miracle', '2:10'],
+      ['Xavius', 'assets/emerald-nightmare/07-xavious.png', undefined, undefined]
+    ]);
+  });
+
+  it("links a live season's times to the full run and the log, and its guilds to their page on the difficulty", () => {
+    const records = speedRecords(live)!;
+
+    expect(records.clear?.timeLink).toEqual({ route: ['/raid-logs', 'run', 'tauri', 5120] });
+    expect(records.clear?.guildLink).toEqual({ route: ['/raid-logs', 'guild', 'tauri', 'Outlaws'], queryParams: { difficulty: 'mythic' } });
+    expect(records.bosses[0].record?.timeLink).toEqual({ route: ['/raid-logs', 'log', 'evermoon', 777] });
+    expect(records.bosses[0].record?.guildLink).toEqual({ route: ['/raid-logs', 'guild', 'evermoon', 'Miracle'], queryParams: { difficulty: 'mythic' } });
+  });
+
+  it("links a sealed season's guilds to the armory, and leaves its times unlinked", () => {
+    const records = speedRecords(sealed)!;
+
+    expect(records.clear?.guildLink).toEqual({ href: getGuildArmoryUrl('Outlaws', 'Tauri') });
+    expect(records.clear?.timeLink).toBeUndefined();
+    expect(records.bosses[0].record?.timeLink).toBeUndefined();
+  });
+
+  it('has no records in a season without a raid, and no clear record before any guild clears the raid', () => {
+    expect(speedRecords({ ...live, raid: undefined })).toBeUndefined();
+    expect(speedRecords({ ...live, raid: { ...live.raid!, fastestClear: undefined } })?.clear).toBeUndefined();
   });
 });
 
