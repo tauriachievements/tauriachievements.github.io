@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
+const { importAppModule } = require("./app-modules");
 const {
   buildLiveSeason,
   combineSeasons,
@@ -101,6 +102,12 @@ function writeSourceData(srcDir) {
   });
 }
 
+async function tierListOrderOf(firstDps, firstHealer) {
+  const { LEGION_SPECS } = await importAppModule("game/wow-specs.ts");
+  const role = (name, first) => [first, ...LEGION_SPECS.filter((spec) => spec.role === name && spec.id !== first).map((spec) => spec.id)];
+  return [...role("dps", firstDps), ...role("healer", firstHealer), ...LEGION_SPECS.filter((spec) => spec.role === "tank").map((spec) => spec.id)];
+}
+
 function tempDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), "hall-of-fame-"));
 }
@@ -126,6 +133,7 @@ test("buildLiveSeason names each spec's first place in Mythic+ and on Mythic, an
     raid: {
       name: "The Emerald Nightmare",
       difficulty: "Mythic",
+      specOrder: await tierListOrderOf(63, 65),
       champions: [
         { spec: 65, champions: [{ name: "Light", realm: "Tauri", guild: "", classId: 2, score: 6969 }] },
         { spec: 63, champions: [{ name: "Sósa", realm: "Evermoon", guild: "Skill Issue", classId: 8, score: 6969 }] },

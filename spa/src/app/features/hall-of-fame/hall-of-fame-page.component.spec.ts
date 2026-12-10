@@ -17,6 +17,7 @@ const live: HallOfFameSeason = {
   raid: {
     name: 'The Emerald Nightmare',
     difficulty: 'Mythic',
+    specOrder: [581],
     champions: [{ spec: 581, champions: [{ name: 'Bea', realm: 'Tauri', guild: '', classId: 12, score: 6969 }] }]
   },
   arena: [
@@ -64,7 +65,7 @@ describe('HallOfFamePageComponent', () => {
     expect(texts(element, '.title-head h3')).toEqual(['Gladiator', 'Season Gladiator']);
     expect(texts(element, '.holder-name')).toEqual(['Zerololq']);
     expect(texts(element, '.title-season-gladiator .unclaimed')).toEqual(['Unclaimed']);
-    expect(texts(element, '.section-heading')).toEqual(['Gladiators', 'Tanks', 'Healers', 'Damage']);
+    expect(texts(element, '.section-heading')).toEqual(['Gladiators', 'Damage', 'Healers', 'Tanks']);
     expect(element.querySelectorAll('.plaque')).toHaveLength(36);
   });
 

@@ -40,6 +40,7 @@ export interface ArenaTitleEntry {
 export interface HallOfFameRaid {
   name: string;
   difficulty: string;
+  specOrder: number[];
   champions: SpecChampionsEntry[];
 }
 
@@ -95,9 +96,9 @@ export interface ArenaTitleCard {
 }
 
 const ROLE_GROUPS: ReadonlyArray<Omit<ChampionGroup, 'plaques'>> = [
-  { role: 'tank', label: 'Tanks' },
+  { role: 'dps', label: 'Damage' },
   { role: 'healer', label: 'Healers' },
-  { role: 'dps', label: 'Damage' }
+  { role: 'tank', label: 'Tanks' }
 ];
 
 export function pickSeason(file: HallOfFameFile, id: string | null): HallOfFameSeason | undefined {
@@ -123,7 +124,7 @@ export function championGroups(season: HallOfFameSeason): ChampionGroup[] {
 
   return ROLE_GROUPS.map(group => ({
     ...group,
-    plaques: LEGION_SPECS.filter(spec => spec.role === group.role).map(spec => {
+    plaques: inSpecOrder(LEGION_SPECS.filter(spec => spec.role === group.role), season.raid?.specOrder ?? []).map(spec => {
       const className = CLASS_NAMES[spec.classId];
       return {
         spec,
@@ -147,6 +148,14 @@ export function arenaTitleCards(season: HallOfFameSeason): ArenaTitleCard[] {
       href: getArmoryUrl(holder.name, holder.realm)
     }))
   }));
+}
+
+function inSpecOrder(specs: readonly LegionSpec[], order: readonly number[]): LegionSpec[] {
+  const position = (spec: LegionSpec) => {
+    const index = order.indexOf(spec.id);
+    return index === -1 ? order.length : index;
+  };
+  return [...specs].sort((a, b) => position(a) - position(b));
 }
 
 function championsBySpec(entries: readonly SpecChampionsEntry[]): ReadonlyMap<number, readonly ChampionEntry[]> {

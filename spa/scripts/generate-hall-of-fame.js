@@ -19,8 +19,9 @@ function loadModules() {
     importAppModule("features/mythic-plus/mythic-plus-seasons.ts"),
     importAppModule("features/raids/raid-logs.ts"),
     importAppModule("features/raids/raid-scores.ts"),
+    importAppModule("features/raids/raid-tier-list.ts"),
     importAppModule("features/pvp/arena-games.ts"),
-  ]).then(([mythicPlus, seasons, raidLogs, raidScores, arena]) => ({ mythicPlus, seasons, raidLogs, raidScores, arena }));
+  ]).then(([mythicPlus, seasons, raidLogs, raidScores, tierList, arena]) => ({ mythicPlus, seasons, raidLogs, raidScores, tierList, arena }));
 }
 
 function mythicPlusChampions(srcDir, { mythicPlus }) {
@@ -42,7 +43,7 @@ function mythicPlusChampions(srcDir, { mythicPlus }) {
   return { index, champions };
 }
 
-function raidChampions(srcDir, { raidLogs, raidScores }) {
+function raidChampions(srcDir, { raidLogs, raidScores, tierList }) {
   const file = readJson(srcDir, `${raidLogs.RAID_LOGS_DATA_DIR}/index.json`);
   const index = raidLogs.decodeIndex(file);
   const difficulty = index.difficulties.find((entry) => entry.slug === RAID_DIFFICULTY);
@@ -58,7 +59,8 @@ function raidChampions(srcDir, { raidLogs, raidScores }) {
           .filter((kill) => kill.invalid === undefined)
       : [];
   });
-  const champions = raidScores.specChampions(index.bosses, bossKills).map(({ spec, champions: scores }) => ({
+  const scores = raidScores.scoresBySpec(index.bosses, bossKills);
+  const champions = raidScores.specChampions(scores).map(({ spec, champions: scores }) => ({
     spec: spec.id,
     champions: scores.map(({ character, score }) => ({
       name: character.name,
@@ -68,7 +70,8 @@ function raidChampions(srcDir, { raidLogs, raidScores }) {
       score,
     })),
   }));
-  return { generatedAt: file.generatedAt, raid: { name: index.raid.name, difficulty: difficulty.name, champions } };
+  const specOrder = tierList.TIER_LIST_ROLES.flatMap(({ role }) => tierList.tierListOrder(scores, role));
+  return { generatedAt: file.generatedAt, raid: { name: index.raid.name, difficulty: difficulty.name, specOrder, champions } };
 }
 
 function arenaTitles(srcDir, { arena }) {

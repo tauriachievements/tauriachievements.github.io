@@ -321,7 +321,7 @@ describe('scoreCharacters', () => {
     });
 
     it("names each spec's highest score, in the game's spec order", () => {
-      expect(specChampions(bosses, bossKills).map(({ spec, champions }) =>
+      expect(specChampions(scoresBySpec(bosses, bossKills)).map(({ spec, champions }) =>
         [spec.id, champions.map(entry => [entry.character.name, entry.score])])).toEqual([
         [65, [['Light', MAX_SCORE]]],
         [66, [['Tank', MAX_SCORE]]],
@@ -333,7 +333,7 @@ describe('scoreCharacters', () => {
     it('names everyone who shares the highest score of a spec', () => {
       const shared = [[kill(0, 1, [[character('Best'), fire, 100], [character('Twin'), fire, 100], [character('Low'), fire, 50]])], [], [], []];
 
-      expect(specChampions(bosses, shared)[0].champions.map(entry => entry.character.name)).toEqual(['Best', 'Twin']);
+      expect(specChampions(scoresBySpec(bosses, shared))[0].champions.map(entry => entry.character.name)).toEqual(['Best', 'Twin']);
     });
 
     it("sorts one difficulty's kills by boss before scoring them", () => {

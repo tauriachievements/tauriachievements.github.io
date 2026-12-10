@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { specById } from '../../game/wow-specs';
+import { LEGION_SPECS, specById } from '../../game/wow-specs';
 import { RaidCharacter, RaidSpec } from './raid-logs.types';
 import { SpecCharacterScore } from './raid-scores';
-import { FEW_PLAYERS, SPEC_TIERS, TIER_LIST_ROLES, describeTiers, percentOfBest, roleTierList, tierFor } from './raid-tier-list';
+import { FEW_PLAYERS, SPEC_TIERS, TIER_LIST_ROLES, describeTiers, percentOfBest, roleTierList, tierFor, tierListOrder } from './raid-tier-list';
 
 function raidSpec(id: number): RaidSpec {
   const spec = specById(id)!;
@@ -113,5 +113,21 @@ describe('roleTierList', () => {
     expect(empty.rows.every(row => row.specs.length === 0)).toBe(true);
     expect(empty.characterCount).toBe(0);
     expect(empty.unplayed).toHaveLength(24);
+  });
+});
+
+describe('tierListOrder', () => {
+  it("lists a role's specs as its tier list reads, best first, then the specs nobody played", () => {
+    const tanks = roleTierList(tankScores, 'tank', 'Tank', 'mythic');
+
+    expect(tierListOrder(tankScores, 'tank')).toEqual([BLOOD, VENGEANCE, PROTECTION_PALADIN, BREWMASTER, GUARDIAN, 73]);
+    expect(tierListOrder(tankScores, 'tank').slice(0, -1)).toEqual(tanks.rows.flatMap(row => row.specs.map(spec => spec.id)));
+  });
+
+  it("keeps the game's order between specs with the same score, and among the specs nobody played", () => {
+    const healers = new Map([players(RESTORATION_DRUID, 10, 4000), players(MISTWEAVER, 10, 4000)]);
+    const unplayed = LEGION_SPECS.filter(spec => spec.role === 'healer' && spec.id !== RESTORATION_DRUID && spec.id !== MISTWEAVER);
+
+    expect(tierListOrder(healers, 'healer')).toEqual([MISTWEAVER, RESTORATION_DRUID, ...unplayed.map(spec => spec.id)]);
   });
 });

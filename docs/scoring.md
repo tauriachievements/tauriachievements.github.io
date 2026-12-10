@@ -724,6 +724,8 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 
 - **Code:** `roleTierList`, `percentOfBest` and `tierFor` in
   `spa/src/app/features/raids/raid-tier-list.ts`; the page is `/raid-logs/tier-list`.
+  `tierListOrder` gives a list's specs in the order it reads, for the
+  [Hall of Fame](#hall-of-fame).
 - Three lists, DPS, Heal and Tank, each from the spec performance above on the picked
   difficulty: HPS for healers, DPS for tanks and damage dealers. A spec's icon links to its
   role's tab of the leaderboard with the spec picked, and its tooltip names the score after that
@@ -1057,8 +1059,8 @@ puts everyone else on the bench, taking turns from match to match.
 The Season Champions page, `/hall-of-fame` (issue #293): each season's best player of every
 spec, and its arena Gladiators.
 
-- **Code:** `specChampions` in `mythic-plus.ts` and in `raid-scores.ts`, `topTitleHolders` in
-  `arena-games.ts`. The build writes their results ([data-pipeline.md](data-pipeline.md#hall-of-fame))
+- **Code:** `specChampions` in `mythic-plus.ts` and in `raid-scores.ts`, `tierListOrder` in
+  `raid-tier-list.ts`, `topTitleHolders` in `arena-games.ts`. The build writes their results ([data-pipeline.md](data-pipeline.md#hall-of-fame))
   and `hall-of-fame.ts` lays them out.
 - **Mythic+:** each spec's first place on the leaderboard with that class and spec picked: the
   [player score](#mythic) over the runs played as that spec (`rankPlayersBySpec`), for the whole
@@ -1072,13 +1074,18 @@ spec, and its arena Gladiators.
   [arena titles](#arena-titles) rules with the default 50-game minimum. A holder also needs the 50
   wins a season reward needs; a holder short of them is left out, and the place doesn't pass to
   the next player.
-- A spec nobody played reads "Unclaimed". The specs are grouped Tanks, Healers and Damage, in the
-  game's spec order inside each group.
+- A spec nobody played reads "Unclaimed". Below the Gladiators the specs are grouped Damage,
+  Healers and Tanks, the order of the [tier list](#raid-spec-tier-list)'s DPS, Heal and Tank
+  lists. Inside each group they follow that list on Mythic: as it reads, best first, then the
+  specs nobody played in the game's order (`tierListOrder`). The build keeps the order with the
+  season, so a sealed season keeps the order it ended with. A season without a Mythic raid shows
+  the game's spec order.
 - A live season's names link to the Mythic+ profile and the raid character page. A sealed
   season's link to the armory, since the site's pages have moved on to a later season. Arena
   names always link to the armory.
 - **Tests:** `mythic-plus.spec.ts` and `raid-scores.spec.ts` (`specChampions`),
-  `arena-games.spec.ts` (`topTitleHolders`), `hall-of-fame.spec.ts`,
+  `raid-tier-list.spec.ts` (`tierListOrder`), `arena-games.spec.ts` (`topTitleHolders`),
+  `hall-of-fame.spec.ts`,
   `hall-of-fame-page.component.spec.ts`, `scripts/generate-hall-of-fame.test.js`.
 
 ## Rated BG Picker statistics

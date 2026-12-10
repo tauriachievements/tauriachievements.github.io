@@ -815,21 +815,24 @@ which `scripts/generate-hall-of-fame.js` writes on every build. It is
   `generatedAt` is the newest of the Mythic+, raid and arena exports the season was worked out from.
 - `mythicPlus`: one `{ spec, champions }` per spec someone played, in the game's spec order, with
   `spec` a Legion spec id and each champion `{ name, realm, guild, classId, score }`.
-- `raid`: `{ name, difficulty, champions }` for the raid in `raid-log-data/` on Mythic, the
-  champions as above. It is left out while that raid has no Mythic difficulty.
+- `raid`: `{ name, difficulty, specOrder, champions }` for the raid in `raid-log-data/` on Mythic,
+  the champions as above. `specOrder` is every spec id in the order of the Mythic tier list's
+  DPS, Heal and Tank lists, which the page lists the specs in. The raid is left out while it has
+  no Mythic difficulty.
 - `arena`: `{ bracket, title, holders }` for 2v2 and 3v3, each holder
   `{ name, realm, guild, classId, spec, rating, wins, games }`.
 
 Who counts is in [scoring.md](scoring.md#hall-of-fame).
 
 **The site's own code works the champions out.** The script loads `mythic-plus.ts`,
-`mythic-plus-seasons.ts`, `raid-logs.ts`, `raid-scores.ts` and `arena-games.ts` through
-`importAppModule` (`scripts/app-modules.js`), which compiles each TypeScript file with the
-installed `typescript` as Node loads it (`app-typescript-hooks.mjs`). So the page can't disagree
-with the leaderboards, no feature imports another, and the page downloads 1.7 kB gzipped instead
-of every Mythic+ dungeon file, every Mythic boss file and both ladders (5.2 MB gzipped on
-10 December 2026). A file the script loads, and everything it imports, stays free of Angular; an import used
-only as a type is fine, since compiling drops it. Over the real data the step takes about a second.
+`mythic-plus-seasons.ts`, `raid-logs.ts`, `raid-scores.ts`, `raid-tier-list.ts` and
+`arena-games.ts` through `importAppModule` (`scripts/app-modules.js`), which compiles each
+TypeScript file with the installed `typescript` as Node loads it (`app-typescript-hooks.mjs`).
+So the page can't disagree with the leaderboards or the tier list, no feature imports another,
+and the page downloads 1.7 kB gzipped instead of every Mythic+ dungeon file, every Mythic boss
+file and both ladders (5.2 MB gzipped on 10 December 2026). A file the script loads, and
+everything it imports, stays free of Angular; an import used only as a type is fine, since
+compiling drops it. Over the real data the step takes about a second.
 
 **The live season and sealed seasons.** The season the data files hold is live: its champions
 follow every deploy. A sealed season is a committed file, `spa/src/hall-of-fame-seasons/<id>.json`:

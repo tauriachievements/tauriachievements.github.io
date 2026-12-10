@@ -30,6 +30,7 @@ const live: HallOfFameSeason = {
   raid: {
     name: 'The Emerald Nightmare',
     difficulty: 'Mythic',
+    specOrder: [269, 259, 581, 250],
     champions: [{ spec: 581, champions: [champion('Bea', 12, 6969, 'Tauri')] }]
   },
   arena: [
@@ -77,15 +78,22 @@ describe('championGroups', () => {
   const plaque = (season: HallOfFameSeason, specId: number) =>
     championGroups(season).flatMap(group => group.plaques).find(entry => entry.spec.id === specId)!;
 
-  it("lists every spec under its role, tanks, healers, then damage, in the game's spec order", () => {
+  it("lists every spec under its role, damage, healers, then tanks, in the order of the season's Mythic tier list", () => {
     const groups = championGroups(live);
 
     expect(groups.map(group => [group.role, group.label, group.plaques.length])).toEqual([
-      ['tank', 'Tanks', 6],
+      ['dps', 'Damage', 24],
       ['healer', 'Healers', 6],
-      ['dps', 'Damage', 24]
+      ['tank', 'Tanks', 6]
     ]);
-    expect(groups[0].plaques.map(entry => entry.spec.id)).toEqual([73, 66, 250, 268, 104, 581]);
+    expect(groups[0].plaques.slice(0, 3).map(entry => entry.spec.id)).toEqual([269, 259, 71]);
+    expect(groups[2].plaques.map(entry => entry.spec.id)).toEqual([581, 250, 73, 66, 268, 104]);
+  });
+
+  it("keeps the game's spec order in a season without a Mythic tier list", () => {
+    const noRaid: HallOfFameSeason = { ...live, raid: undefined };
+
+    expect(championGroups(noRaid)[2].plaques.map(entry => entry.spec.id)).toEqual([73, 66, 250, 268, 104, 581]);
   });
 
   it("puts a spec's Mythic+ and raid champions on its plaque, with the spec's art and class", () => {

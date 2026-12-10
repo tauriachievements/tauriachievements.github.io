@@ -343,12 +343,9 @@ export interface SpecChampions {
   champions: SpecCharacterScore[];
 }
 
-export function specChampions(
-  bosses: readonly RaidBoss[],
-  bossKills: ReadonlyArray<readonly RaidKillDetails[]>
-): SpecChampions[] {
+export function specChampions(scores: ReadonlyMap<RaidSpec, readonly SpecCharacterScore[]>): SpecChampions[] {
   const gameOrder = (spec: RaidSpec) => LEGION_SPECS.findIndex(definition => definition.id === spec.id);
-  return [...scoresBySpec(bosses, bossKills)]
+  return [...scores]
     .map(([spec, scores]) => ({ spec, champions: scores.filter(entry => entry.score === scores[0].score) }))
     .sort((a, b) => gameOrder(a.spec) - gameOrder(b.spec));
 }
