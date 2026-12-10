@@ -26,6 +26,7 @@ import {
   rankPlayers,
   rankPlayersBySpec,
   rankRuns,
+  specChampions,
   runIncludesCharacter,
   runIncludesPlayer,
   seasonScoreColors,
@@ -620,6 +621,41 @@ describe('rankPlayersBySpec', () => {
 
   it('leaves out a spec its class does not have', () => {
     expect([...rankPlayersBySpec(runs).values()].flat().map(player => player.member.name)).not.toContain('Odd');
+  });
+});
+
+describe('specChampions', () => {
+  const member = (name: string, classId: number, spec: string, role: Role) =>
+    ({ name, realm: 'Evermoon', class: classId, race: 1, gender: 0, spec, role });
+  const run = (id: string, dungeon: string, score: number, roster: ReturnType<typeof member>[], clearTimeSeconds = 1500) =>
+    ({ id, dungeon, keyLevel: 10, clearTimeSeconds, score, completedAt: '', affixes: [], week: 'fortified' as const, roster });
+
+  it("names each played spec's first place, in the game's spec order", () => {
+    const runs = [
+      run('a', 'hov', 180, [member('Pashao', 12, 'Vengeance', 'tank'), member('Leaf', 11, 'Restoration', 'healer')]),
+      run('b', 'eoa', 190.4, [member('Pashao', 12, 'Havoc', 'dps'), member('Bark', 11, 'Restoration', 'healer')]),
+      run('c', 'hov', 175, [member('Bea', 12, 'Vengeance', 'tank')])
+    ];
+
+    expect(specChampions(runs).map(({ spec, champions }) => [spec.id, champions.map(player => [player.member.name, player.score])])).toEqual([
+      [105, [['Bark', 95.2]]],
+      [577, [['Pashao', 95.2]]],
+      [581, [['Pashao', 90]]]
+    ]);
+  });
+
+  it('names everyone who shares the first place: the same score and the same total time', () => {
+    const runs = [
+      run('a', 'hov', 180, [member('Bea', 12, 'Vengeance', 'tank')]),
+      run('b', 'hov', 180, [member('Ace', 12, 'Vengeance', 'tank')]),
+      run('c', 'hov', 180, [member('Slow', 12, 'Vengeance', 'tank')], 1600)
+    ];
+
+    expect(specChampions(runs)[0].champions.map(player => player.member.name)).toEqual(['Ace', 'Bea']);
+  });
+
+  it('names no spec nobody played', () => {
+    expect(specChampions([])).toEqual([]);
   });
 });
 

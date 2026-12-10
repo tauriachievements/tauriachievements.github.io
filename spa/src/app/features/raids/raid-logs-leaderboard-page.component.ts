@@ -16,9 +16,9 @@ import {
   formatPerSecond,
   guildsWithKills,
   nameMatches,
-  raidCharacterLink,
   raidRaceIcon
 } from './raid-display';
+import { raidCharacterLink } from '../../core/page-links';
 import {
   MAX_SCORE,
   RankedScore,

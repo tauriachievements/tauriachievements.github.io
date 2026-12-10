@@ -18,11 +18,9 @@ import {
   itemIconUrl,
   itemUrl,
   raidBossLink,
-  raidCharacterLink,
-  raidGuildLink,
-  raidRaceIcon,
-  raidRunLink
+  raidRaceIcon
 } from './raid-display';
+import { raidCharacterLink, raidGuildLink, raidRunLink } from '../../core/page-links';
 import {
   RaidCharacter,
   RaidItem,

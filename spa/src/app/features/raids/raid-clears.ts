@@ -1,7 +1,7 @@
 import { realmSlug } from '../../game/wow';
-import { RaidDifficulty, RaidFullClear, RaidGuild, RaidKill } from './raid-logs.types';
-import { guildKey, logKey } from './raid-logs';
-import { mostCommon } from './raid-progression';
+import { RaidBoss, RaidDifficulty, RaidFullClear, RaidGuild, RaidKill, RaidLogsIndex } from './raid-logs.types';
+import { bossesInKillOrder, guildKey, logKey } from './raid-logs';
+import { fastestKills, mostCommon } from './raid-progression';
 
 export type ClearGroups = 'guilds' | 'all';
 
@@ -33,6 +33,26 @@ export interface ClearFilter {
   groups?: ClearGroups;
   faction?: number;
   realm?: string;
+}
+
+export interface BossSpeedRecord {
+  boss: RaidBoss;
+  kill?: RaidKill;
+}
+
+export interface GuildSpeedRecords {
+  clear?: RankedClear;
+  bosses: BossSpeedRecord[];
+}
+
+export function guildSpeedRecords(index: Pick<RaidLogsIndex, 'bosses' | 'kills' | 'clears'>, difficulty: RaidDifficulty): GuildSpeedRecords {
+  return {
+    clear: rankClears(index.clears, difficulty)[0],
+    bosses: bossesInKillOrder(index.bosses).map(boss => ({
+      boss,
+      kill: fastestKills(index.kills.filter(kill => kill.boss === boss && kill.difficulty === difficulty && kill.guild?.name))[0]
+    }))
+  };
 }
 
 export function clearRun(clear: RaidFullClear): RaidClearRun {

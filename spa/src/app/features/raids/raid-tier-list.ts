@@ -87,19 +87,33 @@ function specFacts(score: number, percent: number, count: number, fewPlayers: bo
   ];
 }
 
+function rankRoleSpecs(scores: ReadonlyMap<RaidSpec, readonly SpecCharacterScore[]>, role: Role) {
+  const { classes, characterCount } = specPerformance(scores, role);
+  const ranked = classes
+    .flatMap(group => group.specs.map(spec => ({ spec, className: group.className, color: group.color })))
+    .sort((a, b) => b.spec.score - a.spec.score || (GAME_ORDER.get(a.spec.id) ?? 0) - (GAME_ORDER.get(b.spec.id) ?? 0));
+  return {
+    characterCount,
+    played: ranked.filter(({ spec }) => spec.count > 0),
+    unplayed: ranked.filter(({ spec }) => spec.count === 0)
+  };
+}
+
+export function tierListOrder(scores: ReadonlyMap<RaidSpec, readonly SpecCharacterScore[]>, role: Role): number[] {
+  const { played, unplayed } = rankRoleSpecs(scores, role);
+  return [...played, ...unplayed].map(({ spec }) => spec.id);
+}
+
 export function roleTierList(
   scores: ReadonlyMap<RaidSpec, readonly SpecCharacterScore[]>,
   role: Role,
   title: string,
   difficulty: string
 ): RoleTierList {
-  const { classes, characterCount: characters } = specPerformance(scores, role);
-  const ranked = classes
-    .flatMap(group => group.specs.map(spec => ({ spec, className: group.className, color: group.color })))
-    .sort((a, b) => b.spec.score - a.spec.score || (GAME_ORDER.get(a.spec.id) ?? 0) - (GAME_ORDER.get(b.spec.id) ?? 0));
+  const { characterCount: characters, played: ranked, unplayed } = rankRoleSpecs(scores, role);
   const best = ranked[0]?.spec.score ?? 0;
 
-  const played = ranked.filter(({ spec }) => spec.count > 0).map(({ spec, className, color }): TierSpec => {
+  const played = ranked.map(({ spec, className, color }): TierSpec => {
     const percent = percentOfBest(spec.score, best);
     const fewPlayers = spec.count < FEW_PLAYERS;
     const facts = specFacts(spec.score, percent, spec.count, fewPlayers, role);
@@ -125,6 +139,6 @@ export function roleTierList(
     title,
     characterCount: characters,
     rows: SPEC_TIERS.map(tier => ({ tier, specs: played.filter(spec => tierFor(spec.percentOfBest) === tier) })),
-    unplayed: ranked.filter(({ spec }) => spec.count === 0).map(({ spec, className }) => `${spec.spec} ${className}`)
+    unplayed: unplayed.map(({ spec, className }) => `${spec.spec} ${className}`)
   };
 }

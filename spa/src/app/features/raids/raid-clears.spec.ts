@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { characterClears, clearEndedBy, clearRun, clearSplits, guildClears, rankClears } from './raid-clears';
+import { characterClears, clearEndedBy, clearRun, clearSplits, guildClears, guildSpeedRecords, rankClears } from './raid-clears';
 import { RaidDifficulty, RaidFullClear, RaidGuild, RaidKill } from './raid-logs.types';
 import { logKey } from './raid-logs';
 import { index } from './raid-logs.fixture';
@@ -40,6 +40,42 @@ function guildClear(guild: RaidGuild, endedAtSeconds: number, clearSeconds: numb
     kill(endedAtSeconds, 120, guild, { boss: ilgynoth, difficulty })
   ], guild.realm, difficulty);
 }
+
+describe('guildSpeedRecords', () => {
+  it("names each boss's fastest guild kill on the difficulty, in kill order, without pickup kills", () => {
+    const pickup = kill(5_000, 50);
+    const unnamedKill = kill(5_100, 55, unnamed);
+    const heroicKill = kill(5_200, 40, miracle, { difficulty: heroic });
+    const later = kill(6_000, 90, miracle);
+    const earlier = kill(4_000, 90, outlaws);
+    const ilgynothPickup = kill(7_000, 100, undefined, { boss: ilgynoth });
+    const records = guildSpeedRecords(
+      { bosses: [ilgynoth, nythendra], kills: [pickup, unnamedKill, heroicKill, later, earlier, ilgynothPickup], clears: [] },
+      mythic
+    );
+
+    expect(records.bosses.map(({ boss, kill }) => [boss.slug, kill?.logId])).toEqual([
+      ['nythendra', earlier.logId],
+      ['ilgynoth', undefined]
+    ]);
+    expect(records.clear).toBeUndefined();
+  });
+
+  it('holds the fastest guild clear of the difficulty, never a pickup clear', () => {
+    const records = guildSpeedRecords({
+      bosses: index.bosses,
+      kills: [],
+      clears: [
+        clear([kill(9_000, 60), kill(9_200, 60, undefined, { boss: ilgynoth })]),
+        guildClear(miracle, 10_000, 600),
+        guildClear(outlaws, 20_000, 500),
+        guildClear(miracle, 30_000, 300, heroic)
+      ]
+    }, mythic);
+
+    expect([records.clear?.guild, records.clear?.clearMs]).toEqual([outlaws, 500_000]);
+  });
+});
 
 describe('clearRun', () => {
   it('times the clear from the pull of its first boss to its last kill, and adds up the wipes', () => {

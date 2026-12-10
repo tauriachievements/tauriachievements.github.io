@@ -52,8 +52,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     label: 'Achievements',
     pages: [
       { label: 'Rare Achievements', tab: 'Browse', path: '/rare-achievements' },
-      { label: 'New Rare Characters', tab: 'New Discoveries', path: '/new-rare-characters' },
-      { label: 'Hall of Fame', path: '/ap-chest-looters', tag: 'Archive' }
+      { label: 'New Rare Characters', tab: 'New Discoveries', path: '/new-rare-characters' }
     ]
   },
   {
@@ -150,6 +149,14 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     label: 'Realm Stats',
     pages: [
       { label: 'Realm Stats', path: '/stats' }
+    ]
+  },
+  {
+    id: 'hall-of-fame',
+    label: 'Hall of Fame',
+    pages: [
+      { label: 'Season Champions', tab: 'Champions', path: '/hall-of-fame' },
+      { label: 'AP Chest Looters', path: '/ap-chest-looters', tag: 'Archive' }
     ]
   }
 ];

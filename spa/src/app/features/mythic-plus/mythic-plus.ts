@@ -1,5 +1,5 @@
 import { DamageRange, Role } from '../../game/wow';
-import { LegionSpec, specFor } from '../../game/wow-specs';
+import { LEGION_SPECS, LegionSpec, specFor } from '../../game/wow-specs';
 import { formatClock } from '../../shared/time-format';
 import { foldName } from '../../shared/search-suggestions';
 import { scoreColor, scoreTiers } from '../../shared/score-quality';
@@ -653,6 +653,17 @@ export function rankPlayersBySpec(runs: readonly MythicPlusRun[]): Map<LegionSpe
   }
 
   return new Map([...bySpec].map(([spec, players]) => [spec, rankTallies(players)]));
+}
+
+export interface SpecChampions {
+  spec: LegionSpec;
+  champions: PlayerScore[];
+}
+
+export function specChampions(runs: readonly MythicPlusRun[]): SpecChampions[] {
+  return [...rankPlayersBySpec(runs)]
+    .map(([spec, ranked]) => ({ spec, champions: ranked.filter(player => samePlace(player, ranked[0])) }))
+    .sort((a, b) => LEGION_SPECS.indexOf(a.spec) - LEGION_SPECS.indexOf(b.spec));
 }
 
 function rankTallies(players: ReadonlyMap<string, PlayerTally>): PlayerScore[] {

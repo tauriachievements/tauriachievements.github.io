@@ -20,10 +20,9 @@ import {
   ITEM_QUALITY_COLORS,
   formatFightTime,
   formatPerSecond,
-  raidBossLink,
-  raidGuildLink,
-  raidLogLink
+  raidBossLink
 } from './raid-display';
+import { raidGuildLink, raidLogLink } from '../../core/page-links';
 import {
   RaidMetric,
   RankedScore,

@@ -2,9 +2,10 @@ import { formatClock } from '../../shared/time-format';
 import { SearchSuggestion, foldName } from '../../shared/search-suggestions';
 import { parseRoleFilter, realmSlug, Role, RoleFilter } from '../../game/wow';
 import { getRaceIconPath } from '../../game/raceIconHelper';
-import { RaidBoss, RaidGuild, RaidKill, RaidCharacter } from './raid-logs.types';
+import { RaidBoss, RaidKill, RaidCharacter } from './raid-logs.types';
 import { characterKey } from './raid-logs';
 import { RankedGuild } from './raid-progression';
+import { raidGuildLink } from '../../core/page-links';
 
 export const FACTION_FILTERS: ReadonlyArray<{ slug: string; id: number; label: string }> = [
   { slug: 'horde', id: 1, label: 'Horde' },
@@ -66,20 +67,8 @@ export function parseBossView(tab: string | null, role: string | null): BossView
   return { tab: parsedTab, role: parsedTab === 'dps' && parsedRole && BOSS_DAMAGE_ROLES.includes(parsedRole) ? parsedRole : undefined };
 }
 
-export function raidLogLink(kill: Pick<RaidKill, 'realm' | 'logId'>): Array<string | number> {
-  return ['/raid-logs', 'log', realmSlug(kill.realm), kill.logId];
-}
-
-export function raidRunLink(kill: Pick<RaidKill, 'realm' | 'logId'>): Array<string | number> {
-  return ['/raid-logs', 'run', realmSlug(kill.realm), kill.logId];
-}
-
 export function raidBossLink(boss: Pick<RaidBoss, 'slug'>): string[] {
   return ['/raid-logs', 'boss', boss.slug];
-}
-
-export function raidGuildLink(guild: Pick<RaidGuild, 'name' | 'realm'>): string[] {
-  return ['/raid-logs', 'guild', realmSlug(guild.realm), guild.name];
 }
 
 function guildPageKey(name: string, realm: string): string {
@@ -112,10 +101,6 @@ export function guildSuggestion(row: RankedGuild, difficulty: string): SearchSug
     value: `${row.killed}/${row.firsts.length}`,
     valueColor: DIFFICULTY_COLORS[difficulty]
   };
-}
-
-export function raidCharacterLink(character: Pick<RaidCharacter, 'name' | 'realm'>): string[] {
-  return ['/raid-logs', 'character', realmSlug(character.realm), character.name];
 }
 
 export function formatFightTime(milliseconds: number): string {

@@ -10,7 +10,8 @@ import { ProgressKill, fastestKills, guildProgression, latestKills } from './rai
 import { guildClears } from './raid-clears';
 import { killWeekPage, killWeeks } from './raid-kill-weeks';
 import { RaidKillWeekComponent } from './raid-kill-week.component';
-import { formatAgo, formatFightTime, raidBossLink, raidLogLink } from './raid-display';
+import { formatAgo, formatFightTime, raidBossLink } from './raid-display';
+import { raidLogLink } from '../../core/page-links';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { injectReplaceUrl, parsePage } from '../../core/url-state';
 import { LoadStateComponent } from '../../shared/load-state.component';

@@ -2,7 +2,8 @@ import { DatePipe, formatDate } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { injectCompactViewport } from '../../shared/compact-viewport';
-import { ITEM_QUALITY_COLORS, formatFightTime, formatPerSecond, raidLogLink } from './raid-display';
+import { ITEM_QUALITY_COLORS, formatFightTime, formatPerSecond } from './raid-display';
+import { raidLogLink } from '../../core/page-links';
 import { KillHistory, killChart, recordChange } from './raid-kill-history';
 import { RaidMetric } from './raid-scores';
 

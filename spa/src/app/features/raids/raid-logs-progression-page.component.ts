@@ -20,7 +20,8 @@ import {
 } from './raid-progression';
 import { RaidBoss, RaidDifficulty, RaidKillDetails, RaidLogsIndex } from './raid-logs.types';
 import { bossesInKillOrder, defaultDifficulty, logKey, raidWeekStart } from './raid-logs';
-import { FACTION_FILTERS, RAID_PAGE_SIZE, guildSuggestion, raidGuildLink, raidLogLink } from './raid-display';
+import { FACTION_FILTERS, RAID_PAGE_SIZE, guildSuggestion } from './raid-display';
+import { raidGuildLink, raidLogLink } from '../../core/page-links';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { REALM_FILTER_OPTIONS, parseRealmSlug } from '../../game/wow';
 import { injectReplaceUrl, parsePage } from '../../core/url-state';

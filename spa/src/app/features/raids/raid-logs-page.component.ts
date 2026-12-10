@@ -7,7 +7,8 @@ import { RaidDifficultySwitchComponent } from './raid-difficulty-switch.componen
 import { RaidBoss, RaidKill, RaidLogsIndex, RaidPerformer } from './raid-logs.types';
 import { bossesInKillOrder, defaultDifficulty, encounterKey, logKey } from './raid-logs';
 import { fastestKills, latestKills } from './raid-progression';
-import { formatAgo, formatFightTime, formatPerSecond, raidBossLink, raidLogLink } from './raid-display';
+import { formatAgo, formatFightTime, formatPerSecond, raidBossLink } from './raid-display';
+import { raidLogLink } from '../../core/page-links';
 import { RevealDirective } from '../../shared/motion/reveal.directive';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { injectReplaceUrl } from '../../core/url-state';

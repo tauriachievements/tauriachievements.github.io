@@ -49,11 +49,12 @@ Romania, Colombia, Russia and Germany round out the list.
 | Section | What you'll find |
 | --- | --- |
 | Ladder | Players ranked by achievement points or honorable kills, daily top gainers, side-by-side character comparison, guild rankings |
-| Achievements | Rare achievements and who holds them, newly discovered rare characters, the Hall of Fame |
+| Achievements | Rare achievements and who holds them, newly discovered rare characters |
 | PvP | 2v2 and 3v3 arena ladders, battleground activity, rated battlegrounds |
 | Raids | Emerald Nightmare logs, guild progression, character rankings, a spec tier list, talent analytics, the races to realm first (Emerald Nightmare, Trial of Valor), realm-first history |
 | Mythic+ | Scored leaderboards with character and guild pages, statistics, records, and the LegionKeyHistory addon |
 | Realm Stats | Class, race and faction balance, item level and time played across the realms |
+| Hall of Fame | Each season's best player of every spec in Mythic+ and Mythic raiding, its arena Gladiators and fastest raiding guilds, and the AP Chest Looters |
 
 ## How it works
 

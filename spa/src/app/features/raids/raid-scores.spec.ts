@@ -15,6 +15,7 @@ import {
   scoreCharacters,
   scoresBySpec,
   scoresBySpecForKills,
+  specChampions,
   specPerformance
 } from './raid-scores';
 import { RaidBoss, RaidCharacter, RaidKillDetails, RaidSpec } from './raid-logs.types';
@@ -317,6 +318,22 @@ describe('scoreCharacters', () => {
       expect(bySpec.get(protection)?.map(entry => entry.score)).toEqual([MAX_SCORE]);
       expect(bySpec.get(protection)).toEqual(scoreCharacters(bosses, mixed, 'tank', protection.id)
         .map(entry => ({ character: entry.character, score: entry.score })));
+    });
+
+    it("names each spec's highest score, in the game's spec order", () => {
+      expect(specChampions(scoresBySpec(bosses, bossKills)).map(({ spec, champions }) =>
+        [spec.id, champions.map(entry => [entry.character.name, entry.score])])).toEqual([
+        [65, [['Light', MAX_SCORE]]],
+        [66, [['Tank', MAX_SCORE]]],
+        [63, [['Best', MAX_SCORE]]],
+        [64, [['Example', 1916]]]
+      ]);
+    });
+
+    it('names everyone who shares the highest score of a spec', () => {
+      const shared = [[kill(0, 1, [[character('Best'), fire, 100], [character('Twin'), fire, 100], [character('Low'), fire, 50]])], [], [], []];
+
+      expect(specChampions(scoresBySpec(bosses, shared))[0].champions.map(entry => entry.character.name)).toEqual(['Best', 'Twin']);
     });
 
     it("sorts one difficulty's kills by boss before scoring them", () => {

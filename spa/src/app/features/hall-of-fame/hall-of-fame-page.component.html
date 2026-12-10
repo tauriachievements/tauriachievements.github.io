@@ -1,0 +1,181 @@
+<main class="hall">
+  <header class="hall-hero">
+    <svg class="hero-crown" viewBox="0 0 64 40" aria-hidden="true">
+      <path d="M4 34 L8 10 L22 22 L32 4 L42 22 L56 10 L60 34 Z" />
+      <rect x="4" y="35" width="56" height="4" rx="1" />
+    </svg>
+    <p class="eyebrow">Hall of Fame</p>
+    <h1>Season Champions</h1>
+
+    @if (season(); as season) {
+      <div class="season-bar">
+        <app-filter-dropdown
+          class="season-picker"
+          dropdownId="hallOfFameSeason"
+          triggerId="hallOfFameSeasonTrigger"
+          ariaLabel="Season"
+          [options]="seasonOptions()"
+          [selectedValue]="season.id"
+          [widthLabels]="seasonLabels()"
+          [compact]="true"
+          (selectionChange)="pickSeason($event)" />
+        @if (season.sealedAt) {
+          <span class="season-status sealed">Final standings, sealed on {{ season.sealedAt | date: 'd MMM y' }}</span>
+        } @else {
+          <span class="season-status live"><span class="live-dot" aria-hidden="true"></span>Season in progress</span>
+        }
+      </div>
+      <p class="intro">
+        The best player of every spec: the highest Mythic+ score, and the highest score in {{ season.raid?.name ?? 'the raid' }} on {{ season.raid?.difficulty ?? 'Mythic' }}. Beside them stand the season's arena Gladiators.
+        @if (season.sealedAt) { These names are written into the hall for good. } @else { The standings follow every update until the season ends, then they're sealed here for good. }
+      </p>
+    }
+  </header>
+
+  <app-load-state
+    [loading]="isLoading()"
+    [error]="loadError()"
+    [skeleton]="['tiles:2', 'cards:9']"
+    loadingText="Opening the Hall of Fame..."
+    (retry)="loadData()" />
+
+  @if (season()) {
+    <section class="hall-section" aria-labelledby="gladiators-heading">
+      <h2 id="gladiators-heading" class="section-heading">Gladiators</h2>
+      <div class="title-cards">
+        @for (card of arenaCards(); track card.bracket) {
+          <article class="title-card" [class]="'title-' + card.slug" appSpotlight>
+            <header class="title-head">
+              <span class="bracket">{{ card.bracket }}</span>
+              <h3>{{ card.title }}</h3>
+            </header>
+            @if (card.holders.length) {
+              <ol class="holders">
+                @for (holder of card.holders; track holder.realm + '/' + holder.name) {
+                  <li class="holder">
+                    @if (holder.specInfo?.icon; as icon) {
+                      <img class="holder-spec" [src]="icon" [alt]="holder.specInfo?.spec" [title]="holder.specInfo?.spec" width="22" height="22" />
+                    }
+                    <span class="holder-who">
+                      <a class="holder-name" [style.color]="'var(--class-' + holder.classId + ')'" [href]="holder.href" target="_blank" rel="noopener noreferrer">{{ holder.name }}</a>
+                      <span class="holder-realm">{{ holder.realm }}</span>
+                    </span>
+                    <span class="holder-rating"><span class="visually-hidden">Rating </span>{{ holder.rating | number }}</span>
+                  </li>
+                }
+              </ol>
+            } @else {
+              <p class="unclaimed">Unclaimed</p>
+            }
+          </article>
+        }
+      </div>
+    </section>
+
+    @for (group of groups(); track group.role) {
+      <section class="hall-section" [attr.aria-labelledby]="'role-' + group.role">
+        <h2 [id]="'role-' + group.role" class="section-heading">{{ group.label }}</h2>
+        <div class="plaques">
+          @for (plaque of group.plaques; track plaque.spec.id) {
+            <article class="plaque" [style.--class-color]="'var(--class-' + plaque.spec.classId + ')'" appSpotlight>
+              <header class="plaque-head">
+                <img class="spec-art" [src]="plaque.art" alt="" width="44" height="44" loading="lazy" />
+                <div class="plaque-title">
+                  <h3>{{ plaque.spec.spec }}</h3>
+                  <p class="class-name">{{ plaque.className }}</p>
+                </div>
+              </header>
+              <dl class="seats">
+                <div class="seat">
+                  <dt>Mythic+</dt>
+                  <ng-container *ngTemplateOutlet="champions; context: { $implicit: plaque.mythicPlus, format: '1.1-1' }" />
+                </div>
+                <div class="seat">
+                  <dt>Mythic raid</dt>
+                  <ng-container *ngTemplateOutlet="champions; context: { $implicit: plaque.raid, format: '1.0-0' }" />
+                </div>
+              </dl>
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    @if (records(); as records) {
+      <section class="hall-section" aria-labelledby="records-heading">
+        <h2 id="records-heading" class="section-heading">Fastest Guilds</h2>
+        <p class="section-note">{{ records.raid }} on {{ records.difficulty }}</p>
+        <div class="records">
+          <article class="record clear-record" appSpotlight>
+            <header class="record-head">
+              <svg class="record-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="14" r="8" />
+                <path d="M12 14V9.5M9 2.5h6M12 2.5v3.5M18.5 6.5l1.5-1.5" />
+              </svg>
+              <div class="record-title">
+                <p class="record-kicker">Fastest full clear</p>
+                <h3>{{ records.raid }}</h3>
+              </div>
+            </header>
+            @if (records.clear; as clear) {
+              <ng-container *ngTemplateOutlet="recordHolder; context: { $implicit: clear }" />
+              <p class="record-meta">{{ clear.wipes | number }} {{ clear.wipes === 1 ? 'wipe' : 'wipes' }} · {{ clear.date | date: 'd MMM y' }}</p>
+            } @else {
+              <p class="unclaimed">Unclaimed</p>
+            }
+          </article>
+          @for (boss of records.bosses; track boss.name) {
+            <article class="record boss-record" appSpotlight>
+              <header class="record-head">
+                <img class="boss-portrait" [src]="boss.portrait" alt="" width="44" height="44" loading="lazy" />
+                <h3>{{ boss.name }}</h3>
+              </header>
+              @if (boss.record; as record) {
+                <ng-container *ngTemplateOutlet="recordHolder; context: { $implicit: record }" />
+                <p class="record-meta">{{ record.date | date: 'd MMM y' }}</p>
+              } @else {
+                <p class="unclaimed">Unclaimed</p>
+              }
+            </article>
+          }
+        </div>
+      </section>
+    }
+  }
+</main>
+
+<ng-template #recordHolder let-record>
+  <div class="record-holder">
+    <span class="record-who">
+      @if (record.guildLink.route) {
+        <a class="record-guild" [routerLink]="record.guildLink.route" [queryParams]="record.guildLink.queryParams">{{ record.guild.name }}</a>
+      } @else {
+        <a class="record-guild" [href]="record.guildLink.href" target="_blank" rel="noopener noreferrer">{{ record.guild.name }}</a>
+      }
+      <span class="record-realm">{{ record.guild.realm }}</span>
+    </span>
+    @if (record.timeLink?.route; as route) {
+      <a class="record-time" [routerLink]="route"><span class="visually-hidden">Time </span>{{ record.time }}</a>
+    } @else {
+      <span class="record-time"><span class="visually-hidden">Time </span>{{ record.time }}</span>
+    }
+  </div>
+</ng-template>
+
+<ng-template #champions let-champions let-format="format">
+  @for (champion of champions; track champion.realm + '/' + champion.name) {
+    <dd class="champion">
+      <span class="champion-who">
+        @if (champion.link.route) {
+          <a class="champion-name" [routerLink]="champion.link.route">{{ champion.name }}</a>
+        } @else {
+          <a class="champion-name" [href]="champion.link.href" target="_blank" rel="noopener noreferrer">{{ champion.name }}</a>
+        }
+        <span class="champion-realm">{{ champion.realm }}@if (champion.guild) { · {{ champion.guild }}}</span>
+      </span>
+      <span class="champion-score"><span class="visually-hidden">Score </span>{{ champion.score | number: format }}</span>
+    </dd>
+  } @empty {
+    <dd class="champion unclaimed">Unclaimed</dd>
+  }
+</ng-template>

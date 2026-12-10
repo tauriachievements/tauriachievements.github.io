@@ -17,7 +17,7 @@ folders:
 | `shared/motion/` | the motion directives and their helpers (`motion.ts`, `count-up.ts`, `decode-text.ts`) |
 | `game/` | the game's own tables and links: `wow.ts`, `wow-specs.ts`, `class-colors.ts`, `armory.ts`, the class and race icon helpers, and the asset paths in `classIconHelper.ts` (class icons, class crests, spec art) |
 | `players/` | the ladder's data, `Players.csv` and `RareAchievements.json`: the `Character` model, `DataSyncService`, `LadderLastUpdatedService`, the rare-achievement service, groups and summaries, the realm, faction and class filter options, and the player test fixture. The Ladder, Achievements and Realm Stats pages read it |
-| `features/<area>/` | one folder per menu section (`ladder`, `achievements`, `pvp`, `raids`, `mythic-plus`, `realm-stats`), plus `guild-analysis` (the unlisted guild pages) and `support`. A feature holds its pages, their pure logic and specs, its child components, its data service and its SCSS partial |
+| `features/<area>/` | one folder per menu section (`ladder`, `achievements`, `pvp`, `raids`, `mythic-plus`, `realm-stats`, `hall-of-fame`), plus `guild-analysis` (the unlisted guild pages) and `support`. A feature holds its pages, their pure logic and specs, its child components, its data service and its SCSS partial |
 
 Imports point down, never across:
 
@@ -171,7 +171,7 @@ difficulty, the page number. Defaults are left out of it.
   that its own link should reset reads its parameters through `injectQueryParamMap()`
   (`url-state.ts`), which hands over the route's parameters after every navigation. The ladder,
   Raid Statistics, Tier List, Talent Analytics, Trinket Analytics, Realm Stats, Arena, Arena
-  Statistics and Played Since Legion do this.
+  Statistics, Played Since Legion and Season Champions do this.
 
 The query parameters each page reads:
 
@@ -189,6 +189,7 @@ The query parameters each page reads:
 | `/rated-bg-picker/statistics` (unlisted) | `session`: an id from `rated-bg-sessions.json`; absent for the Every session view, which adds up all the sessions. The session buttons use `replaceState`, so switching keeps the scroll position. An unknown id is dropped. |
 | `/mythic-plus` | `season` (a season that hasn't started, `legion-s2`: its waiting room; [below](#mythic-seasons)), `view` (`runs`, `players`), `sort` (`best`, `latest`), `period` (`season`, `week`), `dungeon`, `realm`, `class`, `spec`, `role` (the players view's role dropdown: `tank`, `healer`, `dps`, `melee`, `ranged`), `chart` (`performance`; popularity by default), `chartRole` (the spec chart's role), `page`, `character` (`Name-Realm`: the runs view shows only theirs, the players view picks out their row) |
 | `/stats` | `realm` (`evermoon`, `tauri`, `wod`; all realms by default), `level` (`100`, `90`, `80`, `all`; 110 by default) |
+| `/hall-of-fame` | `season`: a sealed season's id (`legion-s1`); the newest season by default, which the season dropdown leaves out of the URL. An unknown id opens the newest |
 | `/mythic-plus/stats` | `season`, `period` |
 | `/mythic-plus/records` | `dungeon` (the server firsts' filter) |
 | `/mythic-plus/character/:realm/:name` | `spec` |
@@ -274,6 +275,10 @@ loaded `index.json` only: the dungeon files load when a season with data is pick
   collector's state on Rated Battlegrounds: without it the page shows no changes. A kill the raid index doesn't
   list may be newer than the index this tab loaded, so it's loaded fresh once before the page
   gives up.
+- A page that shows results from several areas doesn't load their data: a feature can't import
+  another feature's scoring, and the files run to megabytes. The build works the results out with
+  the areas' own functions and the page reads one small file, as the Season Champions page does
+  ([data-pipeline.md](data-pipeline.md#hall-of-fame)).
 - When a control switches which file a page shows (the arena bracket, a boss), drop a response
   for a choice that's no longer current: a quick switch back and forth mustn't let the slower
   file land last.
@@ -439,7 +444,7 @@ decision (ask first).
 | `class-colors.ts` | the one class-colour table: `getClassColor()` in code, `var(--class-<id>)` in SCSS |
 | `game/armory.ts` | `getArmoryUrl()` for every armory link |
 | `core/time-zone-label.ts` | the "GMT+2"-style label beside local times |
-| `mythicPlusProfileLink()` (`core/page-links.ts`) | the router link to a character's Mythic+ profile, from any page |
+| `mythicPlusProfileLink()`, `raidCharacterLink()`, `raidGuildLink()`, `raidLogLink()`, `raidRunLink()` (`core/page-links.ts`) | the router link to a character's Mythic+ profile or raid character page, a raid guild page, a raid log or a full run, from any page |
 | `formatClock()`, `formatDuration()` (`shared/time-format.ts`) | seconds as `29:07` / `1:02:05`, or the fixed-width `00:29:07` |
 | `scoreQuality()` (`shared/score-quality.ts`) | a score's item-quality tier against the best score (`artifact` down to `uncommon`), for the `quality-colors` mixin |
 | `scoreTiers()`, `scoreColor()` (`shared/score-quality.ts`) | the Mythic+ and raid leaderboard score colours: `scoreTiers(scores)` gives the stops of a list of scores, `scoreColor(score, tiers)` the blended colour for `[style.color]` ([scoring.md](scoring.md#mythic)) |
@@ -495,7 +500,7 @@ decision (ask first).
   local (the guild pages show the scan's own zone). The header shows a timestamp only while
   `lastEdited` is set, and it clears when the page is destroyed.
 - Route `data` can switch the shell off for one page: `header: false` (the Rare Items and Rare
-  mounts pages have no header) and `backToTop: false` (the guild pages and the Hall of Fame).
+  mounts pages have no header) and `backToTop: false` (the guild pages and the AP Chest Looters).
 - The header persists across navigation, so it closes its dropdown and drawer on every
   `NavigationStart`.
 - The header names the current page from the router's URL, which is `/` until the first

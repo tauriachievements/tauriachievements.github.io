@@ -6,7 +6,8 @@ import { Subscription } from 'rxjs';
 import { setPageHeader } from '../../core/page-header';
 import { LoadStateComponent } from '../../shared/load-state.component';
 import { RaidClearRun, clearEndedBy } from './raid-clears';
-import { formatFightTime, raidGuildLink, raidLogLink } from './raid-display';
+import { formatFightTime } from './raid-display';
+import { raidGuildLink, raidLogLink } from '../../core/page-links';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { RaidLogsIndex } from './raid-logs.types';
 

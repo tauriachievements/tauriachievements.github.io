@@ -1,6 +1,6 @@
 import { SpecPerformanceSummary, summarizeSpecScores } from '../../shared/spec-charts/spec-performance';
 import { matchesRoleFilter, raceFaction, realmSlug, Role, RoleFilter } from '../../game/wow';
-import { ClassAndSpec, classOptionsFor, fitClassAndSpecTo } from '../../game/wow-specs';
+import { ClassAndSpec, LEGION_SPECS, classOptionsFor, fitClassAndSpecTo } from '../../game/wow-specs';
 import { FilterDropdownOption } from '../../shared/filter-dropdown.types';
 import { ScanChange, scanChanges } from '../../shared/scan-change';
 import { RaidBoss, RaidSpec, RaidCharacter, RaidMember, RaidKillDetails } from './raid-logs.types';
@@ -336,6 +336,18 @@ export function scoresBySpec(
   }
 
   return scores;
+}
+
+export interface SpecChampions {
+  spec: RaidSpec;
+  champions: SpecCharacterScore[];
+}
+
+export function specChampions(scores: ReadonlyMap<RaidSpec, readonly SpecCharacterScore[]>): SpecChampions[] {
+  const gameOrder = (spec: RaidSpec) => LEGION_SPECS.findIndex(definition => definition.id === spec.id);
+  return [...scores]
+    .map(([spec, scores]) => ({ spec, champions: scores.filter(entry => entry.score === scores[0].score) }))
+    .sort((a, b) => gameOrder(a.spec) - gameOrder(b.spec));
 }
 
 export function scoresBySpecForKills(

@@ -640,7 +640,8 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   `rankClears`, `clearSplits`, `clearEndedBy` and `guildClears` in
   `spa/src/app/features/raids/raid-clears.ts` time and rank them; `/raid-logs/clears` shows
   them, and the kill history on a guild or character page shows its fastest clear of each raid
-  week.
+  week. The Hall of Fame shows the fastest guild clear on Mythic (`guildSpeedRecords`,
+  [below](#hall-of-fame)).
 - **A full clear** is one raid instance (the API's `instance_uid`,
   [tauri-api.md](tauri-api.md#raid-logs-raid-rank-encounter-raid-log)) with a kill of every boss
   on one difficulty. A raid finished in a second instance doesn't count. An instance kept open
@@ -724,6 +725,8 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 
 - **Code:** `roleTierList`, `percentOfBest` and `tierFor` in
   `spa/src/app/features/raids/raid-tier-list.ts`; the page is `/raid-logs/tier-list`.
+  `tierListOrder` gives a list's specs in the order it reads, for the
+  [Hall of Fame](#hall-of-fame).
 - Three lists, DPS, Heal and Tank, each from the spec performance above on the picked
   difficulty: HPS for healers, DPS for tanks and damage dealers. A spec's icon links to its
   role's tab of the leaderboard with the spec picked, and its tooltip names the score after that
@@ -1051,6 +1054,50 @@ puts everyone else on the bench, taking turns from match to match.
 - **Tests:** `rated-bg-picker.spec.ts`, `rated-bg-picker-link.spec.ts`,
   `rated-bg-picker-page.component.spec.ts`, `RatedBgRosterExportServiceTests`,
   `CharacterArtifactReaderTests`.
+
+## Hall of Fame
+
+The Season Champions page, `/hall-of-fame` (issue #293): each season's best player of every
+spec, its arena Gladiators, and the fastest guilds in its raid.
+
+- **Code:** `specChampions` in `mythic-plus.ts` and in `raid-scores.ts`, `tierListOrder` in
+  `raid-tier-list.ts`, `guildSpeedRecords` in `raid-clears.ts`, `topTitleHolders` in
+  `arena-games.ts`. The build writes their results
+  ([data-pipeline.md](data-pipeline.md#hall-of-fame)) and `hall-of-fame.ts` lays them out.
+- **Mythic+:** each spec's first place on the leaderboard with that class and spec picked: the
+  [player score](#mythic) over the runs played as that spec (`rankPlayersBySpec`), for the whole
+  season and every realm. Invalid runs count nowhere. Everyone who shares the first place, with
+  the same score and the same total time, is named.
+- **Raid:** each spec's highest score on the [raid leaderboard](#raid-leaderboard) on Mythic with
+  that spec picked (`scoresBySpec`): the kills played as that spec, each boss measured against
+  the best of the spec's role list. Former characters and invalid logs are left out, as on the
+  leaderboard. Everyone on the same highest score is named.
+- **Arena:** each bracket's best title, Gladiator in 2v2 and Season Gladiator in 3v3, under the
+  [arena titles](#arena-titles) rules with the default 50-game minimum. A holder also needs the 50
+  wins a season reward needs; a holder short of them is left out, and the place doesn't pass to
+  the next player.
+- **Fastest Guilds**, after the specs: the raid on Mythic. The fastest full clear is the first
+  row of the [fastest full clears](#raid-fastest-full-clears)' Guilds list, so a pickup clear
+  never holds it. A boss's record is its fastest kill credited to a named guild, the kills guild
+  progression counts ([above](#raid-guild-progression-and-kill-speed)): the shortest fight, the
+  earlier kill on a tie. A pickup kill never holds it, even a faster one, and invalid logs count
+  for neither. The bosses come in the order raiders kill them. A record nobody holds reads
+  "Unclaimed".
+- A spec nobody played reads "Unclaimed". Below the Gladiators the specs are grouped Damage,
+  Healers and Tanks, the order of the [tier list](#raid-spec-tier-list)'s DPS, Heal and Tank
+  lists. Inside each group they follow that list on Mythic: as it reads, best first, then the
+  specs nobody played in the game's order (`tierListOrder`). The build keeps the order with the
+  season, so a sealed season keeps the order it ended with. A season without a Mythic raid shows
+  the game's spec order.
+- A live season's names link to the Mythic+ profile and the raid character page, a guild to its
+  raid guild page on Mythic, and a record's time to its log or, for the full clear, its full
+  run. A sealed season's names and guilds link to the armory and its times link nowhere, since
+  the site's pages have moved on to a later season. Arena names always link to the armory.
+- **Tests:** `mythic-plus.spec.ts` and `raid-scores.spec.ts` (`specChampions`),
+  `raid-clears.spec.ts` (`guildSpeedRecords`),
+  `raid-tier-list.spec.ts` (`tierListOrder`), `arena-games.spec.ts` (`topTitleHolders`),
+  `hall-of-fame.spec.ts`,
+  `hall-of-fame-page.component.spec.ts`, `scripts/generate-hall-of-fame.test.js`.
 
 ## Rated BG Picker statistics
 
