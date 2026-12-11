@@ -276,6 +276,26 @@ gender, and when the last run under the old name finished (UTC, that run include
 - The list: Lastguard → Héll (Evermoon), last run as Lastguard 13 November 2026 17:23 Budapest
   time (16:23:51 UTC).
 
+## Transferred Mythic+ characters
+
+After a realm transfer, the leaderboards list the character's runs from the old realm under a
+placeholder, `M#<number>` on the old realm, and only the runs played since under the character
+on its new realm ([tauri-api.md](tauri-api.md#mythic-challenge-index-challenge-leaderboard)).
+`MythicPlusTransfers` in MythicPlusExporter lists the transfer: the old realm, the placeholder,
+the new realm and the character's name there.
+
+- Before renames, spec corrections and scoring, the exporter gives every run under the
+  placeholder to the character on its new realm, with the guild, race and gender of the
+  character's newest run there. Until it plays a run on the new realm, the moved runs keep the
+  placeholder's (no guild). The character then scores the whole season on its new realm, and
+  the placeholder has no runs, so its row has no score (`[]`) and is listed in `departed`.
+- The placeholder is found by comparing the old realm's last export before the move with the
+  first one after it: the same runs, with `M#<number>` in the character's place. Git history of
+  `mythic-plus-data/index.json` has both.
+- As with renames, a change needs no format bump: it shows after the next export.
+- The list: M#2497475 (Evermoon) → Mónikanénje (Tauri). The runs moved between the 10 December
+  2026 06:12 UTC and 13:00 UTC exports.
+
 ## Corrected Mythic+ specs
 
 A run's players come with the spec the leaderboards give them. When that spec is wrong,
@@ -285,7 +305,8 @@ the run finished (UTC, to the second: the run's `completedAtUnix`), and the spec
 id and role.
 
 - Every export reads every run from the leaderboards again, so the exporter applies the list on
-  every export, after [renames](#renamed-mythic-characters) and before it scores or checks
+  every export, after [transfers](#transferred-mythic-characters) and
+  [renames](#renamed-mythic-characters) and before it scores or checks
   anything. The listed spec wins over the leaderboards' every time, and the run counts under it
   everywhere: the spec table, the spec filters and statistics, and the
   [invalid-run rules](#invalid-mythic-runs).

@@ -688,6 +688,42 @@ public sealed class MythicPlusExportServiceTests
     }
 
     [Fact]
+    public async Task ExportAsync_ScoresATransferredCharactersOldRunsOnTheNewRealm()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            await ExportHallsAsync(
+                outputDirectory,
+                new DateTimeOffset(2026, 12, 11, 9, 30, 0, TimeSpan.Zero),
+                Run(15, 2_000_000, 100, [], Member("M#2497475", Evermoon, 10, "Windwalker", 2, "")),
+                Run(
+                    10,
+                    2_100_000,
+                    200,
+                    [],
+                    Member("Mónikanénje", Tauri, 10, "Windwalker", 2, "Outlaws")
+                )
+            );
+
+            var index = ReadJson(outputDirectory, "index.json");
+            var player = Assert.Single(index.GetProperty("players").EnumerateArray());
+            Assert.Equal(
+                ["Mónikanénje", "Tauri", "Outlaws"],
+                player.EnumerateArray().Take(3).Select(value => value.GetString())
+            );
+            Assert.Equal(
+                [Points(HallsScore(15, 2_000_000)), 2_000_000],
+                Values(ScoresOf(index, "Mónikanénje"))
+            );
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task ExportAsync_WritesACorrectedSpecOverTheOneTheLeaderboardsGive()
     {
         var outputDirectory = CreateTempDirectory();
