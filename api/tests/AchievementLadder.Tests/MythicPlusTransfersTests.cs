@@ -8,22 +8,31 @@ public sealed class MythicPlusTransfersTests
     private const string Tauri = "Tauri";
     private const string Placeholder = "M#2497475";
     private const string Monikanenje = "Mónikanénje";
+    private const string OlcsojatekPlaceholder = "M#27485672";
+    private const string Olcsojatek = "Olcsojatek";
     private const long BeforeTheMove = 1_796_000_000;
 
-    [Fact]
-    public void Apply_GivesThePlaceholdersRunsToTheCharacterAsItsNewestRunNamesIt()
+    [Theory]
+    [InlineData(Placeholder, Evermoon, Monikanenje, Tauri)]
+    [InlineData(OlcsojatekPlaceholder, Tauri, Olcsojatek, Evermoon)]
+    public void Apply_GivesThePlaceholdersRunsToTheCharacterAsItsNewestRunNamesIt(
+        string placeholder,
+        string oldRealm,
+        string name,
+        string realm
+    )
     {
-        var teammate = Member("Ally", Evermoon, "Lawmen");
-        var old = Run(BeforeTheMove, Member(Placeholder, Evermoon, "", race: 1), teammate);
+        var teammate = Member("Ally", oldRealm, "Lawmen");
+        var old = Run(BeforeTheMove, Member(placeholder, oldRealm, "", race: 1), teammate);
         var transfers = MythicPlusTransfers.From([
             old,
-            Run(BeforeTheMove + 100, Member(Monikanenje, Tauri, "Raiders", race: 24)),
-            Run(BeforeTheMove + 200, Member(Monikanenje, Tauri, "Outlaws", race: 25)),
+            Run(BeforeTheMove + 100, Member(name, realm, "Raiders", race: 24)),
+            Run(BeforeTheMove + 200, Member(name, realm, "Outlaws", race: 25)),
         ]);
 
         var moved = transfers.Apply(old);
 
-        ChallengeMember[] expected = [Member(Monikanenje, Tauri, "Outlaws", race: 25), teammate];
+        ChallengeMember[] expected = [Member(name, realm, "Outlaws", race: 25), teammate];
         Assert.Equal(expected, moved.Members);
         Assert.Equal(
             (old.KeyLevel, old.ClearTimeMilliseconds, old.CompletedAt),
@@ -46,6 +55,8 @@ public sealed class MythicPlusTransfersTests
     [InlineData("M#2124685", Evermoon)]
     [InlineData(Monikanenje, Evermoon)]
     [InlineData(Monikanenje, Tauri)]
+    [InlineData(OlcsojatekPlaceholder, Evermoon)]
+    [InlineData(Olcsojatek, Evermoon)]
     public void Apply_KeepsEveryOtherCharacter(string name, string realm)
     {
         var run = Run(BeforeTheMove, Member(name, realm, "", race: 1));
