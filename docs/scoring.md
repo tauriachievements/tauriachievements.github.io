@@ -297,6 +297,10 @@ decision: ask first.** When a rule does change, change its tests first and see t
   before the rename under the old name, and only the later ones under the new name
   ([data-pipeline.md](data-pipeline.md#renamed-mythic-characters)). Tests:
   `MythicPlusRenamesTests`, `MythicPlusExportServiceTests` (`ExportAsync_ScoresARenamed…`).
+- A transferred character listed in `MythicPlusTransfers` scores its runs from the old realm on
+  its new realm, together with the runs played there
+  ([data-pipeline.md](data-pipeline.md#transferred-mythic-characters)). Tests:
+  `MythicPlusTransfersTests`, `MythicPlusExportServiceTests` (`ExportAsync_ScoresATransferred…`).
 - A player's spec in a run listed in `MythicPlusSpecCorrections` is the listed one, whatever
   the leaderboards say, for every spec filter, statistic and invalid-run rule
   ([data-pipeline.md](data-pipeline.md#corrected-mythic-specs)). Tests:

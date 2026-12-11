@@ -91,6 +91,18 @@ response first.
   UTC read listed his runs without him, and the 15:38 UTC read listed all of them under Héll.
   `MythicPlusRenames` gives runs back to an old name
   ([data-pipeline.md](data-pipeline.md#renamed-mythic-characters)).
+- After a realm transfer, the character's runs from the old realm come back under a placeholder
+  name `M#<number>` on the old realm, with the class, race and gender but no guild. The
+  character on its new realm only has the runs played there. Checked 2026-12-10 with
+  Mónikanénje, Evermoon → Tauri: the 06:12 UTC read listed his 289 runs under Mónikanénje
+  (Evermoon), and the 13:00 UTC read listed the same runs under M#2497475 (Evermoon).
+  `MythicPlusTransfers` gives them to the character on its new realm
+  ([data-pipeline.md](data-pipeline.md#transferred-mythic-characters)). On 2026-12-11 the
+  players table held 133 `M#<number>` rows; which of them are transfers wasn't checked.
+- The guild on a run is the character's guild now, too. Between the 13:07 and 16:51 UTC reads
+  on 2026-12-11, 10 characters' guilds changed on their old runs, Vandire's included, whose
+  newest run was from 23 November. Players.csv, from the previous night's scan, still had the
+  old guilds.
 - Icons are names without a host. `dataUrlPrefix` (`legion-`) picks the expansion's static
   server: `https://legion-static.tauri.hu/images/icons/large/<icon>.png`. Code:
   `MythicPlusCatalog.IconUrl`.
