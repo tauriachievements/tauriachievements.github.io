@@ -7,6 +7,7 @@ public sealed class MythicPlusTransfers
     private static readonly Transfer[] Transfers =
     [
         new("Evermoon", "M#2497475", "Tauri", "Mónikanénje"),
+        new("Tauri", "M#27485672", "Evermoon", "Olcsojatek"),
     ];
 
     private readonly Dictionary<Transfer, ChallengeMember> _newest;

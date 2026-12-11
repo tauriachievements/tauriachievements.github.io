@@ -293,8 +293,11 @@ the new realm and the character's name there.
   first one after it: the same runs, with `M#<number>` in the character's place. Git history of
   `mythic-plus-data/index.json` has both.
 - As with renames, a change needs no format bump: it shows after the next export.
-- The list: M#2497475 (Evermoon) → Mónikanénje (Tauri). The runs moved between the 10 December
-  2026 06:12 UTC and 13:00 UTC exports.
+- The list:
+  - M#2497475 (Evermoon) → Mónikanénje (Tauri). The runs moved between the 10 December 2026
+    06:12 UTC and 13:00 UTC exports.
+  - M#27485672 (Tauri) → Olcsojatek (Evermoon). The runs moved between the 11 December 2026
+    13:07 UTC and 17:04 UTC exports.
 
 ## Corrected Mythic+ specs
 
