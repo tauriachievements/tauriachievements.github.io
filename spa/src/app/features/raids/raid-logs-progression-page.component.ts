@@ -8,7 +8,8 @@ import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-c
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
 import { RaidDifficultySwitchComponent } from './raid-difficulty-switch.component';
 import { RaidPickupIconComponent } from './raid-pickup-icon.component';
-import { RaidHangingNutsComponent } from './raid-hanging-nuts.component';
+import { HangingNutsComponent } from '../../shared/hanging-nuts.component';
+import { hasHangingNuts } from '../../shared/hanging-nuts';
 import {
   GuildProgress,
   ProgressChange,
@@ -21,7 +22,7 @@ import {
 } from './raid-progression';
 import { RaidBoss, RaidDifficulty, RaidKillDetails, RaidLogsIndex } from './raid-logs.types';
 import { bossesInKillOrder, defaultDifficulty, logKey, raidWeekStart } from './raid-logs';
-import { FACTION_FILTERS, RAID_PAGE_SIZE, guildSuggestion, hasHangingNuts } from './raid-display';
+import { FACTION_FILTERS, RAID_PAGE_SIZE, guildSuggestion } from './raid-display';
 import { raidGuildLink, raidLogLink } from '../../core/page-links';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { REALM_FILTER_OPTIONS, parseRealmSlug } from '../../game/wow';
@@ -47,7 +48,7 @@ interface LoadedPickups {
 
 @Component({
   selector: 'app-raid-logs-progression-page',
-  imports: [RouterLink, RaidDifficultySwitchComponent, RaidPickupIconComponent, RaidHangingNutsComponent, FilterDropdownComponent, DatePipe, DecimalPipe, LoadStateComponent, GlideDirective, PagerComponent, SearchSuggestionsComponent],
+  imports: [RouterLink, RaidDifficultySwitchComponent, RaidPickupIconComponent, HangingNutsComponent, FilterDropdownComponent, DatePipe, DecimalPipe, LoadStateComponent, GlideDirective, PagerComponent, SearchSuggestionsComponent],
   templateUrl: './raid-logs-progression-page.component.html',
   styleUrl: './raid-logs-progression-page.component.scss',
   providers: [FilterDropdownCoordinatorService],

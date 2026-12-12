@@ -47,19 +47,21 @@ const indexFile: RaidLogsIndexFile = {
 };
 
 class FakeDataFiles {
+  constructor(private readonly file: RaidLogsIndexFile) {}
+
   fetchJson<T>(): Observable<T> {
-    return of(indexFile as T);
+    return of(this.file as T);
   }
 
   refresh(): void {}
 }
 
-async function open(url = '/raid-logs/guild/tauri/Miracle') {
+async function open(url = '/raid-logs/guild/tauri/Miracle', file = indexFile) {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([{ path: 'raid-logs/guild/:realm/:name', component: RaidLogsGuildPageComponent }]),
       provideLocationMocks(),
-      { provide: DataFileService, useValue: new FakeDataFiles() }
+      { provide: DataFileService, useValue: new FakeDataFiles(file) }
     ]
   });
   const harness = await RouterTestingHarness.create();
@@ -133,5 +135,27 @@ describe('RaidLogsGuildPageComponent kill history', () => {
     expect(location.path()).toBe('/raid-logs/guild/tauri/Miracle?difficulty=heroic');
     expect(weeks(element)).toEqual([['Last week · 21 Oct – 28 Oct', '1 kill · 1/3 bosses', 1]]);
     expect(element.querySelector('app-pager')).toBeNull();
+  });
+});
+
+describe('RaidLogsGuildPageComponent emblem', () => {
+  const withDeeznuts: RaidLogsIndexFile = {
+    ...indexFile,
+    guilds: [...indexFile.guilds, ['deeznuts', 'Evermoon', 1, 8466]],
+    logs: [...indexFile.logs, ['Evermoon', 500, 0, 16, seconds('2026-10-28T22:00:00Z'), 100_000, 2, 1, 0, 0, 20]]
+  };
+
+  it('hangs the nuts beside the name of deeznuts and of no other guild', async () => {
+    const { element } = await open('/raid-logs/guild/evermoon/deeznuts', withDeeznuts);
+
+    expect(text(element.querySelector('.guild-heading h1'))).toBe('deeznuts DEEZ');
+    expect(element.querySelector('.guild-heading h1 app-hanging-nuts')?.classList).toContain('heading');
+  });
+
+  it('leaves the other guilds without them', async () => {
+    const { element } = await open('/raid-logs/guild/tauri/Miracle', withDeeznuts);
+
+    expect(text(element.querySelector('.guild-heading h1'))).toBe('Miracle');
+    expect(element.querySelector('app-hanging-nuts')).toBeNull();
   });
 });

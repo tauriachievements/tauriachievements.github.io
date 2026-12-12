@@ -334,4 +334,28 @@ describe('RaidLogsLeaderboardPageComponent guild links', () => {
     expect(cells.length).toBe(3);
     expect(cells.filter(cell => cell.hasAttribute('title') || cell.querySelector('[title]'))).toEqual([]);
   });
+
+  it('hangs the nuts beside the guild of a player from deeznuts and of no one else', async () => {
+    const withDeeznuts: RaidBossFile = {
+      ...nythendraFile,
+      players: [
+        ['Alpha', 'Evermoon', 8, 10, 0, 'Miracle'],
+        ['Beta', 'Evermoon', 8, 10, 0, 'Miracle'],
+        ['Gamma', 'Evermoon', 8, 10, 0, 'deeznuts']
+      ]
+    };
+    const { element } = await openPage(indexFile, { 'raid-log-data/nythendra-mythic.json': withDeeznuts });
+
+    expect([...element.querySelectorAll('tbody tr')].map(row => [
+      row.querySelector('.character-name')?.textContent,
+      [...row.querySelector('td.guild')!.childNodes]
+        .filter(node => node.nodeType !== Node.COMMENT_NODE)
+        .map(node => node instanceof Element && node.localName.startsWith('app-') ? node.localName : node.textContent?.trim())
+        .filter(Boolean)
+    ])).toEqual([
+      ['Alpha', ['Miracle']],
+      ['Beta', ['Miracle']],
+      ['Gamma', ['deeznuts', 'app-hanging-nuts']]
+    ]);
+  });
 });

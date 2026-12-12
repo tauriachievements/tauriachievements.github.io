@@ -484,11 +484,11 @@ describe('MythicPlusPageComponent guilds', () => {
     [15, 1297289, 1791294204, 150, [], [[1, 0]]]
   ];
 
-  async function open(url: string) {
+  async function open(url: string, data = guilds) {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: 'mythic-plus', component: MythicPlusPageComponent }]),
-        { provide: DataFileService, useValue: new FakeDataFiles(guilds.index, guilds) }
+        { provide: DataFileService, useValue: new FakeDataFiles(data.index, data) }
       ]
     });
     const harness = await RouterTestingHarness.create();
@@ -561,5 +561,15 @@ describe('MythicPlusPageComponent guilds', () => {
 
     expect([...element.querySelectorAll('app-mythic-plus-guilds-list .guild-name')].map(node => node.getAttribute('href')))
       .toEqual([null, '/mythic-plus/guild/evermoon/Outlaws', '/mythic-plus/guild/tauri/Miracle']);
+  });
+
+  it('hangs the nuts after the realm of deeznuts and of no other guild', async () => {
+    const withDeeznuts = structuredClone(guilds);
+    withDeeznuts.index.guilds = [['deeznuts', 'Evermoon'], ['Gone', 'Tauri'], ['Miracle', 'Tauri']];
+    const { element } = await open('/mythic-plus?view=guilds', withDeeznuts);
+
+    const cells = [...element.querySelectorAll('app-mythic-plus-guilds-list td.col-guild')];
+    expect(cells.map(cell => [...cell.children].map(child => child.localName.startsWith('app-') ? child.localName : child.textContent?.trim())))
+      .toEqual([['Gone', 'Tauri'], ['deeznuts', 'Evermoon', 'app-hanging-nuts'], ['Miracle', 'Tauri']]);
   });
 });

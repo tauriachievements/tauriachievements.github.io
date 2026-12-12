@@ -4,7 +4,6 @@ import {
   characterGuildLink,
   guildSuggestion,
   guildsWithKills,
-  hasHangingNuts,
   formatAgo,
   formatAmount,
   formatFightTime,
@@ -119,18 +118,6 @@ describe('characterGuildLink', () => {
     expect(characterGuildLink({ guild: 'Pickup Heroes', realm: 'Evermoon' }, guilds)).toBeUndefined();
     expect(characterGuildLink({ guild: 'Miracle', realm: 'Tauri' }, guilds)).toBeUndefined();
     expect(characterGuildLink({ guild: '', realm: 'Evermoon' }, guilds)).toBeUndefined();
-  });
-});
-
-describe('hasHangingNuts', () => {
-  it('hangs the nuts on deeznuts of Evermoon, in any case', () => {
-    expect(hasHangingNuts({ name: 'deeznuts', realm: 'Evermoon' })).toBe(true);
-    expect(hasHangingNuts({ name: 'DeezNuts', realm: 'Evermoon' })).toBe(true);
-  });
-
-  it('leaves a namesake on another realm and every other guild without them', () => {
-    expect(hasHangingNuts({ name: 'deeznuts', realm: 'Tauri' })).toBe(false);
-    expect(hasHangingNuts({ name: 'Miracle', realm: 'Evermoon' })).toBe(false);
   });
 });
 

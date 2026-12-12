@@ -109,13 +109,13 @@ describe('RaidLogsProgressionPageComponent guild emblems', () => {
     });
 
     const withNuts = [...element.querySelectorAll('tbody tr')]
-      .filter(row => row.querySelector('.guild-name app-raid-hanging-nuts'))
+      .filter(row => row.querySelector('.guild-name app-hanging-nuts'))
       .map(row => row.querySelector('.guild-name .strong')?.textContent);
     expect(withNuts).toEqual(['deeznuts']);
-    expect(element.querySelectorAll('app-raid-hanging-nuts .nut')).toHaveLength(2);
-    const guildCell = element.querySelector('app-raid-hanging-nuts')!.closest('.guild-name')!;
+    expect(element.querySelectorAll('app-hanging-nuts .nut')).toHaveLength(2);
+    const guildCell = element.querySelector('app-hanging-nuts')!.closest('.guild-name')!;
     expect([...guildCell.children].slice(1).map(child => child.localName.startsWith('app-') ? child.localName : child.textContent?.trim()))
-      .toEqual(['deeznuts', 'Evermoon', 'app-raid-hanging-nuts']);
+      .toEqual(['deeznuts', 'Evermoon', 'app-hanging-nuts']);
   });
 });
 

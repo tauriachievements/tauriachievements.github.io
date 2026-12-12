@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 const NUTS = [
   { side: 'left', className: 'nut nut-left', cord: 'M9 8.6V13.2', at: 'translate(9 19.9)' },
@@ -6,8 +6,8 @@ const NUTS = [
 ] as const;
 
 @Component({
-  selector: 'app-raid-hanging-nuts',
-  host: { class: 'hanging-nuts' },
+  selector: 'app-hanging-nuts',
+  host: { class: 'hanging-nuts', '[class.heading]': "size() === 'heading'" },
   template: `
     <svg viewBox="0 0 32 28" aria-hidden="true" focusable="false">
       @for (nut of nuts; track nut.side) {
@@ -29,8 +29,9 @@ const NUTS = [
     </svg>
   `,
   styles: [`
-    @use './raid-logs-shared' as *;
-    :host { display: inline-flex; width: 32px; height: 28px; flex: none; margin: -4px 0; }
+    @use './mythic-plus-shared' as *;
+    :host { display: inline-flex; width: 32px; height: 28px; flex: none; margin: -4px 0; vertical-align: middle; }
+    :host(.heading) { width: 40px; height: 35px; margin: -6px 0; }
     svg { width: 100%; height: 100%; overflow: visible; }
     .cord { fill: none; stroke: #cbb38a; stroke-width: .9; stroke-linecap: round; }
     .shell { fill: #e07b22; }
@@ -48,14 +49,17 @@ const NUTS = [
     @include motion-safe {
       .nut-left { animation: mp-nut-swing 2.8s infinite; }
       .nut-right { animation: mp-nut-swing 2.8s -.3s infinite; }
+      :host(:hover) .nut,
       :host-context(a:hover) .nut,
       :host-context(a:focus-visible) .nut { animation: mp-nut-jiggle 1.3s var(--ease-in-out); }
+      :host(:hover) .nut-right,
       :host-context(a:hover) .nut-right,
       :host-context(a:focus-visible) .nut-right { animation-delay: 90ms; }
     }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class RaidHangingNutsComponent {
+export class HangingNutsComponent {
+  readonly size = input<'row' | 'heading'>('row');
   readonly nuts = NUTS;
 }

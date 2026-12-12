@@ -2,7 +2,7 @@ import { formatClock } from '../../shared/time-format';
 import { SearchSuggestion, foldName } from '../../shared/search-suggestions';
 import { parseRoleFilter, realmSlug, Role, RoleFilter } from '../../game/wow';
 import { getRaceIconPath } from '../../game/raceIconHelper';
-import { RaidBoss, RaidKill, RaidCharacter, RaidGuild } from './raid-logs.types';
+import { RaidBoss, RaidKill, RaidCharacter } from './raid-logs.types';
 import { characterKey } from './raid-logs';
 import { RankedGuild } from './raid-progression';
 import { raidGuildLink } from '../../core/page-links';
@@ -83,12 +83,6 @@ export function characterGuildLink(character: Pick<RaidCharacter, 'guild' | 'rea
   return character.guild && guilds.has(guildPageKey(character.guild, character.realm))
     ? raidGuildLink({ name: character.guild, realm: character.realm })
     : undefined;
-}
-
-const HANGING_NUTS_GUILDS: ReadonlySet<string> = new Set(['evermoon/deeznuts']);
-
-export function hasHangingNuts(guild: Pick<RaidGuild, 'name' | 'realm'>): boolean {
-  return HANGING_NUTS_GUILDS.has(guildPageKey(guild.name, guild.realm));
 }
 
 export function raidRaceIcon(character: Pick<RaidCharacter, 'name' | 'realm' | 'race' | 'gender'>, genders: ReadonlyMap<string, number>): string {

@@ -38,6 +38,8 @@ import { CLASS_NAMES, REALM_FILTER_OPTIONS, ROLE_FILTER_LABELS, Role } from '../
 import { injectReplaceUrl, parseInteger, parsePage } from '../../core/url-state';
 import { LoadStateComponent } from '../../shared/load-state.component';
 import { PagerComponent } from '../../shared/pager.component';
+import { HangingNutsComponent } from '../../shared/hanging-nuts.component';
+import { hasHangingNuts } from '../../shared/hanging-nuts';
 import { ScanChange, rankChangeLabel, signedChange, valueChangeLabel } from '../../shared/scan-change';
 import { pageCount, pageSlice } from '../../shared/pager';
 import { SkeletonBlock } from '../../shared/skeleton';
@@ -77,7 +79,8 @@ function parseRole(role: string | null, legacyMetric: string | null): Role {
     DatePipe,
     DecimalPipe,
     LoadStateComponent,
-    PagerComponent
+    PagerComponent,
+    HangingNutsComponent
   ],
   templateUrl: './raid-logs-leaderboard-page.component.html',
   styleUrl: './raid-logs-leaderboard-page.component.scss',
@@ -310,6 +313,8 @@ export class RaidLogsLeaderboardPageComponent {
   classColor(classId: number): string {
     return getClassColor(classId) ?? '#e0e0e0';
   }
+
+  readonly hasHangingNuts = hasHangingNuts;
 
   guildLink(character: RaidCharacter): string[] | undefined {
     return characterGuildLink(character, this.guildsWithKills());

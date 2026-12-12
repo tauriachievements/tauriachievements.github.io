@@ -7,6 +7,8 @@ import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-c
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
 import { RaidDifficultySwitchComponent } from './raid-difficulty-switch.component';
 import { RaidPickupIconComponent } from './raid-pickup-icon.component';
+import { HangingNutsComponent } from '../../shared/hanging-nuts.component';
+import { hasHangingNuts } from '../../shared/hanging-nuts';
 import { ClearGroups, ClearSplit, RankedClear, clearSplits, rankClears } from './raid-clears';
 import { RaidLogsIndex } from './raid-logs.types';
 import { defaultDifficulty } from './raid-logs';
@@ -32,6 +34,7 @@ interface ClearRow extends RankedClear {
     NgTemplateOutlet,
     RaidDifficultySwitchComponent,
     RaidPickupIconComponent,
+    HangingNutsComponent,
     FilterDropdownComponent,
     DatePipe,
     DecimalPipe,
@@ -103,6 +106,7 @@ export class RaidLogsClearsPageComponent implements OnInit {
   readonly allGroupsTitle = 'Also rank the pickup groups: every clear without a guild counts on its own';
   readonly formatFightTime = formatFightTime;
   readonly guildLink = raidGuildLink;
+  readonly hasHangingNuts = hasHangingNuts;
   readonly logLink = raidLogLink;
 
   constructor() {
