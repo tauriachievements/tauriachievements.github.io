@@ -4,7 +4,9 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRouteSnapshot, Data, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { BackToTopButtonComponent } from './core/back-to-top-button.component';
+import { isChristmasSeason } from './core/christmas';
 import { markSettledImages } from './core/image-placeholders';
+import { SnowfallComponent } from './core/snowfall.component';
 import { UpdateBarComponent } from './core/update-bar.component';
 
 function deepestRoute(route: ActivatedRouteSnapshot): ActivatedRouteSnapshot {
@@ -18,12 +20,15 @@ function deepestRoute(route: ActivatedRouteSnapshot): ActivatedRouteSnapshot {
       <app-update-bar />
     }
     <router-outlet />
+    @if (christmas) {
+      <app-snowfall />
+    }
     @if (showBackToTop()) {
       <app-back-to-top-button />
     }
   `,
   host: { '[class.no-header]': '!showHeader()' },
-  imports: [RouterOutlet, UpdateBarComponent, BackToTopButtonComponent]
+  imports: [RouterOutlet, UpdateBarComponent, BackToTopButtonComponent, SnowfallComponent]
 })
 export class AppComponent {
   private readonly router = inject(Router);
@@ -39,6 +44,7 @@ export class AppComponent {
 
   readonly showHeader = computed(() => this.routeData()['header'] !== false);
   readonly showBackToTop = computed(() => this.routeData()['backToTop'] !== false);
+  readonly christmas = isChristmasSeason(new Date());
 
   constructor() {
     inject(DestroyRef).onDestroy(markSettledImages(inject(DOCUMENT)));

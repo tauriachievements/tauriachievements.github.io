@@ -99,7 +99,7 @@ async function settle(page: Page, visualPage?: VisualPage): Promise<void> {
 }
 
 export async function openPage(page: Page, visualPage: VisualPage): Promise<void> {
-  await page.clock.setFixedTime(FIXED_TIME);
+  await page.clock.setFixedTime(visualPage.date ? new Date(visualPage.date) : FIXED_TIME);
   await serveExternalFromCache(page);
   await interceptData(page, visualPage);
   await page.goto(visualPage.path);

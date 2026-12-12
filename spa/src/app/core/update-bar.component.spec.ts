@@ -280,3 +280,45 @@ describe('UpdateBarComponent drawer', () => {
     expect(drawer.open).toBe(false);
   });
 });
+
+describe('UpdateBarComponent at Christmas', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  async function renderOn(now: Date): Promise<ComponentFixture<UpdateBarComponent>> {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(now);
+    return render('/');
+  }
+
+  it('hangs lights along the header and puts a tree beside the timestamp and the page name', async () => {
+    const fixture = await renderOn(new Date(2026, 11, 20, 12));
+
+    expect(query(fixture, '.update-bar .xmas-lights')).not.toBeNull();
+    expect(query(fixture, '.update-bar-status .xmas-tree')).not.toBeNull();
+    expect(query(fixture, '.site-menu-toggle .xmas-tree')).not.toBeNull();
+  });
+
+  it('puts a Santa hat on both Support buttons', async () => {
+    const fixture = await renderOn(new Date(2026, 11, 20, 12));
+
+    expect(query(fixture, '.update-bar-actions .support-link .santa-hat')).not.toBeNull();
+    expect(query(fixture, '.site-drawer-foot .support-link .santa-hat')).not.toBeNull();
+  });
+
+  it('keeps the decorations out of screen readers and out of the Support button\'s name', async () => {
+    const fixture = await renderOn(new Date(2026, 11, 20, 12));
+    const decorations = Array.from(fixture.nativeElement.querySelectorAll('.xmas-lights, .xmas-tree, .santa-hat')) as Element[];
+
+    expect(decorations.length).toBeGreaterThan(0);
+    expect(decorations.every((decoration) => decoration.getAttribute('aria-hidden') === 'true')).toBe(true);
+    expect(query(fixture, '.update-bar-actions .support-link').textContent!.trim()).toBe('Support');
+  });
+
+  it('takes every decoration down after the season', async () => {
+    const fixture = await renderOn(new Date(2026, 9, 22, 12));
+
+    expect(fixture.nativeElement.querySelectorAll('.xmas-lights, .xmas-tree, .santa-hat')).toHaveLength(0);
+  });
+});

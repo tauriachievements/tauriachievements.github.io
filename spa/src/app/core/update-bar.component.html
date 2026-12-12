@@ -12,9 +12,15 @@
         <path d="M4 6h16M4 12h16M4 18h16" />
       </svg>
       <span class="site-menu-label">{{ menuText() }}</span>
+      @if (christmas) {
+        <ng-container *ngTemplateOutlet="xmasTree"></ng-container>
+      }
     </button>
 
     <div class="update-bar-status">
+      @if (christmas) {
+        <ng-container *ngTemplateOutlet="xmasTree"></ng-container>
+      }
       @if (lastEdited(); as edited) {
         <span
           class="update-status"
@@ -118,6 +124,9 @@
         aria-label="Support the project"
         (click)="closeMenu()">
         <span class="action-link-text">Support</span>
+        @if (christmas) {
+          <ng-container *ngTemplateOutlet="santaHat"></ng-container>
+        }
       </a>
       <a
         class="action-link discord-link"
@@ -131,6 +140,9 @@
     </div>
   </div>
 
+  @if (christmas) {
+    <span class="xmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  }
 </header>
 
 <dialog
@@ -182,6 +194,9 @@
         aria-label="Support the project"
         (click)="closeDrawer()">
         <span class="action-link-text">Support</span>
+        @if (christmas) {
+          <ng-container *ngTemplateOutlet="santaHat"></ng-container>
+        }
       </a>
       <a
         class="action-link"
@@ -236,6 +251,25 @@
       </li>
     }
   </ul>
+</ng-template>
+
+<ng-template #xmasTree>
+  <svg class="xmas-tree" viewBox="0 0 16 18" aria-hidden="true" focusable="false">
+    <path class="xmas-tree-body" d="M8 3.6l4.4 5.2h-2.1l3.5 4.6H2.2l3.5-4.6H3.6z" />
+    <rect class="xmas-tree-trunk" x="6.8" y="13.4" width="2.4" height="3" rx=".4" />
+    <circle class="xmas-tree-bauble red" cx="6.4" cy="11.6" r=".95" />
+    <circle class="xmas-tree-bauble gold" cx="9.9" cy="10.4" r=".85" />
+    <circle class="xmas-tree-bauble blue" cx="8.2" cy="7.4" r=".75" />
+    <path class="xmas-tree-star" d="M8 .3l.85 1.75 1.93.27-1.4 1.35.34 1.92L8 4.68l-1.72.91.34-1.92-1.4-1.35 1.93-.27z" />
+  </svg>
+</ng-template>
+
+<ng-template #santaHat>
+  <svg class="santa-hat" viewBox="0 0 20 16" aria-hidden="true" focusable="false">
+    <path class="santa-hat-cap" d="M2.6 11.6C3.4 6.2 6.8 2.6 11.4 2.6c3 0 5 1.9 5.9 5.4l-2.1.5c-.6-1.4-1.6-1.8-2.2-1-.5 1 .2 2.8 1.2 4.1z" />
+    <rect class="santa-hat-fur" x="1.2" y="10.8" width="14.6" height="4" rx="2" />
+    <circle class="santa-hat-fur" cx="17.2" cy="9.4" r="2" />
+  </svg>
 </ng-template>
 
 <ng-template #discordLogo>

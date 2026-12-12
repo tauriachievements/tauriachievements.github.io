@@ -1,0 +1,120 @@
+.xmas-lights {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 14px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14'%3E%3Cpath d='M0 1Q12 7 24 1T48 1' fill='none' stroke='%23324d39' stroke-width='1.1'/%3E%3C/svg%3E") 0 0 / 48px 14px repeat-x;
+
+  i {
+    --x: 6px;
+    --bulb: #f0443c;
+    --shine: #ffc2bd;
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 2.3px 3.1px at var(--x) 8.2px, var(--shine) 0 25%, var(--bulb) 60% 90%, transparent 100%) 0 0 / 48px 14px repeat-x,
+      linear-gradient(90deg, transparent calc(var(--x) - 1px), #26402e 0 calc(var(--x) + 1px), transparent 0) 0 3px / 48px 2.6px repeat-x;
+    filter: drop-shadow(0 0 2.5px var(--bulb));
+
+    &:nth-child(2) {
+      --x: 18px;
+      --bulb: #34c46e;
+      --shine: #c4f5d6;
+    }
+
+    &:nth-child(3) {
+      --x: 30px;
+      --bulb: #f7b500;
+      --shine: #fff0b8;
+    }
+
+    &:nth-child(4) {
+      --x: 42px;
+      --bulb: #3fa2f2;
+      --shine: #cbe7ff;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-lights i {
+    animation: mp-lights-twinkle 3.2s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: -2.4s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: -1.6s;
+    }
+
+    &:nth-child(4) {
+      animation-delay: -0.8s;
+    }
+  }
+}
+
+.xmas-tree {
+  flex-shrink: 0;
+  width: 15px;
+  height: 17px;
+}
+
+.xmas-tree-body {
+  fill: #2fa35e;
+}
+
+.xmas-tree-trunk {
+  fill: #8b5a2b;
+}
+
+.xmas-tree-star {
+  fill: #f7b500;
+  filter: drop-shadow(0 0 1.5px rgba(247, 181, 0, 0.8));
+}
+
+.xmas-tree-bauble {
+  &.red {
+    fill: #ff5a4f;
+  }
+
+  &.gold {
+    fill: #ffe08a;
+  }
+
+  &.blue {
+    fill: #7cc8ff;
+  }
+}
+
+.update-bar-status .xmas-tree {
+  margin-right: 8px;
+}
+
+.santa-hat {
+  position: absolute;
+  top: -8px;
+  left: -9px;
+  width: 20px;
+  height: 16px;
+  rotate: -24deg;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+.santa-hat-cap {
+  fill: #d6342c;
+}
+
+.santa-hat-fur {
+  fill: #f4f1ea;
+}
+
+@media (max-width: 960px) {
+  .update-bar-status .xmas-tree {
+    display: none;
+  }
+}

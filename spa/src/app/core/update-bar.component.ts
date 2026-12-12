@@ -13,6 +13,7 @@ import {
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { isChristmasSeason } from './christmas';
 import { DISCORD_INVITE_URL, NAV_SECTIONS, NavGroup, NavSection, findNavLocation } from './nav-sections';
 import { PageHeaderService } from './page-header';
 
@@ -21,7 +22,7 @@ const GROUP_SWITCH_DELAY_MS = 150;
 @Component({
   selector: 'app-update-bar',
   templateUrl: './update-bar.component.html',
-  styleUrls: ['./update-bar.component.scss'],
+  styleUrls: ['./update-bar.component.scss', './update-bar.christmas.scss'],
   imports: [RouterLink, RouterLinkActive, DatePipe, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -34,6 +35,7 @@ export class UpdateBarComponent {
 
   protected readonly sections = NAV_SECTIONS;
   protected readonly discordUrl = DISCORD_INVITE_URL;
+  protected readonly christmas = isChristmasSeason(new Date());
   protected readonly openSectionId = signal<string | null>(null);
   protected readonly openGroupId = signal<string | null>(null);
   protected readonly drawerOpen = signal(false);
