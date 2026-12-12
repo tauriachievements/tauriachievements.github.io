@@ -84,6 +84,14 @@ touching motion or layering.
 - **The Mythic+ waiting room's hourglass** (`app-mythic-plus-season-waiting`) turns over every
   3 s: `mp-hourglass-turn` makes two half-turns in its 6 s loop, so it ends where it started and
   loops without a jump. The sand doesn't move.
+- **The deeznuts guild's hanging nuts** (`app-raid-hanging-nuts`) sit after the guild's realm
+  on Raid Logs > Guilds: two walnuts hanging on cords from a "DEEZ" tag. `HANGING_NUTS_GUILDS`
+  (`raid-display.ts`) names the guild by realm and name. Each nut swings ±6° from where its cord
+  meets the tag (`mp-nut-swing`, 2.8 s; the right one 0.3 s ahead, so they jostle), and
+  hovering or focusing the guild's link plays `mp-nut-jiggle` once, the right nut 90 ms behind.
+  Only the SVG groups inside move (the `rotate` property), so nothing gets a layer of its own
+  and the table text keeps LCD rendering. The badge is 28 px tall with -4 px vertical margins,
+  so the row keeps its height. Under reduced motion they hang still.
 - **Christmas snow** (`app-snowfall`) moves each flake with two animations and nothing else:
   `mp-snow-fall` slides the `translate` property from just above the screen to just below it, at
   the flake's own speed, and `mp-snow-sway` swings its `transform` from side to side by the flake's
