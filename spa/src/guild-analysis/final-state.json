@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10 03:13:14 CET",
+  "timestamp": "2026-12-12 03:20:36 CET",
   "guild": {
     "name": "Final State",
     "realm": "Evermoon",
@@ -28,7 +28,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Retribution",
-      "playedTime": 214006,
+      "playedTime": 216391,
       "achievementPoints": 2020,
       "artifactWeapon": "Ashbringer",
       "artifactRelics": 2,
@@ -40,8 +40,8 @@
           "traits": 10
         }
       ],
-      "artifactKnowledge": 15,
-      "itemLevel": 808.56,
+      "artifactKnowledge": 17,
+      "itemLevel": 811.38,
       "legendaries": []
     },
     {
@@ -52,16 +52,16 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Havoc",
-      "playedTime": 25836,
+      "playedTime": 27282,
       "achievementPoints": 240,
       "artifactWeapon": "Twinblades of the Deceiver",
       "artifactRelics": 2,
-      "artifactTraits": 1,
+      "artifactTraits": 13,
       "artifacts": [
         {
           "specialization": "Havoc",
           "name": "Twinblades of the Deceiver",
-          "traits": 1
+          "traits": 13
         }
       ],
       "artifactKnowledge": 6,
@@ -76,7 +76,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Blood",
-      "playedTime": 640053,
+      "playedTime": 640535,
       "achievementPoints": 2850,
       "artifactWeapon": "Maw of the Damned",
       "artifactRelics": 1,
@@ -100,16 +100,16 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Feral",
-      "playedTime": 159294,
-      "achievementPoints": 570,
+      "playedTime": 163428,
+      "achievementPoints": 590,
       "artifactWeapon": "Fangs of Ashamane",
       "artifactRelics": 2,
-      "artifactTraits": 17,
+      "artifactTraits": 19,
       "artifacts": [
         {
           "specialization": "Feral",
           "name": "Fangs of Ashamane",
-          "traits": 17
+          "traits": 19
         },
         {
           "specialization": "Balance",
@@ -117,8 +117,8 @@
           "traits": 3
         }
       ],
-      "artifactKnowledge": 18,
-      "itemLevel": 804.88,
+      "artifactKnowledge": 19,
+      "itemLevel": 813,
       "legendaries": []
     },
     {
@@ -129,16 +129,16 @@
       "guildRank": 1,
       "guildRankName": "Officer",
       "specialization": "Marksmanship",
-      "playedTime": 1346320,
+      "playedTime": 1346581,
       "achievementPoints": 3700,
       "artifactWeapon": "Thas\u0027dorah, Legacy of the Windrunners",
       "artifactRelics": 3,
-      "artifactTraits": 28,
+      "artifactTraits": 29,
       "artifacts": [
         {
           "specialization": "Marksmanship",
           "name": "Thas\u0027dorah, Legacy of the Windrunners",
-          "traits": 28
+          "traits": 29
         },
         {
           "specialization": "Beast Mastery",
@@ -171,7 +171,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Frost",
-      "playedTime": 504455,
+      "playedTime": 504548,
       "achievementPoints": 1895,
       "artifactWeapon": "Ebonchill",
       "artifactRelics": 3,
@@ -188,7 +188,7 @@
           "traits": 13
         }
       ],
-      "artifactKnowledge": 20,
+      "artifactKnowledge": 21,
       "itemLevel": 848.4,
       "legendaries": [
         {
@@ -207,16 +207,16 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Windwalker",
-      "playedTime": 158283,
+      "playedTime": 160240,
       "achievementPoints": 455,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 3,
-      "artifactTraits": 21,
+      "artifactTraits": 23,
       "artifacts": [
         {
           "specialization": "Windwalker",
           "name": "Fists of the Heavens",
-          "traits": 21
+          "traits": 23
         },
         {
           "specialization": "Brewmaster",
@@ -234,42 +234,6 @@
       "legendaries": []
     },
     {
-      "name": "Xyhoprogue",
-      "race": 10,
-      "gender": 1,
-      "class": 4,
-      "guildRank": 4,
-      "guildRankName": "Alt",
-      "specialization": "Assassination",
-      "playedTime": 455917,
-      "achievementPoints": 1575,
-      "artifactWeapon": "The Kingslayers",
-      "artifactRelics": 3,
-      "artifactTraits": 28,
-      "artifacts": [
-        {
-          "specialization": "Assassination",
-          "name": "The Kingslayers",
-          "traits": 28
-        },
-        {
-          "specialization": "Subtlety",
-          "name": "Fangs of the Devourer",
-          "traits": 1
-        }
-      ],
-      "artifactKnowledge": 22,
-      "itemLevel": 857.53,
-      "legendaries": [
-        {
-          "id": 137030,
-          "name": "Duskwalker\u0027s Footpads",
-          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_boots_leather_8.png",
-          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003EDuskwalker\u0027s Footpads\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EFeet\u003C/td\u003E\u003Cth\u003ELeather\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022ia\u0022\u003E276 Armor\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2680 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s2\u0022\u003E\u002B1786 [Agility or Intellect]\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1019 Mastery\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,49,1019)\u0022\u003E1.7%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s4\u0022\u003E\u002B1359 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,1359)\u0022\u003E3.2%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=208895\u0022 class=\u0022q2\u0022\u003EThe remaining cooldown on Vendetta is reduced by 1 sec for every 65 Energy you expend.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003C!--sockets--\u003EDurability 95 / 95\u003Cbr /\u003EClasses: \u003Cspan class=\u0022c4\u0022\u003ERogue\u003C/span\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022If an SI:7 agent like Caelvana has you in her sights, you\u0027d better run. You better run far, and you better do it quickly.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E69\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E16\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E60\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
-        }
-      ]
-    },
-    {
       "name": "Xyhopshaman",
       "race": 2,
       "gender": 0,
@@ -277,16 +241,16 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Enhancement",
-      "playedTime": 334572,
-      "achievementPoints": 1505,
+      "playedTime": 336230,
+      "achievementPoints": 1515,
       "artifactWeapon": "Doomhammer",
       "artifactRelics": 1,
-      "artifactTraits": 5,
+      "artifactTraits": 13,
       "artifacts": [
         {
           "specialization": "Enhancement",
           "name": "Doomhammer",
-          "traits": 5
+          "traits": 13
         },
         {
           "specialization": "Elemental",
@@ -294,8 +258,8 @@
           "traits": 1
         }
       ],
-      "artifactKnowledge": 6,
-      "itemLevel": 774.56,
+      "artifactKnowledge": 8,
+      "itemLevel": 784.56,
       "legendaries": []
     },
     {
@@ -306,7 +270,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Destruction",
-      "playedTime": 2319885,
+      "playedTime": 2320047,
       "achievementPoints": 4460,
       "artifactWeapon": "Scepter of Sargeras",
       "artifactRelics": 3,
@@ -348,8 +312,8 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Arms",
-      "playedTime": 260593,
-      "achievementPoints": 1430,
+      "playedTime": 266768,
+      "achievementPoints": 1450,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 2,
       "artifactTraits": 23,
@@ -361,7 +325,7 @@
         }
       ],
       "artifactKnowledge": 21,
-      "itemLevel": 835.38,
+      "itemLevel": 838.19,
       "legendaries": []
     }
   ]
