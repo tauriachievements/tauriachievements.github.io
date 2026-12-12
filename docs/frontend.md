@@ -11,7 +11,7 @@ folders:
 
 | Folder | Holds |
 |---|---|
-| `core/` | what the whole app runs on: the header (`update-bar`, `nav-sections.ts`, `page-header.ts`), the back-to-top button, `url-state.ts`, `page-links.ts` (links into one feature's pages from another's), `DataFileService`, `ObservableCache`, `time-zone-label.ts`, `image-placeholders.ts` |
+| `core/` | what the whole app runs on: the header (`update-bar`, `nav-sections.ts`, `page-header.ts`), the back-to-top button, the Christmas theme (`christmas.ts`, `app-snowfall`; [below](#the-christmas-theme)), `url-state.ts`, `page-links.ts` (links into one feature's pages from another's), `DataFileService`, `ObservableCache`, `time-zone-label.ts`, `image-placeholders.ts` |
 | `shared/` | building blocks any page may use: the filter dropdown, the role filter, the mobile filter toggle, `app-load-state`, `app-skeleton` with `skeleton.ts` and `_skeleton.scss`, `app-pager` and `pager.ts`, `app-search-suggestions` and `search-suggestions.ts`, `app-icon-tips`, `appTapTooltip`, `compact-viewport.ts`, `time-format.ts`, `score-quality.ts`, `scan-change.ts`, `_mythic-plus-shared.scss`, `explainer-page.scss` |
 | `shared/spec-charts/` | the spec and race charts the Mythic+, Raids and Arena statistics share: `spec-popularity.ts`, `spec-performance.ts`, `race-popularity.ts`, `app-race-by-spec`, `app-spec-popularity-chart` (a popularity chart's bars, axis, tooltips and class labels), and `spec-chart.scss`, the chart card's look (frame, header, switches, Reset, the base tooltip) every spec chart lists first in its `styleUrls`. The bars' look is `spec-popularity-chart.component.scss`. The Mythic+ and Raids charts still draw their own bars, so they list it second |
 | `shared/motion/` | the motion directives and their helpers (`motion.ts`, `count-up.ts`, `decode-text.ts`) |
@@ -44,6 +44,7 @@ A file's name says what it is:
 | `_<area>-shared.scss` | SCSS mixins shared by an area's pages |
 | `<page>.motion.scss` | a page's motion, as a second `styleUrls` entry |
 | `<component>.phone.scss` | a component's phone and touch rules, moved whole from the end of its stylesheet into the next `styleUrls` entry (before any `.motion.scss`), so the cascade order stays the same |
+| `<component>.christmas.scss` | a component's Christmas decorations, as the last `styleUrls` entry ([The Christmas theme](#the-christmas-theme)) |
 
 Outside `app/`: `src/scss/` (`styles.scss`, `_motion.scss`) and `src/assets/`. In the assets,
 `spec-art/<class>-<spec>.webp` (`hunter-beast-mastery.webp`, `death-knight-blood.webp`: the names
@@ -484,8 +485,9 @@ decision (ask first).
 
 ## The app shell and the header-height contract
 
-- `AppComponent` is the shell: the header (`app-update-bar`), the `router-outlet`, and the
-  back-to-top button. Pages don't render either; both hosts are `display: contents`.
+- `AppComponent` is the shell: the header (`app-update-bar`), the `router-outlet`, the
+  back-to-top button and, in the Christmas season, the snow (`app-snowfall`). Pages don't render
+  any of them; the header's and the button's hosts are `display: contents`.
 - A page shows its timestamp with `setPageHeader()` (`page-header.ts`), called in its
   constructor:
 
@@ -537,6 +539,36 @@ decision (ask first).
   the flyout's lower pages can cross the other groups without switching. The flyout sits inside
   the section's `<li>`, so moving onto it doesn't count as leaving the section. The group
   holding the current page is gold. The drawer shows the groups as small sub-headings.
+
+## The Christmas theme
+
+From 1 December to 6 January, by the reader's own date, the site dresses for Christmas. It turns
+on and off by itself, every year, with no deploy.
+
+- `isChristmasSeason(date)` (`core/christmas.ts`) says whether a date is in the season. Each
+  component that decorates reads it once, when it's created, into a `christmas` field, so a tab
+  left open across 6 January keeps the theme until it reloads.
+- What shows:
+  - **Snow** on every page, with or without the header: the shell renders `app-snowfall`. It holds
+    `SNOWFLAKE_COUNT` (40) flakes, the first 20 on phones. `snowflakes(count)` places them the
+    same way on every visit (a seeded random, and golden-ratio steps across the width, so even the
+    first few spread out), and nearer flakes are bigger, brighter and faster. The layer sits at
+    z-index 590: over the page, under the header (600), and it never takes a click.
+  - **Lights** along the header's bottom edge (`.xmas-lights`), under the header's own content, so
+    an open menu covers them.
+  - **A tree** with a gold star before "Last updated" above 960 px, and beside the page name in the
+    menu button at 960 px and below.
+  - **A Santa hat** on both Support buttons, the header's and the drawer's.
+  - **The back-to-top button** turns into a red bauble with a gold cap (`.is-bauble`).
+- Every decoration is SVG or CSS, never an emoji (the owner finds emoji unprofessional), and is
+  `aria-hidden`, so no button's name changes.
+- A decoration is an `@if (christmas)` in the component's template, with its styles in
+  `<component>.christmas.scss`, so the component's own stylesheet stays under its budget.
+- How the snow and the lights move, and what reduced motion does to them:
+  [motion-and-rendering.md](motion-and-rendering.md).
+- The visual and phone layout checks fix the clock on 22 October, outside the season. The
+  `state-christmas-*` entries in `e2e/visual-pages.ts` open pages on Christmas Eve (`date`)
+  instead.
 
 ## Mobile
 
@@ -741,8 +773,9 @@ An entry in `e2e/visual-pages.ts` is a URL, optionally with `clicks` (selectors 
 order before the screenshots, for menus, dropdowns and dialogs), `fill` (a selector and the text
 typed into it after the clicks, for a search box's suggestions), `only` (one viewport),
 `fail` or `hold` (regular expressions for data paths that answer 500, or never answer), which
-show a page's error and loading states, and `wide` (the layout check also opens it wider than a
-phone, [below](#phone-layout-check)).
+show a page's error and loading states, `wide` (the layout check also opens it wider than a
+phone, [below](#phone-layout-check)), and `date` (an ISO time the clock is fixed at instead of
+22 October, for the [Christmas theme](#the-christmas-theme)).
 
 How it stays deterministic:
 
@@ -750,8 +783,9 @@ How it stays deterministic:
   between machines, so they're never committed and CI doesn't run the check.
 - The data is whatever `spa/src` holds. A data sync between the baseline and the check
   changes the pages, so take both on the same data.
-- The clock is fixed (22 Oct 2026, 12:00 UTC), the time zone is Europe/Budapest, and the
-  browser reports reduced motion, so counters and reveals show their end state.
+- The clock is fixed (22 Oct 2026, 12:00 UTC, unless the entry gives a `date`), the time zone
+  is Europe/Budapest, and the browser reports reduced motion, so counters and reveals show their
+  end state, and the snow doesn't fall.
 - External images are cached in `e2e/.cache/` on first use, and analytics are blocked.
 - Each page is compared in viewport-sized slices, not as one full-page image. Chromium
   sometimes leaves images unpainted in a very tall full-page capture.

@@ -1,6 +1,7 @@
 # Motion and rendering
 
-The Mythic+, Raids, Support and Addon pages animate. The browser behaviour below has broken
+The Mythic+, Raids, Support and Addon pages animate, and in the Christmas season so does every
+page ([frontend.md](frontend.md#the-christmas-theme)). The browser behaviour below has broken
 that animation silently before, with the build and tests still green. Read this before
 touching motion or layering.
 
@@ -77,6 +78,20 @@ touching motion or layering.
 - **The Mythic+ waiting room's hourglass** (`app-mythic-plus-season-waiting`) turns over every
   3 s: `mp-hourglass-turn` makes two half-turns in its 6 s loop, so it ends where it started and
   loops without a jump. The sand doesn't move.
+- **Christmas snow** (`app-snowfall`) moves each flake with two animations and nothing else:
+  `mp-snow-fall` slides the `translate` property from just above the screen to just below it, at
+  the flake's own speed, and `mp-snow-sway` swings its `transform` from side to side by the flake's
+  `--drift`. Each flake starts part-way through its fall (a negative delay), so the first screen
+  already has snow on it. Both run on the compositor: with nothing else moving, a page with snow
+  does no style recalculation at all. On a page where something else restyles every frame (the
+  Support pulse, the ladder), the flakes add about 0.3 ms to each of those frames. The layer has
+  its own `view-transition-name`, `snowfall`: its old snapshot is hidden and its new one isn't
+  animated, so the snow keeps falling while the page changes beneath it.
+- **Christmas lights** under the header twinkle by colour: each of the four colours is one layer,
+  and `mp-lights-twinkle` dims it to 40% and back every 3.2 s, each colour 0.8 s after the last.
+  Only `opacity` moves.
+- Under reduced motion the snow isn't shown at all (still flakes would read as specks of dust),
+  and the lights glow without twinkling.
 - **Reduced motion:** wrap animation in the `motion-safe` mixin
   (`@media (prefers-reduced-motion: no-preference)`). The directives check
   `prefersReducedMotion()` and do nothing when it's on. View transitions are switched off

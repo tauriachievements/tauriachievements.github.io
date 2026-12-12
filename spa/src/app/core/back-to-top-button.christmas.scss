@@ -1,0 +1,44 @@
+.back-to-top.is-bauble {
+  border-color: rgba(255, 214, 120, 0.4);
+  background:
+    radial-gradient(circle at 33% 28%, rgba(255, 255, 255, 0.5) 0 7%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 50% 42%, #e0393a 0, #b3191c 55%, #6e0a0d 100%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), inset 0 -4px 8px rgba(0, 0, 0, 0.25);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 14px;
+    height: 7px;
+    translate: -50% 0;
+    border-radius: 2px 2px 1px 1px;
+    background: linear-gradient(90deg, #8a6514, #f7d36b 45%, #b8860b);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    translate: -50% 0;
+    border: 1.5px solid #d9b048;
+    border-radius: 50%;
+  }
+
+  &:hover {
+    border-color: rgba(247, 181, 0, 0.7);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(247, 181, 0, 0.18), inset 0 -4px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px rgba(247, 181, 0, 0.45), 0 12px 30px rgba(0, 0, 0, 0.7);
+  }
+
+  .back-to-top-icon {
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+  }
+}

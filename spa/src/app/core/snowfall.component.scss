@@ -1,0 +1,33 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 590;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  view-transition-name: snowfall;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :host {
+    display: block;
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 35%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 255, 255, 0) 72%);
+  animation:
+    mp-snow-fall var(--fall) linear var(--delay) infinite,
+    mp-snow-sway var(--sway) ease-in-out var(--delay) infinite alternate;
+}
+
+@media (max-width: 640px) {
+  .snowflake:nth-child(n + 21) {
+    display: none;
+  }
+}

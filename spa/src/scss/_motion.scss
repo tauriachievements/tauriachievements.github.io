@@ -48,6 +48,8 @@ $gold: #f7b500;
 ::view-transition-old(root) { animation: var(--dur-fast) ease-in both mp-page-out; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: var(--dur) var(--ease-out) 40ms both mp-page-in; mix-blend-mode: normal; }
 ::view-transition-group(*.character) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
+::view-transition-old(snowfall) { display: none; }
+::view-transition-new(snowfall) { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
@@ -57,6 +59,13 @@ $gold: #f7b500;
 
 @keyframes mp-page-out { to { opacity: 0; } }
 @keyframes mp-page-in { from { opacity: 0; transform: translateY(8px); } }
+
+@keyframes mp-snow-fall { to { translate: 0 calc(100vh + 24px); } }
+@keyframes mp-snow-sway {
+  from { transform: translateX(calc(var(--drift) * -1)); }
+  to { transform: translateX(var(--drift)); }
+}
+@keyframes mp-lights-twinkle { 50% { opacity: .4; } }
 
 @keyframes mp-details-open { from { grid-template-rows: 0fr; } }
 @keyframes mp-details-close { to { grid-template-rows: 0fr; opacity: 0; } }

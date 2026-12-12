@@ -9,7 +9,10 @@ export interface VisualPage {
   readonly fail?: readonly string[];
   readonly hold?: readonly string[];
   readonly wide?: boolean;
+  readonly date?: string;
 }
+
+const CHRISTMAS_EVE = '2026-12-24T12:00:00Z';
 
 const RATED_BG_TEAMS = '/rated-bg-picker?t=1T433'
   + '4obOzBAMfEkzBABQGTzBA9z8GzBAmIaNzBAqMIQzBAQXo6zCAMjNr7BAPR_3zCAsMVkzCAzfsK1BAdhlH1BA_Pv_1BA-6361BAYg1h1BA0frJ1'
@@ -107,6 +110,9 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'redirect-old-raid-history', path: '/guild-realm-firsts' },
   { name: 'redirect-old-mythic-plus-compare', path: '/mythic-plus/compare?players=Pashao-Evermoon,Exkeito-Evermoon' },
   { name: 'state-menu-drawer', path: '/', clicks: ['.site-menu-toggle'], only: 'phone' },
+  { name: 'state-christmas-ladder', path: '/', date: CHRISTMAS_EVE },
+  { name: 'state-christmas-arena', path: '/arena', date: CHRISTMAS_EVE, wide: true },
+  { name: 'state-christmas-menu-drawer', path: '/', date: CHRISTMAS_EVE, clicks: ['.site-menu-toggle'], only: 'phone' },
   { name: 'state-menu-section', path: '/', clicks: ['.site-nav-trigger:has-text("Mythic+")'], only: 'desktop' },
   { name: 'state-ladder-row-details', path: '/', clicks: ['.row-toggle >> nth=0'], only: 'phone' },
   { name: 'state-ladder-search', path: '/?search=Lara' },
