@@ -173,6 +173,11 @@ $gold: #f7b500;
   50% { border-color: #b8962f; box-shadow: 0 0 12px 1px rgba($gold, .26), inset 0 1px 0 rgba(#fff, .025); }
 }
 
+@keyframes mp-giveaway-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+
 @keyframes mp-scroll-rise { from { opacity: 0; translate: 0 24px; scale: .97; } }
 
 @keyframes mp-hourglass-turn {
