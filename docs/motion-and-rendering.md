@@ -88,8 +88,9 @@ touching motion or layering.
   on cords from a "DEEZ" tag. `HANGING_NUTS_GUILDS` (`shared/hanging-nuts.ts`) names the guild
   by realm and name. They sit after the realm in the guild's rows on Raid Logs Guilds, Fastest
   Clears and a boss's Fastest and Latest kills, and on the Mythic+ Guilds view (table and phone
-  cards); after the guild name in the Guild column of the raid leaderboard, for each of its
-  players (that column, and so the nuts, are hidden on phones); and after the name in the
+  cards); beside the guild name in the raid leaderboard's centred Guild column, for each of its
+  players, positioned off the name's right edge so the name stays centred like every other
+  guild (that column, and so the nuts, are hidden on phones); and after the name in the
   headings of its guild page, its kill logs and its full runs (`size="heading"`, 40 × 35 px
   instead of 32 × 28). Each nut swings ±6° from
   where its cord meets the tag (`mp-nut-swing`, 2.8 s; the right one 0.3 s ahead, so they

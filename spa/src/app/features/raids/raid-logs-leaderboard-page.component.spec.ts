@@ -348,7 +348,7 @@ describe('RaidLogsLeaderboardPageComponent guild links', () => {
 
     expect([...element.querySelectorAll('tbody tr')].map(row => [
       row.querySelector('.character-name')?.textContent,
-      [...row.querySelector('td.guild')!.childNodes]
+      [...row.querySelector('td.guild > .guild-label')?.childNodes ?? []]
         .filter(node => node.nodeType !== Node.COMMENT_NODE)
         .map(node => node instanceof Element && node.localName.startsWith('app-') ? node.localName : node.textContent?.trim())
         .filter(Boolean)
