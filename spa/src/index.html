@@ -171,11 +171,11 @@
       }
       @media (max-width: 640px) {
         .boot-bar {
-          grid-template-columns: minmax(0, 1fr) max-content;
           gap: 4px;
           padding: 0 calc(8px + env(safe-area-inset-right, 0px)) 0 calc(4px + env(safe-area-inset-left, 0px));
         }
-        .boot-actions { display: none; }
+        .boot-menu { width: auto; max-width: 112px; }
+        .boot-status { width: 75px; }
         .boot { padding: 50px 12px 40px; }
         .boot-switch .boot-b { width: 76px; }
         .boot-icons { grid-template-columns: repeat(5, minmax(0, 1fr)); }

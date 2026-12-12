@@ -524,8 +524,10 @@ decision (ask first).
   desktop a page with one adds its own bottom padding.
 - `.update-bar` has a `view-transition-name`, which makes it a backdrop root: a
   `backdrop-filter` inside the header never blurs the page. Use opaque backgrounds there.
-- At ≤960 px the sections give way to a menu button that opens a `<dialog>` drawer. At ≤640 px
-  Support and Discord move into the drawer. The drawer opens with `showModal()`, so it sits in
+- At ≤960 px the sections give way to a menu button that opens a `<dialog>` drawer. Support and
+  Discord stay in the header at every width, Discord as just its logo from 1499 px down, so a
+  phone's bar reads: menu button and page name, the timestamp, Support, the Discord logo. The
+  drawer's foot repeats both. The drawer opens with `showModal()`, so it sits in
   the top layer: nothing a page draws covers it, and no ancestor's transform or overflow clips
   it. The page behind it doesn't scroll while it's open.
 - A mouse opens a section's dropdown by pointing at it (the click that usually follows keeps it
@@ -557,7 +559,7 @@ on and off by itself, every year, with no deploy.
   - **Lights** along the header's bottom edge (`.xmas-lights`), under the header's own content, so
     an open menu covers them.
   - **A tree** with a gold star before "Last updated" above 960 px, and beside the page name in the
-    menu button at 960 px and below.
+    menu button from 960 px down to 360 px. Below 360 px the page name needs the room.
   - **A Santa hat** on both Support buttons, the header's and the drawer's.
   - **The back-to-top button** turns into a red bauble with a gold cap (`.is-bauble`).
 - Every decoration is SVG or CSS, never an emoji (the owner finds emoji unprofessional), and is
