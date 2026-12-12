@@ -79,6 +79,14 @@ app-root:not(.no-header) > router-outlet + *::before {
   }
 }
 
+@media (min-width: 641px) {
+  app-root.has-giveaway > router-outlet + *::after {
+    content: '';
+    display: block;
+    height: 104px;
+  }
+}
+
 @media (max-width: 768px) {
   app-root {
     display: block;

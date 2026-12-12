@@ -1,0 +1,109 @@
+:host {
+  display: contents;
+}
+
+.giveaway-badge {
+  position: fixed;
+  left: calc(22px + env(safe-area-inset-left, 0px));
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  z-index: 650;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 10px;
+  text-decoration: none;
+  view-transition-name: giveaway-badge;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid rgba(247, 181, 0, 0.6);
+    outline-offset: 3px;
+  }
+}
+
+.giveaway-label {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -6px;
+  padding: 2px 8px;
+  border: 1px solid #6f5b21;
+  border-radius: 999px;
+  background: #1f1b11;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  color: #ffd700;
+  font: 700 11px/14px Arial, Helvetica, sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(110deg, rgba(255, 233, 168, 0) 30%, rgba(255, 233, 168, 0.3) 50%, rgba(255, 233, 168, 0) 70%) -150% 0 / 50% 100% no-repeat;
+    pointer-events: none;
+  }
+}
+
+.giveaway-mount {
+  display: block;
+  width: 64px;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 6px rgba(90, 200, 255, 0.3));
+  transition: scale 0.18s ease;
+}
+
+@media (hover: hover) {
+  .giveaway-badge:hover {
+    .giveaway-label {
+      border-color: #c9a33b;
+      box-shadow: 0 0 12px rgba(247, 181, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    }
+
+    .giveaway-mount {
+      scale: 1.06;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .giveaway-label {
+    animation: mp-support-pulse 2.5s var(--ease-in-out) 2s infinite;
+
+    &::after {
+      animation: mp-support-glint 10s var(--ease-in-out) 2.75s infinite;
+    }
+  }
+
+  .giveaway-mount {
+    animation: mp-giveaway-float 3.2s var(--ease-in-out) infinite;
+  }
+
+  .giveaway-badge:hover .giveaway-label,
+  .giveaway-badge:focus-visible .giveaway-label,
+  .giveaway-badge:focus-visible .giveaway-label::after {
+    animation: none;
+  }
+
+  .giveaway-badge:hover .giveaway-label::after {
+    animation: mp-sheen-hover 700ms var(--ease-in-out);
+  }
+}
+
+@media (max-width: 640px) {
+  .giveaway-badge {
+    left: calc(14px + env(safe-area-inset-left, 0px));
+    bottom: calc(14px + var(--bottom-bar-height, 0px) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .giveaway-label {
+    margin-bottom: -5px;
+    padding: 2px 7px;
+    font-size: 10px;
+    line-height: 12px;
+  }
+
+  .giveaway-mount {
+    width: 46px;
+  }
+}
