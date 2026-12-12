@@ -696,14 +696,9 @@
   }
 
   .site-bar {
-    grid-template-columns: minmax(0, 1fr) max-content;
     padding-left: calc(4px + env(safe-area-inset-left, 0px));
     padding-right: calc(8px + env(safe-area-inset-right, 0px));
     gap: 4px;
-  }
-
-  .update-bar-actions {
-    display: none;
   }
 }
 

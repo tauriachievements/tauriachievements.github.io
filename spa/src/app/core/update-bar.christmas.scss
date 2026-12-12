@@ -118,3 +118,9 @@
     display: none;
   }
 }
+
+@media (max-width: 359px) {
+  .site-menu-toggle .xmas-tree {
+    display: none;
+  }
+}
