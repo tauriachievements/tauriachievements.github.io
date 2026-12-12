@@ -10,7 +10,12 @@
       <span class="crest" [class]="'faction-' + current.faction" aria-hidden="true">{{ current.name.charAt(0) }}</span>
       <div class="guild-heading">
         <p class="eyebrow">Guild · {{ index()?.raid?.name }}</p>
-        <h1>{{ current.name }}</h1>
+        <h1>
+          {{ current.name }}
+          @if (hasHangingNuts(current)) {
+            <app-hanging-nuts size="heading" />
+          }
+        </h1>
         <p class="guild-meta">
           <span class="faction" [class]="'faction-' + current.faction" aria-hidden="true"></span>
           {{ current.faction === 1 ? 'Horde' : 'Alliance' }} · {{ current.realm }}

@@ -7,13 +7,15 @@ import { setPageHeader } from '../../core/page-header';
 import { LoadStateComponent } from '../../shared/load-state.component';
 import { RaidClearRun, clearEndedBy } from './raid-clears';
 import { formatFightTime } from './raid-display';
+import { HangingNutsComponent } from '../../shared/hanging-nuts.component';
+import { hasHangingNuts } from '../../shared/hanging-nuts';
 import { raidGuildLink, raidLogLink } from '../../core/page-links';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { RaidLogsIndex } from './raid-logs.types';
 
 @Component({
   selector: 'app-raid-full-run-page',
-  imports: [RouterLink, DatePipe, LoadStateComponent],
+  imports: [RouterLink, DatePipe, LoadStateComponent, HangingNutsComponent],
   templateUrl: './raid-full-run-page.component.html',
   styleUrl: './raid-full-run-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -31,6 +33,7 @@ export class RaidFullRunPageComponent {
   readonly lastEdited = computed(() => this.index()?.generatedAt);
   readonly formatFightTime = formatFightTime;
   readonly guildLink = raidGuildLink;
+  readonly hasHangingNuts = hasHangingNuts;
   readonly logLink = raidLogLink;
 
   private subscription?: Subscription;

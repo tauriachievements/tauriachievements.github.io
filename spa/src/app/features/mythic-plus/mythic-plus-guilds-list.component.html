@@ -13,6 +13,9 @@
                   <span class="card-name guild-name">{{ row.name }}</span>
                 }
                 <span class="card-realm">{{ row.realm }}</span>
+                @if (hasHangingNuts(row)) {
+                  <app-hanging-nuts />
+                }
               </span>
               <span class="card-stats">
                 @if (row.topKey; as top) {
@@ -85,6 +88,9 @@
                 <span class="guild-name">{{ row.name }}</span>
               }
               <span class="guild-realm">{{ row.realm }}</span>
+              @if (hasHangingNuts(row)) {
+                <app-hanging-nuts />
+              }
             </td>
             @if (singleDungeon()) {
               @if (row.bests[0]; as best) {

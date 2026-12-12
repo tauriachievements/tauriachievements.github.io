@@ -99,6 +99,26 @@ describe('RaidLogsProgressionPageComponent changes since the last scan', () => {
   });
 });
 
+describe('RaidLogsProgressionPageComponent guild emblems', () => {
+  it('hangs two nuts beside deeznuts and beside no other guild', async () => {
+    const { element } = await open({
+      ...indexFile,
+      previousGeneratedAt: undefined,
+      newLogs: undefined,
+      guilds: [['Miracle', 'Evermoon', 1, 1], ['Outlaws', 'Tauri', 0, 2], ['deeznuts', 'Evermoon', 1, 8466]]
+    });
+
+    const withNuts = [...element.querySelectorAll('tbody tr')]
+      .filter(row => row.querySelector('.guild-name app-hanging-nuts'))
+      .map(row => row.querySelector('.guild-name .strong')?.textContent);
+    expect(withNuts).toEqual(['deeznuts']);
+    expect(element.querySelectorAll('app-hanging-nuts .nut')).toHaveLength(2);
+    const guildCell = element.querySelector('app-hanging-nuts')!.closest('.guild-name')!;
+    expect([...guildCell.children].slice(1).map(child => child.localName.startsWith('app-') ? child.localName : child.textContent?.trim()))
+      .toEqual(['deeznuts', 'Evermoon', 'app-hanging-nuts']);
+  });
+});
+
 const seconds = (at: string) => Date.parse(at) / 1000;
 
 const weekFile: RaidLogsIndexFile = {

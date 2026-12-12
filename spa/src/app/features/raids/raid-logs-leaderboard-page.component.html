@@ -224,7 +224,7 @@
                       </span>
                     </span>
                   </td>
-                  <td class="center phone-hidden guild" [class]="'faction-text-' + entry.faction">@if (guildLink(entry.character); as link) {<a [routerLink]="link" [queryParams]="{ difficulty: current.slug }">{{ entry.character.guild }}</a>} @else {{{ entry.character.guild }}}</td>
+                  <td class="center phone-hidden guild" [class]="'faction-text-' + entry.faction"><span class="guild-label">@if (guildLink(entry.character); as link) {<a [routerLink]="link" [queryParams]="{ difficulty: current.slug }">{{ entry.character.guild }}</a>} @else {{{ entry.character.guild }}}@if (hasHangingNuts({ name: entry.character.guild, realm: entry.character.realm })) {<app-hanging-nuts />}</span></td>
                   <td class="center phone-hidden muted col-realm">{{ entry.character.realm }}</td>
                   <td class="num center strong score" [style.color]="scoreColor(entry)">
                     <span class="score-cell">

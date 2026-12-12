@@ -10,6 +10,8 @@ import { ProgressKill, fastestKills, guildProgression, latestKills } from './rai
 import { guildClears } from './raid-clears';
 import { killWeekPage, killWeeks } from './raid-kill-weeks';
 import { RaidKillWeekComponent } from './raid-kill-week.component';
+import { HangingNutsComponent } from '../../shared/hanging-nuts.component';
+import { hasHangingNuts } from '../../shared/hanging-nuts';
 import { formatAgo, formatFightTime, raidBossLink } from './raid-display';
 import { raidLogLink } from '../../core/page-links';
 import { RaidLogsDataService } from './raid-logs-data.service';
@@ -34,7 +36,7 @@ interface SummaryTile {
 
 @Component({
   selector: 'app-raid-logs-guild-page',
-  imports: [RouterLink, RaidDifficultySwitchComponent, RaidKillWeekComponent, DatePipe, DecimalPipe, LoadStateComponent, PagerComponent],
+  imports: [RouterLink, RaidDifficultySwitchComponent, RaidKillWeekComponent, HangingNutsComponent, DatePipe, DecimalPipe, LoadStateComponent, PagerComponent],
   templateUrl: './raid-logs-guild-page.component.html',
   styleUrl: './raid-logs-guild-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -71,6 +73,7 @@ export class RaidLogsGuildPageComponent {
   });
 
   readonly guild = computed<RaidGuild | undefined>(() => this.guildKills().at(-1)?.guild);
+  readonly hasHangingNuts = hasHangingNuts;
 
   readonly killCounts = computed(() => {
     const counts = new Map<string, number>();

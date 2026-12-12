@@ -35,6 +35,8 @@ import {
 import { characterKey, memberTalents } from './raid-logs';
 import { RaidTalentIconsComponent } from './raid-talent-icons.component';
 import { RaidTrinketIconsComponent } from './raid-trinket-icons.component';
+import { HangingNutsComponent } from '../../shared/hanging-nuts.component';
+import { hasHangingNuts } from '../../shared/hanging-nuts';
 import { speedRank } from './raid-progression';
 import { clearEndedBy } from './raid-clears';
 import { RevealDirective } from '../../shared/motion/reveal.directive';
@@ -76,7 +78,7 @@ interface SummaryTile {
 
 @Component({
   selector: 'app-raid-log-page',
-  imports: [RouterLink, GlideDirective, RevealDirective, IconTipsComponent, RaidTalentIconsComponent, RaidTrinketIconsComponent, DatePipe, DecimalPipe, LoadStateComponent],
+  imports: [RouterLink, GlideDirective, RevealDirective, IconTipsComponent, RaidTalentIconsComponent, RaidTrinketIconsComponent, HangingNutsComponent, DatePipe, DecimalPipe, LoadStateComponent],
   templateUrl: './raid-log-page.component.html',
   styleUrl: './raid-log-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -176,6 +178,7 @@ export class RaidLogPageComponent {
 
   readonly bossLink = raidBossLink;
   readonly guildLink = raidGuildLink;
+  readonly hasHangingNuts = hasHangingNuts;
   readonly characterLink = raidCharacterLink;
   readonly classIcon = getClassIconPath;
   readonly formatAmount = formatAmount;

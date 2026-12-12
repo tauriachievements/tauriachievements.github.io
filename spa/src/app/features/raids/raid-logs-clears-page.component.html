@@ -85,6 +85,9 @@
                         <span class="faction" [class]="'faction-' + row.faction" aria-hidden="true"></span>
                         <span class="strong">{{ guild.name }}</span>
                         <span class="muted phone-hidden">{{ row.realm }}</span>
+                        @if (hasHangingNuts(guild)) {
+                          <app-hanging-nuts />
+                        }
                       </a>
                     } @else {
                       <a class="guild-name" [routerLink]="logLink(row.last)" title="See who played: opens the clear's last kill">

@@ -119,6 +119,9 @@
                           <span class="guild-new" [title]="newLabel(current.name)">new</span>
                         }
                         <span class="muted phone-hidden">{{ row.realm }}</span>
+                        @if (row.guild && hasHangingNuts(row.guild)) {
+                          <app-hanging-nuts />
+                        }
                       </a>
                     </td>
                     <td>

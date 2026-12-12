@@ -185,3 +185,17 @@ $gold: #f7b500;
   50%, 90% { rotate: 180deg; }
   100% { rotate: 360deg; }
 }
+
+@keyframes mp-nut-swing {
+  0%, 100% { rotate: 0deg; animation-timing-function: cubic-bezier(.61, 1, .88, 1); }
+  25% { rotate: 6deg; animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+  75% { rotate: -6deg; animation-timing-function: cubic-bezier(.12, 0, .39, 0); }
+}
+
+@keyframes mp-nut-jiggle {
+  0%, 100% { rotate: 0deg; }
+  14% { rotate: 18deg; }
+  34% { rotate: -12deg; }
+  54% { rotate: 7deg; }
+  74% { rotate: -3deg; }
+}
