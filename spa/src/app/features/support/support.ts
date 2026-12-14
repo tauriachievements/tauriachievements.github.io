@@ -55,6 +55,11 @@ export const DONATIONS: readonly Donation[] = [
     names: [{ name: 'Trelhy', classId: 4, realm: 'evermoon' }],
     amount: 5,
     currency: 'eur'
+  },
+  {
+    names: [{ name: 'Zowy', classId: 1, realm: 'evermoon' }],
+    amount: 250_000,
+    currency: 'gold'
   }
 ];
 
