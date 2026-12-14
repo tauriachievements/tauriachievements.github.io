@@ -121,7 +121,9 @@ So a night's run is one commit and one Pages deploy, the guild pages included.
   each retry round, [below](#publishing-safety)), and
   at the end how long the three took and what each added (`QuickUpdateReport`): new Mythic+ runs
   (the change in the run count), new raid logs (kills missing from the last export's boss files,
-  split by difficulty), and per arena bracket the change in games played (each listed player's
+  split by difficulty), how many characters it made a `character-artifact` request for
+  ([below](#raid-log-traits)), with how many of them still failed after the retry rounds, and
+  per arena bracket the change in games played (each listed player's
   season games, summed, so one 2v2 match counts up to 4). The single scripts and the daily
   update still run the exporters' own programs, with their full tables. QuickUpdate also leaves
   out the raid exporter's warnings (a skipped log, a listed invalid log it doesn't have, a
@@ -430,7 +432,8 @@ reads them from the armory when it first exports a kill (`RaidTraitReader`):
   can show a few traits more.
 - A kill already exported keeps the `traits` it has, also under `--full` and over files of an
   older format: reading the armory again would give today's count, not the kill's. The kills
-  exported before 15 December 2026 have none, and the boss page shows a dash for them. A run
+  exported before 15 December 2026 have none, and the boss page and the log page
+  (`/raid-logs/log/:realm/:id`) show a dash for them. A run
   with no earlier export to go by (boss files it can't read) takes every kill as new and reads
   the traits of all of them, about 12,000 characters.
 

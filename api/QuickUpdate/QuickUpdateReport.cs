@@ -21,6 +21,7 @@ public static class QuickUpdateReport
             "",
             Line("New M+ runs since last export", MythicPlusValue(results.MythicPlus)),
             Line("New raid logs since last export", RaidLogsValue(results.RaidLogs)),
+            Line("Characters read for raid traits", TraitsValue(results.RaidLogs)),
             .. ArenaSeason.ArenaBrackets.Select(bracket =>
                 Line($"New {bracket.Name} rated arena games", ArenaValue(results.Arena, bracket))
             ),
@@ -40,6 +41,14 @@ public static class QuickUpdateReport
             null => (Failed, ""),
             { PreviousLogCount: 0 } => (Count(result.NewLogs.Count), "first export"),
             _ => (Count(result.NewLogs.Count), Difficulties(result.NewLogs)),
+        };
+
+    private static (string Count, string Note) TraitsValue(RaidLogExportResult? result) =>
+        result?.Traits switch
+        {
+            null => (Failed, ""),
+            { Failures.Count: 0 } traits => (Count(traits.CharacterCount), ""),
+            var traits => (Count(traits.CharacterCount), $"{Count(traits.Failures.Count)} failed"),
         };
 
     private static (string Count, string Note) ArenaValue(
