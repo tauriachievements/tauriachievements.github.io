@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   MAX_SCORE,
+  bestStanding,
   bossStanding,
   fitClassAndSpec,
   killsBefore,
@@ -139,6 +140,28 @@ describe('fitClassAndSpec', () => {
 
   it('drops a spec without a class', () => {
     expect(fitClassAndSpec(allSpecs, { specId: 253 }, 'dps')).toEqual({ classId: undefined, specId: undefined });
+  });
+});
+
+describe('bestStanding', () => {
+  it('picks the lowest rank number, not the smallest share of the ranking', () => {
+    const ursoc = { boss: 'Ursoc', rank: 2, ranked: 1545 };
+    const xavius = { boss: 'Xavius', rank: 1, ranked: 412 };
+    expect(bestStanding([ursoc, xavius])).toBe(xavius);
+  });
+
+  it('takes the boss with more players ranked on a tied rank', () => {
+    const small = { rank: 3, ranked: 200 };
+    const large = { rank: 3, ranked: 900 };
+    expect(bestStanding([small, large])).toBe(large);
+    expect(bestStanding([large, small])).toBe(large);
+  });
+
+  it('skips bosses without a rank, and has none when no boss is ranked', () => {
+    const ranked = { rank: 7, ranked: 50 };
+    expect(bestStanding([{ ranked: 80 }, ranked])).toBe(ranked);
+    expect(bestStanding([{ ranked: 80 }])).toBeUndefined();
+    expect(bestStanding([])).toBeUndefined();
   });
 });
 

@@ -531,6 +531,9 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   character has more kills as among their tank and damage specs, the latest on a tie. So a
   Protection Paladin who also plays Holy sees their Tank score on Damage, and their Healer
   score on Healing.
+- **Character page, best rank tile** (`bestStanding`): the boss where the character's Rank is
+  the lowest number, so a #1 on any boss beats a #2 on a boss with more players ranked. On a
+  tied rank, the boss with more players ranked wins. Bosses without a rank are skipped.
 - **Character page, kills over time** (`killHistory`, `killChart` and `recordChange` in
   `raid-kill-history.ts`): each boss row lists the character's kills of the boss that count for
   the metric, oldest first, and with a spec picked to compare with, only the kills as that spec.

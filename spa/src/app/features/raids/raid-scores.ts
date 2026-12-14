@@ -115,6 +115,15 @@ export function bossStanding(
   return { rank: own?.rank, ranked: ranking.length, relative: own && top > 0 ? own.value / top : 0 };
 }
 
+export function bestStanding<T extends { rank?: number; ranked: number }>(standings: readonly T[]): T | undefined {
+  let best: T | undefined;
+  for (const standing of standings) {
+    if (!standing.rank) continue;
+    if (!best || standing.rank < best.rank! || (standing.rank === best.rank && standing.ranked > best.ranked)) best = standing;
+  }
+  return best;
+}
+
 export function bossBest(kills: readonly RaidKillDetails[], metric: RaidMetric, filter: RankingFilter = {}): number {
   let best = 0;
   for (const kill of kills) {
