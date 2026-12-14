@@ -11,7 +11,8 @@ public sealed record RaidLogExportResult(
     string OutputDirectory,
     int TalentSpecCount,
     RaidTooltipLookup? TalentTooltips,
-    IReadOnlyList<RaidLog> NewLogs
+    IReadOnlyList<RaidLog> NewLogs,
+    RaidTraitLookup Traits
 );
 
 public sealed record RaidTooltipLookup(int SpellCount, int WrittenCount, int LookedUpCount);
@@ -25,7 +26,8 @@ public sealed class RaidLogExportService(
     PlayerGuildDirectory guildDirectory,
     InvalidRaidLogs invalidLogs,
     TimeProvider? timeProvider = null,
-    TextWriter? progress = null
+    TextWriter? progress = null,
+    TimeSpan? traitRetryPause = null
 )
 {
     private const double MaxShrinkFraction = 0.02;
@@ -36,6 +38,11 @@ public sealed class RaidLogExportService(
     private readonly TextWriter _progress = progress ?? Console.Out;
     private readonly RaidLogReader _reader = new(apiClient, progress);
     private readonly RaidGuildResolver _guildResolver = new(apiClient, guildDirectory, progress);
+    private readonly RaidTraitReader _traitReader = new(
+        apiClient,
+        progress ?? Console.Out,
+        traitRetryPause ?? TimeSpan.FromSeconds(15)
+    );
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
 
     public async Task<RaidLogExportResult> ExportAsync(
@@ -106,6 +113,13 @@ public sealed class RaidLogExportService(
             );
         }
 
+        var traits = await _traitReader.ReadAsync(
+            logs.Where(log => fetched.ContainsKey(log.Key) && !previous.Logs.ContainsKey(log.Key))
+                .SelectMany(log => log.Members),
+            cancellationToken
+        );
+        logs = [.. logs.Select(log => WithTraits(log, fetched, previous.Logs, traits))];
+
         var items = await LoadItemsAsync(logs, previous.Items, cancellationToken);
         var dataset = RaidLogDatasetBuilder.Build(logs, items, guildDirectory, invalidLogs);
 
@@ -138,8 +152,60 @@ public sealed class RaidLogExportService(
             outputDirectory,
             talents?.Count ?? 0,
             tooltips?.Lookup,
-            [.. dataset.Logs.Where(log => !previous.Logs.ContainsKey(log.Key))]
+            [.. dataset.Logs.Where(log => !previous.Logs.ContainsKey(log.Key))],
+            traits.Lookup
         );
+    }
+
+    private static RaidLog WithTraits(
+        RaidLog log,
+        IReadOnlyDictionary<RaidLogKey, RaidLog> fetched,
+        IReadOnlyDictionary<RaidLogKey, RaidLog> previous,
+        RaidTraits traits
+    )
+    {
+        if (!fetched.ContainsKey(log.Key))
+        {
+            return log;
+        }
+
+        if (previous.TryGetValue(log.Key, out var earlier))
+        {
+            var stored = earlier.Members.ToDictionary(
+                member => (member.Realm, member.Name),
+                member => member.Traits
+            );
+            return log with
+            {
+                Members =
+                [
+                    .. log.Members.Select(member =>
+                        member with
+                        {
+                            Traits = stored.GetValueOrDefault((member.Realm, member.Name)),
+                        }
+                    ),
+                ],
+            };
+        }
+
+        return log with
+        {
+            Members =
+            [
+                .. log.Members.Select(member =>
+                    member with
+                    {
+                        Traits = traits.BySpec.TryGetValue(
+                            new RaidTraitKey(member.Realm, member.Name, member.SpecId),
+                            out var count
+                        )
+                            ? count
+                            : null,
+                    }
+                ),
+            ],
+        };
     }
 
     private async Task<(

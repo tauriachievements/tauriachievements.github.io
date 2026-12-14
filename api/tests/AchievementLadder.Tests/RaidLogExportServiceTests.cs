@@ -613,7 +613,7 @@ public sealed class RaidLogExportServiceTests
             Assert.Equal(1, result.PreviousLogCount);
             Assert.Equal(1, result.ReadLogCount);
             Assert.Equal(
-                ["raid-log Tauri 103"],
+                ["raid-log Tauri 103", "character-artifact Evermoon Mage"],
                 api.Requests.Where(request =>
                     !request.StartsWith("raid-rank", StringComparison.Ordinal)
                 )
@@ -816,6 +816,183 @@ public sealed class RaidLogExportServiceTests
     }
 
     [Fact]
+    public async Task ExportAsync_StoresTheTraitsOfTheArtifactOfTheSpecEachMemberKilledWith()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var api = new FakeRaidApiClient();
+            api.Rankings[(Tauri, Nythendra, Heroic)] = [100];
+            api.Logs[(Tauri, 100)] = LogJson(
+                100,
+                Nythendra,
+                Heroic,
+                10,
+                100_000,
+                null,
+                [],
+                Member("Mage", "", 8, 63),
+                Member("Prist", "", 5, 258),
+                Member("Gone", "", 1, 71)
+            );
+            api.Artifacts[(Evermoon, "Mage")] = ArtifactJson((127857, 30), (128820, 25));
+            api.Artifacts[(Evermoon, "Prist")] = ArtifactJson((128825, 40));
+
+            var result = await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options(), CancellationToken.None);
+
+            Assert.Equal([25, null, null], TraitsOf(outputDirectory, "nythendra-heroic.json", 100));
+            Assert.Equal(
+                [25, null, null],
+                Assert.Single(result.Dataset.Logs).Members.Select(member => member.Traits)
+            );
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ExportAsync_ReadsTraitsForNewKillsOnlyAndKeepsTheStoredOnes()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var api = new FakeRaidApiClient();
+            api.Rankings[(Tauri, Nythendra, Heroic)] = [100];
+            api.Logs[(Tauri, 100)] = LogJson(
+                100,
+                Nythendra,
+                Heroic,
+                10,
+                100_000,
+                null,
+                [],
+                Member("Mage", "", 8, 63),
+                Member("Late", "", 8, 63)
+            );
+            api.Artifacts[(Evermoon, "Mage")] = ArtifactJson((128820, 25));
+            await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options(), CancellationToken.None);
+
+            api.Rankings[(Tauri, Nythendra, Heroic)] = [100, 103];
+            api.Logs[(Tauri, 103)] = LogJson(
+                103,
+                Nythendra,
+                Heroic,
+                20,
+                100_000,
+                null,
+                [],
+                Member("Mage", "", 8, 63),
+                Member("Late", "", 8, 63)
+            );
+            api.Artifacts[(Evermoon, "Mage")] = ArtifactJson((128820, 31));
+            api.Artifacts[(Evermoon, "Late")] = ArtifactJson((128820, 12));
+            api.Requests.Clear();
+
+            await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options(), CancellationToken.None);
+
+            Assert.Equal([25, null], TraitsOf(outputDirectory, "nythendra-heroic.json", 100));
+            Assert.Equal([31, 12], TraitsOf(outputDirectory, "nythendra-heroic.json", 103));
+            Assert.Equal(
+                ["character-artifact Evermoon Late", "character-artifact Evermoon Mage"],
+                api.Requests.Where(request =>
+                        request.StartsWith("character-artifact", StringComparison.Ordinal)
+                    )
+                    .Order(StringComparer.Ordinal)
+            );
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ExportAsync_KeepsTheStoredTraitsWhenReadingEveryLogAgain()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var api = new FakeRaidApiClient();
+            api.Rankings[(Tauri, Nythendra, Heroic)] = [100];
+            api.Logs[(Tauri, 100)] = LogJson(
+                100,
+                Nythendra,
+                Heroic,
+                10,
+                100_000,
+                null,
+                [],
+                Member("Mage", "", 8, 63)
+            );
+            api.Artifacts[(Evermoon, "Mage")] = ArtifactJson((128820, 25));
+            await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options(), CancellationToken.None);
+
+            api.Artifacts[(Evermoon, "Mage")] = ArtifactJson((128820, 31));
+            api.Requests.Clear();
+
+            await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options() with { Full = true }, CancellationToken.None);
+
+            Assert.Equal([25], TraitsOf(outputDirectory, "nythendra-heroic.json", 100));
+            Assert.DoesNotContain(
+                api.Requests,
+                request => request.StartsWith("character-artifact", StringComparison.Ordinal)
+            );
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ExportAsync_TriesAFailedArmoryInThreeMoreRoundsThenLeavesTheTraitsOut()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var api = new FakeRaidApiClient();
+            api.Rankings[(Tauri, Nythendra, Heroic)] = [100];
+            api.Logs[(Tauri, 100)] = LogJson(
+                100,
+                Nythendra,
+                Heroic,
+                10,
+                100_000,
+                null,
+                [],
+                Member("Mage", "", 8, 63),
+                Member("Flaky", "", 8, 63),
+                Member("Gone", "", 8, 63)
+            );
+            api.Artifacts[(Evermoon, "Mage")] = ArtifactJson((128820, 25));
+            api.Artifacts[(Evermoon, "Flaky")] = ArtifactJson((128820, 20));
+            api.ArtifactFailures[(Evermoon, "Mage")] = 3;
+            api.ArtifactFailures[(Evermoon, "Flaky")] = 4;
+
+            var result = await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options(), CancellationToken.None);
+
+            Assert.Equal([25, null, null], TraitsOf(outputDirectory, "nythendra-heroic.json", 100));
+            Assert.Equal(4, api.Requests.Count(request => request.EndsWith(" Mage")));
+            Assert.Equal(4, api.Requests.Count(request => request.EndsWith(" Flaky")));
+            Assert.Equal(1, api.Requests.Count(request => request.EndsWith(" Gone")));
+            Assert.Equal(3, result.Traits.CharacterCount);
+            Assert.Contains("Flaky", Assert.Single(result.Traits.Failures));
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task ExportAsync_WritesItsProgressToTheGivenWriter()
     {
         var outputDirectory = CreateTempDirectory();
@@ -839,7 +1016,11 @@ public sealed class RaidLogExportServiceTests
                 .ExportAsync(Options(), CancellationToken.None);
 
             Assert.Equal(
-                ["Reading 1 new logs...", "  Named 0 of 1 guilds the logs did not name."],
+                [
+                    "Reading 1 new logs...",
+                    "  Named 0 of 1 guilds the logs did not name.",
+                    "Reading the traits of 1 characters...",
+                ],
                 progress
                     .ToString()
                     .Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries)
@@ -1583,8 +1764,38 @@ public sealed class RaidLogExportServiceTests
             tooltips ?? new FakeTooltipSource(),
             directory,
             invalidLogs ?? InvalidRaidLogs.Empty,
-            progress: progress ?? TextWriter.Null
+            progress: progress ?? TextWriter.Null,
+            traitRetryPause: TimeSpan.Zero
         );
+
+    private static string ArtifactJson(params (int ItemId, int Traits)[] weapons) =>
+        $$"""
+            {"artifacts": [{{string.Join(
+                ",",
+                weapons.Select(weapon =>
+                    $$$"""
+                        {"ID": {{{weapon.ItemId}}}, "name": "Weapon {{{weapon.ItemId}}}",
+                         "artifact": {"artifactpowers": [{"purchasedrank": {{{weapon.Traits}}}}]}}
+                        """
+                )
+            )}}]}
+            """;
+
+    private static int?[] TraitsOf(string outputDirectory, string bossFile, int logId)
+    {
+        var file = Parse(File.ReadAllText(Path.Combine(outputDirectory, bossFile)));
+        var log = file.GetProperty("logs")
+            .EnumerateArray()
+            .Single(log => log[1].GetInt32() == logId);
+        return
+        [
+            .. log[9]
+                .EnumerateArray()
+                .Select(member =>
+                    member.GetArrayLength() > 12 ? member[12].GetInt32() : (int?)null
+                ),
+        ];
+    }
 
     private static string LogJson(
         int logId,
@@ -1679,6 +1890,9 @@ public sealed class RaidLogExportServiceTests
         > Rankings { get; } = [];
         public Dictionary<(string Realm, int LogId), string> Logs { get; } = [];
         public Dictionary<(string Realm, string Name), string> Guilds { get; } = [];
+        public Dictionary<(string Realm, string Name), string> Artifacts { get; } = [];
+        public ConcurrentDictionary<(string Realm, string Name), int> ArtifactFailures { get; } =
+            new();
         public ConcurrentQueue<string> Requests { get; } = new();
         public bool FailRankings { get; init; }
 
@@ -1727,6 +1941,31 @@ public sealed class RaidLogExportServiceTests
                     return Guilds.TryGetValue((realm, name), out var json)
                         ? Success(json)
                         : Task.FromResult(TauriApiResponseResult.Failure("guild not found", 13));
+                }
+
+                case "character-artifact":
+                {
+                    var name = request.GetProperty("n").GetString()!;
+                    Requests.Enqueue(
+                        $"character-artifact {RaidLogResponseParser.DisplayRealm(realm)} {name}"
+                    );
+                    if (
+                        ArtifactFailures.TryGetValue((realm, name), out var failures)
+                        && failures > 0
+                    )
+                    {
+                        ArtifactFailures[(realm, name)] = failures - 1;
+                        return Task.FromResult(TauriApiResponseResult.Failure("Timed out."));
+                    }
+
+                    return Artifacts.TryGetValue((realm, name), out var json)
+                        ? Success(json)
+                        : Task.FromResult(
+                            TauriApiResponseResult.Failure(
+                                "character not found",
+                                TauriApiResponseResult.CharacterNotFoundErrorCode
+                            )
+                        );
                 }
 
                 default:

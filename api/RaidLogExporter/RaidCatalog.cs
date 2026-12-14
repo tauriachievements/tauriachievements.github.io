@@ -110,6 +110,8 @@ public static class RaidCatalog
 
     public static string? SpecRole(int specId) => SpecsById.GetValueOrDefault(specId)?.Role;
 
+    public static string? SpecName(int specId) => SpecsById.GetValueOrDefault(specId)?.Name;
+
     public static int RaceFaction(int race) => HordeRaces.Contains(race) ? Horde : Alliance;
 
     public static string BossFileName(RaidBoss boss, RaidDifficulty difficulty) =>

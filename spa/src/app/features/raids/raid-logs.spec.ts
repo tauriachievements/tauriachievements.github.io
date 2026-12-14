@@ -138,9 +138,23 @@ describe('decodeBossFile', () => {
     }, nythendra, mythic, index.specs, index.invalidLogs);
 
     const [frost, fire] = kill.members;
+    expect(frost.traits).toBeUndefined();
     expect(frost.talents).toBe('1022.20');
     expect(frost.trinkets.map(trinket => `${trinket.name} ${trinket.itemLevel}`)).toEqual(['Infernal Alchemist Stone 835', 'Memento of Angerboda 820']);
     expect(fire.trinkets[0]).toBe(frost.trinkets[1]);
+  });
+
+  it('reads the artifact traits stored with a member, and none where the kill has none', () => {
+    const [kill] = decodeBossFile({
+      ...bossFile,
+      version: 4,
+      logs: [['Tauri', 10, 1_000, 300_000, 0, 1, 2, 3, 1, [
+        [0, 64, 870, 150_000_000, 0, 0, 0, 1, 0, 0, '', [], 52],
+        [1, 63, 871, 120_000_000, 0, 0, 0, 1, 0, 0, '', []]
+      ], []]]
+    }, nythendra, mythic, index.specs, index.invalidLogs);
+
+    expect(kill.members.map(member => member.traits)).toEqual([52, undefined]);
   });
 });
 

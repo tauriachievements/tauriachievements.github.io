@@ -92,7 +92,8 @@ export type RaidMemberEntry = [
   interrupts: number,
   dispels: number,
   talents?: string,
-  trinkets?: number[]
+  trinkets?: number[],
+  traits?: number
 ];
 
 export type RaidTrinketEntry = [id: number, itemLevel: number, name: string, quality: number, icon: string];
@@ -250,6 +251,7 @@ export interface RaidMember {
   hps: number;
   talents: string;
   trinkets: RaidTrinket[];
+  traits?: number;
 }
 
 export interface RaidKillDetails extends Omit<RaidKill, 'memberCount'> {

@@ -374,7 +374,10 @@ appearance, so a new kill is a few added lines in git.
   `[id, name, quality, icon]`.
 - `<boss>-<difficulty>.json`: that boss's kills on that difficulty, oldest first, as
   `[realm, logId, killedAtUnix, fightMs, guild, faction, wipes, deaths, resurrects, members, [itemId, ...], instanceId]`,
-  each member `[player, spec, ilvl, damage, healing, absorbs, overhealing, damageTaken, interrupts, dispels, talents, [trinket, ...]]`.
+  each member `[player, spec, ilvl, damage, healing, absorbs, overhealing, damageTaken, interrupts, dispels, talents, [trinket, ...], traits]`.
+  `traits` is the artifact trait count of the spec the member killed with, read from the armory
+  in the run that first exported the kill ([below](#raid-log-traits)), and is left out when it
+  isn't known.
   `instanceId` is the API's `instance_uid`: the kills of one raid instance share it, which is
   how the exporter finds the full clears. `talents` holds a character per tier, top to bottom:
   the column picked (`0` to `2` from the left) or `.` for an empty tier, and is empty when the
@@ -406,7 +409,30 @@ tell: the site loads one difficulty at a time.
 RaidLogExporter rebuilds the logs it already has from the boss files, so whatever a file
 doesn't store is lost for those logs until they're read again. Bump
 `RaidLogFileWriter.FormatVersion` whenever a boss file's shape or meaning changes: the next run
-then reads every log again from the API.
+then reads every log again from the API. A member's `traits` is the exception: the API can't give
+it again for an old kill, so adding it bumped nothing, and the reader takes a member with or
+without it.
+
+## Raid log traits
+
+A raid log doesn't carry artifact traits, so RaidLogExporter (and QuickUpdate, which runs it)
+reads them from the armory when it first exports a kill (`RaidTraitReader`):
+
+- It makes one `character-artifact` request per character of the run's new kills, however many
+  of them they're in, and stores the trait count of the artifact of each spec the character
+  killed with (`CharacterArtifactReader`, as on the guild pages). A day of new kills is a few
+  hundred characters (322 to 810 a day over 5 to 14 December 2026).
+- A character whose request fails is read again in up to 3 more rounds, 15 s apart, only the
+  ones still failing each time, on top of `ITauriApiClient`'s own tries. One still failing after
+  that, one the armory doesn't know (error code 6), and one without an artifact of that spec get
+  no `traits`; the export still publishes. RaidLogExporter's summary names the ones that failed.
+- The count is the character's when the export ran, not at the kill, so a kill read a day late
+  can show a few traits more.
+- A kill already exported keeps the `traits` it has, also under `--full` and over files of an
+  older format: reading the armory again would give today's count, not the kill's. The kills
+  exported before 15 December 2026 have none, and the boss page shows a dash for them. A run
+  with no earlier export to go by (boss files it can't read) takes every kill as new and reads
+  the traits of all of them, about 12,000 characters.
 
 ## Invalid raid logs
 

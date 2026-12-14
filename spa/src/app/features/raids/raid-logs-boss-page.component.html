@@ -123,6 +123,7 @@
                 <th scope="col">Character</th>
                 <th scope="col" class="num center">{{ metric() === 'hps' ? 'HPS' : 'DPS' }}</th>
                 <th scope="col" class="num center narrow-hidden">Item level</th>
+                <th scope="col" class="num center tablet-hidden" title="Artifact traits of the spec, read from the armory when the kill was logged">Traits</th>
                 <th scope="col" class="num center">Kill</th>
                 <th scope="col" class="center narrow-hidden">Guild</th>
                 <th scope="col" class="center tablet-hidden">Date</th>
@@ -150,6 +151,7 @@
                   </td>
                   <td class="num center strong">{{ formatPerSecond(entry.value) }}</td>
                   <td class="num center narrow-hidden">{{ entry.member.itemLevel }}</td>
+                  <td class="num center tablet-hidden" [class.muted]="entry.member.traits === undefined">{{ entry.member.traits ?? '–' }}</td>
                   <td class="num center strong"><a [routerLink]="logLink(entry.kill)">{{ formatFightTime(entry.kill.fightMs) }}</a></td>
                   <td class="center narrow-hidden muted">
                     @if (entry.kill.guild?.name) {
@@ -164,7 +166,7 @@
                 </tr>
                 <tr class="phone-detail-row">
                   <td class="rank"></td>
-                  <td colspan="8">
+                  <td colspan="9">
                     <span class="loadout">
                       <app-raid-talent-icons [talents]="entry.talents" />
                       <app-raid-trinket-icons [trinkets]="entry.member.trinkets" />

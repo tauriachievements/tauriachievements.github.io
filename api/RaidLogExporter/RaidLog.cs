@@ -28,7 +28,8 @@ public sealed record RaidLogMember(
     int Interrupts,
     int Dispels,
     string Talents,
-    IReadOnlyList<RaidTrinket> Trinkets
+    IReadOnlyList<RaidTrinket> Trinkets,
+    int? Traits = null
 );
 
 public sealed record RaidTrinket(int Id, int ItemLevel, string Name, int Quality, string Icon);

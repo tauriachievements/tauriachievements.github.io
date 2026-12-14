@@ -31,8 +31,11 @@ const ursocFile: RaidBossFile = {
   boss: 'ursoc',
   difficulty: 'mythic',
   guilds: [['Miracle', 'Evermoon', 1, 3676]],
-  players: [['Alpha', 'Evermoon', 8, 10, 0, 'Miracle']],
-  logs: [['Tauri', 10, 1_000, 100_000, 0, 1, 0, 0, 0, [[0, 64, 870, 100_000_000, 0, 0, 0, 0, 0, 0]], []]]
+  players: [['Alpha', 'Evermoon', 8, 10, 0, 'Miracle'], ['Beta', 'Evermoon', 8, 10, 0, 'Miracle']],
+  logs: [['Tauri', 10, 1_000, 100_000, 0, 1, 0, 0, 0, [
+    [0, 64, 870, 100_000_000, 0, 0, 0, 0, 0, 0, '', [], 52],
+    [1, 64, 865, 90_000_000, 0, 0, 0, 0, 0, 0, '', []]
+  ], []]]
 };
 
 class FakeDataFiles {
@@ -92,10 +95,18 @@ describe('RaidLogsBossPageComponent', () => {
     const cells = [...element.querySelectorAll('tbody tr:first-child td')];
     const guildLink = cells[headers.indexOf('Guild')]?.querySelector('a');
 
-    expect(headers).toEqual(['#', 'Character', 'DPS', 'Item level', 'Kill', 'Guild', 'Date', 'Talents', 'Trinkets']);
+    expect(headers).toEqual(['#', 'Character', 'DPS', 'Item level', 'Traits', 'Kill', 'Guild', 'Date', 'Talents', 'Trinkets']);
     expect(cells[headers.indexOf('Kill')]?.textContent?.trim()).toBe('1:40');
     expect(guildLink?.textContent?.trim()).toBe('Miracle');
     expect(guildLink?.getAttribute('href')).toBe('/raid-logs/guild/evermoon/Miracle?difficulty=mythic');
+  });
+
+  it('shows the artifact traits each character killed with, and a dash where the kill has none', async () => {
+    const element = await openBoss('ursoc');
+    const headers = [...element.querySelectorAll('thead th')].map(header => header.textContent?.trim());
+    const rows = [...element.querySelectorAll('tbody tr:not(.phone-detail-row)')];
+
+    expect(rows.map(row => row.querySelectorAll('td')[headers.indexOf('Traits')]?.textContent?.trim())).toEqual(['52', '–']);
   });
 
   it('shows no note above the rankings', async () => {

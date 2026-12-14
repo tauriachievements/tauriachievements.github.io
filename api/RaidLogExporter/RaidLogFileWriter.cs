@@ -427,6 +427,10 @@ public static class RaidLogFileWriter
                             );
                         }
                         item.WriteEndArray();
+                        if (member.Traits is { } traits)
+                        {
+                            item.WriteNumberValue(traits);
+                        }
                         item.WriteEndArray();
                     }
                     item.WriteEndArray();
