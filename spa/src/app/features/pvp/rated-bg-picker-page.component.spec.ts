@@ -96,6 +96,10 @@ const chosen = (element: HTMLElement) =>
 const barText = (element: HTMLElement) =>
   element.querySelector('.pick-count')?.textContent?.replace(/\s+/g, ' ').trim();
 
+const groupLabels = (element: HTMLElement) =>
+  [...element.querySelectorAll('.roster-columns > .roster-group .group-label')]
+    .map(label => label.textContent?.replace(/\s+/g, ' ').trim());
+
 const benchNames = (element: HTMLElement) =>
   [...element.querySelectorAll('.bench .player-name')].map(name => name.textContent?.trim() ?? '');
 
@@ -215,7 +219,7 @@ describe('RatedBgPickerPageComponent', () => {
     expect(row('Typo')?.textContent).toContain('Not on the armory');
   });
 
-  it('lists the melee, the ranged and the healers in three columns, each with how many are ticked', async () => {
+  it('lists the melee, the ranged and the healers in three columns, each with how many are ticked and how many more it needs', async () => {
     const { harness, element } = await openPage('/rated-bg-picker');
     await tick(harness, element, 14);
 
@@ -224,7 +228,10 @@ describe('RatedBgPickerPageComponent', () => {
       names: [...group.querySelectorAll('.player-name')].map(name => name.textContent?.trim())
     }));
 
-    expect(columns.map(column => column.label)).toEqual(['Melee · 12 ticked', 'Ranged · 2 ticked', 'Healers · 0 ticked']);
+    expect(columns.map(column => column.label))
+      .toEqual(['Melee · 12 ticked', 'Ranged · 2 ticked need 4 more', 'Healers · 0 ticked need 6 more']);
+    expect(barText(element)).toBe('14 ticked');
+    expect(element.querySelectorAll('.roster-group .group-short')).toHaveLength(2);
     expect(columns[0].names).toHaveLength(12);
     expect(columns[1].names).toEqual(['Player06', 'Player07', 'Player08', 'Player09', 'Player10', 'Player11']);
     expect(columns[2].names).toEqual(['Player00', 'Player01', 'Player02', 'Player03', 'Player04', 'Player05']);
@@ -265,8 +272,8 @@ describe('RatedBgPickerPageComponent', () => {
 
     await tick(harness, element, 20);
     expect(button(element, '.shuffle')?.disabled).toBe(true);
-    expect(barText(element)).toBe('20 ticked · tick 4 more healers');
-    expect(element.querySelector('.pick-count .shuffle-warning')).not.toBeNull();
+    expect(barText(element)).toBe('20 ticked');
+    expect(groupLabels(element)).toEqual(['Melee · 12 ticked', 'Ranged · 6 ticked', 'Healers · 2 ticked need 4 more']);
 
     for (const box of checkboxes(element).slice(20)) {
       box.click();
@@ -295,7 +302,8 @@ describe('RatedBgPickerPageComponent', () => {
     const { harness, element, location } = await openPage('/rated-bg-picker', file);
     await tick(harness, element, 20);
 
-    expect(barText(element)).toBe('20 ticked · tick 3 more ranged');
+    expect(barText(element)).toBe('20 ticked');
+    expect(groupLabels(element)).toEqual(['Melee · 11 ticked', 'Ranged · 3 ticked need 3 more', 'Healers · 6 ticked']);
     expect(button(element, '.shuffle')?.disabled).toBe(true);
     expect(button(element, '.ignore-composition')?.getAttribute('aria-pressed')).toBe('false');
 
@@ -305,6 +313,7 @@ describe('RatedBgPickerPageComponent', () => {
     expect(button(element, '#ratedBgMeleeTrigger')?.disabled).toBe(true);
     expect(button(element, '.shuffle')?.disabled).toBe(false);
     expect(barText(element)).toBe('20 ticked');
+    expect(groupLabels(element)).toEqual(['Melee · 11 ticked', 'Ranged · 3 ticked', 'Healers · 6 ticked']);
     expect(location.path()).toMatch(/^\/rated-bg-picker\?t=2P433/);
 
     await press(harness, element, '.shuffle');

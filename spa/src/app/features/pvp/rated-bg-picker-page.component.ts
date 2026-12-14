@@ -36,6 +36,7 @@ import {
   averageItemLevel,
   benchSize,
   canShuffle,
+  groupShortfalls,
   inviteCommands,
   playMatch,
   rosterGroups,
@@ -129,11 +130,13 @@ export class RatedBgPickerPageComponent implements OnInit {
     this.compositionChoices.some(choice => this.dropdowns.isOpen(choice.dropdownId)));
   readonly groups = computed(() => {
     const picked = this.picked();
+    const shortfalls = groupShortfalls(this.pickedPlayers(), this.composition(), this.shuffleRule());
     return rosterGroups(this.players()).map(group => ({
       ...group,
       ticked: group.classes
         .flatMap(rosterClass => rosterClass.players)
-        .filter(player => picked.has(player.key)).length
+        .filter(player => picked.has(player.key)).length,
+      short: shortfalls[group.id]
     }));
   });
   readonly teamViews = computed(() => {

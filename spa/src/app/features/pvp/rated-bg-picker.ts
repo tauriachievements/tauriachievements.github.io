@@ -129,17 +129,28 @@ export function shuffleWarning(
     return picked.length && missing ? `tick ${missing} more ${missing === 1 ? 'player' : 'players'}` : undefined;
   }
 
-  const perTeam = COMPOSITION_CHOICES.reduce((sum, { id }) => sum + composition[id], 0);
-  if (perTeam !== TEAM_SIZE) {
-    return `${perTeam} per team, a team is ${TEAM_SIZE}`;
-  }
-  if (!picked.length) {
-    return undefined;
-  }
+  const perTeam = perTeamSize(composition);
+  return perTeam === TEAM_SIZE ? undefined : `${perTeam} per team, a team is ${TEAM_SIZE}`;
+}
 
-  const missing = fewestMissing(lineupsOf(picked), composition)
-    .flatMap(({ id, short }) => short > 0 ? [`${short} more ${groupNoun(id, short)}`] : []);
-  return missing.length ? `tick ${listed(missing)}` : undefined;
+export type GroupShortfalls = Readonly<Record<RosterGroupId, number>>;
+
+const NO_SHORTFALLS: GroupShortfalls = { melee: 0, ranged: 0, healers: 0 };
+
+export function groupShortfalls(
+  picked: readonly RosterPlayer[],
+  composition: TeamComposition,
+  rule: ShuffleRule = 'composition'
+): GroupShortfalls {
+  if (rule === 'ignore-composition' || !picked.length || perTeamSize(composition) !== TEAM_SIZE) {
+    return NO_SHORTFALLS;
+  }
+  return fewestMissing(lineupsOf(picked), composition)
+    .reduce<GroupShortfalls>((shortfalls, { id, short }) => ({ ...shortfalls, [id]: short }), NO_SHORTFALLS);
+}
+
+function perTeamSize(composition: TeamComposition): number {
+  return COMPOSITION_CHOICES.reduce((sum, { id }) => sum + composition[id], 0);
 }
 
 interface Shortfall {
@@ -189,7 +200,9 @@ export function canShuffle(
   composition: TeamComposition,
   rule: ShuffleRule = 'composition'
 ): boolean {
-  return picked.length > 0 && shuffleWarning(picked, composition, rule) === undefined;
+  return picked.length > 0
+    && shuffleWarning(picked, composition, rule) === undefined
+    && Object.values(groupShortfalls(picked, composition, rule)).every(short => short === 0);
 }
 
 export function compositionOf(teams: Teams): TeamComposition | undefined {
@@ -692,17 +705,6 @@ function rosterGroupOf(player: RosterPlayer): RosterGroupId {
 
 function groupSize(players: readonly RosterPlayer[], id: RosterGroupId): number {
   return players.filter(player => rosterGroupOf(player) === id).length;
-}
-
-function groupNoun(id: RosterGroupId, count: number): string {
-  if (id !== 'healers') {
-    return id;
-  }
-  return count === 1 ? 'healer' : 'healers';
-}
-
-function listed(items: readonly string[]): string {
-  return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 }
 
 function rosterClasses(players: readonly RosterPlayer[]): RosterClass[] {

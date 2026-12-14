@@ -228,6 +228,9 @@ There is no root package manager; each half has its own toolchain.
 - Above 768 px `app-root` is a centred flex row, so a page shrinks to its content's width. A
   skeleton on a page sized by its table draws as a narrow column until the page sets
   `--skeleton-width` ([docs/frontend.md](docs/frontend.md#page-skeletons)).
+- A page that is `display: grid` without `grid-template-columns` gets an `auto` column as wide as
+  its widest child's unbreakable content, past the page's own `width`: one long `nowrap` line in
+  a toolbar widens every card under it. Give such a page `grid-template-columns: minmax(0, 1fr)`.
 - The boot skeleton in `index.html` copies the header's and the skeleton's styles by hand;
   `scripts/boot-skeleton.test.js` fails when they drift.
 - Several page stylesheets sit at the 16 kB `anyComponentStyle` warning budget. Put a page's

@@ -17,6 +17,7 @@ import {
   benchSize,
   canShuffle,
   compositionOf,
+  groupShortfalls,
   inviteCommands,
   linkedMatch,
   parseLeaders,
@@ -318,10 +319,9 @@ describe('shuffleWarning and canShuffle', () => {
     expect(canShuffle(picked, { healers: 3, ranged: 3, melee: 4 })).toBe(true);
   });
 
-  it('names each group with too few ticked for both teams', () => {
-    expect(shuffleWarning(ticked(5, 6, 8), DEFAULT_COMPOSITION)).toBe('tick 1 more healer');
-    expect(shuffleWarning(ticked(4, 5, 8), DEFAULT_COMPOSITION)).toBe('tick 1 more ranged and 2 more healers');
-    expect(shuffleWarning(ticked(5, 4, 5), DEFAULT_COMPOSITION)).toBe('tick 3 more melee, 2 more ranged and 1 more healer');
+  it('leaves the groups with too few ticked to groupShortfalls, and shuffles only once none is short', () => {
+    expect(shuffleWarning(ticked(5, 6, 8), DEFAULT_COMPOSITION)).toBeUndefined();
+    expect(shuffleWarning(ticked(5, 4, 5), DEFAULT_COMPOSITION)).toBeUndefined();
     expect([ticked(5, 6, 8), ticked(4, 5, 8), ticked(6, 6, 7)].map(picked => canShuffle(picked, DEFAULT_COMPOSITION)))
       .toEqual([false, false, false]);
   });
@@ -352,7 +352,7 @@ describe('shuffleWarning and canShuffle', () => {
 
   it('counts two ticked characters of one person as one player', () => {
     expect(canShuffle(withAlts(6, 5, 8, FIRE_ALTS), DEFAULT_COMPOSITION)).toBe(true);
-    expect(shuffleWarning(withAlts(6, 4, 8, FIRE_ALTS), DEFAULT_COMPOSITION)).toBe('tick 1 more ranged');
+    expect(groupShortfalls(withAlts(6, 4, 8, FIRE_ALTS), DEFAULT_COMPOSITION)).toEqual({ melee: 0, ranged: 1, healers: 0 });
     expect(canShuffle(withAlts(6, 4, 8, FIRE_ALTS), DEFAULT_COMPOSITION)).toBe(false);
   });
 
@@ -360,13 +360,30 @@ describe('shuffleWarning and canShuffle', () => {
     expect(canShuffle(withAlts(5, 6, 8, TICHO_AND_ZBAFROMTEMU), DEFAULT_COMPOSITION)).toBe(true);
     expect(canShuffle(withAlts(6, 6, 7, TICHO_AND_ZBAFROMTEMU), DEFAULT_COMPOSITION)).toBe(true);
     expect(canShuffle(withAlts(5, 6, 7, TICHO_AND_ZBAFROMTEMU), DEFAULT_COMPOSITION)).toBe(false);
-    expect(shuffleWarning(withAlts(4, 6, 8, TICHO_AND_ZBAFROMTEMU), DEFAULT_COMPOSITION)).toBe('tick 1 more healer');
+    expect(groupShortfalls(withAlts(4, 6, 8, TICHO_AND_ZBAFROMTEMU), DEFAULT_COMPOSITION)).toEqual({ melee: 0, ranged: 0, healers: 1 });
   });
 
   it('asks for no players while nobody is ticked, but still checks the team size', () => {
     expect(shuffleWarning([], DEFAULT_COMPOSITION)).toBeUndefined();
     expect(canShuffle([], DEFAULT_COMPOSITION)).toBe(false);
     expect(shuffleWarning([], { healers: 3, ranged: 4, melee: 4 })).toBe('11 per team, a team is 10');
+  });
+});
+
+describe('groupShortfalls', () => {
+  it('counts how many more of each group both teams need', () => {
+    expect(groupShortfalls(ticked(5, 6, 8), DEFAULT_COMPOSITION)).toEqual({ melee: 0, ranged: 0, healers: 1 });
+    expect(groupShortfalls(ticked(4, 5, 8), DEFAULT_COMPOSITION)).toEqual({ melee: 0, ranged: 1, healers: 2 });
+    expect(groupShortfalls(ticked(5, 4, 5), DEFAULT_COMPOSITION)).toEqual({ melee: 3, ranged: 2, healers: 1 });
+    expect(groupShortfalls(ticked(7, 8, 11), DEFAULT_COMPOSITION)).toEqual({ melee: 0, ranged: 0, healers: 0 });
+  });
+
+  it('asks for nothing while nobody is ticked, when roles are ignored, or when the team size is wrong', () => {
+    const none = { melee: 0, ranged: 0, healers: 0 };
+
+    expect(groupShortfalls([], DEFAULT_COMPOSITION)).toEqual(none);
+    expect(groupShortfalls(ticked(1, 0, 0), DEFAULT_COMPOSITION, 'ignore-composition')).toEqual(none);
+    expect(groupShortfalls(ticked(1, 0, 0), { healers: 3, ranged: 4, melee: 4 })).toEqual(none);
   });
 });
 

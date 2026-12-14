@@ -872,7 +872,7 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 The unlisted `/rated-bg-picker` page splits the players who turned up into two teams of 10 and
 puts everyone else on the bench, taking turns from match to match.
 
-- **Code:** `rosterGroups`, `shuffleWarning`, `canShuffle`, `benchSize`, `playMatch`, `shuffleTeams`,
+- **Code:** `rosterGroups`, `shuffleWarning`, `groupShortfalls`, `canShuffle`, `benchSize`, `playMatch`, `shuffleTeams`,
   `linkedMatch`, `compositionOf`, `togglePick`, `toggleFlagCarrier`, `tickedFlagCarriers`,
   `withLeader`, `parseLeaders`, `parseTeams`, `teamsOf`, `teamGroups`, `averageItemLevel` and
   `inviteCommands` in
@@ -886,8 +886,8 @@ puts everyone else on the bench, taking turns from match to match.
   alphabetical order (`CLASSES_BY_NAME`) with a gap before each new one and no heading, and
   characters the armory doesn't know last. Within a class, players go by spec in alphabetical
   order (no known spec last), then by traits, highest first, then by name, with those whose traits
-  aren't known last. Each group's heading counts its ticked players, and the bar above the list
-  counts all the ticked players.
+  aren't known last. Each group's heading counts its ticked players ("Melee · 1 ticked"), and the
+  bar above the list counts all the ticked players.
 - **Any number of players can be ticked.** Three dropdowns under "Each team" in the action bar set
   how many melee (1 to 5), ranged (1 to 5) and healers (1 to 4) each team gets, in that order as
   in the list's columns, 4, 3 and 3 at first (`COMPOSITION_CHOICES`, `DEFAULT_COMPOSITION`).
@@ -901,10 +901,13 @@ puts everyone else on the bench, taking turns from match to match.
   count and buttons. The link, a small "? How the shuffle works", sits at the right end of the
   Each team line, before and after the shuffle alike, so the bar keeps its height.
 - **Shuffle needs the three to add up to 10, and enough ticked players in each group for both
-  teams.** Until then Shuffle stays off and the bar says why after the count, on the same line, so
-  the bar keeps its height: "11 per team, a team is 10", or "tick 2 more ranged and 1 more
-  healer", naming the groups in the dropdowns' order. With nobody ticked it only checks the 10. Once Shuffle is on, the bar says how many
-  will sit out: "24 ticked · 4 on the bench".
+  teams.** Until then Shuffle stays off. A wrong total shows in the bar after the count, on the
+  same line: "11 per team, a team is 10". A group with too few shows it in its own heading, after
+  its count: "Ranged · 4 ticked need 2 more" (`groupShortfalls`). The bar keeps only the count,
+  so ticking a player never widens the bar or the page; a heading too narrow for one line puts
+  "need 2 more" on a second line inside the heading's height, so the list doesn't move. With
+  nobody ticked only the 10 is checked. Once Shuffle is on, the bar says how many will sit out:
+  "24 ticked · 4 on the bench".
 - **Ignore role counts needs 20 different people ticked and does not use the three dropdowns.**
   Shuffle then picks any 20 of them, and `shuffleTeams` splits melee, ranged and healers as evenly
   as it can between the two teams. Two characters of one person still count once. With fewer than
