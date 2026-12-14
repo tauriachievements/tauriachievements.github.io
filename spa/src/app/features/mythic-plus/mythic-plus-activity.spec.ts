@@ -71,6 +71,14 @@ describe('keyLevelSpread', () => {
       { level: 4, runs: 2, timed: 1, depleted: 1, fortified: 2, tyrannical: 0 }
     ]);
   });
+
+  it('handles a season with more runs than a function call takes arguments', () => {
+    const base = run([10, 1, 12, 0], 2, 1000);
+    const runs = Array.from({ length: 500_000 }, (_, position) => ({ ...base, keyLevel: 2 + (position % 24) }));
+    const rows = keyLevelSpread(runs, timers);
+    expect([rows[0].level, rows[rows.length - 1].level]).toEqual([2, 25]);
+    expect(rows.reduce((total, row) => total + row.runs, 0)).toBe(500_000);
+  });
 });
 
 describe('weekSummaries', () => {

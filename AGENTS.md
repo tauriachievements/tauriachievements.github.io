@@ -233,6 +233,9 @@ There is no root package manager; each half has its own toolchain.
 - Several page stylesheets sit at the 16 kB `anyComponentStyle` warning budget. Put a page's
   motion in `<page>.motion.scss` and its phone rules in `<component>.phone.scss`, as further
   `styleUrls` entries.
+- `Math.min(...list)` and `Math.max(...list)` throw "Maximum call stack size exceeded" once
+  the list passes the browser's argument limit (about 125k in Chrome). Over anything that grows
+  with the data, such as a season's runs, find the lowest and highest with a loop.
 - A cold full `ng test` run can time out a few DOM specs at 5 s. Rerun them before treating it
   as a regression.
 - The Pages upload and deploy stay in separate jobs in `static1.yml`. In one job,

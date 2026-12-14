@@ -140,9 +140,12 @@ export function keyLevelSpread(runs: readonly ActivityRun[], timers: DungeonTime
     return [];
   }
 
-  const levels = runs.map(run => run.keyLevel);
-  const low = Math.min(...levels);
-  const high = Math.max(...levels);
+  let low = runs[0].keyLevel;
+  let high = low;
+  for (const run of runs) {
+    low = Math.min(low, run.keyLevel);
+    high = Math.max(high, run.keyLevel);
+  }
   const rows: LevelActivity[] = [];
   for (let level = low; level <= high; level++) {
     rows.push({ level, runs: 0, timed: 0, depleted: 0, fortified: 0, tyrannical: 0 });
