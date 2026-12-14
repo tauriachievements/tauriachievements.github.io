@@ -7,6 +7,9 @@ import {
   MythicPlusMember,
   MythicPlusPlayerEntry,
   MythicPlusRun,
+  WEEK_LABELS,
+  WEEK_TYPES,
+  WeekType,
   rankRuns,
   runIncludesCharacter,
   runIncludesPlayer
@@ -49,6 +52,16 @@ export interface EmptyLeaderboard {
   spec?: string;
   realmName?: string;
   role?: RoleFilter;
+  week?: WeekType;
+}
+
+export function parseWeekFilter(value: string | null): WeekType | undefined {
+  return WEEK_TYPES.find(week => week === value);
+}
+
+export function rankRunsOfWeek(runs: readonly MythicPlusRun[], week: WeekType | undefined): RankedRun[] {
+  const shown = week === undefined ? runs : runs.filter(run => run.week === week);
+  return shown.map((run, index) => ({ run, rank: index + 1 }));
 }
 
 export function realmFilterOptions(players: readonly MythicPlusPlayerEntry[] | readonly MythicPlusGuildEntry[]): FilterDropdownOption[] {
@@ -147,9 +160,10 @@ export function filterRuns(
 export function emptyLeaderboardMessage(state: EmptyLeaderboard): string {
   const { view, period, dungeon, character, classId, realmName, role } = state;
   const query = state.query.trim();
+  const week = view === 'runs' && state.week ? `${WEEK_LABELS[state.week]} ` : '';
 
   if (character && view === 'runs') {
-    return `No runs with ${character.name} (${character.realm})${dungeon ? ` in ${dungeon.name}` : ''}.`;
+    return `No ${week}runs with ${character.name} (${character.realm})${dungeon ? ` in ${dungeon.name}` : ''}.`;
   }
 
   if (view === 'guilds') {
@@ -157,7 +171,7 @@ export function emptyLeaderboardMessage(state: EmptyLeaderboard): string {
   }
 
   if (query) {
-    const subject = view === 'players' ? 'No players matching' : 'No runs with a player matching';
+    const subject = view === 'players' ? 'No players matching' : `No ${week}runs with a player matching`;
     return `${subject} "${query}"${dungeon ? ` in ${dungeon.name}` : ''}.`;
   }
 
@@ -166,10 +180,10 @@ export function emptyLeaderboardMessage(state: EmptyLeaderboard): string {
   }
 
   if (period === 'week') {
-    return dungeon ? `No ${dungeon.name} runs yet this week.` : 'No runs yet this week.';
+    return dungeon ? `No ${week}${dungeon.name} runs yet this week.` : `No ${week}runs yet this week.`;
   }
 
-  return dungeon ? `No ${dungeon.name} runs recorded yet.` : 'No runs recorded yet this season.';
+  return dungeon ? `No ${week}${dungeon.name} runs recorded yet.` : `No ${week}runs recorded yet this season.`;
 }
 
 function emptyGuildsMessage({ period, dungeon, realmName }: EmptyLeaderboard, query: string): string {

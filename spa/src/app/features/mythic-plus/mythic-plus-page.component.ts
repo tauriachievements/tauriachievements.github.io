@@ -26,7 +26,11 @@ import {
   rankPlayers,
   runScoreColor,
   seasonScoreColors,
-  standingChanges
+  standingChanges,
+  WEEK_AFFIX_IDS,
+  WEEK_LABELS,
+  WEEK_TYPES,
+  WeekType
 } from './mythic-plus';
 import { scoreColor, scoreTiers } from '../../shared/score-quality';
 import { MythicPlusPlayersListComponent } from './mythic-plus-players-list.component';
@@ -52,7 +56,7 @@ import { MythicPlusSeasonWaitingComponent } from './mythic-plus-season-waiting.c
 import { seasonParam } from './mythic-plus-seasons';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
-import { FilterDropdownValue } from '../../shared/filter-dropdown.types';
+import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
 import { MobileFilterToggleComponent } from '../../shared/mobile-filter-toggle.component';
 import { MythicPlusPageStore } from './mythic-plus-page.store';
 import { GuildOrder, GuildScore, guildRanks, guildsWithMembers, rankGuilds } from './mythic-plus-guild';
@@ -70,6 +74,8 @@ import {
   memberFilter,
   parseGuildOrder,
   parseLeaderboardView,
+  parseWeekFilter,
+  rankRunsOfWeek,
   realmFilterOptions,
   runsInScope
 } from './mythic-plus-leaderboard';
@@ -177,6 +183,7 @@ export class MythicPlusPageComponent implements OnInit {
   });
   readonly view = signal<LeaderboardView>(parseLeaderboardView(this.route.snapshot.queryParamMap.get('view')));
   readonly runOrder = signal<RunOrder>(this.route.snapshot.queryParamMap.get('sort') === 'latest' ? 'latest' : 'best');
+  readonly weekFilter = signal<WeekType | undefined>(parseWeekFilter(this.route.snapshot.queryParamMap.get('affix')));
   readonly guildOrder = signal<GuildOrder>(
     this.view() === 'guilds' ? parseGuildOrder(this.route.snapshot.queryParamMap.get('sort')) : 'score');
   readonly guildOrders = GUILD_ORDERS;
@@ -244,6 +251,13 @@ export class MythicPlusPageComponent implements OnInit {
   private readonly affixesById = computed(() =>
     new Map((this.index()?.affixes ?? []).map(affix => [affix.id, affix])));
   readonly affixWeek = computed(() => currentAffixWeek([...this.runsByDungeon().values()].flat()));
+  readonly weekChoices = computed((): ReadonlyArray<FilterDropdownOption<WeekType | undefined>> => {
+    const affixes = this.affixesById();
+    return [
+      { value: undefined, label: 'All' },
+      ...WEEK_TYPES.map(week => ({ value: week, label: WEEK_LABELS[week], icon: affixes.get(WEEK_AFFIX_IDS[week])?.icon }))
+    ];
+  });
   readonly weekAffixes = computed(() => {
     const affixes = this.affixesById();
     return (this.affixWeek()?.affixes ?? [])
@@ -264,14 +278,23 @@ export class MythicPlusPageComponent implements OnInit {
 
   readonly dungeonRuns = computed(() => this.scopeRuns() ?? []);
 
-  private readonly rankedRuns = computed<RankedRun[]>(() =>
-    this.dungeonRuns().map((run, index) => ({ run, rank: index + 1 })));
+  private readonly rankedRuns = computed<RankedRun[]>(() => rankRunsOfWeek(this.dungeonRuns(), this.weekFilter()));
 
   readonly filteredRows = computed(() =>
     filterRuns(this.rankedRuns(), this.characterFilter()?.key, this.search(), this.runOrder()));
 
   constructor() {
     setPageHeader(() => ({ lastEdited: this.lastEdited() }));
+  }
+
+  setWeekFilter(week: WeekType | undefined): void {
+    if (week === this.weekFilter()) {
+      return;
+    }
+    this.weekFilter.set(week);
+    this.page.set(1);
+    this.expandedRunId.set(undefined);
+    this.syncQueryParams();
   }
 
   setRunOrder(order: RunOrder): void {
@@ -426,10 +449,11 @@ export class MythicPlusPageComponent implements OnInit {
 
     const count = this.filteredRows().length;
     const dungeon = this.selectedDungeon();
+    const week = this.weekFilter();
     return {
       character,
       count,
-      unit: count === 1 ? 'Mythic+ run' : 'Mythic+ runs',
+      unit: `${week ? `${WEEK_LABELS[week]} ` : ''}${count === 1 ? 'Mythic+ run' : 'Mythic+ runs'}`,
       scope: [dungeon && `in ${dungeon.name}`, this.period() === 'week' ? 'this week' : 'this season']
         .filter(Boolean).join(' ')
     };
@@ -444,7 +468,8 @@ export class MythicPlusPageComponent implements OnInit {
     classId: this.classFilter(),
     spec: this.specFilter(),
     realmName: this.realmName(),
-    role: this.roleFilter()
+    role: this.roleFilter(),
+    week: this.weekFilter()
   }));
 
   ngOnInit(): void {
@@ -640,6 +665,7 @@ export class MythicPlusPageComponent implements OnInit {
       period: this.period() === 'week' && !this.upcomingSeason() ? 'week' : null,
       view: view === 'runs' ? null : view,
       sort: this.sortParam(),
+      affix: view === 'runs' ? this.weekFilter() ?? null : null,
       realm: view === 'runs' ? null : this.realmFilter() ?? null,
       class: players ? this.classFilter() ?? null : null,
       spec: players ? this.specFilter() ?? null : null,

@@ -469,6 +469,85 @@ describe('MythicPlusPageComponent seasons', () => {
   });
 });
 
+describe('MythicPlusPageComponent Fortified and Tyrannical runs', () => {
+  const weeks = exportOf('wwwwwwwwwwww', [['Exkeito', 'Evermoon', '', 11, 4, 0], ['Napim', 'Tauri', '', 11, 4, 0]]);
+  weeks.index.affixes = [
+    { id: 9, name: 'Tyrannical', level: 10, icon: 'tyrannical.png', description: '' },
+    { id: 10, name: 'Fortified', level: 10, icon: 'fortified.png', description: '' }
+  ];
+  weeks.cos.runs = [
+    [20, 1297289, 1791293804, 200, [10, 7, 13], [[0, 0]]],
+    [19, 1297289, 1791898604, 190, [9, 7, 13], [[1, 0]]],
+    [18, 1297289, 1791898704, 180, [9, 7, 13], [[0, 0]]]
+  ];
+
+  async function open(url: string) {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: 'mythic-plus', component: MythicPlusPageComponent }]),
+        { provide: DataFileService, useValue: new FakeDataFiles(weeks.index, weeks) }
+      ]
+    });
+    const harness = await RouterTestingHarness.create();
+    const page = await harness.navigateByUrl(url, MythicPlusPageComponent);
+    harness.detectChanges();
+    return { harness, page, element: harness.routeNativeElement as HTMLElement, location: TestBed.inject(Location) };
+  }
+
+  const weekButtons = (element: HTMLElement) => [...element.querySelectorAll<HTMLButtonElement>('.toolbar .week-switch button')];
+  const pick = (element: HTMLElement, label: string) =>
+    weekButtons(element).find(button => button.textContent?.trim() === label)?.click();
+  const ladder = (page: MythicPlusPageComponent) => page.pagedRows().map(row => [row.rank, row.keyLevel]);
+
+  it('shows All, Fortified and Tyrannical with their affix icons beside Best and Latest, on Runs only', async () => {
+    const { harness, page, element } = await open('/mythic-plus');
+
+    expect(weekButtons(element).map(button => [button.textContent?.trim(), button.getAttribute('aria-pressed')]))
+      .toEqual([['All', 'true'], ['Fortified', 'false'], ['Tyrannical', 'false']]);
+    expect([...element.querySelectorAll<HTMLImageElement>('.week-switch img')].map(icon => icon.getAttribute('src')))
+      .toEqual(['fortified.png', 'tyrannical.png']);
+
+    page.setView('players');
+    harness.detectChanges();
+    expect(weekButtons(element)).toEqual([]);
+  });
+
+  it('ranks the Tyrannical runs on their own and keeps the choice in the address bar', async () => {
+    const { harness, page, element, location } = await open('/mythic-plus');
+    expect(ladder(page)).toEqual([[1, 20], [2, 19], [3, 18]]);
+
+    pick(element, 'Tyrannical');
+    harness.detectChanges();
+    expect([ladder(page), page.resultCount(), location.path()])
+      .toEqual([[[1, 19], [2, 18]], 2, '/mythic-plus?affix=tyrannical']);
+    expect(weekButtons(element).map(button => button.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
+
+    pick(element, 'All');
+    harness.detectChanges();
+    expect([ladder(page), location.path()]).toEqual([[[1, 20], [2, 19], [3, 18]], '/mythic-plus']);
+  });
+
+  it('opens a shared Fortified link for one dungeon and keeps it across Players and back', async () => {
+    const { harness, page, location } = await open('/mythic-plus?dungeon=cos&affix=fortified');
+    expect(ladder(page)).toEqual([[1, 20]]);
+
+    page.setView('players');
+    harness.detectChanges();
+    expect([page.pagedPlayers().length, location.path()]).toEqual([2, '/mythic-plus?dungeon=cos&view=players']);
+
+    page.setView('runs');
+    harness.detectChanges();
+    expect([ladder(page), location.path()]).toEqual([[[1, 20]], '/mythic-plus?dungeon=cos&affix=fortified']);
+  });
+
+  it('names the week type in the summary of one character\'s runs', async () => {
+    const { page } = await open('/mythic-plus?affix=tyrannical&character=Exkeito-Evermoon');
+
+    expect(ladder(page)).toEqual([[2, 18]]);
+    expect(page.characterSummary()).toMatchObject({ count: 1, unit: 'Tyrannical Mythic+ run', scope: 'this season' });
+  });
+});
+
 describe('MythicPlusPageComponent guilds', () => {
   const guilds = exportOf('gggggggggggg', [
     ['Exkeito', 'Evermoon', 'Outlaws', 11, 4, 0],

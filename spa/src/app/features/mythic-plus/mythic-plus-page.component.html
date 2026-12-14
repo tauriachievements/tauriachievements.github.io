@@ -94,6 +94,20 @@
               </div>
             }
             @if (view() === 'runs') {
+              <div class="view-switch week-switch" role="group" aria-label="Show runs from every week, Fortified weeks or Tyrannical weeks" appGlide>
+                @for (choice of weekChoices(); track choice.label) {
+                  <button
+                    type="button"
+                    [class.active]="weekFilter() === choice.value"
+                    [attr.aria-pressed]="weekFilter() === choice.value"
+                    (click)="setWeekFilter(choice.value)">
+                    @if (choice.icon) {
+                      <img [src]="choice.icon" alt="" width="16" height="16" />
+                    }
+                    {{ choice.label }}
+                  </button>
+                }
+              </div>
               <div class="view-switch" role="group" aria-label="Order runs" appGlide>
                 <button
                   type="button"

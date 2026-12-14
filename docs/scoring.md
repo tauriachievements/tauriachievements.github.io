@@ -269,6 +269,11 @@ decision: ask first.** When a rule does change, change its tests first and see t
   hides rows and never renumbers them, and "Latest" order keeps each run's score rank.
   Runs are ordered by `compareRuns` (`mythic-plus.ts`): higher score, then the faster time,
   then the run id, so no two runs share a place.
+- **Fortified and Tyrannical runs** (the Runs view's All / Fortified / Tyrannical switch,
+  `?affix=`, issue #332, `rankRunsOfWeek` in `mythic-plus-leaderboard.ts`): picking a week type
+  ranks only its runs, from 1, in the same order, for all dungeons or the one picked. A run's
+  week type is `run.week`, so keys below +10 count in their week's type. The switch filters
+  runs only; Players and Guilds keep scoring both week types, and the spec chart keeps every run.
 - **Dungeon rank** (profile, "Best run per dungeon", `dungeonRanks` in
   `mythic-plus-profile.ts`): the best run's place among every run of that dungeon this season,
   in `compareRuns` order. It is the number the runs leaderboard shows with that dungeon picked.
@@ -313,7 +318,9 @@ decision: ask first.** When a rule does change, change its tests first and see t
   player score (568.8), so change the page and the tests together.
 - **Tests:** `MythicPlusExportServiceTests`, `MythicPlusWeeksTests`, `mythic-plus.spec.ts`,
   `mythic-plus-activity.spec.ts`, `mythic-plus-profile.spec.ts`, `mythic-plus-views.spec.ts`,
-  `mythic-plus-profile-page.component.spec.ts`, `score-quality.spec.ts`.
+  `mythic-plus-profile-page.component.spec.ts`, `score-quality.spec.ts`,
+  `mythic-plus-leaderboard.spec.ts` and `mythic-plus-page.component.spec.ts` (Fortified and
+  Tyrannical runs).
 
 ## Mythic+ guild ladder
 

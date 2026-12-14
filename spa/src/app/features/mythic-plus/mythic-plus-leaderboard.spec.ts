@@ -7,6 +7,8 @@ import {
   memberFilter,
   parseGuildOrder,
   parseLeaderboardView,
+  parseWeekFilter,
+  rankRunsOfWeek,
   realmFilterOptions,
   runsInScope
 } from './mythic-plus-leaderboard';
@@ -95,6 +97,33 @@ describe('runsInScope', () => {
   });
 });
 
+describe('rankRunsOfWeek', () => {
+  const runs = [
+    { ...run('a', 'cos', 200, '2026-10-01T20:00:00Z'), week: 'fortified' as const },
+    { ...run('b', 'cos', 190, '2026-10-08T20:00:00Z'), week: 'tyrannical' as const },
+    { ...run('c', 'brh', 180, '2026-10-02T20:00:00Z'), week: 'fortified' as const },
+    { ...run('d', 'cos', 170, '2026-10-09T20:00:00Z'), week: 'tyrannical' as const }
+  ];
+  const ladder = (week?: 'fortified' | 'tyrannical') =>
+    rankRunsOfWeek(runs, week).map(entry => [entry.rank, entry.run.id]);
+
+  it('ranks every run without a week type picked', () => {
+    expect(ladder()).toEqual([[1, 'a'], [2, 'b'], [3, 'c'], [4, 'd']]);
+  });
+
+  it('ranks the runs of the picked week type on their own, from 1', () => {
+    expect(ladder('tyrannical')).toEqual([[1, 'b'], [2, 'd']]);
+    expect(ladder('fortified')).toEqual([[1, 'a'], [2, 'c']]);
+  });
+});
+
+describe('parseWeekFilter', () => {
+  it('reads Fortified and Tyrannical from the address bar, and every week from anything else', () => {
+    expect(['fortified', 'tyrannical', 'Tyrannical', 'week', '', null].map(parseWeekFilter))
+      .toEqual(['fortified', 'tyrannical', undefined, undefined, undefined, undefined]);
+  });
+});
+
 describe('filterRuns', () => {
   const ranked = [
     { run: run('a', 'cos', 180, '2026-10-01T20:00:00Z', [member('Exa')]), rank: 1 },
@@ -166,6 +195,23 @@ describe('emptyLeaderboardMessage', () => {
     expect(emptyLeaderboardMessage({ ...base, period: 'week', dungeon: cos })).toBe('No Court of Stars runs yet this week.');
     expect(emptyLeaderboardMessage(base)).toBe('No runs recorded yet this season.');
     expect(emptyLeaderboardMessage({ ...base, dungeon: cos })).toBe('No Court of Stars runs recorded yet.');
+  });
+
+  it('names the picked week type on Runs', () => {
+    const tyrannical = { ...base, week: 'tyrannical' as const };
+    expect(emptyLeaderboardMessage(tyrannical)).toBe('No Tyrannical runs recorded yet this season.');
+    expect(emptyLeaderboardMessage({ ...tyrannical, dungeon: cos })).toBe('No Tyrannical Court of Stars runs recorded yet.');
+    expect(emptyLeaderboardMessage({ ...tyrannical, period: 'week' })).toBe('No Tyrannical runs yet this week.');
+    expect(emptyLeaderboardMessage({ ...tyrannical, period: 'week', dungeon: cos }))
+      .toBe('No Tyrannical Court of Stars runs yet this week.');
+    expect(emptyLeaderboardMessage({ ...tyrannical, query: 'exa' })).toBe('No Tyrannical runs with a player matching "exa".');
+    expect(emptyLeaderboardMessage({ ...tyrannical, character: { name: 'Napim', realm: 'Tauri' }, dungeon: cos }))
+      .toBe('No Tyrannical runs with Napim (Tauri) in Court of Stars.');
+  });
+
+  it('leaves the week type out on Players and Guilds', () => {
+    expect(emptyLeaderboardMessage({ ...base, view: 'players', week: 'fortified', query: 'exa' })).toBe('No players matching "exa".');
+    expect(emptyLeaderboardMessage({ ...base, view: 'guilds', week: 'fortified' })).toBe('No guild runs recorded yet this season.');
   });
 
   it('speaks of guilds and guild runs on Guilds, leaving out the player filters', () => {
