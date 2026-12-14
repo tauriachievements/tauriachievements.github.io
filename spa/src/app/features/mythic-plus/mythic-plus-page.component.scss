@@ -144,6 +144,26 @@
   }
 }
 
+.week-switch {
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  img {
+    flex: none;
+    border-radius: 3px;
+    opacity: .7;
+    transition: opacity .15s ease;
+  }
+
+  button:hover img,
+  button.active img { opacity: 1; }
+}
+
 .pager-row {
   display: flex;
   flex-wrap: wrap;
@@ -297,7 +317,8 @@
 
     .view-switch { order: 0; flex: 1 1 100%; }
     .view-switch button { flex: 1 1 0; }
-    .guild-orders button { padding-inline: 6px; white-space: nowrap; }
+    .guild-orders button,
+    .week-switch button { padding-inline: 6px; white-space: nowrap; }
   }
 
   .pager-row { flex-direction: column; align-items: stretch; }

@@ -73,6 +73,7 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'mythic-plus-guilds', path: '/mythic-plus?view=guilds', wide: true },
   { name: 'mythic-plus-guilds-dungeon', path: '/mythic-plus?view=guilds&dungeon=nl&sort=key' },
   { name: 'mythic-plus-filtered', path: '/mythic-plus?dungeon=arc&class=8&period=week' },
+  { name: 'mythic-plus-tyrannical', path: '/mythic-plus?dungeon=arc&affix=tyrannical&sort=latest', wide: true },
   { name: 'mythic-plus-season-2', path: '/mythic-plus?season=legion-s2', wide: true },
   { name: 'mythic-plus-scoring', path: '/mythic-plus/scoring' },
   { name: 'mythic-plus-stats', path: '/mythic-plus/stats', wide: true },
