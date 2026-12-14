@@ -26,6 +26,7 @@ import { raidGuildLink, raidLogLink } from '../../core/page-links';
 import {
   RaidMetric,
   RankedScore,
+  bestStanding,
   bossBest,
   bossStanding,
   leaderboardRole,
@@ -288,7 +289,7 @@ export class RaidLogsCharacterPageComponent {
   readonly summary = computed<SummaryTile[]>(() => {
     const rows = this.bossRows();
     const killed = rows.filter(row => row.kills > 0);
-    const bestRank = rows.filter(row => row.rank).sort((a, b) => a.rank! / a.ranked - b.rank! / b.ranked)[0];
+    const bestRank = bestStanding(rows);
     const latest = latestFirst(this.appearances())[0];
     const spec = this.mainSpec();
     const score = this.score();
