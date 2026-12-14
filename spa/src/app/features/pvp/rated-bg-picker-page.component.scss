@@ -28,6 +28,7 @@ $text: #e0e0e0;
 .picker-page {
   --column-gap: 8px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   width: min(760px, calc(100% - 32px));
   margin: 0 auto;
@@ -444,8 +445,13 @@ $text: #e0e0e0;
 
   .head-player {
     grid-column: 1 / 4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.3em;
     margin: 0;
     font: inherit;
+    line-height: 1.25;
     text-align: left;
   }
 }
@@ -457,7 +463,10 @@ $text: #e0e0e0;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: none;
+  white-space: nowrap;
 }
+
+.group-short { color: #ffb27a; }
 
 .pick-item {
   grid-template-columns: minmax(0, 1fr) $carrier-width;
