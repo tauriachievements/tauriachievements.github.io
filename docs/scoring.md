@@ -582,7 +582,7 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 
 ## Raid guild progression and kill speed
 
-- **Code:** `guildProgression`, `pickupGroups`, `filterProgression`, `progressionChanges`,
+- **Code:** `guildProgression`, `weeklyProgression`, `pickupGroups`, `filterProgression`, `progressionChanges`,
   `fastestKills` and `speedRank` in `spa/src/app/features/raids/raid-progression.ts`.
 - Guilds rank by most bosses down on the difficulty, then by who got there first (their latest
   first kill). A guild is its name on its realm, so one recreated under the same name keeps its
@@ -603,15 +603,23 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   apart from the guilds; its 7/7 shows in the progress column. Its link opens the kill that reached its progress, where its players are
   listed. The page reads the members from the difficulty's boss files, so it loads them only
   when All groups is on. Reset goes back to Guilds.
-- **This week** (`?period=week`, `raidWeekStart` in `raid-logs.ts`) ranks only the kills since
-  the latest weekly raid reset: Wednesday 09:00 on the server clock, Europe/Budapest, so 07:00
-  UTC in summer time and 08:00 UTC in winter time. The week is the reader's current one, from
-  their clock, not the week of the last scan, so right after a reset it stays empty until the
-  next scan. The reset time matches the logs: on every Wednesday since the season started the
-  kills stop by about 08:00 server time and start again after 09:40. The ranking rules and
-  filters work the same on the week's kills, and Reset goes back to the season. Changes since
-  the last scan show only on the season: the week shows no "new" tags, "+N" or outlined
-  squares, as on the Mythic+ pages.
+- **Weekly** (`?period=week`, `weeklyProgression` in `raid-progression.ts`, `raidWeekStart` in
+  `raid-logs.ts`) shows the last two raid weeks side by side, Last week then This week, so a
+  guild that raids later in the week still shows up before its raid night. This week is the
+  kills since the latest weekly raid reset: Wednesday 09:00 on the server clock,
+  Europe/Budapest, so 07:00 UTC in summer time and 08:00 UTC in winter time; Last week is the
+  week before it. The weeks are the reader's, from their clock, not the last scan's, so right
+  after a reset This week stays empty until the next scan. The reset time matches the logs: on
+  every Wednesday since the season started the kills stop by about 08:00 server time and start
+  again after 09:40. Each week's progress is worked out on that week's kills alone, by the
+  ranking rules above, so 4 bosses last week and 3 others this week are two rows of progress,
+  never a 7/7. Rows rank by this week's progress, then by last week's: a guild with no kill yet
+  this week ranks after every guild that has one, by its last week. A week with no kill shows
+  "—", and so does the guild search's progress. A pickup group belongs to one raid week, so it
+  has progress in one of the two columns. Faction, realm and All groups work the same, the
+  Reached and Kills columns show only on the season, and Reset goes back to the season.
+  Changes since the last scan show only on the season: Weekly shows no "new" tags, "+N" or
+  outlined squares, as on the Mythic+ pages.
 - The progress squares show the bosses in the order raiders kill them, not the Dungeon
   Journal's order the files use.
 - **Changes since the last scan:** the difficulty's progression worked out again without the
@@ -641,7 +649,7 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   goes back to the first page; Damage/Healing and the comparison keep it.
 - **Tests:** `raid-progression.spec.ts`, `raidWeekStart`, `raidWeekEnd` and `averageItemLevel`
   in `raid-logs.spec.ts`, `raid-kill-weeks.spec.ts`, `characterClears` in
-  `raid-clears.spec.ts`, the This week, All groups and pages cases in
+  `raid-clears.spec.ts`, the Weekly, All groups and pages cases in
   `raid-logs-progression-page.component.spec.ts`, `raid-logs-guild-page.component.spec.ts`,
   and the kill history cases in `raid-logs-character-page.component.spec.ts`.
 

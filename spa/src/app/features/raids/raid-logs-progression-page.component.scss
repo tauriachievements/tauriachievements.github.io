@@ -34,6 +34,7 @@ tr.pickup .guild-name { vertical-align: middle; }
 .progress { display: inline-flex; align-items: center; gap: 10px; }
 .progress-count { min-width: 2.4em; font-weight: 700; font-variant-numeric: tabular-nums; }
 .pips { display: inline-flex; gap: 3px; }
+.progress-none { color: $raid-muted; }
 
 .pip {
   width: 12px;
@@ -49,6 +50,10 @@ tr.pickup .guild-name { vertical-align: middle; }
 }
 
 .progress-gain { @include change-pill; }
+
+@media (max-width: 767px) {
+  .weekly .pips { display: none; }
+}
 
 @media (max-width: 640px) {
   .raid-page { padding-top: 32px; }

@@ -151,8 +151,39 @@ export function guildProgression(
   }
 
   return [...rows.values()]
-    .sort((a, b) => b.killed - a.killed || a.progressedAt - b.progressedAt || (a.guild?.name ?? '').localeCompare(b.guild?.name ?? ''))
+    .sort((a, b) => byProgress(a, b) || byName(a, b))
     .map((row, index) => ({ ...row, rank: index + 1 }));
+}
+
+export interface WeeklyProgress extends GuildProgress {
+  lastWeek: GuildProgress;
+}
+
+export function weeklyProgression(lastWeek: readonly GuildProgress[], thisWeek: readonly GuildProgress[]): WeeklyProgress[] {
+  const earlier = new Map(lastWeek.map(row => [row.key, row]));
+  const current = new Set(thisWeek.map(row => row.key));
+  const rows: WeeklyProgress[] = [
+    ...thisWeek.map(row => ({ ...row, lastWeek: earlier.get(row.key) ?? noProgress(row) })),
+    ...lastWeek.filter(row => !current.has(row.key)).map(row => ({ ...noProgress(row), lastWeek: row }))
+  ];
+
+  return rows
+    .sort((a, b) => byProgress(a, b) || byProgress(a.lastWeek, b.lastWeek) || byName(a, b))
+    .map((row, index) => ({ ...row, rank: index + 1 }));
+}
+
+function noProgress(row: GuildProgress): GuildProgress {
+  return { ...row, firsts: row.firsts.map(() => undefined), killed: 0, progressedAt: 0, kills: 0 };
+}
+
+type RankedProgress = Pick<GuildProgress, 'killed' | 'progressedAt' | 'guild'>;
+
+function byProgress(a: RankedProgress, b: RankedProgress): number {
+  return b.killed - a.killed || a.progressedAt - b.progressedAt;
+}
+
+function byName(a: RankedProgress, b: RankedProgress): number {
+  return (a.guild?.name ?? '').localeCompare(b.guild?.name ?? '');
 }
 
 export interface ProgressionFilter {
@@ -160,7 +191,7 @@ export interface ProgressionFilter {
   realm?: string;
 }
 
-export function filterProgression(rows: readonly GuildProgress[], filter: ProgressionFilter = {}): GuildProgress[] {
+export function filterProgression<T extends GuildProgress>(rows: readonly T[], filter: ProgressionFilter = {}): T[] {
   return rows
     .filter(row => (filter.faction === undefined || row.faction === filter.faction)
       && (filter.realm === undefined || realmSlug(row.realm) === filter.realm))

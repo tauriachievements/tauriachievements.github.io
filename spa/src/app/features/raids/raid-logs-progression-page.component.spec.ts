@@ -135,7 +135,7 @@ const weekFile: RaidLogsIndexFile = {
   ]
 };
 
-function periodButton(element: HTMLElement, label: 'Season' | 'This week') {
+function periodButton(element: HTMLElement, label: 'Season' | 'Weekly') {
   return [...element.querySelectorAll<HTMLButtonElement>('.period-switch button')].find(button => button.textContent?.trim() === label);
 }
 
@@ -152,7 +152,19 @@ function progressRows(element: HTMLElement) {
   ]);
 }
 
-describe('RaidLogsProgressionPageComponent This week', () => {
+function weekRows(element: HTMLElement) {
+  return [...element.querySelectorAll('tbody tr')].map(row => [
+    row.querySelector('.rank')?.textContent,
+    row.querySelector('.guild-name .strong')?.textContent,
+    ...[...row.querySelectorAll('td.progress-cell')].map(cell => cell.querySelector('.progress-count')?.textContent ?? cell.textContent?.trim())
+  ]);
+}
+
+function headings(element: HTMLElement) {
+  return [...element.querySelectorAll('thead th')].map(heading => heading.textContent?.trim());
+}
+
+describe('RaidLogsProgressionPageComponent Weekly', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-10-29T12:00:00Z'));
@@ -160,24 +172,30 @@ describe('RaidLogsProgressionPageComponent This week', () => {
 
   afterEach(() => vi.useRealTimers());
 
-  it('ranks only the kills since the Wednesday reset on This week, and keeps the period in the URL', async () => {
+  it('shows each guild\'s last week beside its this week, ranked on this week first, and keeps the period in the URL', async () => {
     const { harness, element, location } = await open(weekFile);
     expect(pressedPeriod(element)).toEqual(['Season']);
-    expect(periodButton(element, 'This week')?.title).toMatch(/^Show only the kills since the raid reset on Wed 28 Oct, \d\d:00$/);
+    expect(periodButton(element, 'Weekly')?.title)
+      .toMatch(/^Compare the last two raid weeks: the kills since the reset on Wed 28 Oct, \d\d:00 and in the week before it$/);
+    expect(headings(element)).toEqual(['#', 'Guild', 'Progress', 'Reached', 'Kills']);
     expect(progressRows(element)).toEqual([
       ['1', 'Miracle', '2/3', '3'],
       ['2', 'Outlaws', '2/3', '2'],
       ['3', 'Newcomers', '1/3', '1']
     ]);
 
-    periodButton(element, 'This week')?.click();
+    periodButton(element, 'Weekly')?.click();
     harness.detectChanges();
-    expect(pressedPeriod(element)).toEqual(['This week']);
+    expect(pressedPeriod(element)).toEqual(['Weekly']);
     expect(location.path()).toBe('/raid-logs/guilds?difficulty=mythic&period=week');
-    expect(progressRows(element)).toEqual([
-      ['1', 'Outlaws', '2/3', '2'],
-      ['2', 'Miracle', '1/3', '1']
+    expect(headings(element)).toEqual(['#', 'Guild', 'Last week', 'This week']);
+    expect(weekRows(element)).toEqual([
+      ['1', 'Outlaws', '—', '2/3'],
+      ['2', 'Miracle', '2/3', '1/3'],
+      ['3', 'Newcomers', '1/3', '—']
     ]);
+    const miracleCells = [...element.querySelectorAll('tbody tr')[1].querySelectorAll('td.progress-cell')];
+    expect(miracleCells.map(cell => cell.querySelectorAll('.pip.down').length)).toEqual([2, 1]);
 
     periodButton(element, 'Season')?.click();
     harness.detectChanges();
@@ -186,7 +204,7 @@ describe('RaidLogsProgressionPageComponent This week', () => {
     expect(progressRows(element).length).toBe(3);
   });
 
-  it('shows no change since the last scan on This week', async () => {
+  it('shows no change since the last scan on Weekly', async () => {
     const { harness, element } = await open({ ...weekFile, previousGeneratedAt: '2026-10-28T18:00:00Z', newLogs: [['Tauri', 14], ['Tauri', 15]] });
     expect(rows(element)).toEqual([
       ['Miracle', '2/3', '', '', 0],
@@ -194,12 +212,10 @@ describe('RaidLogsProgressionPageComponent This week', () => {
       ['Newcomers', '1/3', '', '', 0]
     ]);
 
-    periodButton(element, 'This week')?.click();
+    periodButton(element, 'Weekly')?.click();
     harness.detectChanges();
-    expect(rows(element)).toEqual([
-      ['Outlaws', '2/3', '', '', 0],
-      ['Miracle', '1/3', '', '', 0]
-    ]);
+    expect(weekRows(element).length).toBe(3);
+    expect(element.querySelectorAll('tbody .guild-new, tbody .progress-gain, tbody .pip.fresh').length).toBe(0);
   });
 
   it('goes back to the season when Reset clears the filters', async () => {
@@ -215,13 +231,38 @@ describe('RaidLogsProgressionPageComponent This week', () => {
     expect(reset?.disabled).toBe(true);
   });
 
-  it('opens on this week from the URL, and says so when nobody has killed a boss since the reset', async () => {
+  it('opens Weekly from the URL and lists last week\'s raiders before anyone has raided this week', async () => {
     vi.setSystemTime(new Date('2026-11-05T12:00:00Z'));
     const { element } = await open(weekFile, '/raid-logs/guilds?period=week');
 
-    expect(pressedPeriod(element)).toEqual(['This week']);
-    expect(progressRows(element)).toEqual([]);
-    expect(element.querySelector('.empty-note')?.textContent?.trim()).toBe('No guild has a kill on Mythic this week yet.');
+    expect(pressedPeriod(element)).toEqual(['Weekly']);
+    expect(weekRows(element)).toEqual([
+      ['1', 'Outlaws', '2/3', '—'],
+      ['2', 'Miracle', '1/3', '—']
+    ]);
+  });
+
+  it('says so when nobody has killed a boss this week or last week', async () => {
+    vi.setSystemTime(new Date('2026-11-12T12:00:00Z'));
+    const { element } = await open(weekFile, '/raid-logs/guilds?period=week');
+
+    expect(weekRows(element)).toEqual([]);
+    expect(element.querySelector('.empty-note')?.textContent?.trim()).toBe('No guild has a kill on Mythic this week or last week yet.');
+  });
+
+  it('ranks last week\'s pickup groups on All groups and links each to the kill that reached its progress', async () => {
+    const { element } = await open(pickupFile, '/raid-logs/guilds?groups=all&period=week', pickupBossFiles);
+
+    expect(weekRows(element)).toEqual([
+      ['1', 'Pickup group', '2/3', '—'],
+      ['2', 'Miracle', '1/3', '—'],
+      ['3', 'Pickup group', '1/3', '—']
+    ]);
+    expect([...element.querySelectorAll('tbody .guild-name')].map(link => link.getAttribute('href'))).toEqual([
+      '/raid-logs/log/tauri/21',
+      '/raid-logs/guild/evermoon/Miracle?difficulty=mythic',
+      '/raid-logs/log/tauri/22'
+    ]);
   });
 });
 
@@ -377,8 +418,14 @@ describe('RaidLogsProgressionPageComponent guild search', () => {
     expect(suggestions(week.element)).toEqual([['Miracle', '#2', '1/3', '/raid-logs/guild/evermoon/Miracle?difficulty=mythic']]);
 
     search(week.harness, week.element, 'new');
-    expect(suggestions(week.element)).toEqual([]);
-    expect(noMatch(week.element)).toBe('No guild by that name in this list.');
+    expect(suggestions(week.element)).toEqual([['Newcomers', '#3', '—', '/raid-logs/guild/evermoon/Newcomers?difficulty=mythic']]);
+
+    TestBed.resetTestingModule();
+    vi.setSystemTime(new Date('2026-11-05T12:00:00Z'));
+    const nextWeek = await open(weekFile, '/raid-logs/guilds?period=week');
+    search(nextWeek.harness, nextWeek.element, 'new');
+    expect(suggestions(nextWeek.element)).toEqual([]);
+    expect(noMatch(nextWeek.element)).toBe('No guild by that name in this list.');
 
     TestBed.resetTestingModule();
     const alliance = await open(indexFile, '/raid-logs/guilds?faction=alliance');
