@@ -98,7 +98,7 @@ export function guildSuggestion(row: RankedGuild, difficulty: string): SearchSug
     mark: FACTION_COLORS[row.faction],
     detail: row.realm,
     rank: row.rank,
-    value: `${row.killed}/${row.firsts.length}`,
+    value: row.kills ? `${row.killed}/${row.firsts.length}` : '—',
     valueColor: DIFFICULTY_COLORS[difficulty]
   };
 }

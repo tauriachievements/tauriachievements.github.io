@@ -8,7 +8,8 @@ import {
   pickupGroups,
   progressionChanges,
   searchGuilds,
-  speedRank
+  speedRank,
+  weeklyProgression
 } from './raid-progression';
 import { RaidCharacter, RaidGuild, RaidKill, RaidKillDetails } from './raid-logs.types';
 import { index, kills, nythendra } from './raid-logs.fixture';
@@ -153,6 +154,66 @@ describe('filterProgression', () => {
     expect(shown({ faction: 1, realm: 'wod' })).toEqual(['1 D']);
     expect(shown({ faction: 0, realm: 'wod' })).toEqual([]);
     expect(rows.map(row => row.rank)).toEqual([1, 2, 3, 4, 5]);
+  });
+});
+
+describe('weeklyProgression', () => {
+  function week(rows: Array<[name: string, bossesKilledAt: Array<number | undefined>]>): GuildProgress[] {
+    return rows.map(([name, killedAt], position) => {
+      const firsts = killedAt.map((at, boss) => at === undefined ? undefined : { ...kills[0], boss: index.bosses[boss], killedAt: at });
+      const down = killedAt.filter((at): at is number => at !== undefined);
+      return {
+        rank: position + 1,
+        key: name.startsWith('pickup') ? name : `evermoon/${name}`,
+        guild: name.startsWith('pickup') ? undefined : { name, realm: 'Evermoon', faction: 1, id: position },
+        realm: 'Evermoon',
+        faction: 1,
+        firsts,
+        killed: down.length,
+        progressedAt: Math.max(0, ...down),
+        kills: down.length
+      };
+    });
+  }
+
+  const shown = (rows: ReturnType<typeof weeklyProgression>) =>
+    rows.map(row => [row.rank, row.guild?.name ?? row.key, row.lastWeek.killed, row.killed]);
+
+  it('pairs each guild\'s last week with its this week, and ranks on this week first, then last week', () => {
+    const rows = weeklyProgression(
+      week([['Miracle', [10, 20]], ['Outlaws', [15, undefined]], ['Newcomers', [30, undefined]], ['Resting', [5, 6]]]),
+      week([['Outlaws', [100, 200]], ['Miracle', [150, undefined]], ['Fresh', [120, undefined]]])
+    );
+
+    expect(shown(rows)).toEqual([
+      [1, 'Outlaws', 1, 2],
+      [2, 'Fresh', 0, 1],
+      [3, 'Miracle', 2, 1],
+      [4, 'Resting', 2, 0],
+      [5, 'Newcomers', 1, 0]
+    ]);
+  });
+
+  it('keeps each lockout\'s own bosses, so two half weeks never add up to a clear', () => {
+    const [row] = weeklyProgression(week([['Miracle', [10, undefined]]]), week([['Miracle', [undefined, 200]]]));
+
+    expect(row.lastWeek.firsts.map(kill => kill?.killedAt)).toEqual([10, undefined]);
+    expect(row.firsts.map(kill => kill?.killedAt)).toEqual([undefined, 200]);
+    expect([row.lastWeek.killed, row.killed]).toEqual([1, 1]);
+  });
+
+  it('gives a guild that has not raided yet this week an empty this week with the same bosses', () => {
+    const [row] = weeklyProgression(week([['Resting', [5, 6]]]), []);
+
+    expect([row.key, row.guild?.name, row.killed, row.kills, row.progressedAt]).toEqual(['evermoon/Resting', 'Resting', 0, 0, 0]);
+    expect(row.firsts).toEqual([undefined, undefined]);
+    expect(row.lastWeek.killed).toBe(2);
+  });
+
+  it('ranks a pickup group of either week among the guilds by the same rule', () => {
+    const rows = weeklyProgression(week([['pickup/tauri/1', [10, 20]]]), week([['Miracle', [100, undefined]], ['pickup/tauri/9', [90, undefined]]]));
+
+    expect(shown(rows)).toEqual([[1, 'pickup/tauri/9', 0, 1], [2, 'Miracle', 0, 1], [3, 'pickup/tauri/1', 2, 0]]);
   });
 });
 

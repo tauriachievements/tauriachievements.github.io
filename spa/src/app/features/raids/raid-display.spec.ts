@@ -96,6 +96,10 @@ describe('guildSuggestion', () => {
     expect(heroic.valueColor).toBe(DIFFICULTY_COLORS['heroic']);
     expect(heroic.queryParams).toEqual({ difficulty: 'heroic' });
   });
+
+  it('shows a dash for a guild with no kill in the period, as the Weekly table does', () => {
+    expect(guildSuggestion({ ...guild(0), killed: 0, kills: 0 }, 'mythic').value).toBe('—');
+  });
 });
 
 describe('characterGuildLink', () => {

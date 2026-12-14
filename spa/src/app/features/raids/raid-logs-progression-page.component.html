@@ -59,7 +59,7 @@
               [title]="allGroupsTitle"
               (click)="setGroups('all')">All groups</button>
           </div>
-          <div class="view-switch period-switch" role="group" aria-label="Show the whole season or this week" appGlide>
+          <div class="view-switch period-switch" role="group" aria-label="Show the whole season or the last two raid weeks" appGlide>
             <button
               type="button"
               [class.active]="period() === 'season'"
@@ -70,7 +70,7 @@
               [class.active]="period() === 'week'"
               [attr.aria-pressed]="period() === 'week'"
               [title]="weekTitle"
-              (click)="setPeriod('week')">This week</button>
+              (click)="setPeriod('week')">Weekly</button>
           </div>
           <app-search-suggestions
             class="guild-search"
@@ -88,20 +88,25 @@
       @if (pickupsReady()) {
         @if (total()) {
           <div class="table-scroll">
-            <table>
+            <table [class.weekly]="period() === 'week'">
               <thead>
                 <tr>
                   <th class="rank" scope="col">#</th>
                   <th scope="col">{{ groups() === 'all' ? 'Guild or group' : 'Guild' }}</th>
-                  <th scope="col">Progress</th>
-                  <th scope="col" class="phone-hidden">Reached</th>
-                  <th scope="col" class="num">Kills</th>
+                  @if (period() === 'week') {
+                    <th scope="col">Last week</th>
+                    <th scope="col">This week</th>
+                  } @else {
+                    <th scope="col">Progress</th>
+                    <th scope="col" class="phone-hidden">Reached</th>
+                    <th scope="col" class="num">Kills</th>
+                  }
                 </tr>
               </thead>
               <tbody>
                 @for (row of pageRows(); track row.key) {
                   @let moved = change(row);
-                  <tr [class.cleared]="row.killed === row.firsts.length" [class.pickup]="!row.guild">
+                  <tr [class.cleared]="cleared(row)" [class.pickup]="!row.guild">
                     <td class="rank">{{ row.rank }}</td>
                     <td class="phone-fluid">
                       <a
@@ -124,27 +129,36 @@
                         }
                       </a>
                     </td>
-                    <td>
-                      <span class="progress">
-                        <span class="progress-count difficulty-text" [class]="current.slug">{{ row.killed }}/{{ row.firsts.length }}</span>
-                        <span class="pips" aria-hidden="true">
-                          @for (boss of pipBosses(); track boss) {
-                            @let fresh = !!moved && moved.bosses.has(boss.index);
-                            <span
-                              class="pip"
-                              [class.down]="!!row.firsts[boss.index]"
-                              [class.fresh]="fresh"
-                              [class]="current.slug"
-                              [title]="pipTitle(boss, row.firsts[boss.index], fresh)"></span>
-                          }
-                        </span>
-                        @if (moved && !moved.isNew) {
-                          <span class="progress-gain positive" [title]="gainLabel(moved)"><span aria-hidden="true">+{{ moved.bosses.size }}</span><span class="visually-hidden">{{ gainLabel(moved) }}</span></span>
+                    @for (column of progressColumns(row); track column.id) {
+                      @let progress = column.progress;
+                      <td class="progress-cell">
+                        @if (progress.kills) {
+                          <span class="progress">
+                            <span class="progress-count difficulty-text" [class]="current.slug">{{ progress.killed }}/{{ progress.firsts.length }}</span>
+                            <span class="pips" aria-hidden="true">
+                              @for (boss of pipBosses(); track boss) {
+                                @let fresh = !!moved && moved.bosses.has(boss.index);
+                                <span
+                                  class="pip"
+                                  [class.down]="!!progress.firsts[boss.index]"
+                                  [class.fresh]="fresh"
+                                  [class]="current.slug"
+                                  [title]="pipTitle(boss, progress.firsts[boss.index], fresh)"></span>
+                              }
+                            </span>
+                            @if (moved && !moved.isNew) {
+                              <span class="progress-gain positive" [title]="gainLabel(moved)"><span aria-hidden="true">+{{ moved.bosses.size }}</span><span class="visually-hidden">{{ gainLabel(moved) }}</span></span>
+                            }
+                          </span>
+                        } @else {
+                          <span class="progress-none" title="No kill on this difficulty this raid week">—</span>
                         }
-                      </span>
-                    </td>
-                    <td class="phone-hidden muted">{{ row.progressedAt | date:'d MMM, HH:mm' }}</td>
-                    <td class="num">{{ row.kills | number }}</td>
+                      </td>
+                    }
+                    @if (period() === 'season') {
+                      <td class="phone-hidden muted">{{ row.progressedAt | date:'d MMM, HH:mm' }}</td>
+                      <td class="num">{{ row.kills | number }}</td>
+                    }
                   </tr>
                 }
               </tbody>
@@ -160,7 +174,7 @@
               (pageChange)="goToPage($event)" />
           }
         } @else {
-          <p class="empty-note">{{ progression().length ? 'No ' + rowNoun() + ' with these filters has a kill on ' : 'No ' + rowNoun() + ' has a kill on ' }}{{ current.name }}{{ period() === 'week' ? ' this week' : '' }} yet.</p>
+          <p class="empty-note">{{ progression().length ? 'No ' + rowNoun() + ' with these filters has a kill on ' : 'No ' + rowNoun() + ' has a kill on ' }}{{ current.name }}{{ period() === 'week' ? ' this week or last week' : '' }} yet.</p>
         }
       }
     </section>

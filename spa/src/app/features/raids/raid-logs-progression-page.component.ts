@@ -18,7 +18,8 @@ import {
   guildProgression,
   pickupGroups,
   progressionChanges,
-  searchGuilds
+  searchGuilds,
+  weeklyProgression
 } from './raid-progression';
 import { RaidBoss, RaidDifficulty, RaidKillDetails, RaidLogsIndex } from './raid-logs.types';
 import { bossesInKillOrder, defaultDifficulty, logKey, raidWeekStart } from './raid-logs';
@@ -37,6 +38,12 @@ import { SearchSuggestionsComponent } from '../../shared/search-suggestions.comp
 
 type ProgressionPeriod = 'season' | 'week';
 type ProgressionGroups = 'guilds' | 'all';
+type ProgressionRow = GuildProgress & { lastWeek?: GuildProgress };
+
+interface ProgressColumn {
+  id: 'season' | 'last-week' | 'this-week';
+  progress: GuildProgress;
+}
 
 const ROWS_SKELETON: readonly SkeletonBlock[] = ['rows:15'];
 const GUILD_SUGGESTION_COUNT = 8;
@@ -75,7 +82,9 @@ export class RaidLogsProgressionPageComponent implements OnInit {
   readonly groups = signal<ProgressionGroups>(this.query.get('groups') === 'all' ? 'all' : 'guilds');
   readonly page = signal(parsePage(this.query.get('page')));
   private readonly weekStart = raidWeekStart(Date.now());
-  readonly weekTitle = `Show only the kills since the raid reset on ${formatDate(this.weekStart, 'EEE d MMM, HH:mm', this.locale)}`;
+  private readonly lastWeekStart = raidWeekStart(this.weekStart - 1);
+  readonly weekTitle =
+    `Compare the last two raid weeks: the kills since the reset on ${formatDate(this.weekStart, 'EEE d MMM, HH:mm', this.locale)} and in the week before it`;
   readonly hasFilters = computed(() =>
     this.factionFilter() !== undefined || this.realmFilter() !== undefined || this.period() === 'week' || this.groups() === 'all');
 
@@ -95,7 +104,7 @@ export class RaidLogsProgressionPageComponent implements OnInit {
       ?? defaultDifficulty(difficulties);
   });
 
-  private readonly since = computed(() => this.period() === 'week' ? this.weekStart : -Infinity);
+  private readonly since = computed(() => this.period() === 'week' ? this.lastWeekStart : -Infinity);
 
   private readonly difficultyKills = computed(() => {
     const difficulty = this.difficulty();
@@ -119,8 +128,21 @@ export class RaidLogsProgressionPageComponent implements OnInit {
     return loaded.kills.filter(kill => kill.killedAt >= since);
   });
 
-  readonly progression = computed<GuildProgress[]>(() =>
-    guildProgression(this.difficultyKills(), this.difficulty()?.id ?? 0, this.index()?.bosses.length ?? 0, pickupGroups(this.pickupKills())));
+  readonly progression = computed<ProgressionRow[]>(() => {
+    const progress = (kills: readonly ProgressKill[], pickups: readonly RaidKillDetails[]) =>
+      guildProgression(kills, this.difficulty()?.id ?? 0, this.index()?.bosses.length ?? 0, pickupGroups(pickups));
+    const kills = this.difficultyKills();
+    const pickups = this.pickupKills();
+    if (this.period() === 'season') {
+      return progress(kills, pickups);
+    }
+
+    const thisWeek = (kill: Pick<ProgressKill, 'killedAt'>) => kill.killedAt >= this.weekStart;
+    return weeklyProgression(
+      progress(kills.filter(kill => !thisWeek(kill)), pickups.filter(kill => !thisWeek(kill))),
+      progress(kills.filter(thisWeek), pickups.filter(thisWeek))
+    );
+  });
 
   private readonly changes = computed(() => {
     const newLogs = this.index()?.newLogs;
@@ -276,12 +298,22 @@ export class RaidLogsProgressionPageComponent implements OnInit {
     return this.changes().get(row.key);
   }
 
-  pickupLink(row: GuildProgress): Array<string | number> {
+  progressColumns(row: ProgressionRow): ProgressColumn[] {
+    return row.lastWeek
+      ? [{ id: 'last-week', progress: row.lastWeek }, { id: 'this-week', progress: row }]
+      : [{ id: 'season', progress: row }];
+  }
+
+  cleared(row: ProgressionRow): boolean {
+    return this.progressColumns(row).some(({ progress }) => progress.kills > 0 && progress.killed === progress.firsts.length);
+  }
+
+  pickupLink(row: ProgressionRow): Array<string | number> {
     const reached = this.reachedBy(row);
     return reached ? raidLogLink(reached) : [];
   }
 
-  pickupTitle(row: GuildProgress): string {
+  pickupTitle(row: ProgressionRow): string {
     const reached = this.reachedBy(row);
     return reached ? `See who played: opens the group's ${reached.boss.shortName} kill` : '';
   }
@@ -303,8 +335,9 @@ export class RaidLogsProgressionPageComponent implements OnInit {
     return fresh ? `${title}, new ${this.changesSince()}` : title;
   }
 
-  private reachedBy(row: GuildProgress): ProgressKill | undefined {
-    return row.firsts.find(kill => kill?.killedAt === row.progressedAt);
+  private reachedBy(row: ProgressionRow): ProgressKill | undefined {
+    const progress = row.kills ? row : row.lastWeek ?? row;
+    return progress.firsts.find(kill => kill?.killedAt === progress.progressedAt);
   }
 
   private writeUrl(): void {

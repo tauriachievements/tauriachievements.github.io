@@ -185,7 +185,8 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
     wide: true
   },
   { name: 'state-raid-log-pickup', path: '/raid-logs/log/tauri/1329435' },
-  { name: 'state-raid-logs-guilds-week', path: '/raid-logs/guilds?period=week' },
+  { name: 'state-raid-logs-guilds-week', path: '/raid-logs/guilds?period=week', wide: true },
+  { name: 'state-raid-logs-guilds-week-all', path: '/raid-logs/guilds?difficulty=mythic&period=week&groups=all', wide: true },
   { name: 'state-raid-logs-clears-all', path: '/raid-logs/clears?difficulty=normal&groups=all' },
   { name: 'state-raid-log-clear', path: '/raid-logs/log/tauri/1753931' },
   { name: 'state-raid-log-long-guild', path: '/raid-logs/log/wod/295450', wide: true },
