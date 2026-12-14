@@ -117,6 +117,11 @@ export const TESTIMONIALS: readonly Testimonial[] = [
     quote: 'shit, that\'s dope, great work then!',
     names: [{ name: 'Shaterhand', classId: 2, realm: 'evermoon' }],
     from: 'discord'
+  },
+  {
+    quote: 'This is a toast to the website that keeps us logging in everyday <3',
+    names: [{ name: 'Zowy', classId: 1, realm: 'evermoon' }],
+    from: 'ingame'
   }
 ];
 
