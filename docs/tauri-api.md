@@ -49,8 +49,9 @@ response first.
   GuildAnalysisExporter works out its own average from the equipped items instead
   (`CharacterItemLevelCalculator`).
 - `character-artifact` returns every artifact the character owns (main-hand piece only, one per
-  spec). Code: `CharacterArtifactReader` in `Tauri.Core`, used by GuildAnalysisExporter and
-  RatedBgRosterExporter. Observed 2026-11-24: its response also carries the `character-sheet`
+  spec). Code: `CharacterArtifactReader` in `Tauri.Core`, used by GuildAnalysisExporter,
+  RatedBgRosterExporter and RaidLogExporter (`RaidTraitReader`, the traits of a raid kill's
+  members). Observed 2026-11-24: its response also carries the `character-sheet`
   fields (`name` as the armory spells it, `race`, `gender`, `class`, `level`, `avgitemlevel`,
   `activeSpec`, `talents_legion_<n>`), so RatedBgRosterExporter makes this one request per
   character.
@@ -161,6 +162,8 @@ response first.
   guildless in it. The exporter takes each character's current guild from Players.csv
   (`PlayerGuildDirectory`).
 - Observed 2026-10-12: LFR has no logs on any realm. LFR-only raiders therefore never appear.
+- A `raid-log` member has no artifact traits. The exporter reads them from `character-artifact`
+  when it first exports the kill ([data-pipeline.md](data-pipeline.md#raid-log-traits)).
 - **One raid run, one instance.** `raid-log` has an `instance_uid`; every kill made in the same
   raid instance carries the same one, and a different run has a different one. Checked
   2026-10-30: all 10,495 Emerald Nightmare logs have one, no instance has the same boss twice,

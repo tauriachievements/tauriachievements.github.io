@@ -200,7 +200,7 @@ export function decodeBossFile(
       deaths,
       resurrects,
       items,
-      members: members.flatMap(([player, spec, itemLevel, damage, healing, absorbs, overhealing, damageTaken, interrupts, dispels, talents, worn]) => {
+      members: members.flatMap(([player, spec, itemLevel, damage, healing, absorbs, overhealing, damageTaken, interrupts, dispels, talents, worn, traits]) => {
         const character = characters[player];
         return character ? [{
           character,
@@ -216,7 +216,8 @@ export function decodeBossFile(
           dps: seconds ? damage / seconds : 0,
           hps: seconds ? (healing + absorbs) / seconds : 0,
           talents: talents ?? '',
-          trinkets: (worn ?? []).flatMap(position => trinkets[position] ?? [])
+          trinkets: (worn ?? []).flatMap(position => trinkets[position] ?? []),
+          traits
         }] : [];
       })
     };

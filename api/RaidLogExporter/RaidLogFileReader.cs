@@ -243,7 +243,8 @@ public static class RaidLogFileReader
             hasLoadout ? member[10].GetString()! : "",
             hasLoadout
                 ? [.. member[11].EnumerateArray().Select(trinket => trinkets[trinket.GetInt32()])]
-                : []
+                : [],
+            member.GetArrayLength() > 12 ? member[12].GetInt32() : null
         );
     }
 

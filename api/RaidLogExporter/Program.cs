@@ -108,6 +108,15 @@ internal static class Program
                     );
                 }
             }
+            Console.WriteLine(
+                $"Traits: read for the {result.Traits.CharacterCount} characters of the new kills"
+            );
+            foreach (var failure in result.Traits.Failures)
+            {
+                Console.Error.WriteLine(
+                    $"Could not read the traits of {failure}; their new kills show none."
+                );
+            }
             Console.WriteLine($"Output: {result.OutputDirectory}");
 
             return 0;

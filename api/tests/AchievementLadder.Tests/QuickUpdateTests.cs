@@ -251,7 +251,8 @@ public sealed class QuickUpdateTests
             "out",
             36,
             null,
-            newLogs
+            newLogs,
+            RaidTraitLookup.None
         );
 
     private static RaidLog NewLog(int logId, int difficultyId) =>
