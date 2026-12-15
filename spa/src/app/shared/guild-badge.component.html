@@ -1,0 +1,39 @@
+@switch (badge()) {
+  @case ('nuts') {
+    <svg viewBox="0 0 32 28" aria-hidden="true" focusable="false">
+      @for (nut of nuts; track nut.side) {
+        <g [attr.class]="nut.className">
+          <path class="cord" [attr.d]="nut.cord" />
+          <g [attr.transform]="nut.at">
+            <circle class="shell" r="7" />
+            <path class="shade" d="M6.06 -3.5A7 7 0 0 1 -3.5 6.06A8.4 8.4 0 0 0 6.06 -3.5Z" />
+            <path class="ridge" d="M-5.6 -2.6c.8-1.2 1.6.4 2.4-.8s1.4-1.6 2-.4M-6.2 .9c.9-1 1.7.6 2.6-.4s1.4-1 2.2 0M-5.2 4.2c.8-.9 1.6.5 2.4-.4s1.2-.8 1.8.2M-3.8 -5.4c.7-.6 1.3.4 2-.2M1.2 -3.4c.6-1.1 1.4.3 2.2-.7s1.4-1 2.2.3M1.4 -.2c.8-1 1.7.5 2.6-.4s1.4-1 2.2 0M1.2 3.4c.8-.9 1.6.5 2.4-.4s1.2-.8 2 .2M1.6 -5.8c.7-.5 1.3.4 2-.1" />
+            <path class="crevice" d="M-5.2 -1.2c.7-.8 1.4.3 2.1-.5M-5.6 2.4c.8-.8 1.5.4 2.3-.3M-4.4 5.6c.6-.6 1.2.3 1.8-.2M1.6 -1.9c.7-.8 1.4.3 2.2-.5M1.8 1.8c.8-.8 1.5.4 2.3-.3M1.8 5c.6-.6 1.2.3 1.9-.2" />
+            <path class="seam" d="M0 -7C-.9 -4.5 .9 -2.2 0 0S.9 4.5 0 7" />
+            <path class="shine" d="M-4.4 -4.2A5.6 5.6 0 0 1 -1.4 -5.7" />
+            <circle class="outline" r="7" />
+          </g>
+        </g>
+      }
+      <rect class="tag" x="6" y=".5" width="20" height="8.6" rx="2" />
+      <text class="tag-text" x="16" y="7.55" textLength="16.4" lengthAdjust="spacingAndGlyphs">DEEZ</text>
+    </svg>
+  }
+  @case ('skull') {
+    <svg viewBox="0 0 36 40" aria-hidden="true" focusable="false">
+      <g class="skull">
+        <path class="bone" [attr.d]="skull" />
+        <path class="shade" d="M30.6 7.6C33.2 10.2 34 12.6 34 15.2C34 18.6 33.1 21 31.6 22.7L29.4 24C28.4 24.5 27.4 25.1 26.4 25.6C27.6 23.6 29.6 21.6 30.2 18.6C30.9 15 31.1 11.4 30.6 7.6Z" />
+        <path class="socket" d="M4.6 13.4C8 12 11.6 12.6 15.8 16.2C15.4 18.8 13.6 20.2 10.6 20C7 19.6 5 17.2 4.6 13.4ZM31.4 13.4C28 12 24.4 12.6 20.2 16.2C20.6 18.8 22.4 20.2 25.4 20C29 19.6 31 17.2 31.4 13.4Z" />
+        <path class="glare" d="M8.2 16C10 15.6 12.2 16.4 13.8 17.4C12.6 18.6 9.6 18.6 8.2 16ZM27.8 16C26 15.6 23.8 16.4 22.2 17.4C23.4 18.6 26.4 18.6 27.8 16Z" />
+        <path class="socket" d="M18 19.8L16.5 23.2C17.1 23.7 17.6 23.4 18 22.9C18.4 23.4 18.9 23.7 19.5 23.2Z" />
+        <path class="teeth" d="M12.93 26.2V37.8M15.47 25.2V37.8M18 24.4V37.8M20.53 25.2V37.8M23.07 26.2V37.8" />
+        <path class="specks" d="M7 8.4h.1M9.4 6.2h.1M11.8 4.4h.1M14.6 6h.1M17.2 3.6h.1M20.4 5.6h.1M23.4 4h.1M25.8 6.6h.1M28.6 8.6h.1M12.6 9h.1M22 9.2h.1M6.2 11.6h.1M29.8 11.4h.1M13 22.4h.1M23.2 22h.1M14.2 31h.1M21.8 33.6h.1" />
+        <circle class="hole" cx="12" cy="10.6" r=".85" />
+        <circle class="hole" cx="23.6" cy="11.2" r=".75" />
+        <circle class="hole" cx="18" cy="16.4" r=".7" />
+        <path class="outline" [attr.d]="skull" />
+      </g>
+    </svg>
+  }
+}

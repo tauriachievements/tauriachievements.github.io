@@ -85,8 +85,8 @@
                         <span class="faction" [class]="'faction-' + row.faction" aria-hidden="true"></span>
                         <span class="strong">{{ guild.name }}</span>
                         <span class="muted phone-hidden">{{ row.realm }}</span>
-                        @if (hasHangingNuts(guild)) {
-                          <app-hanging-nuts />
+                        @if (guildBadge(guild); as badge) {
+                          <app-guild-badge [badge]="badge" />
                         }
                       </a>
                     } @else {

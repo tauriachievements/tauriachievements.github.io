@@ -14,8 +14,8 @@ import { RoleFilterComponent } from '../../shared/role-filter.component';
 import { RaidDifficultySwitchComponent } from './raid-difficulty-switch.component';
 import { RaidTalentIconsComponent } from './raid-talent-icons.component';
 import { RaidTrinketIconsComponent } from './raid-trinket-icons.component';
-import { HangingNutsComponent } from '../../shared/hanging-nuts.component';
-import { hasHangingNuts } from '../../shared/hanging-nuts';
+import { GuildBadgeComponent } from '../../shared/guild-badge.component';
+import { guildBadge } from '../../shared/guild-badge';
 import {
   BOSS_DAMAGE_ROLES,
   BossTab,
@@ -97,7 +97,7 @@ interface SummaryTile {
     RaidDifficultySwitchComponent,
     RaidTalentIconsComponent,
     RaidTrinketIconsComponent,
-    HangingNutsComponent,
+    GuildBadgeComponent,
     GlideDirective,
     IconTipsComponent,
     DatePipe,
@@ -250,7 +250,7 @@ export class RaidLogsBossPageComponent {
 
   readonly logLink = raidLogLink;
   readonly guildLink = raidGuildLink;
-  readonly hasHangingNuts = hasHangingNuts;
+  readonly guildBadge = guildBadge;
   readonly characterLink = raidCharacterLink;
   readonly bossLink = raidBossLink;
   readonly formatFightTime = formatFightTime;

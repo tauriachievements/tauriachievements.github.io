@@ -38,8 +38,8 @@ import { CLASS_NAMES, REALM_FILTER_OPTIONS, ROLE_FILTER_LABELS, Role } from '../
 import { injectReplaceUrl, parseInteger, parsePage } from '../../core/url-state';
 import { LoadStateComponent } from '../../shared/load-state.component';
 import { PagerComponent } from '../../shared/pager.component';
-import { HangingNutsComponent } from '../../shared/hanging-nuts.component';
-import { hasHangingNuts } from '../../shared/hanging-nuts';
+import { GuildBadgeComponent } from '../../shared/guild-badge.component';
+import { guildBadge } from '../../shared/guild-badge';
 import { ScanChange, rankChangeLabel, signedChange, valueChangeLabel } from '../../shared/scan-change';
 import { pageCount, pageSlice } from '../../shared/pager';
 import { SkeletonBlock } from '../../shared/skeleton';
@@ -80,7 +80,7 @@ function parseRole(role: string | null, legacyMetric: string | null): Role {
     DecimalPipe,
     LoadStateComponent,
     PagerComponent,
-    HangingNutsComponent
+    GuildBadgeComponent
   ],
   templateUrl: './raid-logs-leaderboard-page.component.html',
   styleUrl: './raid-logs-leaderboard-page.component.scss',
@@ -314,7 +314,7 @@ export class RaidLogsLeaderboardPageComponent {
     return getClassColor(classId) ?? '#e0e0e0';
   }
 
-  readonly hasHangingNuts = hasHangingNuts;
+  readonly guildBadge = guildBadge;
 
   guildLink(character: RaidCharacter): string[] | undefined {
     return characterGuildLink(character, this.guildsWithKills());

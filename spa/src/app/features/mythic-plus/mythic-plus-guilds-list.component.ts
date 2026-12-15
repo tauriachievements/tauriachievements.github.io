@@ -4,8 +4,8 @@ import { Router, RouterLink } from '@angular/router';
 import { MythicPlusDungeon, upgradeStars } from './mythic-plus';
 import { GuildOrder } from './mythic-plus-guild';
 import { BestRunCell, GuildRow, TopKeyCell, bestRunTitle } from './mythic-plus-views';
-import { HangingNutsComponent } from '../../shared/hanging-nuts.component';
-import { hasHangingNuts } from '../../shared/hanging-nuts';
+import { GuildBadgeComponent } from '../../shared/guild-badge.component';
+import { guildBadge } from '../../shared/guild-badge';
 
 const CAPTIONS: Readonly<Record<GuildOrder, string>> = {
   score: 'Guilds ranked by the score of their guild runs: half of their best Fortified and half of their best Tyrannical key in each dungeon',
@@ -15,7 +15,7 @@ const CAPTIONS: Readonly<Record<GuildOrder, string>> = {
 
 @Component({
   selector: 'app-mythic-plus-guilds-list',
-  imports: [RouterLink, DecimalPipe, HangingNutsComponent],
+  imports: [RouterLink, DecimalPipe, GuildBadgeComponent],
   templateUrl: './mythic-plus-guilds-list.component.html',
   styleUrl: './mythic-plus-guilds-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -29,7 +29,7 @@ export class MythicPlusGuildsListComponent {
   readonly order = input<GuildOrder>('score');
   readonly emptyMessage = input('');
   readonly cards = input(false);
-  readonly hasHangingNuts = hasHangingNuts;
+  readonly guildBadge = guildBadge;
 
   readonly caption = computed(() => CAPTIONS[this.order()]);
   readonly upgradeStars = upgradeStars;

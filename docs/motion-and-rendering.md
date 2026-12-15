@@ -84,20 +84,27 @@ touching motion or layering.
 - **The Mythic+ waiting room's hourglass** (`app-mythic-plus-season-waiting`) turns over every
   3 s: `mp-hourglass-turn` makes two half-turns in its 6 s loop, so it ends where it started and
   loops without a jump. The sand doesn't move.
-- **The deeznuts guild's hanging nuts** (`app-hanging-nuts`, `shared/`) are two walnuts hanging
-  on cords from a "DEEZ" tag. `HANGING_NUTS_GUILDS` (`shared/hanging-nuts.ts`) names the guild
-  by realm and name. They sit after the realm in the guild's rows on Raid Logs Guilds, Fastest
+- **Guild badges** (`app-guild-badge`, `shared/`) are a few guilds' own animated badges.
+  `GUILD_BADGES` (`shared/guild-badge.ts`) names each guild by realm and name and picks its
+  badge. A badge sits after the realm in the guild's rows on Raid Logs Guilds, Fastest
   Clears and a boss's Fastest and Latest kills, and on the Mythic+ Guilds view (table and phone
   cards); beside the guild name in the raid leaderboard's centred Guild column, for each of its
-  players, positioned off the name's right edge so the name stays centred like every other
-  guild (that column, and so the nuts, are hidden on phones); and after the name in the
-  headings of its guild page, its kill logs and its full runs (`size="heading"`, 40 × 35 px
-  instead of 32 × 28). Each nut swings ±6° from
+  players, positioned off the name's right edge and centred on it vertically, so the name stays
+  centred like every other guild (that column, and so the badge, are hidden on phones); and
+  after the name in the headings of its guild page, its kill logs and its full runs
+  (`size="heading"`). Only the SVG groups inside move, so nothing gets a layer of its own and
+  the table text keeps LCD rendering. Negative vertical margins keep rows and headings at their
+  height. Under reduced motion every badge stands still.
+- **deeznuts' hanging nuts** are two walnuts hanging on cords from a "DEEZ" tag, 32 × 28 px
+  (40 × 35 beside a heading). Each nut swings ±6° from
   where its cord meets the tag (`mp-nut-swing`, 2.8 s; the right one 0.3 s ahead, so they
   jostle). Hovering the nuts, or hovering or focusing a link around them, plays `mp-nut-jiggle`
-  once, the right nut 90 ms behind. Only the SVG groups inside move (the `rotate` property), so
-  nothing gets a layer of its own and the table text keeps LCD rendering. Negative vertical
-  margins keep rows and headings at their height. Under reduced motion they hang still.
+  once, the right nut 90 ms behind (the `rotate` property).
+- **Punishers' skull** is a distressed white skull with long teeth and bullet holes, 22 × 24 px
+  (29 × 32 beside a heading). Every 4.2 s its eye sockets flicker red (`mp-skull-glare`, the
+  glare paths' `opacity`). Hovering the skull, or hovering or focusing a link around it, plays
+  `mp-skull-recoil` once: the skull jolts as if hit, tipping and swelling from the base of its
+  teeth (`rotate` and `scale`), while `mp-skull-flare` holds the eyes lit.
 - **Christmas snow** (`app-snowfall`) moves each flake with two animations and nothing else:
   `mp-snow-fall` slides the `translate` property from just above the screen to just below it, at
   the flake's own speed, and `mp-snow-sway` swings its `transform` from side to side by the flake's

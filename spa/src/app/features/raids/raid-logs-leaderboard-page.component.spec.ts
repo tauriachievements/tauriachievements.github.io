@@ -355,7 +355,7 @@ describe('RaidLogsLeaderboardPageComponent guild links', () => {
     ])).toEqual([
       ['Alpha', ['Miracle']],
       ['Beta', ['Miracle']],
-      ['Gamma', ['deeznuts', 'app-hanging-nuts']]
+      ['Gamma', ['deeznuts', 'app-guild-badge']]
     ]);
   });
 });

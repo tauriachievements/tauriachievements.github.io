@@ -153,7 +153,7 @@ td.score { font-size: .95rem; }
 
 td.guild { font-weight: 600; }
 .guild-label { position: relative; }
-.guild-label app-hanging-nuts { position: absolute; top: 50%; left: 100%; margin: -14px 0 0 6px; }
+.guild-label app-guild-badge { position: absolute; top: 50%; left: 100%; margin: 0 0 0 6px; translate: 0 -50%; }
 .faction-text-0 { color: #6fa2f0; }
 .faction-text-1 { color: #e0605b; }
 
