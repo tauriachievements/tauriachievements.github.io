@@ -649,6 +649,6 @@ describe('MythicPlusPageComponent guilds', () => {
 
     const cells = [...element.querySelectorAll('app-mythic-plus-guilds-list td.col-guild')];
     expect(cells.map(cell => [...cell.children].map(child => child.localName.startsWith('app-') ? child.localName : child.textContent?.trim())))
-      .toEqual([['Gone', 'Tauri'], ['deeznuts', 'Evermoon', 'app-hanging-nuts'], ['Miracle', 'Tauri']]);
+      .toEqual([['Gone', 'Tauri'], ['deeznuts', 'Evermoon', 'app-guild-badge'], ['Miracle', 'Tauri']]);
   });
 });

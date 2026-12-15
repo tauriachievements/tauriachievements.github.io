@@ -149,13 +149,13 @@ describe('RaidLogsGuildPageComponent emblem', () => {
     const { element } = await open('/raid-logs/guild/evermoon/deeznuts', withDeeznuts);
 
     expect(text(element.querySelector('.guild-heading h1'))).toBe('deeznuts DEEZ');
-    expect(element.querySelector('.guild-heading h1 app-hanging-nuts')?.classList).toContain('heading');
+    expect(element.querySelector('.guild-heading h1 app-guild-badge')?.classList).toContain('heading');
   });
 
   it('leaves the other guilds without them', async () => {
     const { element } = await open('/raid-logs/guild/tauri/Miracle', withDeeznuts);
 
     expect(text(element.querySelector('.guild-heading h1'))).toBe('Miracle');
-    expect(element.querySelector('app-hanging-nuts')).toBeNull();
+    expect(element.querySelector('app-guild-badge')).toBeNull();
   });
 });

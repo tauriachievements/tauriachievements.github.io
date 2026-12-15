@@ -8,8 +8,8 @@ import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-c
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
 import { RaidDifficultySwitchComponent } from './raid-difficulty-switch.component';
 import { RaidPickupIconComponent } from './raid-pickup-icon.component';
-import { HangingNutsComponent } from '../../shared/hanging-nuts.component';
-import { hasHangingNuts } from '../../shared/hanging-nuts';
+import { GuildBadgeComponent } from '../../shared/guild-badge.component';
+import { guildBadge } from '../../shared/guild-badge';
 import {
   GuildProgress,
   ProgressChange,
@@ -55,7 +55,7 @@ interface LoadedPickups {
 
 @Component({
   selector: 'app-raid-logs-progression-page',
-  imports: [RouterLink, RaidDifficultySwitchComponent, RaidPickupIconComponent, HangingNutsComponent, FilterDropdownComponent, DatePipe, DecimalPipe, LoadStateComponent, GlideDirective, PagerComponent, SearchSuggestionsComponent],
+  imports: [RouterLink, RaidDifficultySwitchComponent, RaidPickupIconComponent, GuildBadgeComponent, FilterDropdownComponent, DatePipe, DecimalPipe, LoadStateComponent, GlideDirective, PagerComponent, SearchSuggestionsComponent],
   templateUrl: './raid-logs-progression-page.component.html',
   styleUrl: './raid-logs-progression-page.component.scss',
   providers: [FilterDropdownCoordinatorService],
@@ -180,7 +180,7 @@ export class RaidLogsProgressionPageComponent implements OnInit {
 
   readonly allGroupsTitle = 'Also rank the pickup groups: the kills of one raid week that share at least half their players';
   readonly guildLink = raidGuildLink;
-  readonly hasHangingNuts = hasHangingNuts;
+  readonly guildBadge = guildBadge;
 
   constructor() {
     setPageHeader(() => ({ lastEdited: this.lastEdited() }));

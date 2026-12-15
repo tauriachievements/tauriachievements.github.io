@@ -13,8 +13,8 @@
                   <span class="card-name guild-name">{{ row.name }}</span>
                 }
                 <span class="card-realm">{{ row.realm }}</span>
-                @if (hasHangingNuts(row)) {
-                  <app-hanging-nuts />
+                @if (guildBadge(row); as badge) {
+                  <app-guild-badge [badge]="badge" />
                 }
               </span>
               <span class="card-stats">
@@ -88,8 +88,8 @@
                 <span class="guild-name">{{ row.name }}</span>
               }
               <span class="guild-realm">{{ row.realm }}</span>
-              @if (hasHangingNuts(row)) {
-                <app-hanging-nuts />
+              @if (guildBadge(row); as badge) {
+                <app-guild-badge [badge]="badge" />
               }
             </td>
             @if (singleDungeon()) {

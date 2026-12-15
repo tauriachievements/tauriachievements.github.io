@@ -208,8 +208,8 @@
                         <span class="muted">Pickup group</span>
                       }
                       <span class="muted realm phone-hidden">{{ row.kill.guild?.realm || row.kill.realm }}</span>
-                      @if (row.kill.guild && hasHangingNuts(row.kill.guild)) {
-                        <app-hanging-nuts />
+                      @if (row.kill.guild && guildBadge(row.kill.guild); as badge) {
+                        <app-guild-badge [badge]="badge" />
                       }
                       @if (row.kill.invalid !== undefined) {
                         <span class="invalid-tag" [title]="row.kill.invalid">Invalid</span>

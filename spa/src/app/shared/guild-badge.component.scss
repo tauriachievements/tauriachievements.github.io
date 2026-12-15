@@ -1,0 +1,49 @@
+@use './mythic-plus-shared' as *;
+
+:host { display: inline-flex; width: 32px; height: 28px; flex: none; margin: -4px 0; vertical-align: middle; }
+:host(.heading) { width: 40px; height: 35px; margin: -6px 0; }
+:host(.skull-badge) { width: 22px; height: 24px; margin: -2px 0; }
+:host(.skull-badge.heading) { width: 29px; height: 32px; margin: -5px 0; }
+svg { width: 100%; height: 100%; overflow: visible; }
+
+.cord { fill: none; stroke: #cbb38a; stroke-width: .9; stroke-linecap: round; }
+.shell { fill: #e07b22; }
+.shade { fill: #a9520f; opacity: .55; }
+.ridge { fill: none; stroke: #f8bd6a; stroke-width: .75; stroke-linecap: round; }
+.crevice { fill: none; stroke: #a24e12; stroke-width: .7; stroke-linecap: round; }
+.seam { fill: none; stroke: #7a3a0e; stroke-width: 1; stroke-linecap: round; }
+.shine { fill: none; stroke: #ffe0b0; stroke-width: 1.2; stroke-linecap: round; opacity: .8; }
+.outline { fill: none; stroke: #3b1d09; stroke-width: .9; }
+.tag { fill: #f4efe4; stroke: #2a1a0e; stroke-width: 1; }
+.tag-text { fill: #1b1b1b; font-family: 'Arial Black', Arial, sans-serif; font-size: 7.6px; font-weight: 900; text-anchor: middle; }
+.nut-left { transform-origin: 9px 8.8px; }
+.nut-right { transform-origin: 23px 8.8px; }
+
+.skull { transform-origin: 18px 39px; }
+.skull .bone { fill: #e4e4e0; }
+.skull .shade { fill: #8d8d88; opacity: .5; }
+.skull .socket { fill: #0d0d0d; }
+.skull .glare { fill: #e0352b; opacity: 0; }
+.skull .teeth { fill: none; stroke: #1a1a1a; stroke-width: 1.1; stroke-linecap: round; }
+.skull .specks { fill: none; stroke: #3a3a37; stroke-width: .9; stroke-linecap: round; }
+.skull .hole { fill: #111; }
+.skull .outline { stroke: #0a0a0a; stroke-width: 1; }
+
+@include motion-safe {
+  .nut-left { animation: mp-nut-swing 2.8s infinite; }
+  .nut-right { animation: mp-nut-swing 2.8s -.3s infinite; }
+  :host(:hover) .nut,
+  :host-context(a:hover) .nut,
+  :host-context(a:focus-visible) .nut { animation: mp-nut-jiggle 1.3s var(--ease-in-out); }
+  :host(:hover) .nut-right,
+  :host-context(a:hover) .nut-right,
+  :host-context(a:focus-visible) .nut-right { animation-delay: 90ms; }
+
+  .skull .glare { animation: mp-skull-glare 4.2s infinite; }
+  :host(:hover) .skull,
+  :host-context(a:hover) .skull,
+  :host-context(a:focus-visible) .skull { animation: mp-skull-recoil 700ms var(--ease-out); }
+  :host(:hover) .skull .glare,
+  :host-context(a:hover) .skull .glare,
+  :host-context(a:focus-visible) .skull .glare { animation: mp-skull-flare 700ms var(--ease-out); }
+}

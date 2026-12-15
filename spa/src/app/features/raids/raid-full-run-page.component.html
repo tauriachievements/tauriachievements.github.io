@@ -19,8 +19,8 @@
           <span class="faction" [class]="'faction-' + current.faction" aria-hidden="true"></span>
           @if (current.guild; as guild) {
             <a [routerLink]="guildLink(guild)" [queryParams]="{ difficulty: current.difficulty.slug }">{{ guild.name }}</a>
-            @if (hasHangingNuts(guild)) {
-              <app-hanging-nuts size="heading" />
+            @if (guildBadge(guild); as badge) {
+              <app-guild-badge [badge]="badge" size="heading" />
             }
           } @else {Pickup group}
         </h1>

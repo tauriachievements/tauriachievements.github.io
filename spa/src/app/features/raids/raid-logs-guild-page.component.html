@@ -12,8 +12,8 @@
         <p class="eyebrow">Guild · {{ index()?.raid?.name }}</p>
         <h1>
           {{ current.name }}
-          @if (hasHangingNuts(current)) {
-            <app-hanging-nuts size="heading" />
+          @if (guildBadge(current); as badge) {
+            <app-guild-badge [badge]="badge" size="heading" />
           }
         </h1>
         <p class="guild-meta">
