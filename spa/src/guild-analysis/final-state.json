@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-14 03:05:34 CET",
+  "timestamp": "2026-12-15 04:23:32 CET",
   "guild": {
     "name": "Final State",
     "realm": "Evermoon",
@@ -75,26 +75,26 @@
       "class": 6,
       "guildRank": 4,
       "guildRankName": "Alt",
-      "specialization": "Blood",
-      "playedTime": 645279,
+      "specialization": "Frost",
+      "playedTime": 648363,
       "achievementPoints": 2850,
-      "artifactWeapon": "Maw of the Damned",
-      "artifactRelics": 1,
-      "artifactTraits": 1,
+      "artifactWeapon": "Blades of the Fallen Prince",
+      "artifactRelics": 2,
+      "artifactTraits": 7,
       "artifacts": [
+        {
+          "specialization": "Frost",
+          "name": "Blades of the Fallen Prince",
+          "traits": 7
+        },
         {
           "specialization": "Blood",
           "name": "Maw of the Damned",
           "traits": 1
-        },
-        {
-          "specialization": "Frost",
-          "name": "Blades of the Fallen Prince",
-          "traits": 0
         }
       ],
-      "artifactKnowledge": 4,
-      "itemLevel": 732.25,
+      "artifactKnowledge": 5,
+      "itemLevel": 801.19,
       "legendaries": []
     },
     {
@@ -212,16 +212,16 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Windwalker",
-      "playedTime": 160328,
+      "playedTime": 164667,
       "achievementPoints": 455,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 3,
-      "artifactTraits": 23,
+      "artifactTraits": 25,
       "artifacts": [
         {
           "specialization": "Windwalker",
           "name": "Fists of the Heavens",
-          "traits": 23
+          "traits": 25
         },
         {
           "specialization": "Brewmaster",
@@ -235,7 +235,7 @@
         }
       ],
       "artifactKnowledge": 21,
-      "itemLevel": 839.75,
+      "itemLevel": 840.38,
       "legendaries": []
     },
     {
@@ -317,7 +317,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Arms",
-      "playedTime": 267270,
+      "playedTime": 267572,
       "achievementPoints": 1450,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 2,
@@ -329,7 +329,7 @@
           "traits": 23
         }
       ],
-      "artifactKnowledge": 21,
+      "artifactKnowledge": 22,
       "itemLevel": 838.19,
       "legendaries": []
     }
