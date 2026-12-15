@@ -44,7 +44,7 @@ import {
   RaidMember,
   RaidSpec
 } from './raid-logs.types';
-import { characterKey, formerCharactersOf, logKey } from './raid-logs';
+import { TraitProgress, characterKey, formerCharactersOf, logKey, traitProgress } from './raid-logs';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { CLASS_NAMES, ROLE_FILTER_LABELS, realmSlug } from '../../game/wow';
 import { injectReplaceUrl, parseInteger, parsePage } from '../../core/url-state';
@@ -70,6 +70,7 @@ interface BossRow {
   rank?: number;
   ranked: number;
   record?: RecordChange;
+  traits?: TraitProgress;
 }
 
 interface Loaded {
@@ -268,7 +269,8 @@ export class RaidLogsCharacterPageComponent {
         relative: standing?.relative ?? (best && top > 0 ? best.value / top : 0),
         rank: standing?.rank,
         ranked: standing?.ranked ?? 0,
-        record: history.check && recordChange(history.check.change)
+        record: history.check && recordChange(history.check.change),
+        traits: traitProgress(history.kills.map(kill => kill.member))
       };
     });
   });
@@ -312,7 +314,8 @@ export class RaidLogsCharacterPageComponent {
           : unranked
       },
       { label: 'Main spec', value: spec?.name ?? '-', note: spec ? CLASS_NAMES[spec.classId] ?? '' : '' },
-      { label: 'Item level', value: latest ? String(latest.member.itemLevel) : '-', note: 'At the latest kill' }
+      { label: 'Item level', value: latest ? String(latest.member.itemLevel) : '-', note: 'At the latest kill' },
+      { label: 'Traits', value: latest?.member.traits === undefined ? '-' : String(latest.member.traits), note: 'At the latest kill' }
     ];
   });
 

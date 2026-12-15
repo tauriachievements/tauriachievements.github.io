@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   averageItemLevel,
+  averageTraits,
+  traitProgress,
   decodeBossFile,
   decodeGenders,
   decodeIndex,
@@ -264,5 +266,32 @@ describe('averageItemLevel', () => {
 
   it('has no average for a kill without members', () => {
     expect(averageItemLevel([])).toBeUndefined();
+  });
+});
+
+describe('averageTraits', () => {
+  it('averages the artifact traits of the members whose traits were read', () => {
+    expect(averageTraits([{ traits: 52 }, { traits: undefined }, { traits: 41 }, { traits: 34 }])).toBeCloseTo(42.33, 2);
+  });
+
+  it('has no average for a kill where no member has traits', () => {
+    expect(averageTraits([{ traits: undefined }, { traits: undefined }])).toBeUndefined();
+    expect(averageTraits([])).toBeUndefined();
+  });
+});
+
+describe('traitProgress', () => {
+  it('runs from the first kill with traits to the last one', () => {
+    expect(traitProgress([{ traits: undefined }, { traits: 34 }, { traits: 38 }, { traits: 41 }, { traits: undefined }]))
+      .toEqual({ first: 34, last: 41 });
+  });
+
+  it('starts and ends on the same count when one kill has traits', () => {
+    expect(traitProgress([{ traits: undefined }, { traits: 35 }])).toEqual({ first: 35, last: 35 });
+  });
+
+  it('has no progress when no kill has traits', () => {
+    expect(traitProgress([{ traits: undefined }])).toBeUndefined();
+    expect(traitProgress([])).toBeUndefined();
   });
 });

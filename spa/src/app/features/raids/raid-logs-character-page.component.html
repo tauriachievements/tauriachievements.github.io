@@ -197,6 +197,7 @@
                             <span class="fact-spec">@if (spec.icon) {<img class="spec-icon" [src]="spec.icon" alt="" loading="lazy" />} {{ spec.name }}</span> ·
                           }
                           item level {{ first.member.itemLevel }}@if (first.member.itemLevel !== last.member.itemLevel) { → {{ last.member.itemLevel }}} ·
+                          @if (row.traits; as traits) {traits {{ traits.first }}@if (traits.first !== traits.last) { → {{ traits.last }}} · }
                           <a class="log-link" [routerLink]="logLink(best.kill)">Best log <span aria-hidden="true">›</span></a>
                         </p>
                         @if (predict() && row.history.trend; as trend) {
@@ -236,6 +237,7 @@
                     <th scope="col" class="boss-column">Boss</th>
                     <th scope="col" class="guild-column phone-hidden">Guild</th>
                     <th scope="col" class="spec-column phone-hidden">Spec</th>
+                    <th scope="col" class="traits-column traits-cell num phone-hidden" title="Artifact traits of the spec, read from the armory when the kill was logged">Traits</th>
                     <th scope="col" class="value-column num">DPS</th>
                     <th scope="col" class="value-column num">HPS</th>
                     <th scope="col" class="time-column num phone-hidden">Time</th>
@@ -259,6 +261,7 @@
                         }
                       </td>
                       <td class="phone-hidden">{{ entry.member.spec?.name }}</td>
+                      <td class="traits-cell num phone-hidden" [class.muted]="entry.member.traits === undefined">{{ entry.member.traits ?? '–' }}</td>
                       <td class="num" [class.strong]="metric() === 'dps'">{{ formatPerSecond(entry.member.dps) }}</td>
                       <td class="num" [class.strong]="metric() === 'hps'">{{ formatPerSecond(entry.member.hps) }}</td>
                       <td class="num phone-hidden">{{ formatFightTime(entry.kill.fightMs) }}</td>

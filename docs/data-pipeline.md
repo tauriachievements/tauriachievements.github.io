@@ -432,8 +432,11 @@ reads them from the armory when it first exports a kill (`RaidTraitReader`):
   can show a few traits more.
 - A kill already exported keeps the `traits` it has, also under `--full` and over files of an
   older format: reading the armory again would give today's count, not the kill's. The kills
-  exported before 15 December 2026 have none, and the boss page and the log page
-  (`/raid-logs/log/:realm/:id`) show a dash for them. A run
+  exported before 15 December 2026 have none. The pages show a dash for them: the boss page's
+  rankings, the log page (`/raid-logs/log/:realm/:id`), and the character page's Traits tile
+  and Kill history. The boss page's Avg traits (Fastest and Latest kills) averages only the
+  members that have traits, and the character page's boss details give the traits of that
+  boss's first and last kills that have them. A run
   with no earlier export to go by (boss files it can't read) takes every kill as new and reads
   the traits of all of them, about 12,000 characters.
 

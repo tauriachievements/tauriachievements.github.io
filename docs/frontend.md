@@ -696,7 +696,8 @@ one in the data (WoD log 295450) the full table needs about 1140 px. Its `state-
 `character-cell` mixin hides the race icon, so the name keeps room; that covers the log page and
 the boss page's rankings. Its `raid-log` entry is marked `wide`. The boss page's kills table
 hides its View log column up to 900 px, since the time already links to the log, so its Avg
-ilvl column fits from 641 px. Its rankings show the spec icon, race icon, name and realm on one
+ilvl and Avg traits columns fit from 641 px. The character page's Kill history table hides its
+Traits column below 768 px, where its fixed column widths would push it past the page. Its rankings show the spec icon, race icon, name and realm on one
 line and the kill's guild in a Guild column after the kill time. Up to 900 px they hide the Item
 level and Guild columns and the name cell gives way (the realm shortens first, then the name),
 so Talents and Trinkets still fit beside it from 641 px. Its `raid-logs-boss-fastest` and `raid-logs-boss` (the

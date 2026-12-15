@@ -41,7 +41,7 @@ import {
   RaidTalentTooltips
 } from './raid-logs.types';
 import { RaidMetric, RankedPerformance, fitClassAndSpec, rankCharacters, rankedClassOptions, rankedSpecs } from './raid-scores';
-import { averageItemLevel, bossesInKillOrder, characterKey, defaultDifficulty, logKey, memberTalents } from './raid-logs';
+import { averageItemLevel, averageTraits, bossesInKillOrder, characterKey, defaultDifficulty, logKey, memberTalents } from './raid-logs';
 import { fastestKills, latestKills } from './raid-progression';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { REALM_FILTER_OPTIONS, RoleFilter } from '../../game/wow';
@@ -75,6 +75,7 @@ interface KillRow {
 
 interface ShownKillRow extends KillRow {
   itemLevel?: number;
+  traits?: number;
 }
 
 interface RankingRow extends RankedPerformance {
@@ -215,7 +216,7 @@ export class RaidLogsBossPageComponent {
       .map(entry => ({ ...entry, talents: memberTalents(entry.member, talents) }));
   });
   readonly shownKillRows = computed<ShownKillRow[]>(() => pageSlice(this.killRows(), this.currentPage(), RAID_PAGE_SIZE)
-    .map(row => ({ ...row, itemLevel: averageItemLevel(row.kill.members) })));
+    .map(row => ({ ...row, itemLevel: averageItemLevel(row.kill.members), traits: averageTraits(row.kill.members) })));
 
   readonly summary = computed<SummaryTile[]>(() => {
     const kills = this.kills();
