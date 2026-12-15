@@ -19,6 +19,7 @@ public sealed class QuickUpdateTests
             MythicPlusResult(runs: 3, previousRunCount: 1),
             RaidLogsResult(
                 previousLogCount: 40,
+                new RaidTraitLookup(312, []),
                 NewLog(1, Normal),
                 NewLog(2, Heroic),
                 NewLog(3, Heroic),
@@ -33,6 +34,7 @@ public sealed class QuickUpdateTests
                 "",
                 "New M+ runs since last export         2",
                 "New raid logs since last export       4  (N 1, HC 2, M 1)",
+                "Characters read for raid traits     312",
                 "New 2v2 rated arena games           212",
                 "New 3v3 rated arena games             0",
             ],
@@ -56,6 +58,25 @@ public sealed class QuickUpdateTests
     }
 
     [Fact]
+    public void Summary_SaysHowManyCharactersTheTraitsCouldNotBeReadFor()
+    {
+        var results = new QuickUpdateResults(
+            MythicPlusResult(runs: 1, previousRunCount: 1),
+            RaidLogsResult(
+                previousLogCount: 40,
+                new RaidTraitLookup(1_084, ["Alpha (Tauri): timeout", "Beta (Evermoon): timeout"]),
+                NewLog(1, Mythic)
+            ),
+            ArenaResult((Bracket("2v2"), 10, 10), (Bracket("3v3"), 10, 10))
+        );
+
+        Assert.Equal(
+            "Characters read for raid traits   1,084  (2 failed)",
+            QuickUpdateReport.Summary(results, TimeSpan.Zero)[4]
+        );
+    }
+
+    [Fact]
     public void Summary_SaysWhenThereWasNoEarlierExportToCompareWith()
     {
         var results = new QuickUpdateResults(
@@ -68,6 +89,7 @@ public sealed class QuickUpdateTests
             [
                 "New M+ runs since last export         2  (first export)",
                 "New raid logs since last export       1  (first export)",
+                "Characters read for raid traits       0",
                 "New 2v2 rated arena games         1,250  (first export this season)",
                 "New 3v3 rated arena games            30  (first export this season)",
             ],
@@ -82,6 +104,7 @@ public sealed class QuickUpdateTests
             [
                 "New M+ runs since last export    failed",
                 "New raid logs since last export  failed",
+                "Characters read for raid traits  failed",
                 "New 2v2 rated arena games        failed",
                 "New 3v3 rated arena games        failed",
             ],
@@ -242,6 +265,12 @@ public sealed class QuickUpdateTests
     private static RaidLogExportResult RaidLogsResult(
         int previousLogCount,
         params RaidLog[] newLogs
+    ) => RaidLogsResult(previousLogCount, RaidTraitLookup.None, newLogs);
+
+    private static RaidLogExportResult RaidLogsResult(
+        int previousLogCount,
+        RaidTraitLookup traits,
+        params RaidLog[] newLogs
     ) =>
         new(
             new RaidDataset([], newLogs, [], [], [], [], []),
@@ -252,7 +281,7 @@ public sealed class QuickUpdateTests
             36,
             null,
             newLogs,
-            RaidTraitLookup.None
+            traits
         );
 
     private static RaidLog NewLog(int logId, int difficultyId) =>

@@ -85,6 +85,7 @@
               <th scope="col" class="bar-col">{{ metric() === 'taken' ? 'Damage taken' : metric() === 'healing' ? 'Healing and absorbs' : 'Damage done' }}</th>
               <th scope="col" class="num center">Per second</th>
               <th scope="col" class="num center phone-hidden">Item level</th>
+              <th scope="col" class="num center phone-hidden" title="Artifact traits of the spec, read from the armory when the kill was logged">Traits</th>
               <th scope="col" class="narrow-hidden">Talents</th>
               <th scope="col" class="narrow-hidden">Trinkets</th>
             </tr>
@@ -115,12 +116,13 @@
                 </td>
                 <td class="num center strong">{{ formatPerSecond(row.perSecond) }}</td>
                 <td class="num center phone-hidden">{{ row.member.itemLevel }}</td>
+                <td class="num center phone-hidden" [class.muted]="row.member.traits === undefined">{{ row.member.traits ?? '–' }}</td>
                 <td class="narrow-hidden"><app-raid-talent-icons [talents]="row.talents" /></td>
                 <td class="narrow-hidden"><app-raid-trinket-icons [trinkets]="row.member.trinkets" /></td>
               </tr>
               <tr class="phone-detail-row">
                 <td class="rank"></td>
-                <td class="loadout" colspan="6"><app-raid-talent-icons [talents]="row.talents" /><app-raid-trinket-icons [trinkets]="row.member.trinkets" /></td>
+                <td class="loadout" colspan="7"><app-raid-talent-icons [talents]="row.talents" /><app-raid-trinket-icons [trinkets]="row.member.trinkets" /></td>
               </tr>
             }
           </tbody>

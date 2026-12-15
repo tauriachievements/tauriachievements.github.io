@@ -79,7 +79,7 @@
                     <span class="tooltip-best">Best kill</span>
                   }
                   <span>{{ point.kill.kill.killedAt | date:'EEE d MMM, HH:mm' }}</span>
-                  <span>{{ point.kill.member.spec?.name }} · item level {{ point.kill.member.itemLevel }}</span>
+                  <span>{{ point.kill.member.spec?.name }} · item level {{ point.kill.member.itemLevel }}@if (point.kill.member.traits !== undefined) { · {{ point.kill.member.traits }} traits}</span>
                   <span class="tooltip-meta">{{ point.kill.kill.guild?.name || 'Pickup group' }} · {{ formatFightTime(point.kill.kill.fightMs) }}</span>
                 </span>
               </a>

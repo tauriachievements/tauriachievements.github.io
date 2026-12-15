@@ -45,8 +45,10 @@ const indexFile: RaidLogsIndexFile = {
 
 const [FROSTY, KAEL, RET, LIGHT, TANK, FORMER_SHIFTY, SHIFTY, FORMER_MOVED, MOVED] = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 
-const member = (player: number, spec: number, dps: number, hps = 0): RaidMemberEntry =>
-  [player, spec, 870, dps * 100, hps * 100, 0, 0, 0, 0, 0];
+const member = (player: number, spec: number, dps: number, hps = 0, traits?: number): RaidMemberEntry =>
+  traits === undefined
+    ? [player, spec, 870, dps * 100, hps * 100, 0, 0, 0, 0, 0]
+    : [player, spec, 870, dps * 100, hps * 100, 0, 0, 0, 0, 0, '', [], traits];
 
 const log = (logId: number, killedAt: number, members: RaidMemberEntry[]): RaidBossLogEntry =>
   ['Tauri', logId, killedAt, 100_000, 0, 1, 0, 0, 0, members, []];
@@ -365,6 +367,74 @@ describe('RaidLogsCharacterPageComponent kill history', () => {
   });
 });
 
+describe('RaidLogsCharacterPageComponent artifact traits', () => {
+  const traitFiles: Record<string, RaidBossFile> = {
+    ...bossFiles,
+    'raid-log-data/nythendra-mythic.json': bossFile('nythendra', 'mythic', [
+      log(10, 1_000, [member(KAEL, 63, 600)]),
+      log(11, 2_000, [member(KAEL, 63, 700, 0, 34)]),
+      log(14, 2_500, [member(KAEL, 63, 800, 0, 41)])
+    ]),
+    'raid-log-data/elerethe-renferal-mythic.json': bossFile('elerethe-renferal', 'mythic', [
+      log(13, 4_000, [member(KAEL, 63, 500, 0, 43)])
+    ])
+  };
+
+  const text = (element: Element) => element.textContent?.replace(/\s+/g, ' ').trim();
+
+  function tooltipLines(element: HTMLElement) {
+    return [...element.querySelectorAll('tr.boss-detail a.kill .tooltip > span')].map(text).filter(line => line?.includes('item level'));
+  }
+
+  function historyColumn(element: HTMLElement, heading: string) {
+    const table = element.querySelector('[aria-labelledby="character-history-title"] table.kill-table')!;
+    const column = [...table.querySelectorAll('thead th')].map(text).indexOf(heading);
+    return [...element.querySelectorAll('[aria-labelledby="character-history-title"] table.kill-table tbody tr')]
+      .map(row => text(row.querySelectorAll('td')[column]));
+  }
+
+  it('shows the traits of the latest kill in a tile', async () => {
+    const { element } = await open('/raid-logs/character/tauri/Kael', indexFile, traitFiles);
+
+    expect(summaryTile(element, 'Traits')).toEqual({ value: '43', note: 'At the latest kill' });
+  });
+
+  it('shows a dash in the tile when the latest kill has no traits', async () => {
+    const { element } = await open('/raid-logs/character/tauri/Kael');
+
+    expect(summaryTile(element, 'Traits')).toEqual({ value: '-', note: 'At the latest kill' });
+  });
+
+  it("shows under a boss how the traits grew from its first kill with traits to its last", async () => {
+    const { harness, element } = await open('/raid-logs/character/tauri/Kael', indexFile, traitFiles);
+
+    toggleBoss(harness, element, 0);
+    expect(openDetail(element)?.facts).toContain('item level 870 · traits 34 → 41 · Best log');
+  });
+
+  it('leaves the traits out under a boss none of whose kills has them', async () => {
+    const { harness, element } = await open('/raid-logs/character/tauri/Kael');
+
+    toggleBoss(harness, element, 0);
+    expect(openDetail(element)?.facts).not.toContain('traits');
+  });
+
+  it("shows each kill's traits in the chart's tooltip, where the kill has them", async () => {
+    const { harness, element } = await open('/raid-logs/character/tauri/Kael', indexFile, traitFiles);
+
+    toggleBoss(harness, element, 0);
+    expect(tooltipLines(element)).toEqual(['Fire · item level 870', 'Fire · item level 870 · 34 traits', 'Fire · item level 870 · 41 traits']);
+  });
+
+  it('shows the traits of each kill in the Kill history, and a dash where the kill has none', async () => {
+    const { element } = await open('/raid-logs/character/tauri/Kael', indexFile, traitFiles);
+
+    expect([...element.querySelectorAll('[aria-labelledby="character-history-title"] table.kill-table thead th')].map(text))
+      .toEqual(['Boss', 'Guild', 'Spec', 'Traits', 'DPS', 'HPS', 'Time', 'Date']);
+    expect(historyColumn(element, 'Traits')).toEqual(['43', '–', '41', '34', '–']);
+  });
+});
+
 describe('RaidLogsCharacterPageComponent boss progress', () => {
   it("compares each boss's latest kill with the best kill before it", async () => {
     const { element } = await open('/raid-logs/character/tauri/Kael');
@@ -583,7 +653,7 @@ describe('RaidLogsCharacterPageComponent comparison', () => {
 
     expect(summaryTile(element, 'DPS score')).toEqual({ value: '2729', note: '#3 of 3 on the leaderboard' });
     expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '#2', note: 'Nythendra, of 4' });
-    expect(element.querySelector('th[title]')?.getAttribute('title')).toBe('The best kill against the best anyone did on the boss');
+    expect(element.querySelector('.bosses-table th[title]')?.getAttribute('title')).toBe('The best kill against the best anyone did on the boss');
     expect(element.querySelector('.list-note')).toBeNull();
   });
 
@@ -604,7 +674,7 @@ describe('RaidLogsCharacterPageComponent comparison', () => {
 
     expect(summaryTile(element, 'DPS score')).toEqual({ value: '2729', note: '#3 of 3 among all players' });
     expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '#1', note: 'Nythendra, of 2 Mages' });
-    expect([...element.querySelectorAll('th[title]')].map(th => th.getAttribute('title'))).toEqual([
+    expect([...element.querySelectorAll('.bosses-table th[title]')].map(th => th.getAttribute('title'))).toEqual([
       'The best kill against the best any Mage did on the boss',
       "Among every Mage's best kill of the boss"
     ]);
@@ -681,7 +751,7 @@ describe('RaidLogsCharacterPageComponent spec comparison', () => {
 
     expect(summaryTile(element, 'DPS score')).toEqual({ value: '2729', note: '#3 of 3 among all players' });
     expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '#2', note: 'Nythendra, of 2 Fire Mages' });
-    expect([...element.querySelectorAll('th[title]')].map(th => th.getAttribute('title'))).toEqual([
+    expect([...element.querySelectorAll('.bosses-table th[title]')].map(th => th.getAttribute('title'))).toEqual([
       'The best kill against the best any Fire Mage did on the boss',
       "Among every Fire Mage's best kill of the boss"
     ]);

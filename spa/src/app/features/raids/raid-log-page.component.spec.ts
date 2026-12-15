@@ -32,10 +32,13 @@ const bossFile: RaidBossFile = {
   boss: 'ilgynoth',
   difficulty: 'mythic',
   guilds: [['Miracle', 'Evermoon', 1, 1]],
-  players: [['Kael', 'Tauri', 8, 1, 0, 'Miracle']],
+  players: [['Kael', 'Tauri', 8, 1, 0, 'Miracle'], ['Jaina', 'Tauri', 8, 1, 0, 'Miracle']],
   logs: [[
     'Tauri', 11, 2_000, 120_000, 0, 1, 0, 0, 0,
-    [[0, 63, 870, 120_000_000, 0, 0, 0, 1_000_000, 0, 0]],
+    [
+      [0, 63, 870, 120_000_000, 0, 0, 0, 1_000_000, 0, 0, '', [], 54],
+      [1, 63, 868, 110_000_000, 0, 0, 0, 1_000_000, 0, 0]
+    ],
     []
   ]]
 };
@@ -55,18 +58,33 @@ class FakeDataFiles {
   refresh(): void {}
 }
 
+async function openLog(): Promise<HTMLElement> {
+  TestBed.configureTestingModule({
+    providers: [
+      provideRouter([{ path: 'raid-logs/log/:realm/:id', component: RaidLogPageComponent }]),
+      { provide: DataFileService, useClass: FakeDataFiles }
+    ]
+  });
+  const harness = await RouterTestingHarness.create();
+  await harness.navigateByUrl('/raid-logs/log/tauri/11', RaidLogPageComponent);
+  harness.detectChanges();
+  return harness.routeNativeElement as HTMLElement;
+}
+
+describe('RaidLogPageComponent players', () => {
+  it('shows the artifact traits each character killed with, and a dash where the kill has none', async () => {
+    const element = await openLog();
+    const headers = [...element.querySelectorAll('thead th')].map(header => header.textContent?.trim());
+    const rows = [...element.querySelectorAll('tbody tr:not(.phone-detail-row)')];
+
+    expect(headers).toEqual(['#', 'Character', 'Damage done', 'Per second', 'Item level', 'Traits', 'Talents', 'Trinkets']);
+    expect(rows.map(row => row.querySelectorAll('td')[headers.indexOf('Traits')]?.textContent?.trim())).toEqual(['54', '–']);
+  });
+});
+
 describe('RaidLogPageComponent full clear', () => {
   it('opens the exact full run and keeps the full-clear leaderboard as a separate link', async () => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideRouter([{ path: 'raid-logs/log/:realm/:id', component: RaidLogPageComponent }]),
-        { provide: DataFileService, useClass: FakeDataFiles }
-      ]
-    });
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/raid-logs/log/tauri/11', RaidLogPageComponent);
-    harness.detectChanges();
-    const element = harness.routeNativeElement as HTMLElement;
+    const element = await openLog();
 
     expect(element.querySelector('.clear-chip')?.textContent).toContain('View full run');
     expect(element.querySelector('.clear-chip')?.getAttribute('href')).toBe('/raid-logs/run/tauri/11');

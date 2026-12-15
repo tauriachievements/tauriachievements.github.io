@@ -149,9 +149,14 @@ tbody tr.boss-detail:hover td { background: #121212; }
     .boss-column { width: 15rem; }
     .guild-column { width: 12rem; }
     .spec-column { width: 8rem; }
+    .traits-column { width: 4.5rem; }
     .value-column { width: 6rem; }
     .time-column, .date-column { width: 5rem; }
   }
+}
+
+@media (max-width: 767px) {
+  .kill-table .traits-cell { display: none; }
 }
 
 @media (max-width: 640px) {

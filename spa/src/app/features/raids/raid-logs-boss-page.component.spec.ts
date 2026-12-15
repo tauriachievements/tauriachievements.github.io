@@ -48,7 +48,7 @@ class FakeDataFiles {
   refresh(): void {}
 }
 
-async function openBoss(slug: string) {
+async function openBoss(slug: string, query = '') {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([{ path: 'raid-logs/boss/:boss', component: RaidLogsBossPageComponent }]),
@@ -66,7 +66,7 @@ async function openBoss(slug: string) {
     ]
   });
   const harness = await RouterTestingHarness.create();
-  await harness.navigateByUrl(`/raid-logs/boss/${slug}?difficulty=mythic`, RaidLogsBossPageComponent);
+  await harness.navigateByUrl(`/raid-logs/boss/${slug}?difficulty=mythic${query}`, RaidLogsBossPageComponent);
   harness.detectChanges();
   return harness.routeNativeElement as HTMLElement;
 }
@@ -107,6 +107,15 @@ describe('RaidLogsBossPageComponent', () => {
     const rows = [...element.querySelectorAll('tbody tr:not(.phone-detail-row)')];
 
     expect(rows.map(row => row.querySelectorAll('td')[headers.indexOf('Traits')]?.textContent?.trim())).toEqual(['52', '–']);
+  });
+
+  it.each(['fastest', 'latest'])('shows the average artifact traits of the %s kills between Avg ilvl and Deaths', async tab => {
+    const element = await openBoss('ursoc', `&tab=${tab}`);
+    const headers = [...element.querySelectorAll('thead th')].map(header => header.textContent?.trim());
+    const cells = [...element.querySelectorAll('tbody tr:first-child td')];
+
+    expect(headers.slice(4, 7)).toEqual(['Avg ilvl', 'Avg traits', 'Deaths']);
+    expect(cells[headers.indexOf('Avg traits')]?.textContent?.trim()).toBe('52.0');
   });
 
   it('shows no note above the rankings', async () => {

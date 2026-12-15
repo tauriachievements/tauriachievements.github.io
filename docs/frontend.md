@@ -689,14 +689,15 @@ and 3 up to 1031 px (the name gives way, the realm and guild move under it, cell
 side) and fits all nine columns with 12 px a side from 1032 px, where the page grows to
 1000 px. Its entries in `e2e/visual-pages.ts` are marked `wide`, so the layout check covers
 those widths ([below](#phone-layout-check)). The raid log page's players table takes steps 1
-and 3 up to 1100 px: the name cell gives way (38% of the width from 641 px, so the damage bar
-grows with it) and the Talents and Trinkets columns move under the name. A guild name sets the
-name cell's width, and with the longest one in the data (WoD log 295450) the full table needs
-1074 px. Its `state-raid-log-long-guild` entry opens that log. On narrow phones (≤359 px) the
+and 3 up to 1160 px: the name cell gives way (38% of the width from 641 px, so the damage bar
+grows with it) and the Talents and Trinkets columns move under the name. The Item level and
+Traits columns hide on phones. A guild name sets the name cell's width, and with the longest
+one in the data (WoD log 295450) the full table needs about 1140 px. Its `state-raid-log-long-guild` entry opens that log. On narrow phones (≤359 px) the
 `character-cell` mixin hides the race icon, so the name keeps room; that covers the log page and
 the boss page's rankings. Its `raid-log` entry is marked `wide`. The boss page's kills table
 hides its View log column up to 900 px, since the time already links to the log, so its Avg
-ilvl column fits from 641 px. Its rankings show the spec icon, race icon, name and realm on one
+ilvl and Avg traits columns fit from 641 px. The character page's Kill history table hides its
+Traits column below 768 px, where its fixed column widths would push it past the page. Its rankings show the spec icon, race icon, name and realm on one
 line and the kill's guild in a Guild column after the kill time. Up to 900 px they hide the Item
 level and Guild columns and the name cell gives way (the realm shortens first, then the name),
 so Talents and Trinkets still fit beside it from 641 px. Its `raid-logs-boss-fastest` and `raid-logs-boss` (the

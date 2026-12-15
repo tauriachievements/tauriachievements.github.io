@@ -256,6 +256,25 @@ export function averageItemLevel(members: ReadonlyArray<Pick<RaidMember, 'itemLe
   return members.length ? members.reduce((sum, member) => sum + member.itemLevel, 0) / members.length : undefined;
 }
 
+function readTraits(members: ReadonlyArray<Pick<RaidMember, 'traits'>>): number[] {
+  return members.flatMap(member => member.traits === undefined ? [] : [member.traits]);
+}
+
+export function averageTraits(members: ReadonlyArray<Pick<RaidMember, 'traits'>>): number | undefined {
+  const traits = readTraits(members);
+  return traits.length ? traits.reduce((sum, count) => sum + count, 0) / traits.length : undefined;
+}
+
+export interface TraitProgress {
+  first: number;
+  last: number;
+}
+
+export function traitProgress(members: ReadonlyArray<Pick<RaidMember, 'traits'>>): TraitProgress | undefined {
+  const traits = readTraits(members);
+  return traits.length ? { first: traits[0], last: traits[traits.length - 1] } : undefined;
+}
+
 export function decodeGenders(file: RaidGendersFile): Map<string, number> {
   const genders = new Map<string, number>();
   for (const [gender, byRealm] of [[0, file.male], [1, file.female]] as const) {
