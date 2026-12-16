@@ -1161,6 +1161,33 @@ spec, its arena Gladiators, and the fastest guilds in its raid.
   `hall-of-fame.spec.ts`,
   `hall-of-fame-page.component.spec.ts`, `scripts/generate-hall-of-fame.test.js`.
 
+## Christmas giveaway
+
+The Christmas Giveaway page, `/christmas-giveaway`: the characters on the hand list
+([data-pipeline.md](data-pipeline.md#christmas-giveaway)), side by side on the five stats the
+giveaway compares.
+
+- **Code:** `sortGiveaway` in `christmas-giveaway.ts`, `scoresInPlayedRole` and `playedRole`
+  in `raid-scores.ts`, and `scripts/generate-christmas-giveaway.js`.
+- **Ach** and **HK** are the armory's achievement points and honorable kills, as on the ladder.
+- **M+** is the character's [player score](#mythic) on the Mythic+ leaderboard, for the season
+  the data holds, every realm.
+- **Raid** is the character's score on the [raid leaderboard](#raid-leaderboard) on Mythic, on
+  the list of the role they play: the role of the specs they played the most counted Mythic kills
+  as, across every boss, the role of their latest kill on a tie (`playedRole`; `leaderboardRole`
+  uses the same count over the tank and damage specs). Former characters and invalid logs are
+  left out, as on the leaderboard. The cell shows the role's icon.
+- **2v2** is the character's current rating on the 2v2 ladder.
+- No score or rating shows "—" and counts as 0.
+- The table opens sorted by Ach, highest first. Picking a column sorts by it, highest first;
+  picking it again turns it round. A tie goes by name, A–Z, either way. A character the armory
+  doesn't know stays at the end. The sort isn't kept in the URL.
+- The page shows the stats only. It doesn't add up the giveaway's points or name a winner.
+- **Tests:** `christmas-giveaway.spec.ts`, `christmas-giveaway-page.component.spec.ts`,
+  `raid-scores.spec.ts` (`scoresInPlayedRole`, `playedRole`),
+  `scripts/generate-christmas-giveaway.test.js`,
+  `api/tests/AchievementLadder.Tests/ChristmasGiveawayExportServiceTests.cs`.
+
 ## Rated BG Picker statistics
 
 The unlisted `/rated-bg-picker/statistics` page has an Every session view and one view per
