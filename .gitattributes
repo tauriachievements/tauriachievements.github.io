@@ -11,3 +11,5 @@ spa/src/RareMounts.json text eol=lf
 spa/src/rated-bg-roster.json text eol=lf
 spa/src/rated-bg-ladder.json text eol=lf
 spa/src/rated-bg-sessions.json text eol=lf
+# ChristmasGiveawayExporter writes LF as well.
+spa/src/christmas-giveaway.json text eol=lf

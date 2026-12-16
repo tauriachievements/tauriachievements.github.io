@@ -210,6 +210,17 @@ describe('UpdateBarComponent drawer', () => {
     expect(toggle.hasAttribute('aria-label')).toBe(false);
   });
 
+  it('names the giveaway Giveaway in the bar and Christmas Giveaway in the menu', async () => {
+    const fixture = await render('/christmas-giveaway');
+    const tab = query<HTMLAnchorElement>(fixture, '[data-nav-section="christmas-giveaway"] a.site-nav-trigger');
+    const drawer = openDrawer(fixture);
+
+    expect(tab.textContent?.trim()).toBe('Giveaway');
+    expect(tab.getAttribute('aria-current')).toBe('page');
+    expect(query(fixture, '.site-menu-label').textContent?.trim()).toBe('Christmas Giveaway');
+    expect(drawer.querySelector('.site-drawer-nav [aria-current="page"]')?.textContent).toContain('Christmas Giveaway');
+  });
+
   it('opens with every page listed and only the current one marked', async () => {
     const fixture = await render('/mythic-plus/stats');
     const drawer = openDrawer(fixture);
@@ -217,7 +228,7 @@ describe('UpdateBarComponent drawer', () => {
 
     expect(drawer.open).toBe(true);
     expect(query(fixture, '.site-menu-toggle').getAttribute('aria-expanded')).toBe('true');
-    expect(drawer.querySelectorAll('.site-drawer-page')).toHaveLength(30);
+    expect(drawer.querySelectorAll('.site-drawer-page')).toHaveLength(31);
     expect(current).toHaveLength(1);
     expect(current[0].textContent).toContain('Statistics');
   });

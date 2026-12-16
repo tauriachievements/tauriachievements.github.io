@@ -4,8 +4,6 @@ public sealed record ArenaBracket(string Name, int TeamSize, string FileName);
 
 public static class ArenaSeason
 {
-    public const string LadderRealm = "[EN] Evermoon";
-
     public static readonly DateTimeOffset Start = new(2026, 9, 16, 0, 0, 0, TimeSpan.FromHours(2));
 
     public static readonly IReadOnlyList<ArenaBracket> ArenaBrackets =

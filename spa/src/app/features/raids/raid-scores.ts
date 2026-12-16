@@ -185,13 +185,60 @@ export function leaderboardRole(metric: RaidMetric, specsLatestFirst: readonly R
     return 'healer';
   }
 
+  return playedRole(specsLatestFirst.filter(spec => spec.role !== 'healer')) ?? 'dps';
+}
+
+export function playedRole(specsLatestFirst: readonly RaidSpec[]): Role | undefined {
   const kills = new Map<Role, number>();
   for (const spec of specsLatestFirst) {
-    if (spec.role !== 'healer') {
-      kills.set(spec.role, (kills.get(spec.role) ?? 0) + 1);
+    kills.set(spec.role, (kills.get(spec.role) ?? 0) + 1);
+  }
+  return [...kills].sort((a, b) => b[1] - a[1])[0]?.[0];
+}
+
+export interface PlayedRoleScore {
+  character: RaidCharacter;
+  role: Role;
+  score: number;
+}
+
+export function scoresInPlayedRole(
+  bosses: readonly RaidBoss[],
+  bossKills: ReadonlyArray<readonly RaidKillDetails[]>
+): Map<string, PlayedRoleScore> {
+  const played = new Map<string, { character: RaidCharacter; kills: Array<{ spec: RaidSpec; killedAt: number }> }>();
+  for (const kills of bossKills) {
+    for (const kill of kills) {
+      for (const member of kill.members) {
+        if (!member.spec || member.character.former) {
+          continue;
+        }
+        const key = cachedCharacterKey(member.character);
+        const entry = played.get(key) ?? { character: member.character, kills: [] };
+        entry.kills.push({ spec: member.spec, killedAt: kill.killedAt });
+        played.set(key, entry);
+      }
     }
   }
-  return [...kills].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'dps';
+
+  const roleScores = new Map<Role, Map<string, number>>();
+  const scoreIn = (role: Role, key: string): number => {
+    let scores = roleScores.get(role);
+    if (!scores) {
+      scores = new Map(scoreCharacters(bosses, bossKills, role).map(entry => [cachedCharacterKey(entry.character), entry.score]));
+      roleScores.set(role, scores);
+    }
+    return scores.get(key) ?? 0;
+  };
+
+  const result = new Map<string, PlayedRoleScore>();
+  for (const [key, { character, kills }] of played) {
+    const role = playedRole([...kills].sort((a, b) => b.killedAt - a.killedAt).map(entry => entry.spec));
+    if (role) {
+      result.set(key, { character, role, score: scoreIn(role, key) });
+    }
+  }
+  return result;
 }
 
 export function scoreCharacters(

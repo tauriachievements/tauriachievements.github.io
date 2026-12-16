@@ -47,7 +47,7 @@ test("the boot header has the real header's height, background and breakpoints",
   const background = headerScss.match(/\.site-bar\s*\{[^}]*?background:\s*([^;]+);/)[1];
   assert.ok(bootCss.includes(`background:${squash(background)};`));
 
-  for (const width of ["1499px", "1023px", "960px", "640px"]) {
+  for (const width of ["1499px", "1339px", "1023px", "960px", "640px"]) {
     assert.ok(headerScss.includes(`@media (max-width: ${width})`), `the header changes at ${width}`);
     assert.ok(bootCss.includes(`@media(max-width:${width})`), `the boot header changes at ${width}`);
   }

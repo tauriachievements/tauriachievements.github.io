@@ -7,6 +7,7 @@ import {
   killsBefore,
   leaderboardRole,
   performanceQuality,
+  playedRole,
   rankCharacters,
   rankScores,
   rankedClassOptions,
@@ -16,6 +17,7 @@ import {
   scoreCharacters,
   scoresBySpec,
   scoresBySpecForKills,
+  scoresInPlayedRole,
   specChampions,
   specPerformance
 } from './raid-scores';
@@ -283,6 +285,30 @@ describe('scoreCharacters', () => {
     expect(scoreCharacters(bosses, bossKills, 'tank').find(entry => entry.character.name === 'Tank')?.faction).toBe(0);
   });
 
+  it('scores each character on the list of the role they played the most kills as', () => {
+    const switcher = character('Switch', 1, 2);
+    const mixedKills = [
+      [kill(0, 1, [[character('Tank', 1, 2), protection, 500], [switcher, holy, 0, 100], [character('Best'), fire, 1000]])],
+      [kill(1, 2, [[character('Tank', 1, 2), protection, 400], [switcher, protection, 250]])],
+      [kill(2, 3, [[switcher, protection, 300], [character('Light', 10, 2), holy, 0, 50]])],
+      []
+    ];
+    const scores = scoresInPlayedRole(bosses, mixedKills);
+    expect([...scores.values()].map(entry => [entry.character.name, entry.role, entry.score])).toEqual([
+      ['Tank', 'tank', Math.floor(MAX_SCORE * 2 / 3)],
+      ['Switch', 'tank', Math.floor(MAX_SCORE * (.625 + 1) / 3)],
+      ['Best', 'dps', MAX_SCORE],
+      ['Light', 'healer', Math.floor(MAX_SCORE / 2)]
+    ]);
+    expect(scores.get(characterKey(switcher))?.role).toBe('tank');
+  });
+
+  it('leaves former characters out of the played-role scores', () => {
+    const former: RaidCharacter = { ...character('Gone'), former: true };
+    const scores = scoresInPlayedRole(bosses, [[kill(0, 1, [[former, fire, 100], [character('Best'), fire, 50]])], [], [], []]);
+    expect([...scores.values()].map(entry => [entry.character.name, entry.score])).toEqual([['Best', Math.floor(MAX_SCORE / 2)]]);
+  });
+
   it('ranks the filtered rows from 1, keeping the scores', () => {
     const visitor: RaidCharacter = { ...character('Visitor'), realm: 'WoD' };
     const withVisitor = bossKills.map((kills, boss) => boss === 0 ? [...kills, kill(0, 5, [[visitor, frost, 50]])] : kills);
@@ -451,6 +477,17 @@ describe('leaderboardRole', () => {
     expect(leaderboardRole('dps', [protection, fire])).toBe('tank');
     expect(leaderboardRole('dps', [holy])).toBe('dps');
     expect(leaderboardRole('dps', [])).toBe('dps');
+  });
+});
+
+describe('playedRole', () => {
+  const [fire, holy, protection] = [63, 65, 66].map(id => index.specs.get(id)!);
+
+  it('is the role of the specs played most, the latest on a tie', () => {
+    expect(playedRole([holy, holy, fire, protection])).toBe('healer');
+    expect(playedRole([fire, holy])).toBe('dps');
+    expect(playedRole([holy, fire])).toBe('healer');
+    expect(playedRole([])).toBeUndefined();
   });
 });
 

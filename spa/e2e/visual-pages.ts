@@ -91,6 +91,7 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'stats', path: '/stats' },
   { name: 'hall-of-fame', path: '/hall-of-fame', wide: true },
   { name: 'state-hall-of-fame-season-menu', path: '/hall-of-fame', clicks: ['#hallOfFameSeasonTrigger'] },
+  { name: 'christmas-giveaway', path: '/christmas-giveaway', wide: true },
   { name: 'support', path: '/support' },
   { name: 'rare-items', path: '/k7m2q9v4x8p3n6z' },
   { name: 'rare-item-findings', path: '/k7m2q9v4x8p3n6z/new-findings', wide: true },
@@ -245,6 +246,8 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'state-error-stats', path: '/stats', fail: ['stats\\.snapshot\\.json'] },
   { name: 'state-loading-hall-of-fame', path: '/hall-of-fame', hold: ['hall-of-fame\\.snapshot\\.json'] },
   { name: 'state-error-hall-of-fame', path: '/hall-of-fame', fail: ['hall-of-fame\\.snapshot\\.json'] },
+  { name: 'state-loading-christmas-giveaway', path: '/christmas-giveaway', hold: ['christmas-giveaway\\.snapshot\\.json'] },
+  { name: 'state-error-christmas-giveaway', path: '/christmas-giveaway', fail: ['christmas-giveaway\\.snapshot\\.json'] },
   { name: 'state-error-ladder', path: '/', fail: ['players\\.(head\\.)?snapshot\\.json'] }
 ];
 

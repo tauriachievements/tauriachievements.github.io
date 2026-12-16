@@ -39,8 +39,6 @@ public sealed class ArenaLadderExportService(
     TimeProvider? timeProvider = null
 )
 {
-    public const string Endpoint = "arena-ladder";
-
     private const double MaxShrinkFraction = 0.02;
 
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
@@ -54,7 +52,17 @@ public sealed class ArenaLadderExportService(
         var brackets = options.IncludeRatedBg ? ArenaSeason.Brackets : ArenaSeason.ArenaBrackets;
         foreach (var bracket in brackets)
         {
-            ladders.Add((bracket, await ReadLadderAsync(bracket, cancellationToken)));
+            ladders.Add(
+                (
+                    bracket,
+                    await ArenaLadderReader.ReadAsync(
+                        apiClient,
+                        bracket.TeamSize,
+                        bracket.Name,
+                        cancellationToken
+                    )
+                )
+            );
         }
 
         var generatedAt = _timeProvider.GetUtcNow();
@@ -118,28 +126,6 @@ public sealed class ArenaLadderExportService(
             exports.Select(entry => entry.Export).ToList(),
             generatedAt
         );
-    }
-
-    private async Task<ArenaLadder> ReadLadderAsync(
-        ArenaBracket bracket,
-        CancellationToken cancellationToken
-    )
-    {
-        var result = await apiClient.FetchResponseElementAsync(
-            Endpoint,
-            new { r = ArenaSeason.LadderRealm, ts = bracket.TeamSize },
-            $"arena ladder ({bracket.Name})",
-            cancellationToken
-        );
-
-        if (!result.Succeeded || result.ResponseElement is not { } response)
-        {
-            throw new InvalidOperationException(
-                $"Could not read the {bracket.Name} arena ladder, nothing was written: {result.FailureMessage}"
-            );
-        }
-
-        return ArenaLadderParser.Parse(response);
     }
 
     private static int CountGamesPlayed(IEnumerable<ArenaLadderPlayer> players) =>

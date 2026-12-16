@@ -52,6 +52,7 @@ workflow and its output contract.
 | `RaidLogGuildAndCharScan` | Looks up the current guild of everyone with an Emerald Nightmare kill and adds new guilds and guildless characters to the scan inputs. |
 | `GuildAnalysisExporter` | Exports a guild's level 110 members with artifact traits, Artifact Knowledge, item level and legendaries for the hidden guild pages. |
 | `RatedBgRosterExporter` | Exports the race, class, spec, artifact traits and item level of the players in `Data/rated-bg-players.txt` for the unlisted `/rated-bg-picker` page. |
+| `ChristmasGiveawayExporter` | Exports the achievement points, honorable kills and current 2v2 rating of the characters in `Data/christmas-giveaway.txt` for the `/christmas-giveaway` page. |
 | `QuickUpdate` | Runs the Mythic+, raid log and arena ladder exports in one process for `Run-QuickUpdate.cmd`, and ends with how long they took and what each one added. |
 | `EndlessGuildExporter` | Produces a formatted Excel guild roster. |
 
@@ -116,6 +117,7 @@ concurrency, timeouts, and retry behavior; see
 | Collect guilds and guildless characters from Emerald Nightmare raiders | `dotnet run --project RaidLogGuildAndCharScan` |
 | Export one guild's statistics | `dotnet run --project GuildAnalysisExporter -- Evermoon Endless` |
 | Refresh the Rated BG Picker's players and publish them | `Run-RatedBgRoster.cmd` (`dotnet run --project RatedBgRosterExporter` only writes the file) |
+| Refresh the Christmas Giveaway's characters and publish them | `Run-ChristmasGiveaway.cmd` (`dotnet run --project ChristmasGiveawayExporter` only writes the file) |
 | Refresh Rated BG Picker statistics and publish them | `Run-RatedBgStatistics.cmd` |
 | Export the Endless workbook | `dotnet run --project EndlessGuildExporter` |
 
