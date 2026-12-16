@@ -1,0 +1,18 @@
+@use './raid-logs-shared' as *;
+
+@include analytics-motion;
+
+@include motion-safe {
+  .curve-half.up .curve-bar {
+    transform-origin: bottom;
+    animation: mp-grow-y 700ms var(--ease-out) both;
+  }
+
+  .curve-half.down .curve-bar {
+    transform-origin: top;
+    animation: mp-grow-y 700ms var(--ease-out) both;
+  }
+
+  .twin { transition: translate var(--dur) var(--ease-out); }
+  .twin:hover { translate: 0 -2px; }
+}

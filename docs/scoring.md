@@ -815,6 +815,43 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   already had, and what they swapped to was no particular boss's trinket.
 - **Tests:** `raid-trinkets.spec.ts`, `raid-trinkets-views.spec.ts`.
 
+## Trait Analytics
+
+- **Code:** `buildTraitSnapshot` in `spa/src/app/features/raids/raid-traits.ts` (at build time,
+  [data-pipeline.md](data-pipeline.md#what-prepare-appjs-builds)) and the page's figures in
+  `raid-trait-stats.ts`; the page is `/raid-logs/traits`.
+- **Who counts:** each character once per boss, difficulty and spec, with their best kill that
+  has traits by the spec's metric (`pickSamples`, as on Talent Analytics): DPS, HPS for healers,
+  DPS for tanks. Invalid logs and former characters are left out.
+- **Against the median:** a kill is its DPS (or HPS) divided by the median of every character's
+  best kill in that spec on that boss and difficulty, traits or not. A spec with fewer than
+  `MIN_BASELINE_CHARACTERS` (5) characters there has no median, and its kills are left out. A
+  kill under `MIN_RELATIVE` (a quarter) of the median is taken for an early death and left out.
+- **The filters:** role DPS, Tanks or Healers (DPS by default), one difficulty or all of them
+  (the default, as each difficulty alone is thin while traits are new), and one spec of the role.
+- **The exchange rate** is a least-squares fit of the share of the median on item level and
+  traits together, inside each spec, boss and difficulty (each group's own averages taken off
+  first), so it compares only players who fought the same fight. It needs `MIN_RATE_SAMPLES`
+  (60) kills. "1 trait ≈ N item levels" is the gain per trait over the gain per item level, shown
+  only when both gains are positive and more than twice their standard error; otherwise the page
+  says there is no clear gain yet. Players with more traits also tend to raid more, so the page
+  says it measures what comes with traits, not traits alone.
+- **Same item level, more traits:** the kills in each trait band (`TRAIT_BANDS`: under 20, then
+  every 5, then 50+), each kill's item level evened out to its group's average with the fitted
+  gain per item level.
+- **Item level against traits:** the plain share of the median in each item level band
+  (`ITEM_LEVEL_BANDS`: under 850, then every 5, then 885+) and trait band. A square with fewer
+  than `MIN_CELL_SAMPLES` (3) kills is faded. Gold is above the median, blue below, grey within
+  2.5% of it, at most half strength so the white figures keep 4.5:1.
+- **Gear twins:** two characters of one spec in the same kill, item levels at most
+  `TWIN_ITEM_LEVEL_GAP` (2) apart and traits at least `TWIN_TRAIT_GAP` (10) apart. A pair is
+  listed once with all its shared kills, widest trait gap first. The verdict counts the shared
+  kills the one with more traits won, and the middle gain over them.
+- **Specs by traits** and **Most traits** take each character's kill with the most traits (then
+  the higher item level): the median traits and item level per spec, and the top 10 characters.
+- **Tests:** `raid-traits.spec.ts`, `raid-trait-stats.spec.ts`,
+  `raid-logs-traits-page.component.spec.ts`, `scripts/generate-raid-traits.test.js`.
+
 ## Arena titles
 
 - **Code:** `ARENA_TITLES`, `getTitleCutoffs` and `getTitle` in
