@@ -17,14 +17,26 @@ public static class QuickUpdateReport
 
     public static IReadOnlyList<string> Summary(QuickUpdateResults results, TimeSpan elapsed) =>
         [
-            $"Finished in {MythicPlusConsoleReport.Duration(elapsed)}.",
-            "",
+            .. Finished(elapsed),
             Line("New M+ runs since last export", MythicPlusValue(results.MythicPlus)),
-            Line("New raid logs since last export", RaidLogsValue(results.RaidLogs)),
-            Line("Characters read for raid traits", TraitsValue(results.RaidLogs)),
+            .. RaidLogsLines(results.RaidLogs),
             .. ArenaSeason.ArenaBrackets.Select(bracket =>
                 Line($"New {bracket.Name} rated arena games", ArenaValue(results.Arena, bracket))
             ),
+        ];
+
+    public static IReadOnlyList<string> RaidLogsSummary(
+        RaidLogExportResult? result,
+        TimeSpan elapsed
+    ) => [.. Finished(elapsed), .. RaidLogsLines(result)];
+
+    private static IEnumerable<string> Finished(TimeSpan elapsed) =>
+        [$"Finished in {MythicPlusConsoleReport.Duration(elapsed)}.", ""];
+
+    private static IEnumerable<string> RaidLogsLines(RaidLogExportResult? result) =>
+        [
+            Line("New raid logs since last export", RaidLogsValue(result)),
+            Line("Characters read for raid traits", TraitsValue(result)),
         ];
 
     private static (string Count, string Note) MythicPlusValue(MythicPlusExportResult? result) =>

@@ -39,15 +39,24 @@ public sealed class QuickUpdateRun(TextWriter output, TextWriter error)
         var mythicPlus = await TryAsync("Mythic+", exports.MythicPlus, cancellationToken);
         output.WriteLine();
 
-        output.WriteLine(QuickUpdateReport.ReadingRaidLogs);
-        var raidLogs = await TryAsync("Raid log", exports.RaidLogs, cancellationToken);
-        output.WriteLine();
+        var raidLogs = await RunRaidLogsAsync(exports.RaidLogs, cancellationToken);
 
         output.WriteLine(QuickUpdateReport.ReadingArena);
         var arena = await TryAsync("Arena ladder", exports.Arena, cancellationToken);
         output.WriteLine();
 
         return new QuickUpdateResults(mythicPlus, raidLogs, arena);
+    }
+
+    public async Task<RaidLogExportResult?> RunRaidLogsAsync(
+        Func<CancellationToken, Task<RaidLogExportResult>> raidLogs,
+        CancellationToken cancellationToken
+    )
+    {
+        output.WriteLine(QuickUpdateReport.ReadingRaidLogs);
+        var result = await TryAsync("Raid log", raidLogs, cancellationToken);
+        output.WriteLine();
+        return result;
     }
 
     private async Task<T?> TryAsync<T>(

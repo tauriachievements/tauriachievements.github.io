@@ -114,6 +114,36 @@ public sealed class QuickUpdateTests
         );
     }
 
+    [Fact]
+    public void RaidLogsSummary_SaysHowLongItTookThenWhatTheRaidExportAdded()
+    {
+        var result = RaidLogsResult(
+            previousLogCount: 40,
+            new RaidTraitLookup(66, []),
+            NewLog(1, Normal),
+            NewLog(2, Heroic)
+        );
+
+        Assert.Equal(
+            [
+                "Finished in 1m 12s.",
+                "",
+                "New raid logs since last export       2  (N 1, HC 1)",
+                "Characters read for raid traits      66",
+            ],
+            QuickUpdateReport.RaidLogsSummary(result, TimeSpan.FromSeconds(72))
+        );
+    }
+
+    [Fact]
+    public void RaidLogsSummary_MarksAFailedExport()
+    {
+        Assert.Equal(
+            ["New raid logs since last export  failed", "Characters read for raid traits  failed"],
+            QuickUpdateReport.RaidLogsSummary(null, TimeSpan.Zero).Skip(2)
+        );
+    }
+
     [Theory]
     [InlineData(false, false, false, 0)]
     [InlineData(true, false, false, 2)]
@@ -203,6 +233,81 @@ public sealed class QuickUpdateTests
             error.ToString()
         );
         Assert.Equal(new QuickUpdateResults(null, null, arena), results);
+    }
+
+    [Fact]
+    public async Task RunRaidLogsAsync_RunsOnlyTheRaidExportUnderItsHeading()
+    {
+        var output = new StringWriter();
+        var error = new StringWriter();
+        var raidLogs = RaidLogsResult(1);
+
+        var result = await new QuickUpdateRun(output, error).RunRaidLogsAsync(
+            _ => Task.FromResult(raidLogs),
+            CancellationToken.None
+        );
+
+        Assert.Equal(
+            string.Join(Environment.NewLine, "Reading The Emerald Nightmare logs...", "", ""),
+            output.ToString()
+        );
+        Assert.Equal("", error.ToString());
+        Assert.Same(raidLogs, result);
+    }
+
+    [Fact]
+    public async Task RunRaidLogsAsync_ReportsAFailedExport()
+    {
+        var error = new StringWriter();
+
+        var result = await new QuickUpdateRun(TextWriter.Null, error).RunRaidLogsAsync(
+            _ => Task.FromException<RaidLogExportResult>(new IOException("Disk full.")),
+            CancellationToken.None
+        );
+
+        Assert.Equal("Raid log export failed: Disk full." + Environment.NewLine, error.ToString());
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public void Options_WithoutArgumentsRunEveryExport()
+    {
+        Assert.True(QuickUpdateOptions.TryParse([], out var options, out _));
+        Assert.Null(options!.RaidLogsOnly);
+    }
+
+    [Fact]
+    public void Options_RaidLogsRunsOnlyTheRaidExportWithItsDefaults()
+    {
+        Assert.True(QuickUpdateOptions.TryParse(["--raid-logs"], out var options, out _));
+        Assert.Equal(RaidLogExporterOptions.DefaultRealms, options!.RaidLogsOnly!.Realms);
+        Assert.False(options.RaidLogsOnly.Full);
+        Assert.False(options.RaidLogsOnly.AllowShrink);
+    }
+
+    [Fact]
+    public void Options_RaidLogsPassesTheRaidExportersOptionsOn()
+    {
+        Assert.True(
+            QuickUpdateOptions.TryParse(
+                ["--raid-logs", "--full", "--allow-shrink", "--realm", "Evermoon"],
+                out var options,
+                out _
+            )
+        );
+        Assert.Equal(["[EN] Evermoon"], options!.RaidLogsOnly!.Realms);
+        Assert.True(options.RaidLogsOnly.Full);
+        Assert.True(options.RaidLogsOnly.AllowShrink);
+    }
+
+    [Theory]
+    [InlineData("--full")]
+    [InlineData("--raid-logs", "--mythic")]
+    [InlineData("--raid-logs", "--help")]
+    public void Options_RefuseAnythingElse(params string[] args)
+    {
+        Assert.False(QuickUpdateOptions.TryParse(args, out _, out var errorMessage));
+        Assert.False(string.IsNullOrWhiteSpace(errorMessage));
     }
 
     [Fact]

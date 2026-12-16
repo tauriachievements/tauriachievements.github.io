@@ -9,8 +9,14 @@ namespace QuickUpdate;
 
 internal static class Program
 {
-    public static async Task<int> Main()
+    public static async Task<int> Main(string[] args)
     {
+        if (!QuickUpdateOptions.TryParse(args, out var options, out var errorMessage))
+        {
+            Console.Error.WriteLine(errorMessage);
+            return 1;
+        }
+
         var projectRoot = ProjectPaths.FindProjectRoot(
             AppContext.BaseDirectory,
             "QuickUpdate.csproj"
@@ -33,13 +39,45 @@ internal static class Program
                 Path.Combine(solutionRoot, "AchievementLadder", "appsettings.json")
             );
             using var apiClient = new TauriApiClient(settings.TauriApi);
+            var run = new QuickUpdateRun(Console.Out, Console.Error);
+
+            async Task<RaidLogExportResult> ExportRaidLogsAsync(
+                RaidLogExporterOptions raidLogOptions,
+                CancellationToken token
+            )
+            {
+                using var raidLogs = new RaidLogExportSetup(
+                    solutionRoot,
+                    apiClient,
+                    TextWriter.Null
+                );
+                return await raidLogs.Service.ExportAsync(raidLogOptions, token);
+            }
+
+            if (options!.RaidLogsOnly is { } raidLogsOnly)
+            {
+                var raidLogsResult = await run.RunRaidLogsAsync(
+                    token => ExportRaidLogsAsync(raidLogsOnly, token),
+                    cancellationTokenSource.Token
+                );
+
+                foreach (
+                    var line in QuickUpdateReport.RaidLogsSummary(raidLogsResult, stopwatch.Elapsed)
+                )
+                {
+                    Console.WriteLine(line);
+                }
+
+                return raidLogsResult is null ? QuickUpdateResults.RaidLogsFailed : 0;
+            }
+
             var mythicPlus = new MythicPlusExportService(
                 Path.Combine(frontendSrc, MythicPlusFileWriter.DataDirectoryName),
                 apiClient
             );
             var arena = new ArenaLadderExportService(frontendSrc, apiClient);
 
-            var results = await new QuickUpdateRun(Console.Out, Console.Error).RunAsync(
+            var results = await run.RunAsync(
                 new QuickUpdateExports(
                     token =>
                         mythicPlus.ExportAsync(
@@ -49,22 +87,15 @@ internal static class Program
                             ),
                             token
                         ),
-                    async token =>
-                    {
-                        using var raidLogs = new RaidLogExportSetup(
-                            solutionRoot,
-                            apiClient,
-                            TextWriter.Null
-                        );
-                        return await raidLogs.Service.ExportAsync(
+                    token =>
+                        ExportRaidLogsAsync(
                             new RaidLogExporterOptions(
                                 RaidLogExporterOptions.DefaultRealms,
                                 Full: false,
                                 AllowShrink: false
                             ),
                             token
-                        );
-                    },
+                        ),
                     token => arena.ExportAsync(new ArenaLadderExporterOptions(false), token)
                 ),
                 cancellationTokenSource.Token
