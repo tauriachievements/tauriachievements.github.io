@@ -175,7 +175,7 @@ difficulty, the page number. Defaults are left out of it.
   router last opened, such as the page's own header link after a switch changed the URL. A page
   that its own link should reset reads its parameters through `injectQueryParamMap()`
   (`url-state.ts`), which hands over the route's parameters after every navigation. The ladder,
-  Raid Statistics, Tier List, Talent Analytics, Trinket Analytics, Realm Stats, Arena, Arena
+  Raid Statistics, Tier List, Talent Analytics, Trinket Analytics, Trait Analytics, Realm Stats, Arena, Arena
   Statistics, Played Since Legion and Season Champions do this.
 
 The query parameters each page reads:
@@ -200,7 +200,7 @@ The query parameters each page reads:
 | `/mythic-plus/character/:realm/:name` | `spec` |
 | `/mythic-plus/guild/:realm/:guild` | `season`, `period`, `dungeon`, `class`, `spec`, `role`, `character` |
 | a guild page (unlisted) | `role` |
-| every `/raid-logs` page | `difficulty`, plus: Guilds `faction`, `realm`, `period` (`week`: the Weekly view, last raid week beside this one), `groups` (`all`: pickup groups too; both in [scoring.md](scoring.md#raid-guild-progression-and-kill-speed)), `page`; Fastest Clears `faction`, `realm`, `groups` (`all`: pickup clears too; [scoring.md](scoring.md#raid-fastest-full-clears)), `page`; Statistics `view`, `role`; Talents `boss`, `role`, `class`, `spec`; Trinkets `boss`, `class`, `spec` (a spec id); Rankings `metric`, `class`, `spec`, `realm`, `q`, `page`; a guild `page` (its kill history); a boss `tab` (`hps`, `fastest`, `latest`; Damage is the default, and the old `ranged` and `melee` open Damage with that role), `role` (on Damage: `tank`, `dps`, `melee`, `ranged`), `class`, `spec`, `realm`, `q`, `page`; a character `metric`, `compare=class`, `spec` (with `compare=class`: a spec of the character's class the metric ranks), `class` (an earlier character with the name, by class id; [data-pipeline.md](data-pipeline.md#raid-log-files)), `page` (its kill history) |
+| every `/raid-logs` page | `difficulty`, plus: Guilds `faction`, `realm`, `period` (`week`: the Weekly view, last raid week beside this one), `groups` (`all`: pickup groups too; both in [scoring.md](scoring.md#raid-guild-progression-and-kill-speed)), `page`; Fastest Clears `faction`, `realm`, `groups` (`all`: pickup clears too; [scoring.md](scoring.md#raid-fastest-full-clears)), `page`; Statistics `view`, `role`; Talents `boss`, `role`, `class`, `spec`; Trinkets `boss`, `class`, `spec` (a spec id); Traits `role` (`tank`, `healer`; DPS by default), `spec` (a spec id of that role), and a `difficulty` that defaults to every difficulty rather than the last one picked; Rankings `metric`, `class`, `spec`, `realm`, `q`, `page`; a guild `page` (its kill history); a boss `tab` (`hps`, `fastest`, `latest`; Damage is the default, and the old `ranged` and `melee` open Damage with that role), `role` (on Damage: `tank`, `dps`, `melee`, `ranged`), `class`, `spec`, `realm`, `q`, `page`; a character `metric`, `compare=class`, `spec` (with `compare=class`: a spec of the character's class the metric ranks), `class` (an earlier character with the name, by class id; [data-pipeline.md](data-pipeline.md#raid-log-files)), `page` (its kill history) |
 
 On the Mythic+ leaderboard and guild ladder, a `spec` counts only when it belongs to the
 `class` in the same URL. A `Name-Realm` value splits on its last hyphen: character names can't

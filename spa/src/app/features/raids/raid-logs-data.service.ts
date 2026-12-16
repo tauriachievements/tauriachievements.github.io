@@ -24,8 +24,10 @@ import {
   RaidTalentTable,
   RaidTalentTooltips,
   RaidTalentTooltipsFile,
-  RaidTalentsFile
+  RaidTalentsFile,
+  RaidTraitsFile
 } from './raid-logs.types';
+import { RAID_TRAITS_PATH, TraitSample, decodeTraitSnapshot } from './raid-traits';
 import { DataFileService } from '../../core/data-file.service';
 import { ObservableCache } from '../../core/observable-cache';
 import { realmSlug } from '../../game/wow';
@@ -78,6 +80,11 @@ export class RaidLogsDataService {
         return of(new Map<string, number>());
       })
     ));
+  }
+
+  traitSamples(): Observable<TraitSample[]> {
+    return this.cache.get('traits', () => forkJoin([this.index(), this.dataFiles.fetchJson<RaidTraitsFile>(RAID_TRAITS_PATH)]).pipe(
+      map(([index, file]) => decodeTraitSnapshot(file, index))));
   }
 
   talents(): Observable<RaidTalentTable> {

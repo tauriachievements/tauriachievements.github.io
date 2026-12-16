@@ -446,6 +446,8 @@ reads them from the armory when it first exports a kill (`RaidTraitReader`):
   boss's first and last kills that have them. A run
   with no earlier export to go by (boss files it can't read) takes every kill as new and reads
   the traits of all of them, about 12,000 characters.
+- Trait Analytics (`/raid-logs/traits`) reads only the members that have traits, through a
+  build-time snapshot ([below](#what-prepare-appjs-builds)), not the boss files.
 
 ## Invalid raid logs
 
@@ -793,7 +795,8 @@ race's settings (`raid-races.ts`), with the first five kills in order.
 
 `npm start` and `npm run build` run `spa/scripts/prepare-app.js` first (`prestart` /
 `prebuild`). It parses Players.csv once and writes into `spa/src/assets/data/`. Those files are
-git-ignored and regenerated on every build:
+git-ignored (`spa/.gitignore` names each one, so a new file needs its own line there) and
+regenerated on every build:
 
 - `players.snapshot.json`: every player, self-describing (`c` = column names, `k` = the ranking
   rules from `scripts/player-ranking.js`), in achievement-point order, with each player's rank
@@ -848,6 +851,18 @@ git-ignored and regenerated on every build:
   ladder's gender where the two disagree. A ladder character of another class is a different
   character with the same name and is left alone. The file is
   `{ v, female: { realm: [names] }, male: { realm: [names] } }`.
+- `raid-traits.snapshot.json`: the Trait Analytics page's kills, written by
+  `scripts/generate-raid-traits.js` with `buildTraitSnapshot` (`raid-traits.ts`), which it loads
+  through `importAppModule` as the Hall of Fame does ([below](#hall-of-fame)). The file is
+  `{ version, generatedAt, bosses, difficulties, players, rows }`: boss and difficulty slugs,
+  players as `[name, realm, classId]`, and one row per character, boss, difficulty and spec,
+  their best kill that has traits, as
+  `[player, specId, boss, difficulty, itemLevel, traits, perSecond, median, logRealm, logId, killedAtUnix]`
+  (positions in the file's own tables; `perSecond` and `median` are whole DPS, or HPS for a
+  healer). `median` is the median of every character's best kill in that spec on that boss and
+  difficulty, traits or not. Who counts is in [scoring.md](scoring.md#trait-analytics). The
+  page downloads 38 kB gzipped (2,467 rows on 16 December 2026) instead of the boss files, whose
+  Heroic files alone are 6.3 MB gzipped.
 - `hall-of-fame.snapshot.json`: every season's champions for the Season Champions page, worked out
   with the site's own Mythic+, raid and arena code ([below](#hall-of-fame)).
 - `data-manifest.json`: a content hash for every data file, generated last.

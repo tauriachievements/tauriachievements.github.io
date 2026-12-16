@@ -1,0 +1,307 @@
+﻿<main class="raid-page">
+  <h1 class="visually-hidden">Trait analytics, {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
+
+  <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['switch:4', 'tiles:4', 'chart', 'rows:8']" loadingText="Reading the traits..." (retry)="loadData()" />
+
+  @if (!isLoading() && !loadError() && index()) {
+    <div class="controls">
+      <h2 class="meta-title">{{ title() }}</h2>
+      <app-raid-difficulty-switch
+        [difficulties]="difficultyOptions()"
+        [selected]="selectedDifficulty()"
+        [killCounts]="difficultyCounts()"
+        label="Raid difficulty"
+        (selectedChange)="setDifficulty($event)" />
+      <div class="filters">
+        <button
+          type="button"
+          class="filter-reset"
+          [disabled]="!hasFilters()"
+          aria-label="Reset difficulty, role and spec"
+          (click)="resetFilters()">
+          Reset
+        </button>
+        <div class="role-switch" role="group" aria-label="Role" appGlide>
+          @for (entry of roles; track entry.role) {
+            <button type="button" [class.active]="entry.role === role()" [attr.aria-pressed]="entry.role === role()" (click)="setRole(entry.role)">{{ entry.label }}</button>
+          }
+        </div>
+        <div class="spec-slot">
+          <app-filter-dropdown
+            dropdownId="traitSpec"
+            triggerId="traitSpecTrigger"
+            ariaLabel="Pick a spec"
+            [options]="specOptions()"
+            [selectedValue]="selectedSpec()"
+            [widthLabels]="specWidthLabels()"
+            [showIcons]="true"
+            [compact]="true"
+            [highlightWhenSelected]="true"
+            (selectionChange)="setSpec($event)" />
+        </div>
+      </div>
+    </div>
+
+    @if (!filtered().length) {
+      <p class="empty-note">No kills with traits here yet. Traits are read for every new kill, so this fills up as guilds raid.</p>
+    } @else {
+      <section class="hero" aria-labelledby="trait-rate-title">
+        <div class="rate-card">
+          <span class="eyebrow">The exchange rate</span>
+          <p class="rate-headline" id="trait-rate-title">{{ headline() }}</p>
+          @if (rate(); as rate) {
+            <p class="rate-lead">
+              @if (tenTraits(); as gain) {
+                At the same item level, 10 more traits meant <b>{{ gain }} {{ metric() }}</b> against others of the same spec on the same boss.
+              } @else {
+                Item level shows a gain of {{ formatRate(rate.perItemLevel) }} {{ metric() }} per level, but traits don't yet move {{ metric() }} clearly one way or the other.
+              }
+            </p>
+            <dl class="rate-bars">
+              <div>
+                <dt>Per trait</dt>
+                <dd>
+                  <span class="meter" aria-hidden="true"><span [style.width.%]="bars().trait"></span></span>
+                  <b>{{ formatRate(rate.perTrait) }}</b><span class="rate-error">{{ margin(rate.perTraitError) }}</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Per item level</dt>
+                <dd>
+                  <span class="meter item-level" aria-hidden="true"><span [style.width.%]="bars().itemLevel"></span></span>
+                  <b>{{ formatRate(rate.perItemLevel) }}</b><span class="rate-error">{{ margin(rate.perItemLevelError) }}</span>
+                </dd>
+              </div>
+            </dl>
+          } @else {
+            <p class="rate-lead">The exchange rate needs at least 60 kills to compare. Pick a wider filter, or check back after the next raid nights.</p>
+          }
+          <span class="rate-foot">{{ overview().kills | number }} best kills of {{ overview().characters | number }} characters, traits read since {{ since() | date: 'd MMMM' }}</span>
+        </div>
+
+        <dl class="summary">
+          <div><dt>Characters</dt><dd>{{ overview().characters | number }}<span class="summary-note">with traits on a kill</span></dd></div>
+          <div><dt>Median traits</dt><dd>{{ overview().medianTraits | number: '1.0-1' }}<span class="summary-note">at their most</span></dd></div>
+          <div><dt>Median item level</dt><dd>{{ overview().medianItemLevel | number: '1.0-1' }}<span class="summary-note">on that kill</span></dd></div>
+          <div><dt>Most traits</dt><dd>{{ overview().mostTraits | number }}<span class="summary-note">{{ leaders().length && leaders()[0].traits === overview().mostTraits ? leaders()[0].character.name : '' }}</span></dd></div>
+        </dl>
+      </section>
+
+      <section class="section" aria-labelledby="trait-curve-title">
+        <div class="section-header">
+          <h2 id="trait-curve-title">Same item level, more traits</h2>
+          <p>
+            Each bar is the average kill against its spec's median on that boss@if (rate()) {, with item level evened out}. Above the line beats the median.
+          </p>
+        </div>
+        <div class="curve-card">
+          <div class="curve" role="list" aria-label="{{ metric() }} against the spec median by trait count">
+            @for (bar of curve(); track bar.band.label) {
+              <div
+                class="curve-col"
+                role="listitem"
+                tabindex="0"
+                appTapTooltip
+                [class.empty]="!bar.count"
+                [attr.aria-label]="bar.band.label + ' traits: ' + (bar.adjusted === undefined ? 'no kills' : formatRelative(bar.adjusted) + ' of the median over ' + bar.count + ' kills')">
+                <span class="curve-half up">
+                  @if (bar.direction === 'up') {
+                    <span class="curve-bar" [style.height.%]="bar.size"></span>
+                  }
+                </span>
+                <span class="curve-half down">
+                  @if (bar.direction === 'down') {
+                    <span class="curve-bar" [style.height.%]="bar.size"></span>
+                  }
+                </span>
+                <span class="curve-value">{{ bar.adjusted === undefined ? 'â€“' : formatGain(bar.adjusted - 1) }}</span>
+                <span class="curve-label">{{ bar.band.label }}</span>
+                @if (bar.count) {
+                  <span class="curve-tip" aria-hidden="true">
+                    <strong>{{ bar.band.label }} traits</strong>
+                    <span>{{ formatRelative(bar.adjusted!) }} of the spec median@if (rate()) { (item level evened out)}</span>
+                    <span>{{ formatRelative(bar.average!) }} as played</span>
+                    <span>{{ bar.count | number }} {{ bar.count === 1 ? 'kill' : 'kills' }}</span>
+                  </span>
+                }
+              </div>
+            }
+          </div>
+          <p class="curve-axis" aria-hidden="true"><span>Traits</span><span>0% = the spec's median {{ metric() }}</span></p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="trait-grid-title">
+        <div class="section-header">
+          <h2 id="trait-grid-title">Item level against traits</h2>
+          <p>Read a column to compare players with the same item level. Each square is the average kill against its spec's median; faded ones have fewer than {{ minCellSamples }} kills.</p>
+        </div>
+        <div class="table-scroll grid-scroll">
+          <table class="heatmap trait-grid">
+            <thead>
+              <tr>
+                <th scope="col" class="grid-corner"><span>Traits</span><span>Item level</span></th>
+                @for (band of grid().itemLevels; track band.label) {
+                  <th scope="col" class="grid-head"><span class="phone-hidden">{{ band.label }}</span><span class="phone-only">{{ band.from ?? '<' + band.to }}</span></th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of gridRows(); track row.band.label) {
+                <tr>
+                  <th scope="row" class="grid-row">{{ row.band.label }}</th>
+                  @for (cell of row.cells; track $index) {
+                    @if (cell) {
+                      <td
+                        class="heat-cell"
+                        [class.thin]="cell.count < minCellSamples"
+                        [style.background]="relativeColor(cell.average)"
+                        [attr.aria-label]="row.band.label + ' traits, ' + grid().itemLevels[$index].label + ' item level: ' + formatRelative(cell.average) + ' of the median over ' + cell.count + (cell.count === 1 ? ' kill' : ' kills')"
+                        [title]="cell.count + (cell.count === 1 ? ' kill' : ' kills')">
+                        {{ formatRelative(cell.average) }}<small>{{ cell.count }}</small>
+                      </td>
+                    } @else {
+                      <td class="heat-cell blank"></td>
+                    }
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="grid-legend" aria-hidden="true">
+          <span class="legend-swatch below"></span>Below the median
+          <span class="legend-swatch even"></span>About 100%
+          <span class="legend-swatch above"></span>Above the median
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="trait-twins-title">
+        <div class="section-header">
+          <h2 id="trait-twins-title">Gear twins</h2>
+          <p>Two players of one spec in the same kill, item levels at most {{ twinItemLevelGap }} apart, traits at least {{ twinTraitGap }} apart.</p>
+        </div>
+        @if (twins().length) {
+          <p class="twin-verdict">
+            In <b>{{ twinTotals().wins }} of {{ twinTotals().kills }}</b> shared {{ twinTotals().kills === 1 ? 'kill' : 'kills' }}, the player with more traits did more {{ metric() === 'HPS' ? 'healing' : 'damage' }}, by <b>{{ formatGain(twinTotals().medianGain) }}</b> in the middle one.
+          </p>
+          <ul class="twins">
+            @for (twin of shownTwins(); track twin.more.key + twin.fewer.key + twin.spec.id) {
+              <li class="twin" [style.--class-color]="classColor(twin.spec.classId)">
+                <div class="twin-spec">
+                  @if (twin.spec.icon) {
+                    <img class="spec-icon" [src]="twin.spec.icon" alt="" width="20" height="20" loading="lazy" />
+                  }
+                  <span>{{ twin.spec.name }} {{ className(twin.spec.classId) }}</span>
+                  <span class="twin-gap">+{{ twin.traitGap }} traits</span>
+                </div>
+                <div class="twin-players">
+                  @for (side of [twin.more, twin.fewer]; track side.key; let isMore = $first) {
+                    <div class="twin-player" [class.more]="isMore">
+                      <a class="twin-name" [style.color]="classColor(side.character.classId)" [routerLink]="characterLink(side.character)" [queryParams]="{ difficulty: side.difficulty.slug }">{{ side.character.name }}</a>
+                      <span class="twin-stats"><b>{{ side.traits }}</b> traits Â· <b>{{ side.itemLevel }}</b> ilvl</span>
+                    </div>
+                  }
+                </div>
+                <div class="twin-kills">
+                  <span class="twin-score">Ahead in {{ twin.wins }} of {{ twin.kills.length }}</span>
+                  @for (kill of twin.kills; track kill.more.logId) {
+                    <a class="twin-kill" [class.won]="kill.gain > 0" [routerLink]="logLink(kill.more)" [attr.aria-label]="kill.boss.name + ' ' + kill.difficulty.name + ': ' + formatGain(kill.gain) + ' ' + metric()">
+                      <span>{{ kill.boss.shortName }}</span>
+                      <b>{{ formatGain(kill.gain) }}</b>
+                    </a>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+          @if (twins().length > twinsShown) {
+            <button type="button" class="show-more" (click)="showAllTwins.set(!showAllTwins())">
+              {{ showAllTwins() ? 'Show fewer' : 'Show all ' + twins().length + ' pairs' }}
+            </button>
+          }
+        } @else {
+          <p class="empty-note">No gear twins here yet.</p>
+        }
+      </section>
+
+      <div class="tables">
+        @if (!spec()) {
+          <section class="section" aria-labelledby="trait-specs-title">
+            <div class="section-header">
+              <h2 id="trait-specs-title">Specs by traits</h2>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Spec</th>
+                    <th scope="col" class="num">Characters</th>
+                    <th scope="col" class="num"><span class="phone-hidden">Median traits</span><span class="phone-only">Traits</span></th>
+                    <th scope="col" class="num"><span class="phone-hidden">Median ilvl</span><span class="phone-only">Ilvl</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of specRows(); track row.spec.id) {
+                    <tr>
+                      <td class="phone-fluid">
+                        <span class="spec-cell">
+                          @if (row.spec.icon) {
+                            <img class="spec-icon" [src]="row.spec.icon" alt="" width="18" height="18" loading="lazy" />
+                          }
+                          <span class="spec-name" [style.color]="classColor(row.spec.classId)">{{ row.spec.name }}<span class="spec-class phone-hidden"> {{ className(row.spec.classId) }}</span></span>
+                        </span>
+                      </td>
+                      <td class="num">{{ row.characters | number }}</td>
+                      <td class="num strong">{{ row.medianTraits | number: '1.0-1' }}</td>
+                      <td class="num">{{ row.medianItemLevel | number: '1.0-1' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+        }
+
+        <section class="section" aria-labelledby="trait-leaders-title">
+          <div class="section-header">
+            <h2 id="trait-leaders-title">Most traits</h2>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col" class="rank">#</th>
+                  <th scope="col">Character</th>
+                  <th scope="col" class="num">Traits</th>
+                  <th scope="col" class="num">Ilvl</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (leader of leaders(); track leader.key; let place = $index) {
+                  <tr>
+                    <td class="rank">{{ place + 1 }}</td>
+                    <td class="phone-fluid">
+                      <span class="spec-cell">
+                        @if (leader.spec.icon) {
+                          <img class="spec-icon" [src]="leader.spec.icon" alt="" width="18" height="18" loading="lazy" />
+                        }
+                        <a class="leader-name" [style.color]="classColor(leader.character.classId)" [routerLink]="characterLink(leader.character)" [queryParams]="{ difficulty: leader.difficulty.slug }">{{ leader.character.name }}</a>
+                      </span>
+                    </td>
+                    <td class="num strong">{{ leader.traits }}</td>
+                    <td class="num">{{ leader.itemLevel }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <p class="method-note">
+        Each character counts once per boss, difficulty and spec, with their best kill that has traits. A kill is measured against the median of everyone's best kill in that spec on that boss and difficulty, traits or not, and kills under a quarter of it (an early death) are left out. The exchange rate compares players only within the same spec, boss and difficulty, weighing traits and item level against each other, and shows only when both gains are more than twice their margin of error. Players with more traits also tend to raid more, so this measures what comes with traits, not traits alone. Traits are read from the armory when a kill is first exported.
+      </p>
+    }
+  }
+</main>

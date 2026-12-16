@@ -126,6 +126,29 @@ export type RaidBossLogEntry = [
   items: number[]
 ];
 
+export type RaidTraitRowEntry = [
+  player: number,
+  spec: number,
+  boss: number,
+  difficulty: number,
+  itemLevel: number,
+  traits: number,
+  perSecond: number,
+  median: number,
+  logRealm: string,
+  logId: number,
+  killedAt: number
+];
+
+export interface RaidTraitsFile {
+  version: number;
+  generatedAt?: string;
+  bosses: string[];
+  difficulties: string[];
+  players: Array<[name: string, realm: string, classId: number]>;
+  rows: RaidTraitRowEntry[];
+}
+
 export interface RaidGendersFile {
   v: number;
   female: Record<string, string[]>;
