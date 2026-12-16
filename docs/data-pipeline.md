@@ -105,7 +105,10 @@ So a night's run is one commit and one Pages deploy, the guild pages included.
   refreshed, which needs `character-achievements` alone.
 - `Run-MythicPlus.cmd`, `Run-RaidLogs.cmd` and `Run-Arena.cmd` refresh one dataset on its
   own. Their arguments go to the exporter (`Run-MythicPlus.cmd --allow-shrink` at a season
-  reset).
+  reset). `Run-RaidLogs.cmd` runs the raid log export through QuickUpdate
+  (`QuickUpdate --raid-logs`, followed by RaidLogExporter's `--realm`, `--full` or
+  `--allow-shrink`), so it prints the quick update's raid lines rather than the exporter's
+  full table.
 - `Run-RatedBgRoster.cmd` refreshes the Rated BG Picker's players ([below](#rated-bg-roster)).
   It isn't a step of the daily update, so the roster changes only when you run it.
 - `Run-RatedBgStatistics.cmd` refreshes the Rated BG match archive, `ts=10` ladder and roster,
@@ -115,7 +118,7 @@ So a night's run is one commit and one Pages deploy, the guild pages included.
   app, which runs the Mythic+, raid log and arena ladder exports, in that order, in one process,
   and publishes what changed in one commit. The message names the changed datasets in the same
   order: `sync mythic plus, raid logs and arena data`, `sync raid logs and arena data`,
-  `sync arena data`, and so on. It takes no arguments: `--allow-shrink` and `--full` go
+  `sync arena data`, and so on. It passes no arguments: `--allow-shrink` and `--full` go
   through the single scripts.
 - QuickUpdate prints only a heading per export, each dungeon's leaderboard as it is read (and
   each retry round, [below](#publishing-safety)), and
@@ -124,14 +127,17 @@ So a night's run is one commit and one Pages deploy, the guild pages included.
   split by difficulty), how many characters it made a `character-artifact` request for
   ([below](#raid-log-traits)), with how many of them still failed after the retry rounds, and
   per arena bracket the change in games played (each listed player's
-  season games, summed, so one 2v2 match counts up to 4). The single scripts and the daily
-  update still run the exporters' own programs, with their full tables. QuickUpdate also leaves
-  out the raid exporter's warnings (a skipped log, a listed invalid log it doesn't have, a
-  talent tooltip TauriShoot couldn't give); the daily update shows them.
+  season games, summed, so one 2v2 match counts up to 4). With `--raid-logs` it prints the
+  raid heading and the two raid lines only. `Run-MythicPlus.cmd`, `Run-Arena.cmd` and the
+  daily update run the exporters' own programs, with their full tables. QuickUpdate leaves
+  out the raid exporter's progress lines and warnings (a skipped log, a listed invalid log it
+  doesn't have, a talent tooltip TauriShoot couldn't give, the characters whose traits failed);
+  the daily update shows them.
 - QuickUpdate's exit code has a bit per failed export: 2 for Mythic+, 4 for raid logs, 8 for
   the arena. A failed export's data is left out of the commit and the others' still goes out;
   the script then names the failed export and exits with 1. Exit code 1 is left for `dotnet run`
-  failing to build: on 1, or a code outside 0 to 14 (a crash), the script commits nothing.
+  failing to build or arguments QuickUpdate doesn't take: on 1, or a code outside 0 to 14 (a
+  crash), the script commits nothing. `Run-RaidLogs.cmd` commits nothing on any code but 0.
 - Before the export, each of these scripts checks that the push at the end will be accepted:
   you're on `main` and level with `origin/main`. When you aren't, it asks you to type `1` to
   fix it, by switching to `main` (only when nothing is uncommitted) or by pulling with
@@ -427,7 +433,8 @@ reads them from the armory when it first exports a kill (`RaidTraitReader`):
 - A character whose request fails is read again in up to 3 more rounds, 15 s apart, only the
   ones still failing each time, on top of `ITauriApiClient`'s own tries. One still failing after
   that, one the armory doesn't know (error code 6), and one without an artifact of that spec get
-  no `traits`; the export still publishes. RaidLogExporter's summary names the ones that failed.
+  no `traits`; the export still publishes. RaidLogExporter's summary (in the daily update) names
+  the ones that failed; QuickUpdate and `Run-RaidLogs.cmd` give only how many.
 - The count is the character's when the export ran, not at the kill, so a kill read a day late
   can show a few traits more.
 - A kill already exported keeps the `traits` it has, also under `--full` and over files of an

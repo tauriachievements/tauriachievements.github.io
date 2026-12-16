@@ -55,10 +55,10 @@ if not "%CHOICE%"=="1" exit /b 1
 )
 
 :Export
-dotnet run --project "%~dp0RaidLogExporter" -c Release -- %*
+dotnet run --project "%~dp0QuickUpdate" -c Release -- --raid-logs %*
 if errorlevel 1 (
     echo.
-    echo RaidLogExporter failed. Nothing was committed.
+    echo The raid log export failed, so nothing was committed. Its error is further up.
     pause
     exit /b 1
 )
