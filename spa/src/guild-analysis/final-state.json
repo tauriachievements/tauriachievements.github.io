@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-15 04:23:32 CET",
+  "timestamp": "2026-12-16 03:20:55 CET",
   "guild": {
     "name": "Final State",
     "realm": "Evermoon",
@@ -28,7 +28,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Retribution",
-      "playedTime": 216462,
+      "playedTime": 216781,
       "achievementPoints": 2020,
       "artifactWeapon": "Ashbringer",
       "artifactRelics": 2,
@@ -40,8 +40,8 @@
           "traits": 10
         }
       ],
-      "artifactKnowledge": 18,
-      "itemLevel": 811.38,
+      "artifactKnowledge": 19,
+      "itemLevel": 813.88,
       "legendaries": []
     },
     {
@@ -105,8 +105,8 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Feral",
-      "playedTime": 163484,
-      "achievementPoints": 590,
+      "playedTime": 164653,
+      "achievementPoints": 600,
       "artifactWeapon": "Fangs of Ashamane",
       "artifactRelics": 2,
       "artifactTraits": 19,
@@ -122,8 +122,8 @@
           "traits": 3
         }
       ],
-      "artifactKnowledge": 19,
-      "itemLevel": 813,
+      "artifactKnowledge": 20,
+      "itemLevel": 819.31,
       "legendaries": []
     },
     {
@@ -212,7 +212,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Windwalker",
-      "playedTime": 164667,
+      "playedTime": 167400,
       "achievementPoints": 455,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 3,
@@ -235,8 +235,15 @@
         }
       ],
       "artifactKnowledge": 21,
-      "itemLevel": 840.38,
-      "legendaries": []
+      "itemLevel": 844.13,
+      "legendaries": [
+        {
+          "id": 137220,
+          "name": "March of the Legion",
+          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_ringwod_d4_3.png",
+          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003EMarch of the Legion\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EFinger\u003C/td\u003E\u003Cth\u003E\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2010 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s2\u0022\u003E\u002B2548 Critical Strike\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,32,2548)\u0022\u003E4.25%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1529 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,1529)\u0022\u003E3.6%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s4\u0022\u003E\u002B1274 Mastery\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,49,1274)\u0022\u003E2.12%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=212132\u0022 class=\u0022q2\u0022\u003EWindwalking increases movement speed by an additional 15%.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003E\u003C!--sockets--\u003E\u003Cspan class=\u0022sc socket-prismatic q0\u0022\u003EPrismatic Socket\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003EClasses: \u003Cspan class=\u0022c10\u0022\u003EMonk\u003C/span\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022From his seat upon the Throne of Kil\u0027jaeden, Doom Lord Kazzak raised his sword and called the demonic army into battle.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E58\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E93\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E55\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
+        }
+      ]
     },
     {
       "name": "Xyhopshaman",
@@ -246,8 +253,8 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Enhancement",
-      "playedTime": 336237,
-      "achievementPoints": 1515,
+      "playedTime": 337428,
+      "achievementPoints": 1525,
       "artifactWeapon": "Doomhammer",
       "artifactRelics": 1,
       "artifactTraits": 13,
@@ -264,7 +271,7 @@
         }
       ],
       "artifactKnowledge": 8,
-      "itemLevel": 784.56,
+      "itemLevel": 792.38,
       "legendaries": []
     },
     {
@@ -275,7 +282,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Destruction",
-      "playedTime": 2320111,
+      "playedTime": 2320120,
       "achievementPoints": 4460,
       "artifactWeapon": "Scepter of Sargeras",
       "artifactRelics": 3,
@@ -317,7 +324,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Arms",
-      "playedTime": 267572,
+      "playedTime": 269666,
       "achievementPoints": 1450,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 2,
@@ -330,7 +337,7 @@
         }
       ],
       "artifactKnowledge": 22,
-      "itemLevel": 838.19,
+      "itemLevel": 839.75,
       "legendaries": []
     }
   ]
