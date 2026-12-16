@@ -37,6 +37,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuickUpdate", "QuickUpdate\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RatedBgRosterExporter", "RatedBgRosterExporter\RatedBgRosterExporter.csproj", "{2FF4B30A-334F-4EEF-866D-4C20DAFC174F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChristmasGiveawayExporter", "ChristmasGiveawayExporter\ChristmasGiveawayExporter.csproj", "{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -251,6 +253,18 @@ Global
 		{2FF4B30A-334F-4EEF-866D-4C20DAFC174F}.Release|x64.Build.0 = Release|Any CPU
 		{2FF4B30A-334F-4EEF-866D-4C20DAFC174F}.Release|x86.ActiveCfg = Release|Any CPU
 		{2FF4B30A-334F-4EEF-866D-4C20DAFC174F}.Release|x86.Build.0 = Release|Any CPU
+		{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}.Debug|x64.Build.0 = Debug|Any CPU
+		{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}.Debug|x86.Build.0 = Debug|Any CPU
+		{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}.Release|x64.ActiveCfg = Release|Any CPU
+		{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}.Release|x64.Build.0 = Release|Any CPU
+		{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}.Release|x86.ActiveCfg = Release|Any CPU
+		{0E371F9E-3CAA-4C0A-BBE7-42851A1CC9CF}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

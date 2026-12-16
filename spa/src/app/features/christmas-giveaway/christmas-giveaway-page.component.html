@@ -1,0 +1,76 @@
+<main class="giveaway-page">
+  <header class="page-heading">
+    <img class="mount" src="assets/giveaway-mount.webp" alt="" width="80" height="75" />
+    <div>
+      <p class="eyebrow">Luminous Starseeker</p>
+      <h1>Christmas Giveaway</h1>
+      <p class="intro">The characters in the draw, side by side on the five stats that decide who wins the mount.</p>
+    </div>
+  </header>
+
+  <app-load-state
+    [loading]="isLoading()"
+    [error]="loadError()"
+    [skeleton]="['rows:5']"
+    loadingText="Loading the giveaway..."
+    (retry)="loadData()" />
+
+  @if (!isLoading() && !loadError()) {
+    <section class="giveaway-card" aria-labelledby="giveaway-ladder-title">
+      <h2 id="giveaway-ladder-title" class="visually-hidden">Characters in the draw</h2>
+      @if (characters().length) {
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="character-cell">Character</th>
+                @for (column of columns; track column.key) {
+                  <th scope="col" class="number" [attr.aria-sort]="ariaSort(column.key)">
+                    <button
+                      type="button"
+                      class="sort-button"
+                      [class.is-active]="sortKey() === column.key"
+                      [attr.aria-label]="sortLabel(column)"
+                      [title]="'Sort by ' + column.name"
+                      (click)="sortBy(column.key)">{{ column.label }}</button>
+                  </th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (character of characters(); track character.realm + '/' + character.name) {
+                <tr [class.not-found]="character.notFound">
+                  <td class="character-cell">
+                    <a class="character-name" [href]="armoryUrl(character)" target="_blank" rel="noopener noreferrer" [style.color]="classColor(character)">{{ character.name }}</a>
+                    <span class="character-realm">{{ character.realm }}</span>
+                  </td>
+                  @if (character.notFound) {
+                    <td class="missing-note" [attr.colspan]="columns.length">Not found on the armory</td>
+                  } @else {
+                    @for (column of columns; track column.key) {
+                      <td class="number" [class.is-sorted]="sortKey() === column.key">
+                        @if (column.key === 'raidScore' && character.raidRole; as role) {
+                          <img class="raid-role" [src]="roleIcon(role)" [title]="roleLabel(role)" [alt]="roleLabel(role)" width="12" height="12" />
+                        }
+                        @if (character[column.key]; as value) {
+                          {{ value | number: column.digits }}
+                        } @else {
+                          <span class="no-value">—</span>
+                        }
+                      </td>
+                    }
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">
+          Raid is the {{ raid()?.difficulty ?? 'Mythic' }} score in {{ raid()?.name ?? 'the raid' }}, in the role the character plays most. No score or rating counts as 0.
+        </p>
+      } @else {
+        <p class="empty">Nobody is on the list yet.</p>
+      }
+    </section>
+  }
+</main>

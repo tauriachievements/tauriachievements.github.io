@@ -159,6 +159,13 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       { label: 'Season Champions', tab: 'Champions', path: '/hall-of-fame' },
       { label: 'AP Chest Looters', path: '/ap-chest-looters', tag: 'Archive' }
     ]
+  },
+  {
+    id: 'christmas-giveaway',
+    label: 'Giveaway',
+    pages: [
+      { label: 'Christmas Giveaway', path: '/christmas-giveaway' }
+    ]
   }
 ];
 

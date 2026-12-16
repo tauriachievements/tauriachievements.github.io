@@ -17,7 +17,7 @@ folders:
 | `shared/motion/` | the motion directives and their helpers (`motion.ts`, `count-up.ts`, `decode-text.ts`) |
 | `game/` | the game's own tables and links: `wow.ts`, `wow-specs.ts`, `class-colors.ts`, `armory.ts`, the class and race icon helpers, and the asset paths in `classIconHelper.ts` (class icons, class crests, spec art) |
 | `players/` | the ladder's data, `Players.csv` and `RareAchievements.json`: the `Character` model, `DataSyncService`, `LadderLastUpdatedService`, the rare-achievement service, groups and summaries, the realm, faction and class filter options, and the player test fixture. The Ladder, Achievements and Realm Stats pages read it |
-| `features/<area>/` | one folder per menu section (`ladder`, `achievements`, `pvp`, `raids`, `mythic-plus`, `realm-stats`, `hall-of-fame`), plus `guild-analysis` (the unlisted guild pages) and `support`. A feature holds its pages, their pure logic and specs, its child components, its data service and its SCSS partial |
+| `features/<area>/` | one folder per menu section (`ladder`, `achievements`, `pvp`, `raids`, `mythic-plus`, `realm-stats`, `hall-of-fame`, `christmas-giveaway`), plus `guild-analysis` (the unlisted guild pages) and `support`. A feature holds its pages, their pure logic and specs, its child components, its data service and its SCSS partial |
 
 Imports point down, never across:
 
@@ -334,7 +334,7 @@ loads, and a placeholder in each image until it downloads.
 ### The boot skeleton
 
 - `index.html` holds a static skeleton inside `<app-root>`: a header laid out on the real
-  header's grid, at its 1499, 1023, 960 and 640 px breakpoints, and one of three page shapes. A
+  header's grid, at its 1499, 1339, 1023, 960 and 640 px breakpoints, and one of three page shapes. A
   script after the 404 path restore picks the shape from the address and sets `data-boot` on
   `<html>`:
   - `mythic-plus`: a switch, dungeon tiles and a chart, then a toolbar and table above 900 px,
@@ -534,6 +534,13 @@ decision (ask first).
   desktop a page with one adds its own bottom padding.
 - `.update-bar` has a `view-transition-name`, which makes it a backdrop root: a
   `backdrop-filter` inside the header never blurs the page. Use opaque backgrounds there.
+- The bar fits every section's label beside the timestamp, Support and Discord from 961 px up.
+  Below 1340 px the timestamp drops "Last updated:", the year and the time zone (`Dec 16 - 20:20`),
+  and below 1024 px the section links narrow from 14 to 12 px a side. A section's `label` is what
+  the bar shows, so a long page name gets a short section label: the Christmas Giveaway page sits
+  in a section labelled "Giveaway", while the menu button and the drawer show the page's own
+  label. Check 961, 1024 and 1339 px after adding a section: the nav is centred, so every label
+  added takes half its width from each side.
 - At ≤960 px the sections give way to a menu button that opens a `<dialog>` drawer. Support and
   Discord stay in the header at every width, Discord as just its logo from 1499 px down, so a
   phone's bar reads: menu button and page name, the timestamp, Support, the Discord logo. The

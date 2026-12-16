@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { importAppModule } = require("./app-modules");
+const { readCountedBossKills } = require("./raid-log-files");
 
 const SRC_DIR = path.join(__dirname, "..", "src");
 const SEALED_DIR = path.join(SRC_DIR, "hall-of-fame-seasons");
@@ -93,21 +94,11 @@ function speedRecords(index, difficulty, { raidClears }) {
 
 function raidChampions(srcDir, modules) {
   const { raidLogs, raidScores, tierList } = modules;
-  const file = readJson(srcDir, `${raidLogs.RAID_LOGS_DATA_DIR}/index.json`);
-  const index = raidLogs.decodeIndex(file);
-  const difficulty = index.difficulties.find((entry) => entry.slug === RAID_DIFFICULTY);
+  const { file, index, difficulty, bossKills } = readCountedBossKills(srcDir, raidLogs, RAID_DIFFICULTY);
   if (!difficulty) {
     return { generatedAt: file.generatedAt };
   }
 
-  const bossKills = index.bosses.map((boss) => {
-    const bossFile = raidLogs.bossFilePath(boss, difficulty);
-    return fs.existsSync(path.join(srcDir, bossFile))
-      ? raidLogs
-          .decodeBossFile(readJson(srcDir, bossFile), boss, difficulty, index.specs, index.invalidLogs)
-          .filter((kill) => kill.invalid === undefined)
-      : [];
-  });
   const scores = raidScores.scoresBySpec(index.bosses, bossKills);
   const champions = raidScores.specChampions(scores).map(({ spec, champions: scores }) => ({
     spec: spec.id,

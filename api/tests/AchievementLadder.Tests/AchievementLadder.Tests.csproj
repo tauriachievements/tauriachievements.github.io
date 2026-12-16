@@ -27,5 +27,6 @@
     <ProjectReference Include="..\..\GuildAnalysisExporter\GuildAnalysisExporter.csproj" />
     <ProjectReference Include="..\..\QuickUpdate\QuickUpdate.csproj" />
     <ProjectReference Include="..\..\RatedBgRosterExporter\RatedBgRosterExporter.csproj" />
+    <ProjectReference Include="..\..\ChristmasGiveawayExporter\ChristmasGiveawayExporter.csproj" />
   </ItemGroup>
 </Project>

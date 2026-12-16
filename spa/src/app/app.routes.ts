@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { ACHIEVEMENTS_ROUTES } from './features/achievements/achievements.routes';
+import { CHRISTMAS_GIVEAWAY_ROUTES } from './features/christmas-giveaway/christmas-giveaway.routes';
 import { GUILD_ANALYSIS_ROUTES } from './features/guild-analysis/guild-analysis.routes';
 import { HALL_OF_FAME_ROUTES } from './features/hall-of-fame/hall-of-fame.routes';
 import { LADDER_ROUTES } from './features/ladder/ladder.routes';
@@ -17,6 +18,7 @@ export const routes: Routes = [
   ...MYTHIC_PLUS_ROUTES,
   ...REALM_STATS_ROUTES,
   ...HALL_OF_FAME_ROUTES,
+  ...CHRISTMAS_GIVEAWAY_ROUTES,
   ...SUPPORT_ROUTES,
   ...GUILD_ANALYSIS_ROUTES,
   {

@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using Tauri.Core.Helpers;
 
-namespace ArenaLadderExporter;
+namespace Tauri.Core.Infrastructure;
 
 public sealed record ArenaLadderPlayer(
     int Guid,
