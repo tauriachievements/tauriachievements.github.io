@@ -48,6 +48,7 @@ export interface KillChartPoint {
   offSpec: boolean;
   showLabel: boolean;
   edge?: 'start' | 'end';
+  labelEdge?: 'start' | 'end';
   flip: boolean;
 }
 
@@ -147,6 +148,7 @@ export function killChart(
   const labelled = labelledColumns(count, maxLabels);
   const points = history.kills.map<KillChartPoint>((kill, index) => {
     const relative = relativeOf(kill.value);
+    const edge = columns > 1 && index === 0 ? 'start' : columns > 1 && index === columns - 1 ? 'end' : undefined;
     return {
       kill,
       bottom: bottomOf(kill.value),
@@ -155,7 +157,8 @@ export function killChart(
       best: kill === history.best,
       offSpec: mainSpecId !== undefined && kill.member.spec?.id !== mainSpecId,
       showLabel: labelled.has(index),
-      edge: columns > 1 && index === 0 ? 'start' : columns > 1 && index === columns - 1 ? 'end' : undefined,
+      edge,
+      labelEdge: trend && index === count - 1 ? 'end' : edge,
       flip: columns > 1 && index >= columns / 2
     };
   });

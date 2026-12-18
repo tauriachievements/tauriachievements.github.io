@@ -261,6 +261,14 @@ describe('killChart with a prediction', () => {
     expect(chart.points.map(point => [point.flip, point.edge])).toEqual([[false, 'start'], [false, undefined], [true, undefined]]);
   });
 
+  it('lines the latest kill\'s labels up with its right side, so they stay inside the chart before the prediction', () => {
+    const chart = predicted([appearance(1, 1_000, 330), appearance(2, 2_000, 440), appearance(3, 3_000, 550)]);
+    const unpredicted = killChart(killHistory([appearance(1, 1_000, 330), appearance(2, 2_000, 440), appearance(3, 3_000, 550)], 'dps'), 1_000, 63, 12)!;
+
+    expect(chart.points.map(point => point.labelEdge)).toEqual(['start', undefined, 'end']);
+    expect(unpredicted.points.map(point => point.labelEdge)).toEqual(['start', undefined, 'end']);
+  });
+
   it('makes room for a prediction above the best anyone did', () => {
     const chart = predicted([appearance(1, 1_000, 800), appearance(2, 2_000, 900), appearance(3, 3_000, 1_000)]);
 
