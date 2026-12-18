@@ -78,6 +78,16 @@ describe('MythicPlusRunsListComponent', () => {
     expect(names).toEqual(['Tank', 'Healer', 'Dps']);
   });
 
+  it('sizes the cards rank column for the widest rank on the page', () => {
+    const fixture = TestBed.createComponent(MythicPlusRunsListComponent);
+    fixture.componentRef.setInput('rows', [runRow('a', 38038), runRow('b', 7975)]);
+    fixture.componentRef.setInput('cards', true);
+    fixture.detectChanges();
+
+    const list: HTMLElement = fixture.nativeElement.querySelector('.run-cards');
+    expect(list.style.getPropertyValue('--rank-digits')).toBe('5');
+  });
+
   it('renders the table on wide screens', () => {
     const element: HTMLElement = render(false).nativeElement;
 

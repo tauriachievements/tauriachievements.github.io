@@ -1,10 +1,10 @@
 import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { upgradeStars } from './mythic-plus';
 import { MythicPlusRunDetailsComponent } from './mythic-plus-run-details.component';
 import { VIDEO_ICON_PATH } from './mythic-plus-videos';
-import { RunRow } from './mythic-plus-views';
+import { RunRow, rankDigits } from './mythic-plus-views';
 
 @Component({
   selector: 'app-mythic-plus-runs-list',
@@ -25,6 +25,8 @@ export class MythicPlusRunsListComponent {
   readonly runOrderChange = output<'best' | 'latest'>();
 
   readonly toggleRun = output<string>();
+
+  readonly rankDigits = computed(() => rankDigits(this.rows()));
 
   private readonly now = signal(Date.now());
 

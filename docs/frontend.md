@@ -658,6 +658,13 @@ Phones come first (see the product rules in [AGENTS.md](../AGENTS.md)).
     `justify-content: start`.
   - A scrolling container becomes the sticky reference of what's inside it: a table header
     that sticks to the page stops sticking once its table sits in an `overflow-x: auto` box.
+  - A card's rank column sized for the top ranks overflows once ranks grow: Mythic+ run ranks
+    reach six digits in the newest-first lists. The runs list's cards size the column for the
+    widest rank on the page (`rankDigits` in `mythic-plus-views.ts`, set as `--rank-digits` on
+    the list), so every card lines up, and shrink a rank of five or more digits down to the
+    roster's .8rem, so the top line's video icon still fits at 320 px. The layout check doesn't
+    catch text running into a neighbouring grid cell that doesn't clip, so check a new rank
+    column with the largest rank the data has.
     The guild page wraps its roster in one only when the table is wider than its column
     (`isTableOverflowing`).
   - A dropdown in a wrapping row of filters needs a column at least as wide as its menu
