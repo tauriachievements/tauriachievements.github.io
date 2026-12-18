@@ -255,6 +255,15 @@ describe('killChart with a prediction', () => {
     expect(long.prediction?.trend).toBe('1.5,70.00 7.5,10.00');
   });
 
+  it('counts the Next tick as a label slot when not every kill gets one, so the latest kill\'s tick leaves it room', () => {
+    const kills = Array.from({ length: 11 }, (_, index) => appearance(index, index * 1_000, 500 + index * 10));
+    const labelledOf = (count: number) => killChart(killHistory(kills.slice(0, count), 'dps'), 1_000, 63, 5, true)!
+      .points.flatMap((point, index) => point.showLabel ? [index] : []);
+
+    expect(labelledOf(11)).toEqual([0, 3, 6, 8]);
+    expect(labelledOf(5)).toEqual([0, 1, 2, 3, 4]);
+  });
+
   it('leaves the end of the chart and the right half to the prediction', () => {
     const chart = predicted([appearance(1, 1_000, 330), appearance(2, 2_000, 440), appearance(3, 3_000, 550)]);
 
