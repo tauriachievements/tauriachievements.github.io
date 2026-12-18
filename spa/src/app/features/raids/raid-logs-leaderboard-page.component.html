@@ -191,6 +191,7 @@
                 </th>
                 <th scope="col" class="num center col-bosses">Bosses</th>
                 <th scope="col" class="num center phone-hidden col-ilvl">Item level</th>
+                <th scope="col" class="num center phone-hidden col-traits">Traits</th>
               </tr>
             </thead>
             <tbody>
@@ -239,6 +240,7 @@
                   </td>
                   <td class="num center">{{ entry.killed }}/{{ entry.bosses.length }}</td>
                   <td class="num center phone-hidden col-ilvl">{{ entry.itemLevel }}</td>
+                  <td class="num center phone-hidden col-traits">{{ entry.traits ?? '-' }}</td>
                 </tr>
               }
             </tbody>

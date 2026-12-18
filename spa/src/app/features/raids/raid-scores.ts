@@ -166,6 +166,7 @@ export interface CharacterScore {
   spec?: RaidSpec;
   faction: number;
   itemLevel: number;
+  traits?: number;
   bosses: BossPerformance[];
   killed: number;
   performance: number;
@@ -251,6 +252,7 @@ export function scoreCharacters(
 
   interface Tally {
     latest: Appearance;
+    latestTraits?: Appearance;
     specs: Map<RaidSpec, { count: number; at: number }>;
     bests: Array<Appearance | undefined>;
   }
@@ -280,6 +282,10 @@ export function scoreCharacters(
 
         if (kill.killedAt > tally.latest.kill.killedAt) {
           tally.latest = { member, kill };
+        }
+
+        if (member.traits !== undefined && (!tally.latestTraits || kill.killedAt > tally.latestTraits.kill.killedAt)) {
+          tally.latestTraits = { member, kill };
         }
 
         const spec = tally.specs.get(member.spec) ?? { count: 0, at: 0 };
@@ -313,6 +319,7 @@ export function scoreCharacters(
       spec,
       faction: raceFaction(member.character.race) ?? kill.faction,
       itemLevel: member.itemLevel,
+      traits: tally.latestTraits?.member.traits,
       bosses: performances,
       killed: performances.filter(entry => entry.best).length,
       performance,

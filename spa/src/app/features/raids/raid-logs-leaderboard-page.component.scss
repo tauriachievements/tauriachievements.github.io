@@ -123,6 +123,7 @@ th.col-character { width: 240px; }
 th.col-score { width: 160px; }
 th.col-bosses { width: 110px; }
 th.col-ilvl { width: 120px; }
+th.col-traits { width: 90px; }
 
 td.rank { font-weight: 700; }
 .race-icon { border-radius: 50%; }
@@ -159,7 +160,7 @@ td.guild { font-weight: 600; }
 
 @media (max-width: 1100px) {
   th.col-character { width: 200px; }
-  .col-ilvl { display: none; }
+  .col-ilvl, .col-traits { display: none; }
 }
 
 @media (max-width: 960px) {
