@@ -52,8 +52,8 @@
             <li
               class="column"
               [class.flip]="point.flip"
-              [class.edge-start]="point.edge === 'start'"
-              [class.edge-end]="point.edge === 'end'"
+              [class.edge-start]="point.labelEdge === 'start'"
+              [class.edge-end]="point.labelEdge === 'end'"
               [style.--at]="point.bottom + '%'">
               <a
                 class="kill"

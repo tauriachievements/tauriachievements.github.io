@@ -739,7 +739,10 @@ column is the link to its kill's log. A mouse gets a tooltip, while a tap opens 
 talent icons do. The same component, with `compact`, draws the small progress line in each boss
 row, without links. With `predict`, `killChart` adds one more column for the predicted next kill
 ([scoring.md](scoring.md)): a hollow dot, a dashed line from the latest kill and a "Next" tick,
-with the grid sized by `columns`, not by the number of kills. The full chart also draws the
+with the grid sized by `columns`, not by the number of kills. A point's `edge` lines its date
+tick up with the chart's first or last column; its `labelEdge` does the same for its value and
+PR labels, and with a prediction it is `end` on the latest kill too, so its "under PR" label
+grows leftwards instead of running past the chart on a phone. The full chart also draws the
 dotted trend line the prediction sits on; the compact one leaves it out, as 30 px is too short
 for two lines. A click anywhere on a boss row opens its chart, as on the Mythic+ runs list:
 the `tr` toggles, and the links and the toggle button inside it stop the click from reaching it.
