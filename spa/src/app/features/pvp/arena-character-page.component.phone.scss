@@ -1,5 +1,6 @@
 @media (max-width: 899px) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid,
+  .matchup-groups { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {

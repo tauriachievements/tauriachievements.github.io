@@ -261,6 +261,98 @@
 .won { color: #7fd99a; }
 .lost { color: #ff8f86; }
 
+.matchup-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 28px;
+}
+
+.matchup-group {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+
+.card h3.matchup-comp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.comp-icons {
+  display: inline-flex;
+  gap: 3px;
+
+  img { border-radius: 4px; }
+}
+
+.comp-name { min-width: 0; }
+
+.comp-record {
+  color: #bdb8ab;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lengths,
+.kills {
+  margin: 0;
+  color: #bdb8ab;
+  font-size: 0.78rem;
+}
+
+.kills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.kills-label { color: #8f8a7d; }
+
+.kill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+
+  img { border-radius: 3px; }
+}
+
+.callouts {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+}
+
+.callout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+
+  dt {
+    color: #8f8a7d;
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    color: #bdb8ab;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &.best .callout-comp { color: #7fd99a; }
+  &.worst .callout-comp { color: #ff8f86; }
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

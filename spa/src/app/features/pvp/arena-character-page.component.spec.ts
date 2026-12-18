@@ -14,8 +14,8 @@ function game(matchId: number, teamSize: 2 | 3, won: boolean): ArenaDataGame {
   return [
     matchId, teamSize, 1790000000 + matchId * 600, 150, 572, won ? 1 : 0,
     267, 1800, won ? 12 : -10, 1850, 5, 1000000, 300000, 900000, 1, won ? 0 : 1,
-    teamSize === 3 ? [[1, 65, 1800], [3, 256, 1800]] : [[1, 65, 1800]],
-    [[2, 71, 1900]]
+    teamSize === 3 ? [[1, 65, 1800, 200000, 900000, 0], [3, 256, 1800, 100000, 600000, 0]] : [[1, 65, 1800, 200000, 900000, 0]],
+    [[2, 71, 1900, 1500000, 0, won ? 0 : 1]]
   ];
 }
 
@@ -109,6 +109,17 @@ describe('ArenaCharacterPageComponent', () => {
 
     expect(location.path()).toBe('/arena/character/evermoon/Diaara?bracket=2v2');
     expect(element.querySelector('.tiles')?.textContent).toContain('2,561');
+  });
+
+  it('shows how each of the character\'s comps did against each enemy comp', async () => {
+    const { element } = await render('/arena/character/evermoon/Diaara', [game(1, 2, true), game(2, 2, false), game(3, 2, true)]);
+    const group = element.querySelector('.matchups .matchup-group');
+
+    expect(group?.querySelector('.matchup-comp')?.textContent).toContain('Holy Paladin + Destruction Warlock');
+    expect(group?.querySelector('.matchup-comp')?.textContent).toContain('2–1');
+    expect(group?.querySelector('.lengths')?.textContent).toContain('Wins last 2:30 on average, losses 2:30');
+    expect(group?.querySelector('app-arena-win-rate-list')?.textContent).toContain('Arms Warrior');
+    expect(group?.querySelector('app-arena-win-rate-list .details')?.textContent).toContain('damage 1.2M vs 1.5M');
   });
 
   it('writes the name as the character has it', async () => {

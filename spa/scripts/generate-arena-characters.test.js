@@ -119,3 +119,21 @@ test("a file holds only the maps its games were played on", () => {
 
   assert.deepEqual(characterIn(files, "Evermoon", "Solo").shard.maps, { 1505: "Nagrand Arena" });
 });
+
+test("each teammate and opponent carries their spec, MMR, damage, healing and killing blows", () => {
+  const players = [player(1, "Diaara"), player(2, "Partner", "Evermoon", 2), player(3, "Foe", "Tauri", 1)];
+  const files = buildArenaCharacterFiles(archive(players, [
+    [100, 2, 1000, 90000, 572, 1, [
+      member(0, 1, 267, 1500, 12),
+      member(1, 1, 65, 1500, 12, { mmr: 1700, damage: 111, healing: 222, killingBlows: 2 }),
+      member(2, 0, 71, 1500, -12, { mmr: 1600, damage: 333, healing: 44, killingBlows: 0 }),
+    ]],
+  ]));
+
+  const diaara = characterIn(files, "Evermoon", "Diaara");
+  const [match] = diaara.matches;
+  const named = (side) => side.map(([index, ...rest]) => [diaara.shard.players[index][0], ...rest]);
+  assert.equal(diaara.shard.v, 2);
+  assert.deepEqual(named(match[16]), [["Partner", 65, 1700, 111, 222, 2]]);
+  assert.deepEqual(named(match[17]), [["Foe", 71, 1600, 333, 44, 0]]);
+});

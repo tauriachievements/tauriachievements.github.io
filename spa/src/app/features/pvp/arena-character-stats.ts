@@ -48,6 +48,37 @@ export interface CompStat {
   readonly winRate: number;
 }
 
+export interface CompMatchup {
+  readonly specs: readonly number[];
+  readonly games: number;
+  readonly wins: number;
+  readonly winRate: number;
+  readonly averageWinSeconds: number | undefined;
+  readonly averageLossSeconds: number | undefined;
+  readonly averageDamage: number;
+  readonly averageEnemyDamage: number;
+  readonly averageHealing: number;
+  readonly averageEnemyHealing: number;
+}
+
+export interface KillingBlowShare {
+  readonly spec: number;
+  readonly share: number;
+}
+
+export interface CompMatchupGroup {
+  readonly specs: readonly number[];
+  readonly games: number;
+  readonly wins: number;
+  readonly winRate: number;
+  readonly averageWinSeconds: number | undefined;
+  readonly averageLossSeconds: number | undefined;
+  readonly killingBlows: readonly KillingBlowShare[];
+  readonly matchups: readonly CompMatchup[];
+  readonly best: CompMatchup | undefined;
+  readonly worst: CompMatchup | undefined;
+}
+
 export interface ClassMatchup {
   readonly classId: number;
   readonly games: number;
@@ -190,6 +221,41 @@ export function ownComps(games: readonly ArenaGame[]): CompStat[] {
 
 export function enemyComps(games: readonly ArenaGame[]): CompStat[] {
   return compStats(games, game => game.opponents.map(slot => slot.spec));
+}
+
+export const MATCHUP_MIN_GAMES = 3;
+
+export function compMatchups(games: readonly ArenaGame[]): CompMatchupGroup[] {
+  interface Played { specs: number[]; games: ArenaGame[] }
+  const groups = new Map<string, Played & { byEnemy: Map<string, Played> }>();
+  for (const game of games) {
+    const own = knownComp([game.spec, ...game.teammates.map(slot => slot.spec)]);
+    const enemy = knownComp(game.opponents.map(slot => slot.spec));
+    if (!own || !enemy) {
+      continue;
+    }
+    const group = groups.get(own.join('+')) ?? { specs: own, games: [], byEnemy: new Map<string, Played>() };
+    group.games.push(game);
+    const matchup: Played = group.byEnemy.get(enemy.join('+')) ?? { specs: enemy, games: [] };
+    matchup.games.push(game);
+    group.byEnemy.set(enemy.join('+'), matchup);
+    groups.set(own.join('+'), group);
+  }
+
+  return [...groups.values()]
+    .map(group => {
+      const matchups = [...group.byEnemy.values()].map(({ specs, games: played }) => compMatchup(specs, played)).sort(byGames);
+      const settled = matchups.filter(matchup => matchup.games >= MATCHUP_MIN_GAMES);
+      return {
+        specs: group.specs,
+        ...gameLengths(group.games),
+        killingBlows: killingBlowShares(group.games),
+        matchups,
+        best: pickBest(settled.filter(matchup => matchup.winRate >= 0.5), (left, right) => right.winRate - left.winRate || right.games - left.games),
+        worst: pickBest(settled.filter(matchup => matchup.winRate < 0.5), (left, right) => left.winRate - right.winRate || right.games - left.games)
+      };
+    })
+    .sort(byGames);
 }
 
 export function classMatchups(games: readonly ArenaGame[]): ClassMatchup[] {
@@ -349,8 +415,8 @@ function mostPlayedSpec(specs: ReadonlyMap<number, number>): number {
 function compStats(games: readonly ArenaGame[], specsOf: (game: ArenaGame) => number[]): CompStat[] {
   const comps = new Map<string, { specs: number[]; games: number; wins: number }>();
   for (const game of games) {
-    const specs = specsOf(game).sort((left, right) => left - right);
-    if (specs.length === 0 || specs.some(spec => spec <= 0)) {
+    const specs = knownComp(specsOf(game));
+    if (!specs) {
       continue;
     }
     const key = specs.join('+');
@@ -362,9 +428,53 @@ function compStats(games: readonly ArenaGame[], specsOf: (game: ArenaGame) => nu
 
   return [...comps.values()]
     .map(entry => ({ ...entry, winRate: share(entry.wins, entry.games) }))
-    .sort((left, right) =>
-      right.games - left.games || right.wins - left.wins || left.specs.join('+').localeCompare(right.specs.join('+'))
-    );
+    .sort(byGames);
+}
+
+function knownComp(specs: number[]): number[] | undefined {
+  return specs.length > 0 && specs.every(spec => spec > 0) ? specs.sort((left, right) => left - right) : undefined;
+}
+
+function gameLengths(games: readonly ArenaGame[]): Pick<CompMatchup, 'games' | 'wins' | 'winRate' | 'averageWinSeconds' | 'averageLossSeconds'> {
+  const wins = games.filter(game => game.won);
+  const losses = games.filter(game => !game.won);
+  return {
+    games: games.length,
+    wins: wins.length,
+    winRate: share(wins.length, games.length),
+    averageWinSeconds: wins.length > 0 ? average(wins, game => game.lengthSeconds) : undefined,
+    averageLossSeconds: losses.length > 0 ? average(losses, game => game.lengthSeconds) : undefined
+  };
+}
+
+function compMatchup(specs: number[], games: readonly ArenaGame[]): CompMatchup {
+  return {
+    specs,
+    ...gameLengths(games),
+    averageDamage: average(games, game => game.damage + sum(game.teammates, slot => slot.damage)),
+    averageEnemyDamage: average(games, game => sum(game.opponents, slot => slot.damage)),
+    averageHealing: average(games, game => game.healing + sum(game.teammates, slot => slot.healing)),
+    averageEnemyHealing: average(games, game => sum(game.opponents, slot => slot.healing))
+  };
+}
+
+function killingBlowShares(games: readonly ArenaGame[]): KillingBlowShare[] {
+  const bySpec = new Map<number, number>();
+  for (const game of games) {
+    for (const { spec, killingBlows } of [game, ...game.teammates]) {
+      bySpec.set(spec, (bySpec.get(spec) ?? 0) + killingBlows);
+    }
+  }
+  const total = sum([...bySpec.values()], blows => blows);
+  return total === 0
+    ? []
+    : [...bySpec]
+      .map(([spec, blows]) => ({ spec, share: blows / total }))
+      .sort((left, right) => right.share - left.share || left.spec - right.spec);
+}
+
+function byGames(left: CompStat, right: CompStat): number {
+  return right.games - left.games || right.wins - left.wins || left.specs.join('+').localeCompare(right.specs.join('+'));
 }
 
 function upsetMargin(game: ArenaGame): number | undefined {

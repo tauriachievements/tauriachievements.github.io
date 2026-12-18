@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const FILE_VERSION = 1;
+const FILE_VERSION = 2;
 
 const srcDir = path.join(__dirname, "..", "src");
 const archivePath = path.join(srcDir, "arena-matches.json");
@@ -32,7 +32,7 @@ function perspectives(archive) {
   const byPlayer = new Map();
   for (const [matchId, teamSize, startUnix, lengthMs, mapId, winningSide, members] of archive.matches) {
     for (const self of members) {
-      const slot = (other) => [other[0], other[2], other[5]];
+      const slot = (other) => [other[0], other[2], other[5], other[7], other[8], other[11]];
       const line = [
         matchId, teamSize, startUnix, Math.round(lengthMs / 1000), mapId, won(self, winningSide) ? 1 : 0,
         self[2], self[3], self[4], self[5], self[6], self[7], self[8], self[9], self[11], self[12],
@@ -103,7 +103,7 @@ function buildArenaCharacterFiles(archive, { scannedAt = null } = {}) {
       file.maps[line[4]] = mapNames.get(line[4]) ?? "";
       return [
         ...line.slice(0, 16),
-        ...line.slice(16).map((side) => side.map(([other, spec, mmr]) => [localIndex(other), spec, mmr])),
+        ...line.slice(16).map((side) => side.map(([other, ...numbers]) => [localIndex(other), ...numbers])),
       ];
     });
     file.characters.push([self, games]);

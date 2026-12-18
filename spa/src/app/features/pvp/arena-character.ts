@@ -18,7 +18,9 @@ import {
 export type ArenaDataPlayer = readonly [
   name: string, realm: string, classId: number, race: number, gender: number, faction: number, guild: string
 ];
-export type ArenaDataSlot = readonly [player: number, spec: number, mmr: number];
+export type ArenaDataSlot = readonly [
+  player: number, spec: number, mmr: number, damage: number, healing: number, killingBlows: number
+];
 export type ArenaDataGame = readonly [
   matchId: number, teamSize: number, start: number, lengthSeconds: number, mapId: number, won: number,
   spec: number, rating: number, ratingChange: number, mmr: number, mmrChange: number,
@@ -49,6 +51,9 @@ export interface ArenaSlot {
   readonly person: ArenaPerson;
   readonly spec: number;
   readonly mmr: number;
+  readonly damage: number;
+  readonly healing: number;
+  readonly killingBlows: number;
 }
 
 export interface ArenaGame {
@@ -127,7 +132,8 @@ export function findArenaCharacter(data: ArenaCharacterData, realm: string, name
     return undefined;
   }
 
-  const slot = ([player, spec, mmr]: ArenaDataSlot): ArenaSlot => ({ person: people[player], spec, mmr });
+  const slot = ([player, spec, mmr, damage, healing, killingBlows]: ArenaDataSlot): ArenaSlot =>
+    ({ person: people[player], spec, mmr, damage, healing, killingBlows });
   const games = entry[1].map((game): ArenaGame => ({
     matchId: game[0],
     bracket: game[1] === 3 ? '3v3' : '2v2',

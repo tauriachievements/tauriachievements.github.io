@@ -63,6 +63,13 @@
   font-size: 0.74rem;
 }
 
+.details {
+  grid-column: 1 / -1;
+  color: #8f8a7d;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .bar {
   grid-column: 1 / -1;
   height: 4px;

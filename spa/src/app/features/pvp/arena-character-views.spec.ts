@@ -10,10 +10,76 @@ import {
   highlightCards,
   historyPage,
   mapRows,
+  matchupGroupView,
+  matchupRows,
   ratingChart,
   specRows,
   streakLabel
 } from './arena-character-views';
+
+describe('matchupGroupView', () => {
+  const matchup = (specs: number[], games: number, wins: number) => ({
+    specs, games, wins, winRate: wins / games, averageWinSeconds: 90, averageLossSeconds: 150,
+    averageDamage: 1, averageEnemyDamage: 1, averageHealing: 1, averageEnemyHealing: 1
+  });
+  const strong = matchup([71, 259], 5, 4);
+  const weak = matchup([63, 256], 4, 1);
+  const group = {
+    specs: [105, 251], games: 10, wins: 6, winRate: 0.6, averageWinSeconds: 120, averageLossSeconds: 300,
+    killingBlows: [{ spec: 251, share: 0.75 }, { spec: 105, share: 0.25 }],
+    matchups: [strong, weak, matchup([72, 105], 1, 1)],
+    best: strong,
+    worst: weak
+  };
+
+  it('describes your comp, how long its games last, who lands the kills, and its best and worst matchups', () => {
+    const view = matchupGroupView(group, 2);
+
+    expect(view).toEqual(expect.objectContaining({
+      key: '105+251', label: 'Restoration Druid + Frost Death Knight', games: 10, wins: 6, winRate: 0.6,
+      lengths: 'Wins last 2:00 on average, losses 5:00', hidden: 1
+    }));
+    expect(view.killingBlows).toEqual([
+      { icon: { src: expect.any(String), title: 'Frost Death Knight' }, share: 0.75 },
+      { icon: { src: expect.any(String), title: 'Restoration Druid' }, share: 0.25 }
+    ]);
+    expect(view.rows.map(row => row.key)).toEqual(['71+259', '63+256']);
+    expect(view.best?.key).toBe('71+259');
+    expect(view.worst?.key).toBe('63+256');
+  });
+
+  it('says only what there was: wins or losses', () => {
+    expect(matchupGroupView({ ...group, averageLossSeconds: undefined }, 2).lengths).toBe('Wins last 2:00 on average');
+    expect(matchupGroupView({ ...group, averageWinSeconds: undefined }, 2).lengths).toBe('Losses last 5:00 on average');
+  });
+});
+
+describe('matchupRows', () => {
+  it('names the enemy comp and says how the games went: lengths, then each side\'s damage and healing a game', () => {
+    const [row] = matchupRows([{
+      specs: [71, 259], games: 3, wins: 2, winRate: 2 / 3, averageWinSeconds: 100, averageLossSeconds: 300,
+      averageDamage: 1_250_000, averageEnemyDamage: 980_000, averageHealing: 900_000, averageEnemyHealing: 40_000
+    }]);
+
+    expect(row).toEqual(expect.objectContaining({
+      key: '71+259',
+      label: 'Arms Warrior + Assassination Rogue',
+      games: 3,
+      wins: 2,
+      details: 'Wins 1:40 · losses 5:00 · damage 1.25M vs 980K · healing 900K vs 40K'
+    }));
+    expect(row.icons.map(icon => icon.title)).toEqual(['Arms Warrior', 'Assassination Rogue']);
+  });
+
+  it('leaves out the length of wins or losses there were none of', () => {
+    const [row] = matchupRows([{
+      specs: [71, 259], games: 1, wins: 1, winRate: 1, averageWinSeconds: 95, averageLossSeconds: undefined,
+      averageDamage: 10, averageEnemyDamage: 20, averageHealing: 30, averageEnemyHealing: 0
+    }]);
+
+    expect(row.details).toBe('Wins 1:35 · damage 10 vs 20 · healing 30 vs 0');
+  });
+});
 
 describe('highlightCards', () => {
   const game = (overrides: Partial<ArenaGame>): ArenaGame => ({

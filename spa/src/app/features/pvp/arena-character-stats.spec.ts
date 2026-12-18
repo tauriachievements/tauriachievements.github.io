@@ -7,6 +7,7 @@ import {
   arenaRecord,
   arenaStreaks,
   classMatchups,
+  compMatchups,
   enemyComps,
   favouriteTarget,
   mapStats,
@@ -23,8 +24,8 @@ function person(name: string, classId = 1, realm = 'Evermoon'): ArenaPerson {
   return { name, realm, classId, race: 1, gender: 0, faction: 0, guild: '' };
 }
 
-function slot(who: ArenaPerson, spec: number, mmr = 1500): ArenaSlot {
-  return { person: who, spec, mmr };
+function slot(who: ArenaPerson, spec: number, mmr = 1500, extra: Partial<ArenaSlot> = {}): ArenaSlot {
+  return { person: who, spec, mmr, damage: 0, healing: 0, killingBlows: 0, ...extra };
 }
 
 let nextMatchId = 1;
@@ -178,6 +179,85 @@ describe('comps and matchups', () => {
       { classId: 4, games: 3, wins: 2, winRate: 2 / 3 },
       { classId: 8, games: 1, wins: 1, winRate: 1 }
     ]);
+  });
+});
+
+describe('compMatchups', () => {
+  const frostDk = 251;
+  const restoDruid = 105;
+  const discPriest = 256;
+  const druid = person('Druid', 11);
+  const priest = person('Priest', 5);
+  const games = [
+    game({
+      spec: frostDk, won: true, lengthSeconds: 100, damage: 1000, healing: 0, killingBlows: 2,
+      teammates: [slot(druid, restoDruid, 1500, { damage: 200, healing: 900 })],
+      opponents: [slot(foe, 71, 1500, { damage: 500 }), slot(rogue, 259, 1500, { damage: 400, healing: 100 })]
+    }),
+    game({
+      spec: frostDk, won: false, lengthSeconds: 300, damage: 600, healing: 0, killingBlows: 0,
+      teammates: [slot(druid, restoDruid, 1500, { damage: 100, healing: 1200 })],
+      opponents: [slot(rogue, 259, 1500, { damage: 900, killingBlows: 1 }), slot(foe, 71, 1500, { damage: 800, killingBlows: 1 })]
+    }),
+    game({
+      spec: frostDk, won: true, lengthSeconds: 140, damage: 1400, healing: 0, killingBlows: 1,
+      teammates: [slot(druid, restoDruid, 1500, { damage: 100, healing: 500, killingBlows: 1 })],
+      opponents: [slot(person('Mage', 8), 63, 1500, { damage: 700 }), slot(priest, discPriest, 1500, { damage: 300, healing: 1500 })]
+    }),
+    game({
+      spec: frostDk, won: true, lengthSeconds: 200, damage: 800, healing: 0, killingBlows: 1,
+      teammates: [slot(priest, discPriest, 1500, { damage: 100, healing: 700 })],
+      opponents: [slot(foe, 71), slot(rogue, 259)]
+    }),
+    game({
+      spec: frostDk, won: false, teammates: [slot(druid, restoDruid)], opponents: [slot(foe, 0), slot(rogue, 259)]
+    })
+  ];
+
+  it('splits each of your comps by the enemy comps it met, with what decided the games', () => {
+    const [frostDruid, frostDisc] = compMatchups(games);
+
+    expect(frostDruid).toEqual(expect.objectContaining({
+      specs: [restoDruid, frostDk], games: 3, wins: 2, winRate: 2 / 3,
+      averageWinSeconds: 120, averageLossSeconds: 300,
+      killingBlows: [{ spec: frostDk, share: 0.75 }, { spec: restoDruid, share: 0.25 }]
+    }));
+    expect(frostDruid.matchups).toEqual([
+      {
+        specs: [71, 259], games: 2, wins: 1, winRate: 0.5, averageWinSeconds: 100, averageLossSeconds: 300,
+        averageDamage: 950, averageEnemyDamage: 1300, averageHealing: 1050, averageEnemyHealing: 50
+      },
+      {
+        specs: [63, discPriest], games: 1, wins: 1, winRate: 1, averageWinSeconds: 140, averageLossSeconds: undefined,
+        averageDamage: 1500, averageEnemyDamage: 1000, averageHealing: 500, averageEnemyHealing: 1500
+      }
+    ]);
+    expect(frostDisc).toEqual(expect.objectContaining({ specs: [frostDk, discPriest], games: 1, averageLossSeconds: undefined }));
+  });
+
+  it('leaves out games where a spec on either side is unknown', () => {
+    expect(compMatchups(games).reduce((total, group) => total + group.games, 0)).toBe(4);
+  });
+
+  it('gives no killing blow shares when nobody on the team landed one', () => {
+    const [group] = compMatchups([game({ spec: frostDk, killingBlows: 0, teammates: [slot(druid, restoDruid)], opponents: [slot(foe, 71)] })]);
+
+    expect(group.killingBlows).toEqual([]);
+  });
+
+  it('picks the best matchup among those won at least half the time, and the worst among the rest, from 3 games up', () => {
+    const versus = (opponentSpec: number, won: boolean) =>
+      game({ spec: frostDk, won, teammates: [slot(druid, restoDruid)], opponents: [slot(foe, opponentSpec), slot(rogue, 259)] });
+    const [group] = compMatchups([
+      versus(71, true), versus(71, true), versus(71, false),
+      versus(72, true), versus(72, true), versus(72, true), versus(72, false),
+      versus(73, false), versus(73, false), versus(73, true),
+      versus(70, true), versus(70, true)
+    ]);
+
+    expect(group.best?.specs).toEqual([72, 259]);
+    expect(group.worst?.specs).toEqual([73, 259]);
+    expect(compMatchups([versus(71, true), versus(71, true), versus(71, true)])[0].worst).toBeUndefined();
   });
 });
 

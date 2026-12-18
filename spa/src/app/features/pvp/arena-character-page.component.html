@@ -212,6 +212,61 @@
         </section>
       </div>
 
+      @if (matchupGroups().length > 0) {
+        <section class="card wide matchups">
+          <h2>Comp vs comp</h2>
+          <div class="matchup-groups">
+            @for (group of matchupGroups(); track group.key) {
+              <article class="matchup-group">
+                <h3 class="matchup-comp">
+                  <span class="comp-icons">
+                    @for (icon of group.icons; track $index) {
+                      <img [src]="icon.src" [alt]="icon.title" [attr.title]="icon.title" width="22" height="22" loading="lazy" />
+                    }
+                  </span>
+                  <span class="comp-name">{{ group.label }}</span>
+                  <span class="comp-record"><span class="won">{{ group.wins | number }}</span>–<span class="lost">{{ group.games - group.wins | number }}</span> · {{ group.winRate | percent: '1.0-0' }}</span>
+                </h3>
+                <p class="lengths">{{ group.lengths }}</p>
+                @if (group.killingBlows.length > 0) {
+                  <p class="kills">
+                    <span class="kills-label">Killing blows</span>
+                    @for (kill of group.killingBlows; track $index) {
+                      <span class="kill">
+                        @if (kill.icon; as icon) {
+                          <img [src]="icon.src" [alt]="icon.title" [attr.title]="icon.title" width="18" height="18" loading="lazy" />
+                        }
+                        {{ kill.share | percent: '1.0-0' }}
+                      </span>
+                    }
+                  </p>
+                }
+                @if (group.best || group.worst) {
+                  <dl class="callouts">
+                    @if (group.best; as best) {
+                      <div class="callout best">
+                        <dt>Best against</dt>
+                        <dd><span class="callout-comp">{{ best.label }}</span> {{ best.winRate | percent: '1.0-0' }} · {{ best.wins | number }}–{{ best.games - best.wins | number }}</dd>
+                      </div>
+                    }
+                    @if (group.worst; as worst) {
+                      <div class="callout worst">
+                        <dt>Worst against</dt>
+                        <dd><span class="callout-comp">{{ worst.label }}</span> {{ worst.winRate | percent: '1.0-0' }} · {{ worst.wins | number }}–{{ worst.games - worst.wins | number }}</dd>
+                      </div>
+                    }
+                  </dl>
+                }
+                <app-arena-win-rate-list [rows]="group.rows" [label]="'Enemy comps against ' + group.label" />
+                @if (group.hidden > 0) {
+                  <p class="quiet">and {{ group.hidden | number }} more enemy {{ group.hidden === 1 ? 'comp' : 'comps' }}, met less often</p>
+                }
+              </article>
+            }
+          </div>
+        </section>
+      }
+
       <section class="card wide">
         <h2>Match history</h2>
         <app-arena-character-matches [games]="games()" [page]="page()" [bracket]="bracket()" (pageChange)="goToPage($event)" />

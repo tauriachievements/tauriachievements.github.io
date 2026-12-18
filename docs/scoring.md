@@ -937,6 +937,18 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 - **Comps** are the sorted spec ids of one side: the character with their partners ("Your
   team"), or the opponents ("Against"). A game where any of that side's specs is unknown (0)
   is left out of it. Ordered by games, then wins; the page lists 5 of each.
+- **Comp vs comp** (`compMatchups`) splits the games by your team's comp, then by the enemy comp
+  they met; a game with an unknown spec (0) on either side is left out. Both lists go by games,
+  then wins; the page shows 4 of your comps and 6 enemy comps under each, and counts the rest.
+  For your comp: the average length of its wins and of its losses, and **killing blows**, each
+  of your team's specs' share of the killing blows your team landed (two players of one spec
+  count together). For each enemy comp: the record, the average length of wins and losses, and
+  each side's damage and healing per game (your team's total against theirs). **Best against**
+  is the enemy comp met at least 3 times (`MATCHUP_MIN_GAMES`) with the highest win rate of
+  those won at least half the time, then more games; **worst against** is the one with the
+  lowest win rate of those won less than half the time, then more games. The page doesn't name a
+  kill target: the losing team is almost always all dead at the end (2v2 on 2026-12-18: 15,868
+  losses with both dead, 2,349 with one), so deaths don't tell who was killed first.
 - **Against each class** counts a game once per enemy class in it, however many players of
   that class there were. **Arenas** count games and wins per map, with the average length.
 - **When they play** puts each game in its weekday (Monday first) and hour in the reader's

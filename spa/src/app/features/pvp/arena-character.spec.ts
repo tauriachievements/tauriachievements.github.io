@@ -13,7 +13,7 @@ import {
 import { ArenaLadderFile, ArenaPlayer } from './arena-games';
 
 const data: ArenaCharacterData = {
-  v: 1,
+  v: 2,
   seasonStart: '2026-09-16T00:00:00+02:00',
   scannedAt: '2026-11-08T00:47:37.310Z',
   maps: { 572: 'Ruins of Lordaeron', 1505: 'Nagrand Arena' },
@@ -25,11 +25,11 @@ const data: ArenaCharacterData = {
   ],
   characters: [
     [0, [
-      [100, 2, 1000, 60, 572, 0, 267, 1900, -14, 1980, -9, 500, 600, 700, 0, 1, [[1, 65, 1700]], [[2, 105, 1750], [3, 0, 1400]]],
-      [103, 3, 2000, 152, 1505, 1, 267, 1886, 15, 1969, 12, 12246176, 2506354, 12321844, 1, 0, [[1, 65, 1702]], [[2, 105, 1763]]]
+      [100, 2, 1000, 60, 572, 0, 267, 1900, -14, 1980, -9, 500, 600, 700, 0, 1, [[1, 65, 1700, 300, 400, 1]], [[2, 105, 1750, 900, 50, 0], [3, 0, 1400, 10, 20, 0]]],
+      [103, 3, 2000, 152, 1505, 1, 267, 1886, 15, 1969, 12, 12246176, 2506354, 12321844, 1, 0, [[1, 65, 1702, 1, 1, 0]], [[2, 105, 1763, 1, 1, 0]]]
     ]],
     [2, [
-      [100, 2, 1000, 60, 572, 1, 105, 1700, 14, 1750, 9, 1, 1, 1, 0, 0, [[3, 0, 1400]], [[0, 267, 1980], [1, 65, 1700]]]
+      [100, 2, 1000, 60, 572, 1, 105, 1700, 14, 1750, 9, 1, 1, 1, 0, 0, [[3, 0, 1400, 1, 1, 0]], [[0, 267, 1980, 1, 1, 0], [1, 65, 1700, 1, 1, 0]]]
     ]]
   ]
 };
@@ -77,10 +77,10 @@ describe('findArenaCharacter', () => {
       matchId: 100, bracket: '2v2', start: 1000, lengthSeconds: 60, mapId: 572, map: 'Ruins of Lordaeron', won: false,
       spec: 267, rating: 1900, ratingChange: -14, mmr: 1980, mmrChange: -9,
       damage: 500, healing: 600, damageTaken: 700, killingBlows: 0, deaths: 1,
-      teammates: [{ person: expect.objectContaining({ name: 'Zbafromtemu' }), spec: 65, mmr: 1700 }],
+      teammates: [{ person: expect.objectContaining({ name: 'Zbafromtemu' }), spec: 65, mmr: 1700, damage: 300, healing: 400, killingBlows: 1 }],
       opponents: [
-        { person: expect.objectContaining({ name: 'Heaven', realm: 'Tauri' }), spec: 105, mmr: 1750 },
-        { person: expect.objectContaining({ name: '' }), spec: 0, mmr: 1400 }
+        { person: expect.objectContaining({ name: 'Heaven', realm: 'Tauri' }), spec: 105, mmr: 1750, damage: 900, healing: 50, killingBlows: 0 },
+        { person: expect.objectContaining({ name: '' }), spec: 0, mmr: 1400, damage: 10, healing: 20, killingBlows: 0 }
       ]
     });
     expect(second.bracket).toBe('3v3');

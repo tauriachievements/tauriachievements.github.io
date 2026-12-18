@@ -16,6 +16,9 @@
         <span class="record">{{ row.wins | number }}–{{ row.games - row.wins | number }}@if (row.note) { · {{ row.note }}}</span>
       </span>
       <span class="bar" aria-hidden="true"><span class="fill" [class.low]="row.winRate < 0.5" [style.width.%]="row.winRate * 100"></span></span>
+      @if (row.details) {
+        <span class="details">{{ row.details }}</span>
+      }
     </li>
   }
 </ul>

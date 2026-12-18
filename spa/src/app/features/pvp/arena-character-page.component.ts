@@ -35,6 +35,7 @@ import {
   arenaRecord,
   arenaStreaks,
   classMatchups,
+  compMatchups,
   enemyComps,
   favouriteTarget,
   mapStats,
@@ -55,6 +56,7 @@ import {
   formatCompact,
   highlightCards,
   mapRows,
+  matchupGroupView,
   specIcon,
   specRows,
   streakLabel
@@ -68,6 +70,8 @@ const PARTNERS_SHOWN = 8;
 const TEAMS_SHOWN = 5;
 const OPPONENTS_SHOWN = 6;
 const COMPS_SHOWN = 5;
+const MATCHUP_COMPS_SHOWN = 4;
+const MATCHUPS_SHOWN = 6;
 
 @Component({
   selector: 'app-arena-character-page',
@@ -150,6 +154,9 @@ export class ArenaCharacterPageComponent implements OnInit {
   readonly favouriteTarget = computed(() => favouriteTarget(this.opponents()));
   readonly ownComps = computed(() => compRows(ownComps(this.games()).slice(0, COMPS_SHOWN)));
   readonly enemyComps = computed(() => compRows(enemyComps(this.games()).slice(0, COMPS_SHOWN)));
+  readonly matchupGroups = computed(() =>
+    compMatchups(this.games()).slice(0, MATCHUP_COMPS_SHOWN).map(group => matchupGroupView(group, MATCHUPS_SHOWN))
+  );
   readonly classes = computed(() => classRows(classMatchups(this.games())));
   readonly maps = computed(() => mapRows(mapStats(this.games())));
   readonly specs = computed(() => specRows(specStats(this.games())));

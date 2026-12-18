@@ -6,7 +6,7 @@ import { pageCount, pageSlice } from '../../shared/pager';
 import { signedChange } from '../../shared/scan-change';
 import { formatClock } from '../../shared/time-format';
 import { ArenaGame } from './arena-character';
-import { ArenaHighlights, ClassMatchup, CompStat, MapStat, RatingPoint, SpecStat } from './arena-character-stats';
+import { ArenaHighlights, ClassMatchup, CompMatchup, CompMatchupGroup, CompStat, MapStat, RatingPoint, SpecStat } from './arena-character-stats';
 import { ArenaBracket } from './arena-games';
 
 export const ARENA_HISTORY_PAGE_SIZE = 10;
@@ -64,6 +64,15 @@ function round(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
+export interface MatchupGroupView extends WinRateRow {
+  readonly lengths: string;
+  readonly killingBlows: readonly { readonly icon: WinRateIcon | undefined; readonly share: number }[];
+  readonly rows: readonly WinRateRow[];
+  readonly best: WinRateRow | undefined;
+  readonly worst: WinRateRow | undefined;
+  readonly hidden: number;
+}
+
 export interface WinRateIcon {
   readonly src: string;
   readonly title: string;
@@ -78,6 +87,7 @@ export interface WinRateRow {
   readonly wins: number;
   readonly winRate: number;
   readonly note?: string;
+  readonly details?: string;
 }
 
 export function specTitle(specId: number): string {
@@ -98,6 +108,42 @@ export function compRows(comps: readonly CompStat[]): WinRateRow[] {
     games,
     wins,
     winRate
+  }));
+}
+
+export function matchupGroupView(group: CompMatchupGroup, shown: number): MatchupGroupView {
+  return {
+    ...compRows([group])[0],
+    lengths: lengthsLabel(group.averageWinSeconds, group.averageLossSeconds),
+    killingBlows: group.killingBlows.map(({ spec, share }) => ({ icon: specIcon(spec), share })),
+    rows: matchupRows(group.matchups.slice(0, shown)),
+    best: group.best && matchupRows([group.best])[0],
+    worst: group.worst && matchupRows([group.worst])[0],
+    hidden: Math.max(0, group.matchups.length - shown)
+  };
+}
+
+function lengthsLabel(winSeconds: number | undefined, lossSeconds: number | undefined): string {
+  const clock = (seconds: number) => formatClock(Math.round(seconds));
+  if (winSeconds === undefined) {
+    return lossSeconds === undefined ? '' : `Losses last ${clock(lossSeconds)} on average`;
+  }
+  return lossSeconds === undefined
+    ? `Wins last ${clock(winSeconds)} on average`
+    : `Wins last ${clock(winSeconds)} on average, losses ${clock(lossSeconds)}`;
+}
+
+export function matchupRows(matchups: readonly CompMatchup[]): WinRateRow[] {
+  return matchups.map(matchup => ({
+    ...compRows([matchup])[0],
+    details: [
+      matchup.averageWinSeconds !== undefined ? `Wins ${formatClock(Math.round(matchup.averageWinSeconds))}` : undefined,
+      matchup.averageLossSeconds !== undefined
+        ? `${matchup.averageWinSeconds !== undefined ? 'losses' : 'Losses'} ${formatClock(Math.round(matchup.averageLossSeconds))}`
+        : undefined,
+      `damage ${formatCompact(matchup.averageDamage)} vs ${formatCompact(matchup.averageEnemyDamage)}`,
+      `healing ${formatCompact(matchup.averageHealing)} vs ${formatCompact(matchup.averageEnemyHealing)}`
+    ].filter(part => part !== undefined).join(' · ')
   }));
 }
 
