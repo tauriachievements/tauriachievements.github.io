@@ -281,6 +281,16 @@ describe('MythicPlusPlayersListComponent', () => {
     }
   });
 
+  it('shows the race icon last, after the class and spec icons, in cards and table rows', () => {
+    for (const cards of [true, false]) {
+      const icons: HTMLElement = render(cards).nativeElement.querySelector('.player-icons');
+      expect([...icons.children].map(icon => icon.className)).toEqual(['class-icon', 'spec-icon', 'race-icon']);
+      const race = icons.querySelector('.race-icon');
+      expect(race?.getAttribute('src')).toBe('assets/race-icons/1-0.gif');
+      expect(race?.getAttribute('alt')).toBe('Human');
+    }
+  });
+
   it('opens the profile from anywhere on a table row, and links the name to it', () => {
     const fixture = render(false);
     const router = TestBed.inject(Router);
