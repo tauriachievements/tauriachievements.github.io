@@ -105,7 +105,7 @@ describe('RaidLogsProgressionPageComponent guild emblems', () => {
       ...indexFile,
       previousGeneratedAt: undefined,
       newLogs: undefined,
-      guilds: [['Miracle', 'Evermoon', 1, 1], ['Outlaws', 'Tauri', 0, 2], ['deeznuts', 'Evermoon', 1, 8466]]
+      guilds: [['Miracle', 'Evermoon', 1, 1], ['Newcomers', 'Tauri', 0, 2], ['deeznuts', 'Evermoon', 1, 8466]]
     });
 
     const withNuts = [...element.querySelectorAll('tbody tr')]
@@ -118,12 +118,12 @@ describe('RaidLogsProgressionPageComponent guild emblems', () => {
       .toEqual(['deeznuts', 'Evermoon', 'app-guild-badge']);
   });
 
-  it('puts the skull beside Punishers, and the nuts only beside deeznuts', async () => {
+  it('puts the skull beside Punishers, the hooded outlaw beside Outlaws of Tauri, and the nuts only beside deeznuts', async () => {
     const { element } = await open({
       ...indexFile,
       previousGeneratedAt: undefined,
       newLogs: undefined,
-      guilds: [['Punishers', 'Evermoon', 1, 1], ['Miracle', 'Evermoon', 1, 2], ['deeznuts', 'Evermoon', 1, 8466]]
+      guilds: [['Punishers', 'Evermoon', 1, 1], ['Outlaws', 'Tauri', 0, 2], ['deeznuts', 'Evermoon', 1, 8466]]
     });
 
     const badges = [...element.querySelectorAll('tbody tr')]
@@ -131,9 +131,10 @@ describe('RaidLogsProgressionPageComponent guild emblems', () => {
       .map(row => [
         row.querySelector('.guild-name .strong')?.textContent,
         row.querySelectorAll('app-guild-badge .skull').length,
-        row.querySelectorAll('app-guild-badge .nut').length
+        row.querySelectorAll('app-guild-badge .nut').length,
+        row.querySelectorAll('app-guild-badge .outlaw').length
       ]);
-    expect(badges).toEqual([['Punishers', 1, 0], ['deeznuts', 0, 2]]);
+    expect(badges).toEqual([['Punishers', 1, 0, 0], ['Outlaws', 0, 0, 1], ['deeznuts', 0, 2, 0]]);
   });
 });
 

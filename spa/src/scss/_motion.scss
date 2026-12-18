@@ -218,3 +218,39 @@ $gold: #f7b500;
   0%, 100% { opacity: 0; }
   12%, 55% { opacity: 1; }
 }
+
+@keyframes mp-outlaw-flag-wave {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  25% { transform: skewY(-3deg) scaleX(.95); }
+  50% { transform: skewY(1.5deg) scaleX(.99); }
+  75% { transform: skewY(3deg) scaleX(.96); }
+}
+
+@keyframes mp-outlaw-flag-ripple {
+  0% { translate: 0 0; opacity: 0; }
+  30%, 60% { opacity: .45; }
+  100% { translate: 6.5px 0; opacity: 0; }
+}
+
+@keyframes mp-outlaw-eye-glow {
+  0%, 62%, 100% { opacity: .18; }
+  74% { opacity: .75; }
+  88% { opacity: .35; }
+}
+
+@keyframes mp-outlaw-lean {
+  0%, 100% { rotate: 0deg; scale: 1; }
+  22% { rotate: -5deg; scale: 1.08; }
+  60% { rotate: -5deg; scale: 1.08; }
+  80% { rotate: 1deg; scale: .99; }
+}
+
+@keyframes mp-outlaw-wink {
+  0%, 30%, 52%, 100% { scale: 1 1; }
+  38%, 44% { scale: 1 .12; }
+}
+
+@keyframes mp-outlaw-eye-flare {
+  0%, 100% { opacity: .18; }
+  20%, 70% { opacity: .8; }
+}

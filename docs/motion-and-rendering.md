@@ -105,6 +105,14 @@ touching motion or layering.
   glare paths' `opacity`). Hovering the skull, or hovering or focusing a link around it, plays
   `mp-skull-recoil` once: the skull jolts as if hit, tipping and swelling from the base of its
   teeth (`rotate` and `scale`), while `mp-skull-flare` holds the eyes lit.
+- **Outlaws' hooded rogue** is an elf in a gold-trimmed blue hood and lion bandana, with an
+  Alliance flag on a pole behind him, 28 × 28 px (36 × 36 beside a heading). The flag waves from
+  its pole (`mp-outlaw-flag-wave`, 3.2 s, `transform: skewY() scaleX()` on the cloth) while a
+  fold runs across it to the fly end (`mp-outlaw-flag-ripple`, 1.6 s, `translate` and
+  `opacity`), and every 4.6 s his eyes glow brighter (`mp-outlaw-eye-glow`, the glow ellipses'
+  `opacity`). Hovering him, or hovering or focusing a link around him, plays `mp-outlaw-lean`
+  once: he leans in and grows a little from his shoulders (`rotate` and `scale`), winks his
+  right eye (`mp-outlaw-wink`, `scale` on the eye) and his eyes stay lit (`mp-outlaw-eye-flare`).
 - **Christmas snow** (`app-snowfall`) moves each flake with two animations and nothing else:
   `mp-snow-fall` slides the `translate` property from just above the screen to just below it, at
   the flake's own speed, and `mp-snow-sway` swings its `transform` from side to side by the flake's

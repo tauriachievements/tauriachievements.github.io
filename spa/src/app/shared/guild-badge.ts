@@ -1,10 +1,11 @@
 import { realmSlug } from '../game/wow';
 
-export type GuildBadge = 'nuts' | 'skull';
+export type GuildBadge = 'nuts' | 'skull' | 'outlaw';
 
 const GUILD_BADGES: ReadonlyMap<string, GuildBadge> = new Map([
   ['evermoon/deeznuts', 'nuts'],
-  ['evermoon/punishers', 'skull']
+  ['evermoon/punishers', 'skull'],
+  ['tauri/outlaws', 'outlaw']
 ]);
 
 export function guildBadge(guild: { name: string; realm: string }): GuildBadge | null {
