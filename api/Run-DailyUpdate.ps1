@@ -4,8 +4,8 @@
 
 .DESCRIPTION
     Builds the solution once, then runs each job in order and stops at the first failure
-    (MythicPlus, GuildAnalysis and ChristmasGiveaway only warn; a failed MythicPlus or
-    ChristmasGiveaway is left out of the commit):
+    (MythicPlus, RaidLogGuilds, GuildAnalysis and ChristmasGiveaway only warn; a failed
+    MythicPlus or ChristmasGiveaway is left out of the commit):
       MythicPlus       MythicPlusExporter       -> spa/src/mythic-plus-data (the /mythic-plus leaderboards)
       RaidLogs         RaidLogExporter          -> spa/src/raid-log-data (the /raid-logs pages)
       MythicPlusNames  MythicPlusGuildAndCharScan -> new guilds, guildless characters from M+ runs
@@ -16,6 +16,7 @@
       GuildCharacters  GuildCharacterExporter   -> GuildCharacters.txt (retries and prunes dead guilds)
       Ladder           AchievementLadder        -> Players.csv and the rare exports
       MissingPlayers   MissingPlayerFinder      -> backfills skipped characters in rounds
+      RaidLogGuilds    RaidLogExporter          -> spa/src/raid-log-data again, with the guilds of the new Players.csv
       GuildAnalysis    GuildAnalysisExporter    -> spa/src/guild-analysis (the guild pages, one scan per guild)
       ChristmasGiveaway ChristmasGiveawayExporter -> spa/src/christmas-giveaway.json (the /christmas-giveaway page)
       Publish          one "sync data" commit with every data file, then push
@@ -32,7 +33,7 @@
     .\Run-DailyUpdate.ps1 -NoPush             # commit locally, push yourself
 #>
 param(
-    [ValidateSet('MythicPlus', 'RaidLogs', 'MythicPlusNames', 'RaidLogNames', 'RealmFirst', 'Battlegrounds', 'ArenaLadder', 'GuildCharacters', 'Ladder', 'MissingPlayers', 'GuildAnalysis', 'ChristmasGiveaway', 'Publish')]
+    [ValidateSet('MythicPlus', 'RaidLogs', 'MythicPlusNames', 'RaidLogNames', 'RealmFirst', 'Battlegrounds', 'ArenaLadder', 'GuildCharacters', 'Ladder', 'MissingPlayers', 'RaidLogGuilds', 'GuildAnalysis', 'ChristmasGiveaway', 'Publish')]
     [string]$From = 'MythicPlus',
 
     [switch]$NoPush,
@@ -78,6 +79,7 @@ $steps = @(
     @{ Name = 'GuildCharacters'; Project = 'GuildCharacterExporter' },
     @{ Name = 'Ladder'; Project = 'AchievementLadder' },
     @{ Name = 'MissingPlayers'; Project = 'MissingPlayerFinder' },
+    @{ Name = 'RaidLogGuilds'; Project = 'RaidLogExporter'; OnFailure = @{ RefreshWith = 'Run-RaidLogs.cmd' } },
     @{ Name = 'GuildAnalysis'; Project = 'GuildAnalysisExporter'; Guilds = $guildAnalysisGuilds },
     @{ Name = 'ChristmasGiveaway'; Project = 'ChristmasGiveawayExporter'; OnFailure = @{ LeaveOut = 'spa/src/christmas-giveaway.json'; RefreshWith = 'Run-ChristmasGiveaway.cmd' } }
 )
@@ -233,8 +235,14 @@ for ($i = $startIndex; $i -lt $steps.Count; $i++) {
     $elapsed = Format-Duration $stepStopwatch.Elapsed
     if ($exitCode -ne 0 -and $step.OnFailure) {
         $skippedSteps += $step
-        Write-Log ("$($step.Name) failed with exit code $exitCode after $elapsed. Leaving $($step.OnFailure.LeaveOut) out of " +
-            'the commit, so the site keeps its last export, and going on with the next step.') 'Yellow'
+        if ($step.OnFailure.LeaveOut) {
+            Write-Log ("$($step.Name) failed with exit code $exitCode after $elapsed. Leaving $($step.OnFailure.LeaveOut) out of " +
+                'the commit, so the site keeps its last export, and going on with the next step.') 'Yellow'
+        }
+        else {
+            Write-Log ("$($step.Name) failed with exit code $exitCode after $elapsed. Its files stay as they were before it ran, " +
+                'and going on with the next step.') 'Yellow'
+        }
         continue
     }
     if ($exitCode -ne 0) {
@@ -259,7 +267,7 @@ $missingGuilds = Get-LineCount (Join-Path $workDir 'MissingGuildsToScan.txt')
 $missingPlayers = Get-LineCount (Join-Path $workDir 'MissingPlayersToScan.txt')
 Write-Log "Left for next run: $missingGuilds guild(s), $missingPlayers character(s) (in api/.work)."
 
-$leftOutPaths = @($skippedSteps | ForEach-Object { $_.OnFailure.LeaveOut })
+$leftOutPaths = @($skippedSteps | ForEach-Object { $_.OnFailure.LeaveOut } | Where-Object { $_ })
 $existingPublishPaths = @($publishPaths | Where-Object { $leftOutPaths -notcontains $_ -and (Test-Path (Join-Path $repoRoot $_)) })
 Invoke-Git add -- @existingPublishPaths
 
@@ -281,7 +289,12 @@ else {
 }
 
 foreach ($step in $skippedSteps) {
-    Write-Log "$($step.Name) failed, so its data wasn't published. Refresh it on its own with: $($step.OnFailure.RefreshWith)" 'Yellow'
+    if ($step.OnFailure.LeaveOut) {
+        Write-Log "$($step.Name) failed, so its data wasn't published. Refresh it on its own with: $($step.OnFailure.RefreshWith)" 'Yellow'
+    }
+    else {
+        Write-Log "$($step.Name) failed, so its files went out as they were before it ran. Refresh them with: $($step.OnFailure.RefreshWith)" 'Yellow'
+    }
 }
 
 Write-Log "Daily update finished in $(Format-Duration $runStopwatch.Elapsed)." 'Green'
