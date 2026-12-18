@@ -69,9 +69,10 @@ steps in order. The step names are the values `-From` accepts.
 8. `GuildCharacters`: GuildCharacterExporter
 9. `Ladder`: AchievementLadder
 10. `MissingPlayers`: MissingPlayerFinder
-11. `GuildAnalysis`: GuildAnalysisExporter, once for each guild in `$guildAnalysisGuilds`
-12. `ChristmasGiveaway`: ChristmasGiveawayExporter
-13. `Publish`: one `sync data` commit of the paths in `$publishPaths`, then a push
+11. `RaidLogGuilds`: RaidLogExporter again, now with the new Players.csv
+12. `GuildAnalysis`: GuildAnalysisExporter, once for each guild in `$guildAnalysisGuilds`
+13. `ChristmasGiveaway`: ChristmasGiveawayExporter
+14. `Publish`: one `sync data` commit of the paths in `$publishPaths`, then a push
 
 So a night's run is one commit and one Pages deploy, the guild pages included.
 
@@ -83,7 +84,17 @@ So a night's run is one commit and one Pages deploy, the guild pages included.
 - The commit message must stay exactly `sync data`: `discord-on-push.yml` matches on it. The
   commit uses `git commit --only` on the publish paths, so unrelated staged work never rides
   along.
-- `MythicPlus`, `GuildAnalysis` and `ChristmasGiveaway` are the steps that don't stop the run.
+- The raid log files take every player's guild, and the name of an Evermoon guild the API
+  doesn't name, from Players.csv ([tauri-api.md](tauri-api.md#raid-logs-raid-rank-encounter-raid-log)),
+  and every export works them out again for all its logs, old ones included. `RaidLogs` has
+  to run early, because `RaidLogNames` reads its kills for the night's scan, but at that point
+  Players.csv is still the last night's. `RaidLogGuilds` exports again after `Ladder` and
+  `MissingPlayers` (a normal run, never `--full`), so the night's commit has the guilds the
+  scan just read. Without it a guild merged or renamed that day shows its kills as a pickup
+  group and its players under the old guild until the next raid log export. A run that
+  finds no new kill keeps the `newLogs` of the first one. When it fails, the files from
+  `RaidLogs` go out as they are, and the log names `Run-RaidLogs.cmd`.
+- `MythicPlus`, `RaidLogGuilds`, `GuildAnalysis` and `ChristmasGiveaway` are the steps that don't stop the run.
   A failed ChristmasGiveaway leaves `spa/src/christmas-giveaway.json` out of the night's commit
   and names `Run-ChristmasGiveaway.cmd`, the same way MythicPlus does below.
 - When MythicPlus fails
@@ -92,6 +103,8 @@ So a night's run is one commit and one Pages deploy, the guild pages included.
   the last export, and the run goes on with `RaidLogs`. The end of the log repeats it and
   names `Run-MythicPlus.cmd` to refresh Mythic+ on its own. A step that should behave the same
   gets an `OnFailure` entry in `$steps`: the path to leave out and the script that refreshes it.
+  An entry with no path to leave out (`RaidLogGuilds`) only warns: the step's files go out as
+  they were before it ran.
 - A guild whose scan fails is named in the log and keeps its last file (the exporter writes
   through `AtomicFile`), and the rest of the night's data still goes out. `-From GuildAnalysis`
   scans every guild again and publishes, as `sync data` like any run.

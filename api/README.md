@@ -128,8 +128,9 @@ at startup.
 
 `Run-DailyUpdate.cmd` (or `Run-DailyUpdate.ps1`) runs the whole refresh end to end:
 MythicPlusExporter, RaidLogExporter, MythicPlusGuildAndCharScan, RaidLogGuildAndCharScan,
-RealmFirstAchievements, BattlegroundCollector, ArenaLadderExporter, GuildCharacterExporter, AchievementLadder and
-MissingPlayerFinder, then commits every data file as one `sync data` commit and pushes it.
+RealmFirstAchievements, BattlegroundCollector, ArenaLadderExporter, GuildCharacterExporter, AchievementLadder,
+MissingPlayerFinder, RaidLogExporter again (so the raid logs get the guilds of the new Players.csv),
+GuildAnalysisExporter and ChristmasGiveawayExporter, then commits every data file as one `sync data` commit and pushes it.
 That commit message triggers the Discord notification, so keep it.
 
 - It stops at the first failed job; resume with `-From <Step>` (for example `-From Ladder`).
