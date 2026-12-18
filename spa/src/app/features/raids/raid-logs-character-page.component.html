@@ -235,13 +235,13 @@
                 <thead>
                   <tr>
                     <th scope="col" class="boss-column">Boss</th>
-                    <th scope="col" class="guild-column phone-hidden">Guild</th>
-                    <th scope="col" class="spec-column phone-hidden">Spec</th>
-                    <th scope="col" class="traits-column traits-cell num phone-hidden" title="Artifact traits of the spec, read from the armory when the kill was logged">Traits</th>
-                    <th scope="col" class="value-column num">DPS</th>
-                    <th scope="col" class="value-column num">HPS</th>
-                    <th scope="col" class="time-column num phone-hidden">Time</th>
-                    <th scope="col" class="date-column">Date</th>
+                    <th scope="col" class="guild-column center phone-hidden">Guild</th>
+                    <th scope="col" class="spec-column center phone-hidden">Spec</th>
+                    <th scope="col" class="traits-column traits-cell num center phone-hidden" title="Artifact traits of the spec, read from the armory when the kill was logged">Traits</th>
+                    <th scope="col" class="value-column num center">DPS</th>
+                    <th scope="col" class="value-column num center">HPS</th>
+                    <th scope="col" class="time-column num center phone-hidden">Time</th>
+                    <th scope="col" class="date-column center">Date</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -253,19 +253,19 @@
                           <span class="strong">{{ entry.kill.boss.shortName }}</span>
                         </a>
                       </td>
-                      <td class="phone-hidden">
+                      <td class="center phone-hidden">
                         @if (entry.kill.guild?.name) {
                           <a [routerLink]="guildLink(entry.kill.guild!)" [queryParams]="{ difficulty: entry.kill.difficulty.slug }">{{ entry.kill.guild!.name }}</a>
                         } @else {
                           <span class="muted">Pickup group</span>
                         }
                       </td>
-                      <td class="phone-hidden">{{ entry.member.spec?.name }}</td>
-                      <td class="traits-cell num phone-hidden" [class.muted]="entry.member.traits === undefined">{{ entry.member.traits ?? '–' }}</td>
-                      <td class="num" [class.strong]="metric() === 'dps'">{{ formatPerSecond(entry.member.dps) }}</td>
-                      <td class="num" [class.strong]="metric() === 'hps'">{{ formatPerSecond(entry.member.hps) }}</td>
-                      <td class="num phone-hidden">{{ formatFightTime(entry.kill.fightMs) }}</td>
-                      <td class="muted">{{ entry.kill.killedAt | date:'d MMM' }}</td>
+                      <td class="center phone-hidden">{{ entry.member.spec?.name }}</td>
+                      <td class="traits-cell num center phone-hidden" [class.muted]="entry.member.traits === undefined">{{ entry.member.traits ?? '–' }}</td>
+                      <td class="num center" [class.strong]="metric() === 'dps'">{{ formatPerSecond(entry.member.dps) }}</td>
+                      <td class="num center" [class.strong]="metric() === 'hps'">{{ formatPerSecond(entry.member.hps) }}</td>
+                      <td class="num center phone-hidden">{{ formatFightTime(entry.kill.fightMs) }}</td>
+                      <td class="center muted">{{ entry.kill.killedAt | date:'d MMM' }}</td>
                     </tr>
                   }
                 </tbody>
