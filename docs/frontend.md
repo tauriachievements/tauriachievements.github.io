@@ -757,7 +757,10 @@ row, without links. With `predict`, `killChart` adds one more column for the pre
 with the grid sized by `columns`, not by the number of kills. A point's `edge` lines its date
 tick up with the chart's first or last column; its `labelEdge` does the same for its value and
 PR labels, and with a prediction it is `end` on the latest kill too, so its "under PR" label
-grows leftwards instead of running past the chart on a phone. The full chart also draws the
+grows leftwards instead of running past the chart on a phone. When not every kill gets a date
+tick (`PHONE_LABELS` on phones), `labelledColumns` spreads the ticks evenly from the first
+kill to the last; with a prediction the "Next" tick takes the last of those slots, so the
+latest kill's tick is left out instead of running into it. The full chart also draws the
 dotted trend line the prediction sits on; the compact one leaves it out, as 30 px is too short
 for two lines. A click anywhere on a boss row opens its chart, as on the Mythic+ runs list:
 the `tr` toggles, and the links and the toggle button inside it stop the click from reaching it.

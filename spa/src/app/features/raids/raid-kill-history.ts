@@ -145,7 +145,7 @@ export function killChart(
   const max = Math.max(top, trend?.start ?? 0, trend?.next ?? 0, ...history.kills.map(kill => kill.value)) * HEADROOM || 1;
   const bottomOf = (value: number) => value / max * 100;
   const relativeOf = (value: number) => top > 0 ? value / top : 0;
-  const labelled = labelledColumns(count, maxLabels);
+  const labelled = labelledColumns(count, maxLabels, trend !== undefined);
   const points = history.kills.map<KillChartPoint>((kill, index) => {
     const relative = relativeOf(kill.value);
     const edge = columns > 1 && index === 0 ? 'start' : columns > 1 && index === columns - 1 ? 'end' : undefined;
@@ -194,13 +194,16 @@ function bestOf(kills: readonly HistoryKill[]): HistoryKill | undefined {
   return kills.reduce<HistoryKill | undefined>((best, kill) => !best || kill.value > best.value ? kill : best, undefined);
 }
 
-function labelledColumns(count: number, maxLabels: number): Set<number> {
+function labelledColumns(count: number, maxLabels: number, predicted: boolean): Set<number> {
   if (count <= maxLabels) {
     return new Set(Array.from({ length: count }, (_, index) => index));
   }
 
   const slots = Math.max(2, maxLabels);
-  return new Set(Array.from({ length: slots }, (_, slot) => Math.round(slot * (count - 1) / (slots - 1))));
+  const last = predicted ? count : count - 1;
+  return new Set(
+    Array.from({ length: slots }, (_, slot) => Math.round(slot * last / (slots - 1))).filter(column => column < count)
+  );
 }
 
 function referenceSide(points: readonly { bottom: number }[], topBottom: number): ReferenceSide {
