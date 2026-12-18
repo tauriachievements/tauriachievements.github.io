@@ -184,7 +184,7 @@
   display: grid;
   width: 100%;
   min-height: 56px;
-  grid-template-columns: 32px minmax(0, 1fr) auto 10px;
+  grid-template-columns: minmax(32px, max-content) minmax(0, 1fr) auto 10px;
   align-items: center;
   gap: 10px;
   padding: 8px 12px 8px 8px;
@@ -198,7 +198,13 @@
   &:focus-visible { outline: 2px solid $gold; outline-offset: -2px; }
 }
 
-.card-rank { font-size: 1.05rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.card-rank {
+  min-width: calc(var(--rank-digits, 1) * 1ch);
+  font-size: clamp(.8rem, calc(4.2rem / var(--rank-digits, 1)), 1.05rem);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 
 .card-body { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
 

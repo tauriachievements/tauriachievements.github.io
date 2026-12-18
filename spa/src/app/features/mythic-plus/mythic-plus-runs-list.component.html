@@ -1,6 +1,6 @@
 @if (cards()) {
   @if (rows().length) {
-    <ol class="run-cards" [attr.aria-label]="caption()">
+    <ol class="run-cards" [attr.aria-label]="caption()" [style.--rank-digits]="rankDigits()">
       @for (row of rows(); track row.id) {
         <li
           class="run-card"

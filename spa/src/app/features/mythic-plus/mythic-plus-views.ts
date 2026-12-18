@@ -80,6 +80,16 @@ export interface RunRow extends RunView {
   rank: number;
 }
 
+export function rankDigits(rows: readonly Pick<RunRow, 'rank' | 'invalid'>[]): number {
+  let widest = 1;
+  for (const row of rows) {
+    if (row.invalid === undefined && row.rank > widest) {
+      widest = row.rank;
+    }
+  }
+  return String(widest).length;
+}
+
 export interface BestRunCell {
   dungeon: MythicPlusDungeon;
   week: WeekType;

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { MythicPlusDungeon, MythicPlusMember, MythicPlusRun, WeekType } from './mythic-plus';
 import { dungeonTimers } from './mythic-plus-activity';
 import { rankGuilds } from './mythic-plus-guild';
-import { bestRunCells, bestRunTitle, keyLabel, scoreGains, toGuildRow, toMemberView, toRunView } from './mythic-plus-views';
+import { bestRunCells, bestRunTitle, keyLabel, rankDigits, scoreGains, toGuildRow, toMemberView, toRunView } from './mythic-plus-views';
 
 function dungeon(id: string): MythicPlusDungeon {
   return { id, challengeId: 1, shortName: id.toUpperCase(), name: id, timerSeconds: 1800, icon: '', runCount: 1, bestScore: 0 };
@@ -56,6 +56,21 @@ describe('toRunView', () => {
     expect(toRunView(filmed, dungeon('cos'), new Map(), colors, videos).video).toBe('https://www.youtube.com/watch?v=b5DZMFugfXY');
     expect(toRunView({ ...filmed, completedAt: '2026-11-02T20:00:12.000Z' }, dungeon('cos'), new Map(), colors, videos).video)
       .toBeUndefined();
+  });
+});
+
+describe('rankDigits', () => {
+  it('counts the digits of the widest rank on the page, so every card gets the same rank column', () => {
+    expect(rankDigits([{ rank: 38038 }, { rank: 7975 }, { rank: 81427 }])).toBe(5);
+    expect(rankDigits([{ rank: 1 }, { rank: 25 }])).toBe(2);
+  });
+
+  it('leaves out invalid runs, which show a dash instead of their rank', () => {
+    expect(rankDigits([{ rank: 4 }, { rank: 120000, invalid: 'Over the limit' }])).toBe(1);
+  });
+
+  it('is one digit for an empty page', () => {
+    expect(rankDigits([])).toBe(1);
   });
 });
 
