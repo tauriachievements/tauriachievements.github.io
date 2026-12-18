@@ -130,8 +130,8 @@ describe('championGroups', () => {
   });
 
   it("links a live season's champions to their pages on this site, and a sealed season's to the armory", () => {
-    expect(plaque(live, 581).mythicPlus[0].link).toEqual({ route: ['/mythic-plus', 'character', 'evermoon', 'Pashao'] });
-    expect(plaque(live, 581).raid[0].link).toEqual({ route: ['/raid-logs', 'character', 'tauri', 'Bea'] });
+    expect(plaque(live, 581).mythicPlus[0].link).toEqual({ route: ['/pashao-evermoon', 'mythic-plus'] });
+    expect(plaque(live, 581).raid[0].link).toEqual({ route: ['/bea-tauri', 'raids'] });
     expect(plaque(sealed, 581).mythicPlus[0].link).toEqual({ href: getArmoryUrl('Pashao', 'Evermoon') });
     expect(plaque(sealed, 581).raid[0].link).toEqual({ href: getArmoryUrl('Bea', 'Tauri') });
   });

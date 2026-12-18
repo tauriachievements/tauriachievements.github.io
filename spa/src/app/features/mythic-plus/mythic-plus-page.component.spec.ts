@@ -152,7 +152,7 @@ describe('MythicPlusPageComponent character and realm in the URL', () => {
     const page = await open('/mythic-plus?character=napim-tauri');
 
     expect(page.characterFilter()).toMatchObject({ key: 'Napim|Tauri', name: 'Napim', realm: 'Tauri', color: '#ff7d0a' });
-    expect(page.characterFilter()?.profileLink).toEqual(['/mythic-plus', 'character', 'tauri', 'Napim']);
+    expect(page.characterFilter()?.profileLink).toEqual(['/napim-tauri', 'mythic-plus']);
     expect(page.filteredRows().length).toBe(2);
   });
 

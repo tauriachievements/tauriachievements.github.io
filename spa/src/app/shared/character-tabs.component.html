@@ -1,0 +1,5 @@
+<nav class="character-tabs" aria-label="Character profile">
+  @for (tab of tabs(); track tab.id) {
+    <a [routerLink]="tab.link" [class.active]="tab.active" [attr.aria-current]="tab.active ? 'page' : null">{{ tab.label }}</a>
+  }
+</nav>

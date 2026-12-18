@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { characterMatcher, legacyCharacterRedirect } from '../../core/page-links';
 import { EMERALD_NIGHTMARE_RACE, TRIAL_OF_VALOR_RACE } from './raid-races';
 
 export const RAIDS_ROUTES: Routes = [
@@ -74,9 +75,13 @@ export const RAIDS_ROUTES: Routes = [
       .then(module => module.RaidLogsGuildPageComponent)
   },
   {
-    path: 'raid-logs/character/:realm/:name',
+    matcher: characterMatcher('raids'),
     loadComponent: () => import('./raid-logs-character-page.component')
       .then(module => module.RaidLogsCharacterPageComponent)
+  },
+  {
+    path: 'raid-logs/character/:realm/:name',
+    redirectTo: legacyCharacterRedirect('raids')
   },
   {
     path: 'emerald-nightmare',

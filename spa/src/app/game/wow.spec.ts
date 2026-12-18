@@ -9,6 +9,7 @@ import {
   parseRealmSlug,
   parseRoleFilter,
   raceFaction,
+  realmFromSlug,
   realmSlug,
   roleFiltersFor
 } from './wow';
@@ -38,6 +39,14 @@ describe('parseRealmSlug', () => {
   it('accepts a realm slug in any case and nothing else', () => {
     expect([parseRealmSlug('WoD'), parseRealmSlug('tauri'), parseRealmSlug('gilneas'), parseRealmSlug(null)])
       .toEqual(['wod', 'tauri', undefined, undefined]);
+  });
+});
+
+describe('realmFromSlug', () => {
+  it('gives a realm slug in any case its realm name', () => {
+    expect(realmFromSlug('EVERMOON')).toBe('Evermoon');
+    expect(realmFromSlug('wod')).toBe('WoD');
+    expect(realmFromSlug('nowhere')).toBeUndefined();
   });
 });
 

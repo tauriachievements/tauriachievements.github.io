@@ -1,4 +1,5 @@
 import { Params } from '@angular/router';
+import { CharacterSection, parseCharacterSegment } from './page-links';
 
 export interface NavPage {
   readonly label: string;
@@ -6,6 +7,7 @@ export interface NavPage {
   readonly path: string;
   readonly queryParams?: Params;
   readonly includes?: readonly string[];
+  readonly characterSection?: CharacterSection;
   readonly tag?: string;
 }
 
@@ -59,7 +61,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     id: 'pvp',
     label: 'PvP',
     pages: [
-      { label: 'Arena', path: '/arena', includes: ['/arena/character'] },
+      { label: 'Arena', path: '/arena', characterSection: 'pvp' },
       { label: 'Arena Statistics', tab: 'Arena Stats', path: '/arena/stats' },
       { label: 'Battlegrounds', tab: 'BG Activity', path: '/battleground' },
       { label: 'Rated Battlegrounds', tab: 'Rated BG', path: '/rated-battleground' }
@@ -90,7 +92,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
             label: 'Character Rankings',
             tab: 'Rankings',
             path: '/raid-logs/leaderboard',
-            includes: ['/raid-logs/character']
+            characterSection: 'raids'
           }
         ]
       },
@@ -138,7 +140,8 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       {
         label: 'Leaderboard',
         path: '/mythic-plus',
-        includes: ['/mythic-plus/character', '/mythic-plus/guild', '/mythic-plus/scoring']
+        includes: ['/mythic-plus/guild', '/mythic-plus/scoring'],
+        characterSection: 'mythic-plus'
       },
       { label: 'Statistics', tab: 'Activity', path: '/mythic-plus/stats' },
       { label: 'Records', path: '/mythic-plus/records' },
@@ -171,15 +174,30 @@ export const NAV_SECTIONS: readonly NavSection[] = [
 
 export function findNavLocation(url: string, sections: readonly NavSection[] = NAV_SECTIONS): NavLocation | undefined {
   const path = url.split(/[?#;]/, 1)[0].replace(/\/+$/, '') || '/';
+  const characterSection = characterSectionOf(path);
 
   for (const section of sections) {
     for (const page of section.pages) {
       const isIncluded = page.includes?.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
-      if (path === page.path || isIncluded) {
+      const isCharacterSection = characterSection !== undefined && page.characterSection === characterSection;
+      if (path === page.path || isIncluded || isCharacterSection) {
         return { section, group: section.groups?.find((group) => group.pages.includes(page)), page };
       }
     }
   }
 
   return undefined;
+}
+
+function characterSectionOf(path: string): string | undefined {
+  const segments = path.split('/').slice(1);
+  if (segments.length !== 2) {
+    return undefined;
+  }
+
+  try {
+    return parseCharacterSegment(decodeURIComponent(segments[0])) ? segments[1] : undefined;
+  } catch {
+    return undefined;
+  }
 }

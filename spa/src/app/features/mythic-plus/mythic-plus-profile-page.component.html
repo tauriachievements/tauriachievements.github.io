@@ -1,4 +1,6 @@
 <main class="profile-page">
+  <app-character-tabs [character]="profileCharacter()" active="mythic-plus" />
+
   <div class="profile-top">
     <a class="back-link" routerLink="/mythic-plus">
       <span aria-hidden="true">‹</span> Back to the M+ Leaderboard

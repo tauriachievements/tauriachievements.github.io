@@ -30,6 +30,8 @@ import {
   rankPlayers,
   rankRuns,
   runIncludesCharacter,
+  ScopeRank,
+  scopeRank,
   runScoreColor,
   seasonScoreColors,
   splitScore,
@@ -39,7 +41,6 @@ import {
 import { scoreColor } from '../../shared/score-quality';
 import {
   CharacterLink,
-  ScopeRank,
   characterParam,
   dungeonRankLabel,
   dungeonRanks,
@@ -51,7 +52,6 @@ import {
   rankChangeLabel,
   runSummary,
   runTimeSpan,
-  scopeRank,
   scoreChangeLabel,
   scoreChart,
   scoreOverTime,
@@ -81,11 +81,12 @@ import { SpotlightDirective } from '../../shared/motion/spotlight.directive';
 import { CLASS_NAMES, Role, realmSlug } from '../../game/wow';
 import { specIconFor, specRoleFor } from '../../game/wow-specs';
 import { injectReplaceUrl, parsePage } from '../../core/url-state';
+import { CharacterTabsComponent } from '../../shared/character-tabs.component';
 import { LoadStateComponent } from '../../shared/load-state.component';
 import { PagerComponent } from '../../shared/pager.component';
 import { pageCount, pageSlice } from '../../shared/pager';
 import { setPageHeader } from '../../core/page-header';
-import { mythicPlusProfileLink } from '../../core/page-links';
+import { characterSegment, mythicPlusProfileLink } from '../../core/page-links';
 
 const TEAMMATE_COUNT = 8;
 const SEARCH_RESULT_COUNT = 20;
@@ -119,6 +120,7 @@ interface TeammateView {
   selector: 'app-mythic-plus-profile-page',
   imports: [
     RouterLink,
+    CharacterTabsComponent,
     MythicPlusRunsListComponent,
     MythicPlusCharacterSearchComponent,
     MythicPlusDungeonBestsComponent,
@@ -157,6 +159,7 @@ export class MythicPlusProfilePageComponent implements OnInit {
   private readonly params = toSignal(this.route.paramMap, { initialValue: this.route.snapshot.paramMap });
   readonly urlRealm = computed(() => this.params().get('realm') ?? '');
   readonly urlName = computed(() => this.params().get('name') ?? '');
+  readonly profileCharacter = computed(() => ({ name: this.urlName(), realm: this.urlRealm() }));
   private readonly queryParams = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
 
   readonly dungeons = computed(() => this.index()?.dungeons ?? []);
@@ -428,7 +431,7 @@ export class MythicPlusProfilePageComponent implements OnInit {
     setPageHeader(() => ({ lastEdited: this.lastEdited() }));
     effect(() => {
       const member = this.player()?.member;
-      if (member && (member.name !== this.urlName() || realmSlug(member.realm) !== this.urlRealm())) {
+      if (member && characterSegment(member) !== this.params().get('character')) {
         untracked(() => this.writeUrl());
       }
     });

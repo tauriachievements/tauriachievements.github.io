@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MythicPlusIndex, MythicPlusMember, MythicPlusRun, WeekType, characterKey, playerRanks, rankPlayers, rankRuns } from './mythic-plus';
+import { MythicPlusIndex, MythicPlusMember, MythicPlusRun, WeekType, characterKey, playerRanks, rankPlayers, rankRuns, scopeRank } from './mythic-plus';
 import {
   characterParam,
   characterSuggestion,
@@ -14,7 +14,6 @@ import {
   rankChangeLabel,
   runSummary,
   runTimeSpan,
-  scopeRank,
   scoreChangeLabel,
   scoreChart,
   scoreOverTime,
@@ -120,7 +119,7 @@ describe('searchCharacters', () => {
     expect(xyhop.score).toBe(ranking[1].score);
     expect(xyhop.member.realm).toBe('Evermoon');
     expect(xyhop.member.className).toBe('Rogue');
-    expect(xyhop.member.profileLink).toEqual(['/mythic-plus', 'character', 'evermoon', 'Xyhop']);
+    expect(xyhop.member.profileLink).toEqual(['/xyhop-evermoon', 'mythic-plus']);
   });
 });
 
@@ -131,7 +130,7 @@ describe('characterSuggestion', () => {
 
     expect(characterSuggestion(xyhop, 'en-US')).toEqual({
       key: 'Xyhop|Evermoon',
-      link: ['/mythic-plus', 'character', 'evermoon', 'Xyhop'],
+      link: ['/xyhop-evermoon', 'mythic-plus'],
       name: 'Xyhop',
       color: xyhop.member.color,
       icon: xyhop.member.classIcon,

@@ -19,6 +19,10 @@ export const REALM_FILTER_OPTIONS: ReadonlyArray<FilterDropdownOption> = [
   ...REALMS.map(realm => ({ value: realmSlug(realm), label: realm }))
 ];
 
+export function realmFromSlug(slug: string): Realm | undefined {
+  return REALMS.find(realm => realmSlug(realm) === slug.toLowerCase());
+}
+
 export function parseRealmSlug(value: string | null): string | undefined {
   const slug = value?.toLowerCase();
   return REALMS.some(realm => realmSlug(realm) === slug) ? slug : undefined;

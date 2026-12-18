@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { characterMatcher, legacyCharacterRedirect } from '../../core/page-links';
 
 export const PVP_ROUTES: Routes = [
   {
@@ -12,9 +13,13 @@ export const PVP_ROUTES: Routes = [
       .then(module => module.ArenaStatsPageComponent)
   },
   {
-    path: 'arena/character/:realm/:name',
+    matcher: characterMatcher('pvp'),
     loadComponent: () => import('./arena-character-page.component')
       .then(module => module.ArenaCharacterPageComponent)
+  },
+  {
+    path: 'arena/character/:realm/:name',
+    redirectTo: legacyCharacterRedirect('pvp')
   },
   {
     path: '50-games-played-arenas',

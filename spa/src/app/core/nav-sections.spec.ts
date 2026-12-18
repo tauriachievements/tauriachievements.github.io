@@ -23,14 +23,15 @@ describe('findNavLocation', () => {
   });
 
   it('files deeper routes under the page they belong to', () => {
-    expect(locate('/mythic-plus/character/tauri/Arthas')).toBe('Mythic+ / Leaderboard');
+    expect(locate('/arthas-tauri/mythic-plus')).toBe('Mythic+ / Leaderboard');
     expect(locate('/mythic-plus/guild/evermoon/Skill%20Issue')).toBe('Mythic+ / Leaderboard');
     expect(locate('/raid-logs/boss/xavius-heroic')).toBe('Raids / Raid Logs');
     expect(locate('/raid-logs/log/evermoon/12345')).toBe('Raids / Raid Logs');
     expect(locate('/raid-logs/run/evermoon/12345')).toBe('Raids / Raid Logs');
     expect(locate('/raid-logs/guild/tauri/Some%20Guild')).toBe('Raids / Guild Progression');
-    expect(locate('/raid-logs/character/tauri/Name')).toBe('Raids / Character Rankings');
-    expect(locate('/arena/character/evermoon/Diaara?bracket=3v3')).toBe('PvP / Arena');
+    expect(locate('/name-tauri/raids?difficulty=mythic')).toBe('Raids / Character Rankings');
+    expect(locate('/diaara-evermoon/pvp?bracket=3v3')).toBe('PvP / Arena');
+    expect(locate('/s%C3%B3sa-evermoon/pvp')).toBe('PvP / Arena');
   });
 
   it('keeps a sibling route out of a shorter page path', () => {
@@ -49,11 +50,13 @@ describe('findNavLocation', () => {
     expect(locate('/endless-9f4c446e-5fef-4265-b4c6-2fc5d61e5e59')).toBeUndefined();
     expect(locate('/k7m2q9v4x8p3n6z')).toBeUndefined();
     expect(locate('/k7m2q9v4x8p3n6z/new-findings')).toBeUndefined();
+    expect(locate('/xyhop-evermoon')).toBeUndefined();
+    expect(locate('/xyhop-evermoon/elsewhere')).toBeUndefined();
   });
 
   it('names the group a grouped page sits in', () => {
     expect(findNavLocation('/raid-logs/talents?difficulty=mythic')?.group?.label).toBe('Analytics');
-    expect(findNavLocation('/raid-logs/character/tauri/Name')?.group?.label).toBe('Logs & Rankings');
+    expect(findNavLocation('/name-tauri/raids')?.group?.label).toBe('Logs & Rankings');
     expect(findNavLocation('/emerald-nightmare')?.group?.label).toBe('Realm First Race');
     expect(findNavLocation('/trial-of-valor')?.group?.label).toBe('Realm First Race');
     expect(findNavLocation('/mythic-plus/stats')?.group).toBeUndefined();

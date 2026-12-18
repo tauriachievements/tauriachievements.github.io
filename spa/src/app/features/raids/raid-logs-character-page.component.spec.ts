@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RaidBossFile, RaidBossLogEntry, RaidIndexLogEntry, RaidLogsIndexFile, RaidMemberEntry } from './raid-logs.types';
 import { RaidLogsCharacterPageComponent } from './raid-logs-character-page.component';
 import { DataFileService } from '../../core/data-file.service';
+import { characterMatcher } from '../../core/page-links';
 
 const indexFile: RaidLogsIndexFile = {
   version: 1,
@@ -114,7 +115,7 @@ async function open(url: string, index = indexFile, files = bossFiles) {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([
-        { path: 'raid-logs/character/:realm/:name', component: RaidLogsCharacterPageComponent },
+        { matcher: characterMatcher('raids'), component: RaidLogsCharacterPageComponent },
         { path: 'raid-logs/leaderboard', component: ElsewhereComponent }
       ]),
       provideLocationMocks(),
@@ -242,8 +243,16 @@ describe('RaidLogsCharacterPageComponent with an invalid log', () => {
   const flagged: RaidLogsIndexFile = { ...indexFile, invalidLogs: [['Tauri', 11, 'Invalid log, bug abusing']] };
 
 
+  it('shows the profile tabs with Raids picked', async () => {
+    const { element } = await open('/kael-tauri/raids', flagged);
+
+    expect([...element.querySelectorAll('app-character-tabs a')].map(link => link.getAttribute('href')))
+      .toEqual(['/kael-tauri', '/kael-tauri/raids', '/kael-tauri/mythic-plus', '/kael-tauri/pvp']);
+    expect(element.querySelector('app-character-tabs a[aria-current="page"]')?.textContent?.trim()).toBe('Raids');
+  });
+
   it('leaves the invalid kill out of the scores and ranks', async () => {
-    const { page } = await open('/raid-logs/character/tauri/Kael', flagged);
+    const { page } = await open('/kael-tauri/raids', flagged);
 
     expect(kills(page)).toEqual([[10, 'Fire'], [12, 'Fire'], [13, 'Fire']]);
     expect(page.bossRows().map(row => [row.boss.shortName, row.kills, row.value])).toEqual([
@@ -252,14 +261,14 @@ describe('RaidLogsCharacterPageComponent with an invalid log', () => {
   });
 
   it('leaves the invalid kill out of the kill history', async () => {
-    const { page, element } = await open('/raid-logs/character/tauri/Kael', flagged);
+    const { page, element } = await open('/kael-tauri/raids', flagged);
 
     expect(page.history().weeks.flatMap(week => week.kills).map(({ kill }) => kill.logId)).toEqual([13, 12, 10]);
     expect(element.querySelectorAll('section[aria-labelledby="character-history-title"] tbody tr')).toHaveLength(3);
   });
 
   it("leaves the invalid kill out of the boss's kills, as if it never happened", async () => {
-    const { harness, element } = await open('/raid-logs/character/tauri/Kael', flagged);
+    const { harness, element } = await open('/kael-tauri/raids', flagged);
 
     expect(recordChecks(element)).toEqual(['First kill', 'First kill', 'First kill']);
     toggleBoss(harness, element, 0);
@@ -331,7 +340,7 @@ describe('RaidLogsCharacterPageComponent kill history', () => {
   afterEach(() => vi.useRealTimers());
 
   it("lists the character's kills by raid week, each with its kills, bosses and full clear", async () => {
-    const { element } = await openHistory('/raid-logs/character/tauri/Kael?difficulty=mythic');
+    const { element } = await openHistory('/kael-tauri/raids?difficulty=mythic');
 
     expect(weeks(element)).toEqual([
       ['This week · 28 Oct – 4 Nov', '3 kills · 3/3 bosses · Full clear 1:01:40', 3],
@@ -342,26 +351,26 @@ describe('RaidLogsCharacterPageComponent kill history', () => {
   });
 
   it('opens the page in the URL and writes the page the pager turns to', async () => {
-    const { harness, element, section, location } = await openHistory('/raid-logs/character/tauri/Kael?difficulty=mythic&page=2');
+    const { harness, element, section, location } = await openHistory('/kael-tauri/raids?difficulty=mythic&page=2');
     expect(weeks(element)).toEqual([['7 Oct – 14 Oct', '10 kills · 1/3 bosses', 10]]);
 
     click(harness, element, '« First');
-    expect(location.path()).toBe('/raid-logs/character/tauri/Kael?difficulty=mythic');
+    expect(location.path()).toBe('/kael-tauri/raids?difficulty=mythic');
     expect(section.scrollIntoView).toHaveBeenCalledOnce();
     expect(weeks(element).map(([heading]) => heading)).toEqual(['This week · 28 Oct – 4 Nov', 'Last week · 21 Oct – 28 Oct']);
 
     click(harness, element, 'Next ›');
-    expect(location.path()).toBe('/raid-logs/character/tauri/Kael?difficulty=mythic&page=2');
+    expect(location.path()).toBe('/kael-tauri/raids?difficulty=mythic&page=2');
   });
 
   it('keeps the page through Damage and Healing, and goes back to the first page on another difficulty', async () => {
-    const { harness, element, location } = await openHistory('/raid-logs/character/tauri/Kael?difficulty=mythic&page=2');
+    const { harness, element, location } = await openHistory('/kael-tauri/raids?difficulty=mythic&page=2');
 
     click(harness, element, 'Healing');
-    expect(location.path()).toBe('/raid-logs/character/tauri/Kael?difficulty=mythic&metric=hps&page=2');
+    expect(location.path()).toBe('/kael-tauri/raids?difficulty=mythic&metric=hps&page=2');
 
     click(harness, element, 'Heroic');
-    expect(location.path()).toBe('/raid-logs/character/tauri/Kael?difficulty=heroic&metric=hps');
+    expect(location.path()).toBe('/kael-tauri/raids?difficulty=heroic&metric=hps');
     expect(weeks(element)).toEqual([['Last week · 21 Oct – 28 Oct', '1 kill · 1/3 bosses', 1]]);
     expect(element.querySelector('app-pager')).toBeNull();
   });
@@ -394,40 +403,40 @@ describe('RaidLogsCharacterPageComponent artifact traits', () => {
   }
 
   it('shows the traits of the latest kill in a tile', async () => {
-    const { element } = await open('/raid-logs/character/tauri/Kael', indexFile, traitFiles);
+    const { element } = await open('/kael-tauri/raids', indexFile, traitFiles);
 
     expect(summaryTile(element, 'Traits')).toEqual({ value: '43', note: 'At the latest kill' });
   });
 
   it('shows a dash in the tile when the latest kill has no traits', async () => {
-    const { element } = await open('/raid-logs/character/tauri/Kael');
+    const { element } = await open('/kael-tauri/raids');
 
     expect(summaryTile(element, 'Traits')).toEqual({ value: '-', note: 'At the latest kill' });
   });
 
   it("shows under a boss how the traits grew from its first kill with traits to its last", async () => {
-    const { harness, element } = await open('/raid-logs/character/tauri/Kael', indexFile, traitFiles);
+    const { harness, element } = await open('/kael-tauri/raids', indexFile, traitFiles);
 
     toggleBoss(harness, element, 0);
     expect(openDetail(element)?.facts).toContain('item level 870 · traits 34 → 41 · Best log');
   });
 
   it('leaves the traits out under a boss none of whose kills has them', async () => {
-    const { harness, element } = await open('/raid-logs/character/tauri/Kael');
+    const { harness, element } = await open('/kael-tauri/raids');
 
     toggleBoss(harness, element, 0);
     expect(openDetail(element)?.facts).not.toContain('traits');
   });
 
   it("shows each kill's traits in the chart's tooltip, where the kill has them", async () => {
-    const { harness, element } = await open('/raid-logs/character/tauri/Kael', indexFile, traitFiles);
+    const { harness, element } = await open('/kael-tauri/raids', indexFile, traitFiles);
 
     toggleBoss(harness, element, 0);
     expect(tooltipLines(element)).toEqual(['Fire · item level 870', 'Fire · item level 870 · 34 traits', 'Fire · item level 870 · 41 traits']);
   });
 
   it('shows the traits of each kill in the Kill history, and a dash where the kill has none', async () => {
-    const { element } = await open('/raid-logs/character/tauri/Kael', indexFile, traitFiles);
+    const { element } = await open('/kael-tauri/raids', indexFile, traitFiles);
 
     expect([...element.querySelectorAll('[aria-labelledby="character-history-title"] table.kill-table thead th')].map(text))
       .toEqual(['Boss', 'Guild', 'Spec', 'Traits', 'DPS', 'HPS', 'Time', 'Date']);
@@ -437,19 +446,19 @@ describe('RaidLogsCharacterPageComponent artifact traits', () => {
 
 describe('RaidLogsCharacterPageComponent boss progress', () => {
   it("compares each boss's latest kill with the best kill before it", async () => {
-    const { element } = await open('/raid-logs/character/tauri/Kael');
+    const { element } = await open('/kael-tauri/raids');
 
     expect(recordChecks(element)).toEqual(['▲ 17%', 'First kill', 'First kill']);
   });
 
   it('shows how far under the PR a lower latest kill landed', async () => {
-    const { element } = await open('/raid-logs/character/evermoon/Frosty');
+    const { element } = await open('/frosty-evermoon/raids');
 
     expect(recordChecks(element)).toEqual(['▼ 19%', 'First kill', '']);
   });
 
   it('opens no boss until one is picked, its chart linking every kill to its log', async () => {
-    const { harness, element } = await open('/raid-logs/character/evermoon/Frosty');
+    const { harness, element } = await open('/frosty-evermoon/raids');
 
     expect(toggles(element)).toEqual(['false', 'false', null]);
     expect(openDetail(element)).toBeNull();
@@ -459,7 +468,7 @@ describe('RaidLogsCharacterPageComponent boss progress', () => {
   });
 
   it('opens one boss at a time with its button, and closes it again', async () => {
-    const { harness, element } = await open('/raid-logs/character/tauri/Kael');
+    const { harness, element } = await open('/kael-tauri/raids');
 
     toggleBoss(harness, element, 0);
     expect(toggles(element)).toEqual(['true', 'false', 'false']);
@@ -472,7 +481,7 @@ describe('RaidLogsCharacterPageComponent boss progress', () => {
   });
 
   it('opens and closes a boss from a click anywhere on its row', async () => {
-    const { harness, element } = await open('/raid-logs/character/tauri/Kael');
+    const { harness, element } = await open('/kael-tauri/raids');
 
     clickRow(harness, element, 1, 1);
     expect(toggles(element)).toEqual(['false', 'true', 'false']);
@@ -485,14 +494,14 @@ describe('RaidLogsCharacterPageComponent boss progress', () => {
   });
 
   it('leaves a boss row nobody killed closed when clicked', async () => {
-    const { harness, element } = await open('/raid-logs/character/evermoon/Frosty');
+    const { harness, element } = await open('/frosty-evermoon/raids');
 
     clickRow(harness, element, 2, 1);
     expect(openDetail(element)).toBeNull();
   });
 
   it('compares only the kills played as the spec picked to compare with', async () => {
-    const { harness, element } = await open('/raid-logs/character/evermoon/Frosty?compare=class&spec=63');
+    const { harness, element } = await open('/frosty-evermoon/raids?compare=class&spec=63');
 
     expect(recordChecks(element)).toEqual(['First kill', '', '']);
     toggleBoss(harness, element, 0);
@@ -502,24 +511,24 @@ describe('RaidLogsCharacterPageComponent boss progress', () => {
 
 describe('RaidLogsCharacterPageComponent prediction', () => {
   it('predicts nothing until Prediction is switched on, then keeps it in the URL', async () => {
-    const { harness, element, location } = await open('/raid-logs/character/tauri/Kael', indexFile, steadyBossFiles);
+    const { harness, element, location } = await open('/kael-tauri/raids', indexFile, steadyBossFiles);
     expect(predictionToggle(element)?.getAttribute('aria-pressed')).toBe('false');
     expect(predictedRows(element)).toEqual([false, false, false]);
 
     predictionToggle(element)?.click();
     harness.detectChanges();
     expect(predictionToggle(element)?.getAttribute('aria-pressed')).toBe('true');
-    expect(location.path()).toBe('/raid-logs/character/tauri/Kael?predict=1');
+    expect(location.path()).toBe('/kael-tauri/raids?predict=1');
     expect(predictedRows(element)).toEqual([true, false, false]);
 
     predictionToggle(element)?.click();
     harness.detectChanges();
-    expect(location.path()).toBe('/raid-logs/character/tauri/Kael');
+    expect(location.path()).toBe('/kael-tauri/raids');
     expect(predictedRows(element)).toEqual([false, false, false]);
   });
 
   it('opens on ?predict=1 and tells the predicted next kill under an open boss', async () => {
-    const { harness, element, location } = await open('/raid-logs/character/tauri/Kael?predict=1', indexFile, steadyBossFiles);
+    const { harness, element, location } = await open('/kael-tauri/raids?predict=1', indexFile, steadyBossFiles);
     expect(predictionToggle(element)?.getAttribute('aria-pressed')).toBe('true');
 
     toggleBoss(harness, element, 0);
@@ -527,11 +536,11 @@ describe('RaidLogsCharacterPageComponent prediction', () => {
 
     toggleBoss(harness, element, 1);
     expect(openDetail(element)?.prediction).toBeUndefined();
-    expect(location.path()).toBe('/raid-logs/character/tauri/Kael?predict=1');
+    expect(location.path()).toBe('/kael-tauri/raids?predict=1');
   });
 
   it('leaves the Latest vs PR column as it is', async () => {
-    const { harness, element } = await open('/raid-logs/character/tauri/Kael', indexFile, steadyBossFiles);
+    const { harness, element } = await open('/kael-tauri/raids', indexFile, steadyBossFiles);
     const before = bossRows(element).map(row => row.querySelector('.record-cell')?.textContent?.replace(/\s+/g, ' ').trim());
 
     predictionToggle(element)?.click();
@@ -545,7 +554,7 @@ describe('RaidLogsCharacterPageComponent prediction', () => {
 describe('RaidLogsCharacterPageComponent with a former character of the name', () => {
 
   it('shows only the kills of the class the name has now', async () => {
-    const { page } = await open('/raid-logs/character/tauri/Shifty');
+    const { page } = await open('/shifty-tauri/raids');
 
     expect(page.character()?.classId).toBe(2);
     expect(kills(page)).toEqual([[12, 'Holy']]);
@@ -553,14 +562,14 @@ describe('RaidLogsCharacterPageComponent with a former character of the name', (
   });
 
   it('moves on to a difficulty where the name has kills as its current class', async () => {
-    const { page } = await open('/raid-logs/character/tauri/Moved');
+    const { page } = await open('/moved-tauri/raids');
 
     expect(page.loaded()?.difficulty.slug).toBe('heroic');
     expect(kills(page)).toEqual([[20, 'Retribution']]);
   });
 
   it('switches to the earlier character and back, keeping it in the URL', async () => {
-    const { page, harness, element, location } = await open('/raid-logs/character/tauri/Shifty');
+    const { page, harness, element, location } = await open('/shifty-tauri/raids');
     expect(classButtons(element).map(button => [button.textContent?.replace(/\s+/g, ' ').trim(), button.getAttribute('aria-pressed')]))
       .toEqual([['Paladin', 'true'], ['Mage · earlier', 'false']]);
     expect(element.querySelector('.character-meta a')?.textContent).toContain('Armory');
@@ -568,7 +577,7 @@ describe('RaidLogsCharacterPageComponent with a former character of the name', (
     classButtons(element)[1].click();
     harness.detectChanges();
 
-    expect(location.path()).toBe('/raid-logs/character/tauri/Shifty?class=8');
+    expect(location.path()).toBe('/shifty-tauri/raids?class=8');
     expect(page.character()?.classId).toBe(8);
     expect(kills(page)).toEqual([[13, 'Fire']]);
     expect(rows(page)[2]).toEqual(['Elerethe', 100 / 500, undefined, 0]);
@@ -579,34 +588,34 @@ describe('RaidLogsCharacterPageComponent with a former character of the name', (
 
     classButtons(element)[0].click();
     harness.detectChanges();
-    expect(location.path()).toBe('/raid-logs/character/tauri/Shifty');
+    expect(location.path()).toBe('/shifty-tauri/raids');
     expect(kills(page)).toEqual([[12, 'Holy']]);
   });
 
   it('opens the earlier character on the first difficulty it has kills on', async () => {
-    const { page, harness, element, location } = await open('/raid-logs/character/tauri/Moved?difficulty=heroic');
+    const { page, harness, element, location } = await open('/moved-tauri/raids?difficulty=heroic');
 
     classButtons(element)[1].click();
     harness.detectChanges();
 
     expect(page.loaded()?.difficulty.slug).toBe('mythic');
-    expect(location.path()).toBe('/raid-logs/character/tauri/Moved?difficulty=mythic&class=8');
+    expect(location.path()).toBe('/moved-tauri/raids?difficulty=mythic&class=8');
     expect(kills(page)).toEqual([[13, 'Fire']]);
   });
 
   it('opens on ?class=', async () => {
-    const { page } = await open('/raid-logs/character/tauri/Moved?class=8');
+    const { page } = await open('/moved-tauri/raids?class=8');
     expect(kills(page)).toEqual([[13, 'Fire']]);
   });
 
   it('shows the current character for a ?class= the name never had', async () => {
-    const { page } = await open('/raid-logs/character/tauri/Moved?class=5');
+    const { page } = await open('/moved-tauri/raids?class=5');
     expect(page.formerClass()).toBeUndefined();
     expect(kills(page)).toEqual([[20, 'Retribution']]);
   });
 
   it('has no class switch for a name with one character', async () => {
-    const { element } = await open('/raid-logs/character/evermoon/Frosty');
+    const { element } = await open('/frosty-evermoon/raids');
     expect(classButtons(element)).toEqual([]);
   });
 });
@@ -617,7 +626,7 @@ describe('RaidLogsCharacterPageComponent leaderboard score', () => {
   }
 
   it("shows a tank's score from the Tank list on Damage, and the Healer list on Healing", async () => {
-    const { harness, element } = await open('/raid-logs/character/tauri/Tank');
+    const { harness, element } = await open('/tank-tauri/raids');
 
     expect(summaryTile(element, 'Tank score')).toEqual({ value: '6969', note: '#1 of 1 on the leaderboard' });
 
@@ -627,7 +636,7 @@ describe('RaidLogsCharacterPageComponent leaderboard score', () => {
   });
 
   it("shows a healer's score from the Healer list, and a damage dealer's from the DPS list", async () => {
-    const { harness, element } = await open('/raid-logs/character/evermoon/Light');
+    const { harness, element } = await open('/light-evermoon/raids');
 
     expect(summaryTile(element, 'Healer score')).toEqual({ value: '3484', note: '#1 of 2 on the leaderboard' });
 
@@ -639,7 +648,7 @@ describe('RaidLogsCharacterPageComponent leaderboard score', () => {
 
 describe('RaidLogsCharacterPageComponent comparison', () => {
   it('compares with all players by default, as the score does', async () => {
-    const { page, element } = await open('/raid-logs/character/evermoon/Frosty');
+    const { page, element } = await open('/frosty-evermoon/raids');
 
     expect(page.comparison()).toBe('all');
     expect(comparison(element)).toEqual({ selected: 'All players', options: ['All players', 'All Mages', 'Fire', 'Frost'] });
@@ -658,12 +667,12 @@ describe('RaidLogsCharacterPageComponent comparison', () => {
   });
 
   it('compares with the same class when picked, keeping the all-player score', async () => {
-    const { page, harness, element, location } = await open('/raid-logs/character/evermoon/Frosty');
+    const { page, harness, element, location } = await open('/frosty-evermoon/raids');
 
     compareWith(harness, element, 'All Mages');
 
     expect(page.comparison()).toBe('class');
-    expect(location.path()).toBe('/raid-logs/character/evermoon/Frosty?compare=class');
+    expect(location.path()).toBe('/frosty-evermoon/raids?compare=class');
     expect(comparison(element).selected).toBe('All Mages');
     expect(rows(page)).toEqual([
       ['Nythendra', 1, 1, 2],
@@ -683,30 +692,30 @@ describe('RaidLogsCharacterPageComponent comparison', () => {
 
     compareWith(harness, element, 'All players');
     expect(page.comparison()).toBe('all');
-    expect(location.path()).toBe('/raid-logs/character/evermoon/Frosty');
+    expect(location.path()).toBe('/frosty-evermoon/raids');
     expect(rows(page)[0]).toEqual(['Nythendra', .8, 2, 4]);
   });
 
   it('opens on ?compare=class and keeps it through difficulty and Damage/Healing changes', async () => {
-    const { page, harness, element, location } = await open('/raid-logs/character/evermoon/Frosty?compare=class');
+    const { page, harness, element, location } = await open('/frosty-evermoon/raids?compare=class');
 
     expect(page.comparison()).toBe('class');
     expect(rows(page)[0]).toEqual(['Nythendra', 1, 1, 2]);
 
     page.setDifficulty('heroic');
     harness.detectChanges();
-    expect(location.path()).toBe('/raid-logs/character/evermoon/Frosty?difficulty=heroic&compare=class');
+    expect(location.path()).toBe('/frosty-evermoon/raids?difficulty=heroic&compare=class');
     expect(rows(page)[0]).toEqual(['Nythendra', .8, 2, 2]);
 
     [...element.querySelectorAll<HTMLButtonElement>('[role="tab"]')][1].click();
     harness.detectChanges();
-    expect(location.path()).toBe('/raid-logs/character/evermoon/Frosty?difficulty=heroic&metric=hps&compare=class');
+    expect(location.path()).toBe('/frosty-evermoon/raids?difficulty=heroic&metric=hps&compare=class');
     expect(page.comparison()).toBe('class');
     expect(rows(page)[0]).toEqual(['Nythendra', 0, undefined, 0]);
   });
 
   it('comes back to the same class from another page', async () => {
-    const { harness, element, location } = await open('/raid-logs/character/evermoon/Frosty');
+    const { harness, element, location } = await open('/frosty-evermoon/raids');
     compareWith(harness, element, 'All Mages');
 
     await harness.navigateByUrl('/raid-logs/leaderboard', ElsewhereComponent);
@@ -719,13 +728,13 @@ describe('RaidLogsCharacterPageComponent comparison', () => {
 
     const page = harness.routeDebugElement?.componentInstance as RaidLogsCharacterPageComponent;
     expect(page).toBeInstanceOf(RaidLogsCharacterPageComponent);
-    expect(location.path()).toBe('/raid-logs/character/evermoon/Frosty?compare=class');
+    expect(location.path()).toBe('/frosty-evermoon/raids?compare=class');
     expect(page.comparison()).toBe('class');
     expect(rows(page)[0]).toEqual(['Nythendra', 1, 1, 2]);
   });
 
   it('compares with all players for a ?compare= it does not know', async () => {
-    const { page } = await open('/raid-logs/character/evermoon/Frosty?compare=guild');
+    const { page } = await open('/frosty-evermoon/raids?compare=guild');
 
     expect(page.comparison()).toBe('all');
     expect(rows(page)[1]).toEqual(["Il'gynoth", .375, 3, 3]);
@@ -734,11 +743,11 @@ describe('RaidLogsCharacterPageComponent comparison', () => {
 
 describe('RaidLogsCharacterPageComponent spec comparison', () => {
   it("compares with one spec of the class, on the character's kills as that spec", async () => {
-    const { page, harness, element, location } = await open('/raid-logs/character/evermoon/Frosty');
+    const { page, harness, element, location } = await open('/frosty-evermoon/raids');
 
     compareWith(harness, element, 'Fire');
 
-    expect(location.path()).toBe('/raid-logs/character/evermoon/Frosty?compare=class&spec=63');
+    expect(location.path()).toBe('/frosty-evermoon/raids?compare=class&spec=63');
     expect(comparison(element).selected).toBe('Fire');
     expect(rows(page)).toEqual([
       ['Nythendra', 650 / 700, 2, 2],
@@ -759,17 +768,17 @@ describe('RaidLogsCharacterPageComponent spec comparison', () => {
     expect(bossHref(element)).toBe('/raid-logs/boss/nythendra?difficulty=mythic&tab=dps&class=8&spec=63');
 
     compareWith(harness, element, 'Frost');
-    expect(location.path()).toBe('/raid-logs/character/evermoon/Frosty?compare=class&spec=64');
+    expect(location.path()).toBe('/frosty-evermoon/raids?compare=class&spec=64');
     expect(rows(page)).toEqual([['Nythendra', 1, 1, 1], ["Il'gynoth", 1, 1, 1], ['Elerethe', 0, undefined, 0]]);
     expect(page.bossRows()[0].best?.kill.logId).toBe(10);
 
     compareWith(harness, element, 'All Mages');
-    expect(location.path()).toBe('/raid-logs/character/evermoon/Frosty?compare=class');
+    expect(location.path()).toBe('/frosty-evermoon/raids?compare=class');
     expect(rows(page)[0]).toEqual(['Nythendra', 1, 1, 2]);
   });
 
   it('lists the specs the metric ranks, and drops a picked spec the other metric does not rank', async () => {
-    const { page, harness, element, location } = await open('/raid-logs/character/tauri/Ret?compare=class&spec=70');
+    const { page, harness, element, location } = await open('/ret-tauri/raids?compare=class&spec=70');
 
     expect(page.comparedSpec()?.name).toBe('Retribution');
     expect(comparison(element)).toEqual({ selected: 'Retribution', options: ['All players', 'All Paladins', 'Protection', 'Retribution'] });
@@ -777,17 +786,17 @@ describe('RaidLogsCharacterPageComponent spec comparison', () => {
 
     [...element.querySelectorAll<HTMLButtonElement>('[role="tab"]')][1].click();
     harness.detectChanges();
-    expect(location.path()).toBe('/raid-logs/character/tauri/Ret?metric=hps&compare=class');
+    expect(location.path()).toBe('/ret-tauri/raids?metric=hps&compare=class');
     expect(comparison(element)).toEqual({ selected: 'All Paladins', options: ['All players', 'All Paladins', 'Holy', 'Protection'] });
 
     [...element.querySelectorAll<HTMLButtonElement>('[role="tab"]')][0].click();
     harness.detectChanges();
-    expect(location.path()).toBe('/raid-logs/character/tauri/Ret?metric=dps&compare=class');
+    expect(location.path()).toBe('/ret-tauri/raids?metric=dps&compare=class');
     expect(page.comparedSpec()).toBeUndefined();
   });
 
   it('compares with the whole class for a ?spec= of another class', async () => {
-    const { page, element } = await open('/raid-logs/character/evermoon/Frosty?compare=class&spec=65');
+    const { page, element } = await open('/frosty-evermoon/raids?compare=class&spec=65');
 
     expect(page.comparedSpec()).toBeUndefined();
     expect(comparison(element).selected).toBe('All Mages');
@@ -795,7 +804,7 @@ describe('RaidLogsCharacterPageComponent spec comparison', () => {
   });
 
   it('compares with all players for a ?spec= without ?compare=class', async () => {
-    const { page, element } = await open('/raid-logs/character/evermoon/Frosty?spec=64');
+    const { page, element } = await open('/frosty-evermoon/raids?spec=64');
 
     expect(page.comparedSpec()).toBeUndefined();
     expect(comparison(element).selected).toBe('All players');
@@ -803,13 +812,13 @@ describe('RaidLogsCharacterPageComponent spec comparison', () => {
   });
 
   it('forgets the spec when switching to an earlier character with the name', async () => {
-    const { page, harness, element, location } = await open('/raid-logs/character/tauri/Shifty?compare=class&spec=65');
+    const { page, harness, element, location } = await open('/shifty-tauri/raids?compare=class&spec=65');
     expect(page.comparedSpec()?.name).toBe('Holy');
 
     classButtons(element)[1].click();
     harness.detectChanges();
 
-    expect(location.path()).toBe('/raid-logs/character/tauri/Shifty?compare=class&class=8');
+    expect(location.path()).toBe('/shifty-tauri/raids?compare=class&class=8');
     expect(page.comparedSpec()).toBeUndefined();
     expect(comparison(element).selected).toBe('All Mages');
   });

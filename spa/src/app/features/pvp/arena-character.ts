@@ -1,4 +1,5 @@
-import { REALMS, Realm, realmSlug } from '../../game/wow';
+import { characterLink } from '../../core/page-links';
+import { characterHash } from '../../shared/fnv1a';
 import { ScanChange } from '../../shared/scan-change';
 import {
   ARENA_TITLES,
@@ -93,16 +94,8 @@ export interface ArenaStanding {
   readonly change: ScanChange | undefined;
 }
 
-export function fnv1a(text: string): number {
-  let hash = 0x811c9dc5;
-  for (const byte of new TextEncoder().encode(text)) {
-    hash = Math.imul(hash ^ byte, 0x01000193) >>> 0;
-  }
-  return hash >>> 0;
-}
-
 export function arenaCharacterKey(realm: string, name: string): string {
-  return fnv1a(`${realm}/${name.toLowerCase()}`).toString(16).padStart(8, '0');
+  return characterHash(realm, name).toString(16).padStart(8, '0');
 }
 
 export function arenaCharacterFile(realm: string, name: string): string {
@@ -110,11 +103,7 @@ export function arenaCharacterFile(realm: string, name: string): string {
 }
 
 export function arenaCharacterLink(person: Pick<ArenaPerson, 'name' | 'realm'>): string[] {
-  return ['/arena', 'character', realmSlug(person.realm), person.name];
-}
-
-export function realmFromSlug(slug: string): Realm | undefined {
-  return REALMS.find(realm => realmSlug(realm) === slug.toLowerCase());
+  return characterLink(person, 'pvp');
 }
 
 export function samePerson(left: Pick<ArenaPerson, 'name' | 'realm'>, right: Pick<ArenaPerson, 'name' | 'realm'>): boolean {

@@ -99,7 +99,7 @@ describe('HallOfFamePageComponent', () => {
     expect(texts(vengeance, '.champion-name')).toEqual(['Pashao', 'Bea']);
     expect(texts(vengeance, '.champion-score')).toEqual(['Score 1,800.4', 'Score 6,969']);
     expect(Array.from(vengeance.querySelectorAll('.champion-name')).map(link => link.getAttribute('href')))
-      .toEqual(['/mythic-plus/character/evermoon/Pashao', '/raid-logs/character/tauri/Bea']);
+      .toEqual(['/pashao-evermoon/mythic-plus', '/bea-tauri/raids']);
     expect(texts(arms, '.champion')).toEqual(['Unclaimed', 'Unclaimed']);
   });
 

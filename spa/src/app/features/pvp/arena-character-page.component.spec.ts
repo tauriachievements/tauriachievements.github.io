@@ -6,6 +6,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { of, throwError } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import { DataFileService } from '../../core/data-file.service';
+import { characterMatcher } from '../../core/page-links';
 import { ArenaCharacterData, ArenaDataGame, arenaCharacterFile } from './arena-character';
 import { ArenaCharacterPageComponent } from './arena-character-page.component';
 import { ArenaLadderFile, ArenaPlayer } from './arena-games';
@@ -57,7 +58,7 @@ async function render(url: string, games: readonly ArenaDataGame[] | undefined) 
   const diaaraFile = arenaCharacterFile('Evermoon', 'Diaara');
   TestBed.configureTestingModule({
     providers: [
-      provideRouter([{ path: 'arena/character/:realm/:name', component: ArenaCharacterPageComponent }]),
+      provideRouter([{ matcher: characterMatcher('pvp'), component: ArenaCharacterPageComponent }]),
       {
         provide: DataFileService,
         useValue: {
@@ -82,8 +83,15 @@ async function render(url: string, games: readonly ArenaDataGame[] | undefined) 
 }
 
 describe('ArenaCharacterPageComponent', () => {
+  it('shows the profile tabs with PvP picked, also for a character without games', async () => {
+    const { element } = await render('/nobody-evermoon/pvp', undefined);
+
+    expect(element.querySelector('app-character-tabs a')?.getAttribute('href')).toBe('/nobody-evermoon');
+    expect(element.querySelector('app-character-tabs a[aria-current="page"]')?.textContent?.trim()).toBe('PvP');
+  });
+
   it('shows the profile from the character file and the ladder', async () => {
-    const { element } = await render('/arena/character/evermoon/Diaara', [game(1, 2, true), game(2, 2, false), game(3, 2, true)]);
+    const { element } = await render('/diaara-evermoon/pvp', [game(1, 2, true), game(2, 2, false), game(3, 2, true)]);
 
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('Diaara');
     expect(element.querySelector('.tiles')?.textContent).toContain('2,561');
@@ -94,7 +102,7 @@ describe('ArenaCharacterPageComponent', () => {
   });
 
   it('opens the bracket with more recorded games and writes a switch to the URL', async () => {
-    const { harness, element } = await render('/arena/character/evermoon/Diaara', [game(1, 2, true), game(2, 3, true), game(3, 3, false)]);
+    const { harness, element } = await render('/diaara-evermoon/pvp', [game(1, 2, true), game(2, 3, true), game(3, 3, false)]);
     const location = TestBed.inject(Location);
 
     expect(element.querySelector('.bracket-switch .active')?.textContent).toContain('3v3');
@@ -107,12 +115,12 @@ describe('ArenaCharacterPageComponent', () => {
     await harness.fixture.whenStable();
     harness.detectChanges();
 
-    expect(location.path()).toBe('/arena/character/evermoon/Diaara?bracket=2v2');
+    expect(location.path()).toBe('/diaara-evermoon/pvp?bracket=2v2');
     expect(element.querySelector('.tiles')?.textContent).toContain('2,561');
   });
 
   it('shows how each of the character\'s comps did against each enemy comp', async () => {
-    const { element } = await render('/arena/character/evermoon/Diaara', [game(1, 2, true), game(2, 2, false), game(3, 2, true)]);
+    const { element } = await render('/diaara-evermoon/pvp', [game(1, 2, true), game(2, 2, false), game(3, 2, true)]);
     const group = element.querySelector('.matchups .matchup-group');
 
     expect(group?.querySelector('.matchup-comp')?.textContent).toContain('Holy Paladin + Destruction Warlock');
@@ -122,14 +130,14 @@ describe('ArenaCharacterPageComponent', () => {
     expect(group?.querySelector('app-arena-win-rate-list .details')?.textContent).toContain('damage 1.2M vs 1.5M');
   });
 
-  it('writes the name as the character has it', async () => {
-    await render('/arena/character/EVERMOON/diaara', [game(1, 2, true)]);
+  it('writes the address in its canonical lower case', async () => {
+    await render('/DIAARA-Evermoon/pvp', [game(1, 2, true)]);
 
-    expect(TestBed.inject(Location).path()).toBe('/arena/character/evermoon/Diaara');
+    expect(TestBed.inject(Location).path()).toBe('/diaara-evermoon/pvp');
   });
 
   it('says so when nobody by that name has played rated arena this season', async () => {
-    const { element } = await render('/arena/character/evermoon/Nobody', undefined);
+    const { element } = await render('/nobody-evermoon/pvp', undefined);
 
     expect(element.querySelector('.notice')?.textContent).toContain('No rated arena games recorded for Nobody on Evermoon this season.');
   });

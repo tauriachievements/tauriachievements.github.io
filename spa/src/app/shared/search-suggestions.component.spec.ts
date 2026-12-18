@@ -22,7 +22,7 @@ const miracle: SearchSuggestion = {
 
 const xyhop: SearchSuggestion = {
   key: 'Xyhop|Evermoon',
-  link: ['/mythic-plus', 'character', 'evermoon', 'Xyhop'],
+  link: ['/xyhop-evermoon', 'mythic-plus'],
   name: 'Xyhop',
   color: '#fff569',
   icon: '/assets/class-icons/4.png',

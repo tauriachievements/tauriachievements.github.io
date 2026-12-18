@@ -196,7 +196,7 @@ describe('RaidLogsLeaderboardPageComponent role tabs', () => {
 
     expect(tabs(element).map(tab => tab.textContent?.trim())).toEqual(['DPS', 'Tank', 'Healer']);
     expect(activeTab(element)).toBe('DPS');
-    expect(listed(element)).toEqual([['Alpha', '6969', '/raid-logs/character/evermoon/Alpha?difficulty=mythic&metric=dps']]);
+    expect(listed(element)).toEqual([['Alpha', '6969', '/alpha-evermoon/raids?difficulty=mythic&metric=dps']]);
   });
 
   it('ranks the tanks on DPS against the best tank, and the healers on HPS against the best healer', async () => {
@@ -208,14 +208,14 @@ describe('RaidLogsLeaderboardPageComponent role tabs', () => {
     expect(location.path()).toBe('/raid-logs/leaderboard?difficulty=mythic&role=tank');
     expect(activeTab(element)).toBe('Tank');
     expect(listed(element)).toEqual([
-      ['Shield', '6969', '/raid-logs/character/evermoon/Shield?difficulty=mythic&metric=dps'],
-      ['Wall', '3484', '/raid-logs/character/evermoon/Wall?difficulty=mythic&metric=dps']
+      ['Shield', '6969', '/shield-evermoon/raids?difficulty=mythic&metric=dps'],
+      ['Wall', '3484', '/wall-evermoon/raids?difficulty=mythic&metric=dps']
     ]);
 
     tabs(element)[2].click();
     harness.detectChanges();
     expect(location.path()).toBe('/raid-logs/leaderboard?difficulty=mythic&role=healer');
-    expect(listed(element)).toEqual([['Mender', '6969', '/raid-logs/character/evermoon/Mender?difficulty=mythic&metric=hps']]);
+    expect(listed(element)).toEqual([['Mender', '6969', '/mender-evermoon/raids?difficulty=mythic&metric=hps']]);
 
     tabs(element)[0].click();
     harness.detectChanges();

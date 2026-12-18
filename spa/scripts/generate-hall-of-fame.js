@@ -218,4 +218,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { buildLiveSeason, combineSeasons, generateHallOfFame, sealHallOfFameSeason };
+module.exports = { buildLiveSeason, combineSeasons, generateHallOfFame, newest, sealHallOfFameSeason };

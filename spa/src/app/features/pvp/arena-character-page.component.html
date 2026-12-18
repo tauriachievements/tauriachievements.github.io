@@ -1,4 +1,6 @@
 <main class="arena-character-page">
+  <app-character-tabs [character]="profileCharacter()" active="pvp" />
+
   <a class="back-link" routerLink="/arena" [queryParams]="bracketQueryParams()">
     <span aria-hidden="true">‹</span> Back to the Arena ladder
   </a>

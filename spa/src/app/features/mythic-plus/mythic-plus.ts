@@ -693,6 +693,39 @@ export function samePlace(a: Pick<PlayerScore, 'score' | 'totalTime'>, b: Pick<P
   return a.score === b.score && a.totalTime === b.totalTime;
 }
 
+export interface ScopeRank {
+  rank: number;
+  total: number;
+  position?: number;
+}
+
+export function scopeRank(
+  ranking: readonly PlayerScore[],
+  key: string,
+  inScope: (player: PlayerScore) => boolean = () => true
+): ScopeRank | undefined {
+  let total = 0;
+  let place = 0;
+  let previous: PlayerScore | undefined;
+  let found: { rank: number; position: number } | undefined;
+  for (const player of ranking) {
+    if (!inScope(player)) {
+      continue;
+    }
+
+    total++;
+    if (!previous || !samePlace(player, previous)) {
+      place = total;
+    }
+    previous = player;
+    if (player.key === key) {
+      found = { rank: place, position: total };
+    }
+  }
+
+  return found === undefined ? undefined : { ...found, total };
+}
+
 export function playerRanks(ranking: readonly Pick<PlayerScore, 'score' | 'totalTime'>[]): number[] {
   const ranks: number[] = [];
   ranking.forEach((player, index) => {

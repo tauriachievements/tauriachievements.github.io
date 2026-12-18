@@ -909,7 +909,7 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 
 - **Code:** `arenaStanding` in `spa/src/app/features/pvp/arena-character.ts`; everything else
   in `arena-character-stats.ts`; labels and rows in `arena-character-views.ts`. The page is
-  `/arena/character/<realm>/<name>`.
+  `/<name>-<realm>/pvp`, the PvP section of the [character profile](frontend.md#character-profiles).
 - **The header is the ladder's.** Rating, rank, title, season best, record and this week come
   from the bracket's arena ladder file, ranked exactly as the Arena table ranks it with the
   default 50-game minimum (`sortArenaRows`, `getTitleCutoffs`, `arenaRatingChanges`). A
@@ -967,6 +967,35 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 - **Tests:** `arena-character.spec.ts`, `arena-character-stats.spec.ts`,
   `arena-character-views.spec.ts`, `arena-character-page.component.spec.ts`,
   `scripts/generate-arena-characters.test.js`.
+
+## Character overview
+
+- **Code:** `spa/scripts/generate-character-summaries.js` works the numbers out at build time
+  with the app's own functions; `character-summary.ts` (`raidCard`, `mythicPlusCard`,
+  `arenaRows`) turns them into the cards on `/<name>-<realm>`.
+- **Who has one:** every character with a counted raid kill (not a former character's, not an
+  invalid log's), a valid Mythic+ run this season or a row on a rated arena ladder. A
+  character with only an achievement ladder row has none, and the page says it found no
+  records.
+- **Identity:** the achievement ladder's row (Players.csv) when there is one, else the first
+  section that has the character: raids, then Mythic+, then arena.
+- **Ladder:** achievement points and the rank in the ladder's default order
+  (`sortByAchievementPoints`), out of every ladder row.
+- **Raids:** per difficulty, the bosses the character has a counted kill of. The score and rank
+  are on the hardest difficulty with a kill, on the list of the role the character played most
+  there (`scoresInPlayedRole`), ranked as the [raid leaderboard](#raid-leaderboard) ranks that
+  list (`scoreCharacters`, `rankScores`), out of everyone on that list. The card shows only
+  the difficulties with a kill, hardest first.
+- **Mythic+:** the season score and rank as the leaderboard has them (`rankPlayers`; tied
+  players share a rank, `playerRanks`), out of every ranked player, and the rank among the
+  character's realm. The best key is the highest timed key; a character with no timed key
+  shows their highest key, marked over time.
+- **PvP:** each bracket's rating, wins and games from the arena ladder file. The rank is the
+  character's place on the Arena table with the default 50-game minimum (active players first,
+  then rating: `sortArenaRows`), out of every row, as on the [arena character
+  page](#arena-character-page). A bracket the character has no ladder row in is left out.
+- **Tests:** `generate-character-summaries.test.js`, `character-summary.spec.ts`,
+  `character-overview-page.component.spec.ts`.
 
 ## Rated battleground leaderboard
 
