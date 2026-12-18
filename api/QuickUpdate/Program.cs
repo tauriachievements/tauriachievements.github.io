@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using ArenaLadderExporter;
+using BattlegroundCollector;
 using MythicPlusExporter;
 using RaidLogExporter;
 using Tauri.Core.Configuration;
@@ -76,6 +77,14 @@ internal static class Program
                 apiClient
             );
             var arena = new ArenaLadderExportService(frontendSrc, apiClient);
+            var collector = new BattlegroundCollectorService(
+                Path.Combine(solutionRoot, "BattlegroundCollector"),
+                solutionRoot,
+                frontendSrc,
+                apiClient,
+                TextWriter.Null
+            );
+            BattlegroundCollectorOptions.TryParse([], out var collectorOptions, out _, out _);
 
             var results = await run.RunAsync(
                 new QuickUpdateExports(
@@ -96,7 +105,10 @@ internal static class Program
                             ),
                             token
                         ),
-                    token => arena.ExportAsync(new ArenaLadderExporterOptions(false), token)
+                    async token => new ArenaUpdateResult(
+                        await collector.ExecuteAsync(collectorOptions!, token),
+                        await arena.ExportAsync(new ArenaLadderExporterOptions(false), token)
+                    )
                 ),
                 cancellationTokenSource.Token
             );

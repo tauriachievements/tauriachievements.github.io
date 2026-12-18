@@ -30,10 +30,15 @@ public static class GuildListFiles
             "guildless-characters.txt"
         );
 
-    public static int AddNewGuilds(string guildsDirectory, IEnumerable<SeenCharacter> characters)
+    public static int AddNewGuilds(
+        string guildsDirectory,
+        IEnumerable<SeenCharacter> characters,
+        TextWriter? output = null
+    )
     {
-        Console.WriteLine();
-        Console.WriteLine("=== Guild collection ===");
+        var writer = output ?? Console.Out;
+        writer.WriteLine();
+        writer.WriteLine("=== Guild collection ===");
 
         Directory.CreateDirectory(guildsDirectory);
 
@@ -64,7 +69,7 @@ public static class GuildListFiles
             {
                 if (skippedUnknownRealm.Add(character.Realm))
                 {
-                    Console.WriteLine(
+                    writer.WriteLine(
                         $"  No guild file for realm '{character.Realm}' - skipping its guilds."
                     );
                 }
@@ -91,7 +96,7 @@ public static class GuildListFiles
 
             newGuilds.Add(guild);
             addedCount++;
-            Console.WriteLine($"  + Added '{guild}' to {fileName}");
+            writer.WriteLine($"  + Added '{guild}' to {fileName}");
         }
 
         foreach (var (fileName, newGuilds) in newGuildsByFile)
@@ -99,7 +104,7 @@ public static class GuildListFiles
             AppendLines(Path.Combine(guildsDirectory, fileName), newGuilds);
         }
 
-        Console.WriteLine(
+        writer.WriteLine(
             addedCount == 0
                 ? "No new guilds - all guilds already known."
                 : $"Added {addedCount} new guild name(s)."
@@ -110,11 +115,13 @@ public static class GuildListFiles
 
     public static int AddNewGuildlessCharacters(
         string guildlessCharactersPath,
-        IEnumerable<SeenCharacter> characters
+        IEnumerable<SeenCharacter> characters,
+        TextWriter? output = null
     )
     {
-        Console.WriteLine();
-        Console.WriteLine("=== Guildless character collection ===");
+        var writer = output ?? Console.Out;
+        writer.WriteLine();
+        writer.WriteLine("=== Guildless character collection ===");
 
         var knownCharacters = LoadNameSet(guildlessCharactersPath);
         var newCharacters = characters
@@ -135,7 +142,7 @@ public static class GuildListFiles
 
         if (newCharacters.Count == 0)
         {
-            Console.WriteLine("No new guildless characters found.");
+            writer.WriteLine("No new guildless characters found.");
             return 0;
         }
 
@@ -146,7 +153,7 @@ public static class GuildListFiles
         }
 
         AppendLines(guildlessCharactersPath, newCharacters);
-        Console.WriteLine(
+        writer.WriteLine(
             $"Added {newCharacters.Count} guildless character(s) to {guildlessCharactersPath}."
         );
         return newCharacters.Count;

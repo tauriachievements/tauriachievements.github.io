@@ -4,7 +4,7 @@ setlocal
 set "REPO_ROOT=%~dp0.."
 set "MYTHIC_PLUS_DIR=spa/src/mythic-plus-data"
 set "RAID_LOGS_DIR=spa/src/raid-log-data"
-set "ARENA_FILES=spa/src/arena-ladder-2v2.json spa/src/arena-ladder-3v3.json"
+set "ARENA_FILES=spa/src/arena-ladder-2v2.json spa/src/arena-ladder-3v3.json spa/src/arena-matches.json spa/src/battlegrounds.json spa/src/battleground-collector-state.json spa/src/rated-battlegrounds.json api/AchievementLadder/Data/Guilds/tauri-guilds.txt api/AchievementLadder/Data/Guilds/evermoon-guilds.txt api/AchievementLadder/Data/Guilds/wod-guilds.txt api/AchievementLadder/Data/GuildCharacters/guildless-characters.txt"
 set "ARENA_MATCH_FILES=spa/src/arena-matches.json spa/src/battlegrounds.json spa/src/battleground-collector-state.json spa/src/rated-battlegrounds.json api/AchievementLadder/Data/Guilds/tauri-guilds.txt api/AchievementLadder/Data/Guilds/evermoon-guilds.txt api/AchievementLadder/Data/Guilds/wod-guilds.txt api/AchievementLadder/Data/GuildCharacters/guildless-characters.txt"
 
 for /f "delims=" %%b in ('git -C "%REPO_ROOT%" rev-parse --abbrev-ref HEAD') do set "BRANCH=%%b"

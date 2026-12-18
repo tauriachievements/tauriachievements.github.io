@@ -23,13 +23,13 @@ Tauri API ──► api/ console apps ──► spa/src/ data files ──► co
 | `RareItemFindings.json` | `AchievementLadder` ([below](#rare-item-findings)) | `sync data` | Rare Items' New findings page |
 | `RareMounts.json` | `AchievementLadder` ([below](#rare-mounts)) | `sync data` | the unlisted Rare mounts page |
 | `elite-pvp-items.json` | built once from TauriShoot, then kept by hand ([below](#elite-pvp-items)) | `feat:` / `chore:` | Rare Items page, `AchievementLadder` |
-| `battlegrounds.json`, `battleground-collector-state.json`, `rated-battlegrounds.json` | `BattlegroundCollector` | `sync data` | Battleground and Rated Battleground pages |
+| `battlegrounds.json`, `battleground-collector-state.json`, `rated-battlegrounds.json` | `BattlegroundCollector` | `sync data`, `sync arena data` from `Run-Arena.cmd`, the `Run-QuickUpdate.cmd` commit, or `sync rated bg statistics data` | Battleground and Rated Battleground pages |
 | `rated-bg-roster.json` | `RatedBgRosterExporter`, from `Run-RatedBgRoster.cmd` only ([below](#rated-bg-roster)) | `sync rated bg roster data` | the unlisted Rated BG Picker |
 | `rated-bg-ladder.json` | `ArenaLadderExporter --include-rated-bg`, from `Run-RatedBgStatistics.cmd` only ([below](#rated-bg-statistics)) | `sync rated bg statistics data` | Rated BG Picker Statistics |
 | `rated-bg-sessions.json` | kept by hand ([below](#rated-bg-statistics)) | feature commits, or `sync rated bg statistics data` | Rated BG Picker Statistics |
 | `christmas-giveaway.json` | `ChristmasGiveawayExporter`, in the daily update and from `Run-ChristmasGiveaway.cmd` ([below](#christmas-giveaway)) | `sync data`, or `sync christmas giveaway data` | `prepare-app.js`, for the Christmas Giveaway page |
-| `arena-ladder-2v2.json`, `arena-ladder-3v3.json` | `ArenaLadderExporter` | `sync data`, `sync arena data` from `Run-Arena.cmd`, or the `Run-QuickUpdate.cmd` commit ([below](#the-daily-update)) | Arena and Arena Statistics pages |
-| `arena-matches.json` (not deployed) | `BattlegroundCollector` ([below](#arena-match-archive)) | as the line above | `prepare-app.js`, which splits it into the arena character files |
+| `arena-ladder-2v2.json`, `arena-ladder-3v3.json` | `ArenaLadderExporter` | `sync data`, `sync arena data` from `Run-Arena.cmd`, or the `Run-QuickUpdate.cmd` commit ([below](#the-daily-update)) | Arena, Arena Statistics and arena character pages |
+| `arena-matches.json` (not deployed) | `BattlegroundCollector` ([below](#arena-match-archive)) | as the battleground files | `prepare-app.js`, which splits it into the arena character files |
 | `mythic-plus-data/` | `MythicPlusExporter` | `sync data`, `sync mythic plus data` from `Run-MythicPlus.cmd`, or the `Run-QuickUpdate.cmd` commit | `/mythic-plus/*` |
 | `raid-log-data/` | `RaidLogExporter` | `sync data`, `sync raid logs data` from `Run-RaidLogs.cmd`, or the `Run-QuickUpdate.cmd` commit | `/raid-logs/*` |
 | `guild-analysis/<key>.json` | `GuildAnalysisExporter`, once per guild in the daily update | `sync data` | the hidden guild pages |
@@ -135,21 +135,29 @@ So a night's run is one commit and one Pages deploy, the guild pages included.
 - `Run-RatedBgRoster.cmd` refreshes the Rated BG Picker's players ([below](#rated-bg-roster)).
   It isn't a step of the daily update, so the roster changes only when you run it.
 - `Run-RatedBgStatistics.cmd` refreshes the Rated BG match archive, `ts=10` ladder and roster,
-  then commits those files with `rated-bg-sessions.json` as `sync rated bg statistics data`.
+  then commits those files, the arena match archive the collector also writes, and
+  `rated-bg-sessions.json` as `sync rated bg statistics data`.
   It isn't a step of the daily update.
 - `Run-QuickUpdate.cmd` is the refresh to run during the day. It runs the `QuickUpdate` console
-  app, which runs the Mythic+, raid log and arena ladder exports, in that order, in one process,
-  and publishes what changed in one commit. The message names the changed datasets in the same
+  app, which runs the Mythic+ export, the raid log export, then BattlegroundCollector and the
+  arena ladder export, in that order, in one process, and publishes what changed in one commit. The message names the changed datasets in the same
   order: `sync mythic plus, raid logs and arena data`, `sync raid logs and arena data`,
   `sync arena data`, and so on. It passes no arguments: `--allow-shrink` and `--full` go
   through the single scripts.
+- The arena dataset of `Run-QuickUpdate.cmd` and `Run-Arena.cmd` is everything the two arena
+  jobs write: the ladders, and the collector's files (`arena-matches.json`, the battleground
+  files and its state, and the guild and guildless-character lists it appends to), so the
+  arena character pages follow the ladder during the day. Both run the collector first; when
+  it fails, the ladder isn't read and no arena file is committed. `Run-Arena.cmd`'s arguments
+  go to ArenaLadderExporter. QuickUpdate passes the collector a `TextWriter.Null`, so its
+  per-match lines don't show; a day's new matches take a few seconds to read.
 - QuickUpdate prints only a heading per export, each dungeon's leaderboard as it is read (and
   each retry round, [below](#publishing-safety)), and
   at the end how long the three took and what each added (`QuickUpdateReport`): new Mythic+ runs
   (the change in the run count), new raid logs (kills missing from the last export's boss files,
   split by difficulty), how many characters it made a `character-artifact` request for
-  ([below](#raid-log-traits)), with how many of them still failed after the retry rounds, and
-  per arena bracket the change in games played (each listed player's
+  ([below](#raid-log-traits)), with how many of them still failed after the retry rounds, how
+  many rated arena matches the collector added to the archive, and per arena bracket the change in games played (each listed player's
   season games, summed, so one 2v2 match counts up to 4). With `--raid-logs` it prints the
   raid heading and the two raid lines only. `Run-MythicPlus.cmd`, `Run-Arena.cmd` and the
   daily update run the exporters' own programs, with their full tables. QuickUpdate leaves
@@ -590,7 +598,8 @@ arena character pages; it isn't deployed (it isn't in `angular.json`'s `assets`)
 - The season's first rated arena was match 140940. The archive was filled from there once, on
   2026-11-08, with `dotnet run --project BattlegroundCollector -c Release -- 140800`: about
   26,000 requests and 13,524 rated arenas, 3.9 MB. For a new season, run it the same way from
-  the season's first match id.
+  the season's first match id. On 2026-12-18 a run without a start id caught it up from match
+  166731 to 180172 in 4 minutes: 19,492 rated arenas, 5.8 MB.
 
 ## Rated battleground changes
 
@@ -982,10 +991,15 @@ regenerated on every build:
   `lastScanUtc`, `maps` only the arenas its games were on, `players` the character and
   everyone they met (`[name, realm, class, race, gender, faction, guild]`), and `characters`
   `[[player, games], ...]`, each game from that character's side, oldest first:
-  `[matchId, teamSize, startUnix, lengthSeconds, mapId, won, spec, rating, ratingChange, mmr, mmrChange, damage, healing, damageTaken, killingBlows, deaths, [[player, spec, mmr], ...teammates], [[player, spec, mmr], ...opponents]]`.
+  `[matchId, teamSize, startUnix, lengthSeconds, mapId, won, spec, rating, ratingChange, mmr, mmrChange, damage, healing, damageTaken, killingBlows, deaths, [slot, ...teammates], [slot, ...opponents]]`,
+  where a slot is `[player, spec, mmr, damage, healing, killingBlows]` (version 2; the
+  damage, healing and killing blows are for the Comp vs comp section,
+  [scoring.md](scoring.md#arena-character-page)).
   A name belongs to the character that played under it last; a nameless player gets no file.
-  On 2026-11-08 that was 1,452 files, 0.9 kB gzipped for the median character and 16.6 kB for
-  one with 288 games; the build step takes about 0.2 s.
+  On 2026-12-18 that was 1,877 files, 6.3 MB gzipped in all: 1.0 kB for the median character,
+  9 kB at the 90th percentile and 69 kB for the largest (920 games). The slot's last three
+  numbers add 41% (4.4 MB without them); storing damage and healing in thousands would save
+  only 11%. The build step takes about 1.2 s.
 - `data-manifest.json`: a content hash for every data file, generated last.
 
 **The previous scans come from git history.** Every `sync data` commit is one scan.

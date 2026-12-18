@@ -70,7 +70,8 @@ public sealed class ArenaMatchArchive
 
     public static async Task<ArenaMatchArchive> LoadAsync(
         string path,
-        CancellationToken cancellationToken
+        CancellationToken cancellationToken,
+        TextWriter? output = null
     )
     {
         if (!File.Exists(path))
@@ -97,7 +98,7 @@ public sealed class ArenaMatchArchive
         var seasonStart = root.GetProperty("seasonStart").GetString();
         if (seasonStart != ArenaSeason.StartText)
         {
-            Console.WriteLine(
+            (output ?? Console.Out).WriteLine(
                 $"{path} holds the season that started {seasonStart}; starting a new archive for {ArenaSeason.StartText}."
             );
             return Empty();
