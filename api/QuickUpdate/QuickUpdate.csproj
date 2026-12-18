@@ -11,5 +11,6 @@
     <ProjectReference Include="..\MythicPlusExporter\MythicPlusExporter.csproj" />
     <ProjectReference Include="..\RaidLogExporter\RaidLogExporter.csproj" />
     <ProjectReference Include="..\ArenaLadderExporter\ArenaLadderExporter.csproj" />
+    <ProjectReference Include="..\BattlegroundCollector\BattlegroundCollector.csproj" />
   </ItemGroup>
 </Project>

@@ -30,6 +30,7 @@ describe('findNavLocation', () => {
     expect(locate('/raid-logs/run/evermoon/12345')).toBe('Raids / Raid Logs');
     expect(locate('/raid-logs/guild/tauri/Some%20Guild')).toBe('Raids / Guild Progression');
     expect(locate('/raid-logs/character/tauri/Name')).toBe('Raids / Character Rankings');
+    expect(locate('/arena/character/evermoon/Diaara?bracket=3v3')).toBe('PvP / Arena');
   });
 
   it('keeps a sibling route out of a shorter page path', () => {

@@ -1,4 +1,5 @@
 using ArenaLadderExporter;
+using BattlegroundCollector;
 using MythicPlusExporter;
 using RaidLogExporter;
 
@@ -7,13 +8,18 @@ namespace QuickUpdate;
 public sealed record QuickUpdateExports(
     Func<CancellationToken, Task<MythicPlusExportResult>> MythicPlus,
     Func<CancellationToken, Task<RaidLogExportResult>> RaidLogs,
-    Func<CancellationToken, Task<ArenaLadderExportResult>> Arena
+    Func<CancellationToken, Task<ArenaUpdateResult>> Arena
+);
+
+public sealed record ArenaUpdateResult(
+    BattlegroundCollectionResult Matches,
+    ArenaLadderExportResult Ladder
 );
 
 public sealed record QuickUpdateResults(
     MythicPlusExportResult? MythicPlus,
     RaidLogExportResult? RaidLogs,
-    ArenaLadderExportResult? Arena
+    ArenaUpdateResult? Arena
 )
 {
     public const int MythicPlusFailed = 2;

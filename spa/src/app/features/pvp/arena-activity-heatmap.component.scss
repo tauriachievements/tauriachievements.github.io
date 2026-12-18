@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.heatmap {
+  display: grid;
+  grid-template-columns: 30px repeat(24, minmax(0, 1fr));
+  gap: 2px;
+  align-items: center;
+}
+
+.day,
+.hour {
+  color: #8f8a7d;
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+.hour {
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  border-radius: 2px;
+  background: rgba(247, 181, 0, var(--level));
+
+  &.empty { background: rgba(255, 255, 255, 0.04); }
+}

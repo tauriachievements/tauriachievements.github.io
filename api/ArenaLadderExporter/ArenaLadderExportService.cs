@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Tauri.Core.Infrastructure;
+using Tauri.Core.Shared;
 
 namespace ArenaLadderExporter;
 
@@ -49,7 +50,9 @@ public sealed class ArenaLadderExportService(
     )
     {
         var ladders = new List<(ArenaBracket Bracket, ArenaLadder Ladder)>();
-        var brackets = options.IncludeRatedBg ? ArenaSeason.Brackets : ArenaSeason.ArenaBrackets;
+        var brackets = options.IncludeRatedBg
+            ? ArenaLadderSource.Brackets
+            : ArenaLadderSource.ArenaBrackets;
         foreach (var bracket in brackets)
         {
             ladders.Add(
@@ -144,8 +147,7 @@ public sealed class ArenaLadderExportService(
             var root = document.RootElement;
             var sameSeason =
                 root.TryGetProperty("seasonStart", out var seasonStart)
-                && seasonStart.GetString()
-                    == ArenaLadderFileWriter.FormatSeasonStart(ArenaSeason.Start);
+                && seasonStart.GetString() == ArenaSeason.StartText;
             if (
                 !sameSeason
                 || !root.TryGetProperty("players", out var players)

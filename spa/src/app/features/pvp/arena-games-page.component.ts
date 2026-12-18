@@ -1,9 +1,9 @@
 import { DatePipe, DecimalPipe, NgTemplateOutlet, PercentPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { getArmoryUrl } from '../../game/armory';
+import { arenaCharacterLink } from './arena-character';
 import { CLASS_FILTER_OPTIONS, parseClassId } from '../../game/wow';
 import { parseSpecName, specFilterOptions } from '../../game/wow-specs';
 import {
@@ -77,6 +77,7 @@ const SORT_COLUMNS: readonly SortColumn[] = [
     NgTemplateOutlet,
     PagerComponent,
     PercentPipe,
+    RouterLink,
     SkeletonComponent
   ],
   providers: [FilterDropdownCoordinatorService],
@@ -152,7 +153,8 @@ export class ArenaGamesPageComponent implements OnInit {
     return generatedAt ? new Date(generatedAt) : undefined;
   });
 
-  readonly getArmoryUrl = getArmoryUrl;
+  readonly characterLink = arenaCharacterLink;
+  readonly characterQueryParams = computed(() => (this.bracket() === '3v3' ? { bracket: '3v3' } : null));
   readonly formatTitleShare = formatTitleShare;
   readonly signed = signedChange;
   readonly rankChangeLabel = rankChangeLabel;

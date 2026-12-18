@@ -1,0 +1,39 @@
+<div class="chart-frame">
+  <span class="axis high">{{ chart().high | number }}</span>
+  <span class="axis low">{{ chart().low | number }}</span>
+  <div
+    class="plot"
+    role="img"
+    [attr.aria-label]="summary()"
+    (pointermove)="point($event)"
+    (pointerdown)="point($event)"
+    (pointerleave)="leave()">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <polyline [attr.points]="chart().polyline" vector-effect="non-scaling-stroke" />
+    </svg>
+    @if (shown(); as point) {
+      <span
+        class="dot"
+        [class.loss]="!point.won"
+        [style.left.%]="chart().xs[shownIndex()]"
+        [style.top.%]="chart().ys[shownIndex()]"
+        aria-hidden="true"></span>
+      <span
+        class="readout"
+        [class.flip]="chart().xs[shownIndex()] > 60"
+        [style.left.%]="chart().xs[shownIndex()]"
+        aria-hidden="true">
+        <strong>{{ point.rating | number }}</strong>
+        <span [class.up]="point.change > 0" [class.down]="point.change < 0">{{ point.change === 0 ? '±0' : signed(point.change) }}</span>
+        <span class="when">{{ date(point.start) | date: 'd MMM, HH:mm' }}</span>
+      </span>
+    }
+  </div>
+</div>
+@if (first(); as start) {
+  <div class="dates" aria-hidden="true">
+    <span>{{ date(start.start) | date: 'd MMM' }}</span>
+    <span>{{ points().length | number }} games</span>
+    <span>{{ date(points()[points().length - 1].start) | date: 'd MMM' }}</span>
+  </div>
+}

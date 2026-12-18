@@ -1,0 +1,283 @@
+<main class="arena-character-page">
+  <a class="back-link" routerLink="/arena" [queryParams]="bracketQueryParams()">
+    <span aria-hidden="true">‹</span> Back to the Arena ladder
+  </a>
+
+  @if (isLoading()) {
+    <app-skeleton [blocks]="['hero', 'tiles:6', 'chart', 'cards:4']" label="Loading the arena record..." />
+  } @else if (loadError(); as error) {
+    <section class="card notice" role="alert">
+      <p>{{ error }}</p>
+      <button type="button" class="retry" (click)="loadData()">Try again</button>
+    </section>
+  } @else if (person(); as person) {
+    <header class="hero" [style.--class-color]="classColor()">
+      <span class="crest"><img [src]="crest(person.classId)" [alt]="className(person)" width="256" height="256" /></span>
+      <div class="identity">
+        <p class="eyebrow">Rated arena profile</p>
+        <h1 [style.color]="classColor()">{{ person.name }}</h1>
+        <p class="meta">
+          @if (raceIcon(person); as race) {
+            <img class="race" [src]="race.src" [alt]="race.title" [attr.title]="race.title" width="18" height="18" />
+          }
+          <span>{{ person.realm }}</span>
+          @if (person.guild) {
+            <span class="guild">&lt;{{ person.guild }}&gt;</span>
+          }
+          <a class="armory" [href]="getArmoryUrl(person.name, person.realm)" target="_blank" rel="noopener noreferrer">Armory <span aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+      <div class="bracket-switch" role="group" aria-label="Bracket" appGlide>
+        @for (option of brackets; track option) {
+          <button type="button" [class.active]="option === bracket()" [attr.aria-pressed]="option === bracket()" (click)="selectBracket(option)">
+            {{ option }}<span class="count">{{ recordedGames()[option] | number }}</span>
+          </button>
+        }
+      </div>
+    </header>
+
+    <dl class="tiles">
+      @if (standing(); as standing) {
+        <div class="tile">
+          <dt>Rating</dt>
+          <dd>
+            {{ standing.player.rating | number }}
+            @if (standing.change?.value; as change) {
+              <span class="delta" [class.up]="change > 0" [class.down]="change < 0" [attr.title]="ratingChangeLabel(change)">{{ signed(change) }}</span>
+            }
+          </dd>
+          <span class="sub" [class.titled]="standing.title">{{ standing.title?.title?.name ?? (standing.player.isActive ? 'No title' : 'Under 50 games') }}</span>
+        </div>
+        <div class="tile">
+          <dt>Ladder rank</dt>
+          <dd>
+            #{{ standing.rank | number }}
+            @if (standing.change?.rank; as rankChange) {
+              <span class="delta" [class.up]="rankChange > 0" [class.down]="rankChange < 0" [attr.title]="rankChangeLabel(rankChange)">{{ rankChange > 0 ? '▲' : '▼' }}{{ rankChange < 0 ? -rankChange : rankChange }}</span>
+            }
+          </dd>
+          <span class="sub">of {{ standing.activePlayers | number }} active players</span>
+        </div>
+        <div class="tile">
+          <dt>Season best</dt>
+          <dd>{{ standing.player.peakRating | number }}</dd>
+          <span class="sub">peak rating</span>
+        </div>
+        <div class="tile">
+          <dt>Record</dt>
+          <dd><span class="won">{{ standing.player.wins | number }}</span>–<span class="lost">{{ standing.player.losses | number }}</span></dd>
+          <span class="sub">{{ standing.player.winRate | percent: '1.1-1' }} of {{ standing.player.games | number }} games</span>
+        </div>
+        <div class="tile">
+          <dt>This week</dt>
+          <dd><span class="won">{{ standing.player.weekWins | number }}</span>–<span class="lost">{{ standing.player.weekGames - standing.player.weekWins | number }}</span></dd>
+          <span class="sub">{{ standing.player.weekGames | number }} games</span>
+        </div>
+      } @else {
+        <div class="tile">
+          <dt>Rating</dt>
+          <dd>{{ history().length ? (history()[history().length - 1].rating | number) : '-' }}</dd>
+          <span class="sub">not on the {{ bracket() }} ladder</span>
+        </div>
+        <div class="tile">
+          <dt>Record</dt>
+          <dd><span class="won">{{ record().wins | number }}</span>–<span class="lost">{{ record().losses | number }}</span></dd>
+          <span class="sub">{{ record().winRate | percent: '1.1-1' }} of {{ record().games | number }} games</span>
+        </div>
+      }
+      <div class="tile">
+        <dt>Streaks</dt>
+        <dd>{{ streaks().longestWin | number }}</dd>
+        <span class="sub">wins in a row at best · now {{ streakLabel(streaks().current) }}</span>
+      </div>
+    </dl>
+
+    @if (games().length === 0) {
+      <section class="card notice">
+        <p>No rated {{ bracket() }} games recorded for {{ person.name }} this season.</p>
+      </section>
+    } @else {
+      <section class="card wide">
+        <h2>Rating this season</h2>
+        <app-arena-rating-chart [points]="history()" />
+      </section>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Partners</h2>
+          @if (partners().length > 0) {
+            <app-arena-people-list [people]="partners()" [bracket]="bracket()" label="Most frequent partners" showRating />
+          } @else {
+            <p class="quiet">No named partners recorded.</p>
+          }
+          @if (teams().length > 0) {
+            <h3>Teams</h3>
+            <ol class="teams" aria-label="Most frequent 3v3 teams">
+              @for (team of teams(); track $index) {
+                <li>
+                  <span class="team-names">
+                    @for (member of team.people; track member.name; let last = $last) {
+                      <a [routerLink]="link(member)" [queryParams]="bracketQueryParams()" [style.color]="colorOf(member.classId)">{{ member.name }}</a>@if (!last) {<span class="plus"> + </span>}
+                    }
+                  </span>
+                  <span class="team-numbers">{{ team.games | number }} games · {{ team.winRate | percent: '1.0-0' }}</span>
+                </li>
+              }
+            </ol>
+          }
+        </section>
+
+        <section class="card">
+          <h2>Rivals</h2>
+          @if (nemesis() || favouriteTarget()) {
+            <div class="rivals">
+              @if (nemesis(); as rival) {
+                <a class="rival nemesis" [routerLink]="link(rival.person)" [queryParams]="bracketQueryParams()">
+                  <span class="rival-label">Nemesis</span>
+                  <span class="rival-name" [style.color]="colorOf(rival.person.classId)">{{ rival.person.name }}</span>
+                  <span class="rival-record">lost {{ rival.losses | number }} of {{ rival.games | number }}</span>
+                </a>
+              }
+              @if (favouriteTarget(); as rival) {
+                <a class="rival target" [routerLink]="link(rival.person)" [queryParams]="bracketQueryParams()">
+                  <span class="rival-label">Favourite target</span>
+                  <span class="rival-name" [style.color]="colorOf(rival.person.classId)">{{ rival.person.name }}</span>
+                  <span class="rival-record">won {{ rival.wins | number }} of {{ rival.games | number }}</span>
+                </a>
+              }
+            </div>
+          }
+          <h3>Most faced</h3>
+          <app-arena-people-list [people]="mostFaced()" [bracket]="bracket()" label="Most faced opponents" />
+        </section>
+
+        <section class="card">
+          <h2>Comps</h2>
+          @if (ownComps().length > 0) {
+            <h3 class="first">Your team</h3>
+            <app-arena-win-rate-list [rows]="ownComps()" label="Your team's comps" />
+          }
+          @if (enemyComps().length > 0) {
+            <h3>Against</h3>
+            <app-arena-win-rate-list [rows]="enemyComps()" label="Enemy comps" />
+          }
+        </section>
+
+        <section class="card">
+          <h2>Against each class</h2>
+          <app-arena-win-rate-list [rows]="classes()" label="Win rate against each class" />
+        </section>
+
+        <section class="card">
+          <h2>Arenas</h2>
+          <app-arena-win-rate-list [rows]="maps()" label="Win rate on each arena" />
+        </section>
+
+        <section class="card">
+          <h2>When {{ person.name }} plays</h2>
+          <app-arena-activity-heatmap [grid]="activity()" />
+          <p class="quiet">
+            Most games on {{ dayLabel(activity().busiestDay) }}, busiest hour {{ hourLabel(activity().busiestHour) }}
+            ({{ timeZoneLabel() }}).
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Performance</h2>
+          <dl class="numbers">
+            <div><dt>Damage per game</dt><dd>{{ compact(performance().averageDamage) }}</dd></div>
+            <div><dt>Healing per game</dt><dd>{{ compact(performance().averageHealing) }}</dd></div>
+            <div><dt>Damage taken</dt><dd>{{ compact(performance().averageDamageTaken) }}</dd></div>
+            <div><dt>Killing blows</dt><dd>{{ performance().killingBlowsPerGame | number: '1.0-2' }}</dd></div>
+            <div><dt>Deaths per game</dt><dd>{{ performance().deathsPerGame | number: '1.0-2' }}</dd></div>
+            <div><dt>Games without dying</dt><dd>{{ performance().deathlessShare | percent: '1.0-0' }}</dd></div>
+          </dl>
+          @if (specs().length > 1) {
+            <h3>Specs</h3>
+            <app-arena-win-rate-list [rows]="specs()" label="Win rate with each spec" />
+          }
+        </section>
+
+        <section class="card">
+          <h2>Highlights</h2>
+          <ul class="highlights">
+            @for (card of highlights(); track card.key) {
+              <li>
+                <span class="highlight-label">{{ card.label }}</span>
+                <span class="highlight-value">{{ card.value }}</span>
+                <span class="highlight-detail">@if (card.map) {<span>{{ card.map }} · </span>}{{ date(card.start) | date: 'd MMM' }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      @if (matchupGroups().length > 0) {
+        <section class="card wide matchups">
+          <h2>Comp vs comp</h2>
+          <div class="matchup-groups">
+            @for (group of matchupGroups(); track group.key) {
+              <article class="matchup-group">
+                <h3 class="matchup-comp">
+                  <span class="comp-icons">
+                    @for (icon of group.icons; track $index) {
+                      <img [src]="icon.src" [alt]="icon.title" [attr.title]="icon.title" width="22" height="22" loading="lazy" />
+                    }
+                  </span>
+                  <span class="comp-name">{{ group.label }}</span>
+                  <span class="comp-record"><span class="won">{{ group.wins | number }}</span>–<span class="lost">{{ group.games - group.wins | number }}</span> · {{ group.winRate | percent: '1.0-0' }}</span>
+                </h3>
+                <p class="lengths">{{ group.lengths }}</p>
+                @if (group.killingBlows.length > 0) {
+                  <p class="kills">
+                    <span class="kills-label">Killing blows</span>
+                    @for (kill of group.killingBlows; track $index) {
+                      <span class="kill">
+                        @if (kill.icon; as icon) {
+                          <img [src]="icon.src" [alt]="icon.title" [attr.title]="icon.title" width="18" height="18" loading="lazy" />
+                        }
+                        {{ kill.share | percent: '1.0-0' }}
+                      </span>
+                    }
+                  </p>
+                }
+                @if (group.best || group.worst) {
+                  <dl class="callouts">
+                    @if (group.best; as best) {
+                      <div class="callout best">
+                        <dt>Best against</dt>
+                        <dd><span class="callout-comp">{{ best.label }}</span> {{ best.winRate | percent: '1.0-0' }} · {{ best.wins | number }}–{{ best.games - best.wins | number }}</dd>
+                      </div>
+                    }
+                    @if (group.worst; as worst) {
+                      <div class="callout worst">
+                        <dt>Worst against</dt>
+                        <dd><span class="callout-comp">{{ worst.label }}</span> {{ worst.winRate | percent: '1.0-0' }} · {{ worst.wins | number }}–{{ worst.games - worst.wins | number }}</dd>
+                      </div>
+                    }
+                  </dl>
+                }
+                <app-arena-win-rate-list [rows]="group.rows" [label]="'Enemy comps against ' + group.label" />
+                @if (group.hidden > 0) {
+                  <p class="quiet">and {{ group.hidden | number }} more enemy {{ group.hidden === 1 ? 'comp' : 'comps' }}, met less often</p>
+                }
+              </article>
+            }
+          </div>
+        </section>
+      }
+
+      <section class="card wide">
+        <h2>Match history</h2>
+        <app-arena-character-matches [games]="games()" [page]="page()" [bracket]="bracket()" (pageChange)="goToPage($event)" />
+      </section>
+    }
+  } @else {
+    <section class="card notice">
+      <p>No rated arena games recorded for {{ nameParam() }}@if (realm(); as realm) { on {{ realm }}} this season.</p>
+      @if (bracket() === '2v2') {
+        <button type="button" class="retry" (click)="selectBracket('3v3')">Look on the 3v3 ladder</button>
+      }
+    </section>
+  }
+</main>

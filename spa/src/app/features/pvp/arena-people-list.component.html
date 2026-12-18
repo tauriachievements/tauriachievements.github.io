@@ -1,0 +1,26 @@
+<ol class="people" [attr.aria-label]="label()">
+  @for (stat of people(); track key(stat.person)) {
+    <li class="person">
+      <span class="who">
+        @if (icon(stat.spec); as spec) {
+          <img class="spec" [src]="spec.src" [alt]="spec.title" [attr.title]="spec.title" width="22" height="22" loading="lazy" />
+        } @else {
+          <span class="spec unknown" aria-hidden="true"></span>
+        }
+        <span class="names">
+          <a class="name" [routerLink]="link(stat.person)" [queryParams]="queryParams()" [style.color]="color(stat.person)">{{ stat.person.name }}</a>
+          <span class="realm">{{ stat.person.realm }}@if (stat.person.guild) { · {{ stat.person.guild }}}</span>
+        </span>
+      </span>
+      <span class="numbers">
+        <span class="games">{{ stat.games | number }} {{ stat.games === 1 ? 'game' : 'games' }}</span>
+        <span class="record"><span class="won">{{ stat.wins | number }}</span>–<span class="lost">{{ stat.losses | number }}</span> · {{ stat.winRate | percent: '1.0-0' }}</span>
+        @if (showRating()) {
+          <span class="rating" [class.up]="stat.ratingChange > 0" [class.down]="stat.ratingChange < 0" title="Rating gained or lost in these games">
+            {{ stat.ratingChange === 0 ? '±0' : signed(stat.ratingChange) }}
+          </span>
+        }
+      </span>
+    </li>
+  }
+</ol>

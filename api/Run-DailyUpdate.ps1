@@ -11,7 +11,7 @@
       MythicPlusNames  MythicPlusGuildAndCharScan -> new guilds, guildless characters from M+ runs
       RaidLogNames     RaidLogGuildAndCharScan  -> new guilds, guildless characters from raid kills
       RealmFirst       RealmFirstAchievements   -> valid-realm-first-characters.txt
-      Battlegrounds    BattlegroundCollector    -> battlegrounds, rated battlegrounds, new guilds, guildless characters
+      Battlegrounds    BattlegroundCollector    -> battlegrounds, rated battlegrounds, rated arena matches, new guilds, guildless characters
       ArenaLadder      ArenaLadderExporter      -> the rated 2v2 and 3v3 arena ladders (the /arena page)
       GuildCharacters  GuildCharacterExporter   -> GuildCharacters.txt (retries and prunes dead guilds)
       Ladder           AchievementLadder        -> Players.csv and the rare exports
@@ -94,6 +94,7 @@ $publishPaths = @(
     'spa/src/battleground-collector-state.json',
     'spa/src/battlegrounds.json',
     'spa/src/rated-battlegrounds.json',
+    'spa/src/arena-matches.json',
     'spa/src/arena-ladder-2v2.json',
     'spa/src/arena-ladder-3v3.json',
     'spa/src/mythic-plus-data',

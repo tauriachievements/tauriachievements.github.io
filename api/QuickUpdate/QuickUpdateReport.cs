@@ -9,7 +9,7 @@ public static class QuickUpdateReport
 {
     public const string ReadingMythicPlus = "Reading the Mythic+ leaderboards...";
     public const string ReadingRaidLogs = $"Reading {RaidCatalog.Name} logs...";
-    public const string ReadingArena = "Reading the rated arena ladders...";
+    public const string ReadingArena = "Reading the rated arena matches and ladders...";
 
     private const int LabelWidth = 33;
     private const int ValueWidth = 6;
@@ -20,8 +20,12 @@ public static class QuickUpdateReport
             .. Finished(elapsed),
             Line("New M+ runs since last export", MythicPlusValue(results.MythicPlus)),
             .. RaidLogsLines(results.RaidLogs),
-            .. ArenaSeason.ArenaBrackets.Select(bracket =>
-                Line($"New {bracket.Name} rated arena games", ArenaValue(results.Arena, bracket))
+            Line("New rated arena matches recorded", ArenaMatchesValue(results.Arena)),
+            .. ArenaLadderSource.ArenaBrackets.Select(bracket =>
+                Line(
+                    $"New {bracket.Name} rated arena games",
+                    ArenaValue(results.Arena?.Ladder, bracket)
+                )
             ),
         ];
 
@@ -62,6 +66,9 @@ public static class QuickUpdateReport
             { Failures.Count: 0 } traits => (Count(traits.CharacterCount), ""),
             var traits => (Count(traits.CharacterCount), $"{Count(traits.Failures.Count)} failed"),
         };
+
+    private static (string Count, string Note) ArenaMatchesValue(ArenaUpdateResult? result) =>
+        result is null ? (Failed, "") : (Count(result.Matches.NewArenaMatchCount), "");
 
     private static (string Count, string Note) ArenaValue(
         ArenaLadderExportResult? result,

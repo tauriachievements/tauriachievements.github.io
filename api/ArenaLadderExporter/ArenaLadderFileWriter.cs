@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using Tauri.Core.Infrastructure;
+using Tauri.Core.Shared;
 
 namespace ArenaLadderExporter;
 
@@ -29,9 +30,6 @@ public static class ArenaLadderFileWriter
             cancellationToken
         );
 
-    public static string FormatSeasonStart(DateTimeOffset seasonStart) =>
-        seasonStart.ToString("yyyy-MM-dd'T'HH:mm:sszzz", CultureInfo.InvariantCulture);
-
     private static async Task WriteLadderAsync(
         Stream stream,
         ArenaBracket bracket,
@@ -47,7 +45,7 @@ public static class ArenaLadderFileWriter
         writer.WriteStartObject();
         writer.WriteNumber("version", FormatVersion);
         writer.WriteString("bracket", bracket.Name);
-        writer.WriteString("seasonStart", FormatSeasonStart(ArenaSeason.Start));
+        writer.WriteString("seasonStart", ArenaSeason.StartText);
         writer.WriteString(
             "generatedAt",
             generatedAt.UtcDateTime.ToString(

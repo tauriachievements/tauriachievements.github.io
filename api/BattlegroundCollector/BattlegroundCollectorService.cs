@@ -9,7 +9,8 @@ public sealed class BattlegroundCollectorService(
     string projectRoot,
     string solutionRoot,
     string frontendSrcDirectory,
-    ITauriApiClient apiClient
+    ITauriApiClient apiClient,
+    TextWriter? output = null
 )
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -38,6 +39,7 @@ public sealed class BattlegroundCollectorService(
     );
     private readonly string _frontendSrcDirectory = Path.GetFullPath(frontendSrcDirectory);
     private readonly ITauriApiClient _apiClient = apiClient;
+    private readonly TextWriter _output = output ?? Console.Out;
 
     public async Task<BattlegroundCollectionResult> ExecuteAsync(
         BattlegroundCollectorOptions options,
@@ -47,13 +49,20 @@ public sealed class BattlegroundCollectorService(
         var outputPath = ResolveOutputPath(options.OutputPath);
         var statePath = ResolveStatePath(options.StatePath);
         var ratedOutputPath = Path.Combine(_frontendSrcDirectory, "rated-battlegrounds.json");
+        var arenaOutputPath = Path.Combine(_frontendSrcDirectory, ArenaMatchArchive.FileName);
+        var arenaArchive = await ArenaMatchArchive.LoadAsync(
+            arenaOutputPath,
+            cancellationToken,
+            _output
+        );
+        var arenaLastMatchIdBefore = arenaArchive.LastMatchId;
         var existingRecords = await LoadExistingRecordsAsync(outputPath, cancellationToken);
         var existingRatedMatches = await LoadExistingRatedMatchesAsync(
             ratedOutputPath,
             cancellationToken
         );
         var existingState = await LoadStateAsync(statePath, cancellationToken);
-        var startMatchId = ResolveStartMatchId(options, existingState, statePath);
+        var startMatchId = ResolveStartMatchId(options, existingState, statePath, arenaArchive);
         var currentMatchId = startMatchId;
         var newRecords = new List<BattlegroundRecord>();
         var newRatedMatches = new List<JsonElement>();
@@ -72,7 +81,7 @@ public sealed class BattlegroundCollectorService(
             .Where(matchId => matchId > 0)
             .ToHashSet();
 
-        Console.WriteLine(
+        _output.WriteLine(
             $"Scanning battlegrounds on {options.DisplayRealm} from match id {startMatchId}..."
         );
 
@@ -91,15 +100,22 @@ public sealed class BattlegroundCollectorService(
             if (fetchResult.Record is null)
             {
                 stopReason = fetchResult.StopReason ?? "No battleground response.";
-                Console.WriteLine($"Stopping at match id {currentMatchId}: {stopReason}");
+                _output.WriteLine($"Stopping at match id {currentMatchId}: {stopReason}");
                 break;
             }
 
             scannedMembers.AddRange(fetchResult.Members);
+            arenaArchive.MarkRead(fetchResult.Record.Id);
+            if (fetchResult.Response is { } response && arenaArchive.Add(response))
+            {
+                _output.WriteLine(
+                    $"  ⚔ {fetchResult.Record.Id}: rated arena on {fetchResult.Record.Name}."
+                );
+            }
 
             if (IsExcludedBattlegroundName(fetchResult.Record.Name))
             {
-                Console.WriteLine(
+                _output.WriteLine(
                     $"  - {fetchResult.Record.Id}: skipping excluded map '{fetchResult.Record.Name}'."
                 );
                 currentMatchId++;
@@ -111,13 +127,13 @@ public sealed class BattlegroundCollectorService(
                 if (knownRatedMatchIds.Add(fetchResult.Record.Id))
                 {
                     newRatedMatches.Add(ratedResponse.Clone());
-                    Console.WriteLine(
+                    _output.WriteLine(
                         $"  ★ {fetchResult.Record.Id}: queued complete rated battleground response."
                     );
                 }
                 else
                 {
-                    Console.WriteLine(
+                    _output.WriteLine(
                         $"  = {fetchResult.Record.Id}: rated battleground already exists in rated-battlegrounds.json."
                     );
                 }
@@ -130,13 +146,13 @@ public sealed class BattlegroundCollectorService(
             {
                 newRecords.Add(fetchResult.Record);
                 newMembers.AddRange(fetchResult.Members);
-                Console.WriteLine(
+                _output.WriteLine(
                     $"  + {fetchResult.Record.Id}: {fetchResult.Record.Name} at {fetchResult.Record.StartTime}"
                 );
             }
             else
             {
-                Console.WriteLine($"  = {fetchResult.Record.Id}: already exists in output JSON.");
+                _output.WriteLine($"  = {fetchResult.Record.Id}: already exists in output JSON.");
             }
 
             currentMatchId++;
@@ -149,13 +165,23 @@ public sealed class BattlegroundCollectorService(
         {
             await WriteJsonAsync(ratedOutputPath, mergedRatedMatches, cancellationToken);
         }
+        if (
+            arenaArchive.NewMatchCount > 0
+            || arenaArchive.LastMatchId != arenaLastMatchIdBefore
+            || !File.Exists(arenaOutputPath)
+        )
+        {
+            await arenaArchive.WriteAsync(arenaOutputPath, cancellationToken);
+        }
         var newGuildCount = GuildListFiles.AddNewGuilds(
             _guildsDirectory,
-            ToSeenCharacters(newMembers)
+            ToSeenCharacters(newMembers),
+            _output
         );
         GuildListFiles.AddNewGuildlessCharacters(
             _guildlessCharactersPath,
-            ToSeenCharacters(scannedMembers)
+            ToSeenCharacters(scannedMembers),
+            _output
         );
 
         var addedRatedMatches = newRatedMatches.Count > 0;
@@ -186,7 +212,10 @@ public sealed class BattlegroundCollectorService(
             outputPath,
             ratedOutputPath,
             statePath,
-            stopReason
+            stopReason,
+            arenaArchive.NewMatchCount,
+            arenaArchive.MatchCount,
+            arenaOutputPath
         );
     }
 
@@ -261,6 +290,29 @@ public sealed class BattlegroundCollectorService(
     }
 
     private int ResolveStartMatchId(
+        BattlegroundCollectorOptions options,
+        BattlegroundCollectorState? state,
+        string statePath,
+        ArenaMatchArchive arenaArchive
+    )
+    {
+        var stateStart = ResolveStateStartMatchId(options, state, statePath);
+        if (
+            options.StartMatchId is null
+            && arenaArchive.LastMatchId > 0
+            && arenaArchive.LastMatchId + 1 < stateStart
+        )
+        {
+            _output.WriteLine(
+                $"The arena archive was last updated at match id {arenaArchive.LastMatchId}, so this run reads again from {arenaArchive.LastMatchId + 1}."
+            );
+            return arenaArchive.LastMatchId + 1;
+        }
+
+        return stateStart;
+    }
+
+    private int ResolveStateStartMatchId(
         BattlegroundCollectorOptions options,
         BattlegroundCollectorState? state,
         string statePath
@@ -469,7 +521,7 @@ public sealed class BattlegroundCollectorService(
         CancellationToken cancellationToken
     ) => AtomicFile.WriteJsonAsync(outputPath, value, JsonOptions, cancellationToken);
 
-    private static int ReadInt(JsonElement parent, string propertyName)
+    internal static int ReadInt(JsonElement parent, string propertyName)
     {
         if (!parent.TryGetProperty(propertyName, out var property))
         {
@@ -499,7 +551,7 @@ public sealed class BattlegroundCollectorService(
         return value == 0 ? fallback : value;
     }
 
-    private static long ReadLong(JsonElement parent, string propertyName)
+    internal static long ReadLong(JsonElement parent, string propertyName)
     {
         if (!parent.TryGetProperty(propertyName, out var property))
         {
@@ -529,7 +581,7 @@ public sealed class BattlegroundCollectorService(
         return value == 0 ? fallback : value;
     }
 
-    private static string ReadString(JsonElement parent, string propertyName, string fallback = "")
+    internal static string ReadString(JsonElement parent, string propertyName, string fallback = "")
     {
         if (
             !parent.TryGetProperty(propertyName, out var property)
@@ -543,7 +595,7 @@ public sealed class BattlegroundCollectorService(
         return string.IsNullOrWhiteSpace(value) ? fallback : value.Trim();
     }
 
-    private static bool ReadBoolean(JsonElement parent, string propertyName)
+    internal static bool ReadBoolean(JsonElement parent, string propertyName)
     {
         if (!parent.TryGetProperty(propertyName, out var property))
         {
@@ -711,7 +763,10 @@ public sealed record BattlegroundCollectionResult(
     string OutputPath,
     string RatedOutputPath,
     string StatePath,
-    string StopReason
+    string StopReason,
+    int NewArenaMatchCount,
+    int TotalArenaMatchCount,
+    string ArenaOutputPath
 );
 
 internal sealed record BattlegroundFetchResult(

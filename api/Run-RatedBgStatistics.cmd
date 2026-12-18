@@ -2,7 +2,7 @@
 setlocal
 
 set "REPO_ROOT=%~dp0.."
-set "DATA_FILES=spa/src/rated-bg-ladder.json spa/src/rated-battlegrounds.json spa/src/battlegrounds.json spa/src/battleground-collector-state.json spa/src/rated-bg-roster.json spa/src/rated-bg-sessions.json spa/src/arena-ladder-2v2.json spa/src/arena-ladder-3v3.json api/AchievementLadder/Data/rated-bg-players.txt"
+set "DATA_FILES=spa/src/rated-bg-ladder.json spa/src/rated-battlegrounds.json spa/src/battlegrounds.json spa/src/battleground-collector-state.json spa/src/arena-matches.json spa/src/rated-bg-roster.json spa/src/rated-bg-sessions.json spa/src/arena-ladder-2v2.json spa/src/arena-ladder-3v3.json api/AchievementLadder/Data/rated-bg-players.txt"
 
 for /f "delims=" %%b in ('git -C "%REPO_ROOT%" rev-parse --abbrev-ref HEAD') do set "BRANCH=%%b"
 if /i "%BRANCH%"=="main" goto :OnMain

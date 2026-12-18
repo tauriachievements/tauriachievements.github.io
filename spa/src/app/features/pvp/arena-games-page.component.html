@@ -268,10 +268,9 @@
                         loading="lazy" />
                     }
                     <a
-                      [href]="getArmoryUrl(player.name, player.realm)"
-                      [style.color]="getPlayerClassColor(player)"
-                      target="_blank"
-                      rel="noopener noreferrer">
+                      [routerLink]="characterLink(player)"
+                      [queryParams]="characterQueryParams()"
+                      [style.color]="getPlayerClassColor(player)">
                       {{ player.name }}
                     </a>
                   </span>

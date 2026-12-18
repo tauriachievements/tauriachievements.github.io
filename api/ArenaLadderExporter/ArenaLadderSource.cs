@@ -2,10 +2,8 @@ namespace ArenaLadderExporter;
 
 public sealed record ArenaBracket(string Name, int TeamSize, string FileName);
 
-public static class ArenaSeason
+public static class ArenaLadderSource
 {
-    public static readonly DateTimeOffset Start = new(2026, 9, 16, 0, 0, 0, TimeSpan.FromHours(2));
-
     public static readonly IReadOnlyList<ArenaBracket> ArenaBrackets =
     [
         new("2v2", 2, "arena-ladder-2v2.json"),

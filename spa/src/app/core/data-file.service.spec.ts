@@ -29,6 +29,13 @@ describe('DataFileService', () => {
     http.expectOne('RareItems.json?v=abc123').flush({});
   });
 
+  it('versions a file inside a generated folder with the folder\'s version', () => {
+    service.getJson('assets/data/arena-characters/0a1b2c3d.json').subscribe();
+    answerManifest({ 'assets/data/arena-characters/': 'fold42', 'RareItems.json': 'abc123' });
+
+    http.expectOne('assets/data/arena-characters/0a1b2c3d.json?v=fold42').flush({});
+  });
+
   it('loads a memoized file once and shares it between callers', () => {
     const results: unknown[] = [];
 

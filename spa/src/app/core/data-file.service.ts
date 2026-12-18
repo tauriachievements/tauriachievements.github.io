@@ -47,8 +47,9 @@ export class DataFileService {
   }
 
   private versionedUrl(path: string): Observable<string> {
+    const folder = path.slice(0, path.lastIndexOf('/') + 1);
     return this.manifest$.pipe(
-      map((manifest) => `${path}?v=${manifest.files[path] ?? this.sessionStamp}`)
+      map((manifest) => `${path}?v=${manifest.files[path] ?? (folder && manifest.files[folder]) ?? this.sessionStamp}`)
     );
   }
 }

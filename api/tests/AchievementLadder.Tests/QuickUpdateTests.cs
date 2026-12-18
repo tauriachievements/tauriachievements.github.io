@@ -1,4 +1,5 @@
 using ArenaLadderExporter;
+using BattlegroundCollector;
 using MythicPlusExporter;
 using QuickUpdate;
 using RaidLogExporter;
@@ -25,7 +26,7 @@ public sealed class QuickUpdateTests
                 NewLog(3, Heroic),
                 NewLog(4, Mythic)
             ),
-            ArenaResult((Bracket("2v2"), 47_743, 47_531), (Bracket("3v3"), 4_033, 4_033))
+            ArenaResult(41, (Bracket("2v2"), 47_743, 47_531), (Bracket("3v3"), 4_033, 4_033))
         );
 
         Assert.Equal(
@@ -35,6 +36,7 @@ public sealed class QuickUpdateTests
                 "New M+ runs since last export         2",
                 "New raid logs since last export       4  (N 1, HC 2, M 1)",
                 "Characters read for raid traits     312",
+                "New rated arena matches recorded     41",
                 "New 2v2 rated arena games           212",
                 "New 3v3 rated arena games             0",
             ],
@@ -90,6 +92,7 @@ public sealed class QuickUpdateTests
                 "New M+ runs since last export         2  (first export)",
                 "New raid logs since last export       1  (first export)",
                 "Characters read for raid traits       0",
+                "New rated arena matches recorded      0",
                 "New 2v2 rated arena games         1,250  (first export this season)",
                 "New 3v3 rated arena games            30  (first export this season)",
             ],
@@ -105,6 +108,7 @@ public sealed class QuickUpdateTests
                 "New M+ runs since last export    failed",
                 "New raid logs since last export  failed",
                 "Characters read for raid traits  failed",
+                "New rated arena matches recorded failed",
                 "New 2v2 rated arena games        failed",
                 "New 3v3 rated arena games        failed",
             ],
@@ -197,7 +201,7 @@ public sealed class QuickUpdateTests
                 "",
                 "Reading The Emerald Nightmare logs...",
                 "",
-                "Reading the rated arena ladders...",
+                "Reading the rated arena matches and ladders...",
                 "",
                 ""
             ),
@@ -407,10 +411,38 @@ public sealed class QuickUpdateTests
         );
 
     private static ArenaBracket Bracket(string name) =>
-        ArenaSeason.Brackets.Single(bracket => bracket.Name == name);
+        ArenaLadderSource.Brackets.Single(bracket => bracket.Name == name);
 
-    private static ArenaLadderExportResult ArenaResult(
+    private static ArenaUpdateResult ArenaResult(
         params (ArenaBracket Bracket, int GamesPlayed, int PreviousGamesPlayed)[] brackets
+    ) => ArenaResult(0, brackets);
+
+    private static ArenaUpdateResult ArenaResult(
+        int newArenaMatches,
+        params (ArenaBracket Bracket, int GamesPlayed, int PreviousGamesPlayed)[] brackets
+    ) =>
+        new(
+            new BattlegroundCollectionResult(
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                "",
+                "",
+                "",
+                "",
+                newArenaMatches,
+                newArenaMatches,
+                ""
+            ),
+            LadderResult(brackets)
+        );
+
+    private static ArenaLadderExportResult LadderResult(
+        (ArenaBracket Bracket, int GamesPlayed, int PreviousGamesPlayed)[] brackets
     ) =>
         new(
             [

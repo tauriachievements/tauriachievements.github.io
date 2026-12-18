@@ -16,7 +16,25 @@ function buildDataManifest() {
     files[publicPath] = crypto.createHash("sha256").update(content).digest("hex").slice(0, 12);
   }
 
-  return { files };
+  return { files: { ...files, ...folderVersions(generatedDataDir) } };
+}
+
+function folderVersions(dataDir) {
+  if (!fs.existsSync(dataDir)) {
+    return {};
+  }
+
+  return Object.fromEntries(fs.readdirSync(dataDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort()
+    .map((folder) => {
+      const hash = crypto.createHash("sha256");
+      for (const fileName of fs.readdirSync(path.join(dataDir, folder)).sort()) {
+        hash.update(fileName).update("\0").update(fs.readFileSync(path.join(dataDir, folder, fileName))).update("\0");
+      }
+      return [`assets/data/${folder}/`, hash.digest("hex").slice(0, 12)];
+    }));
 }
 
 function listDataFiles() {
@@ -49,4 +67,4 @@ function generateDataManifest() {
   console.log(`Generated ${path.relative(process.cwd(), outputPath)} (${Object.keys(manifest.files).length} files)`);
 }
 
-module.exports = { buildDataManifest, generateDataManifest };
+module.exports = { buildDataManifest, folderVersions, generateDataManifest };
