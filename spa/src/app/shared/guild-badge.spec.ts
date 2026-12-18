@@ -12,9 +12,16 @@ describe('guildBadge', () => {
     expect(guildBadge({ name: 'punishers', realm: 'Evermoon' })).toBe('skull');
   });
 
+  it('puts the hooded outlaw on Outlaws of Tauri, in any case', () => {
+    expect(guildBadge({ name: 'Outlaws', realm: 'Tauri' })).toBe('outlaw');
+    expect(guildBadge({ name: 'OUTLAWS', realm: 'tauri' })).toBe('outlaw');
+  });
+
   it('gives a namesake on another realm, a near namesake, every other guild and no guild no badge', () => {
     expect(guildBadge({ name: 'deeznuts', realm: 'Tauri' })).toBeNull();
     expect(guildBadge({ name: 'Punishers', realm: 'Tauri' })).toBeNull();
+    expect(guildBadge({ name: 'Outlaws', realm: 'Evermoon' })).toBeNull();
+    expect(guildBadge({ name: 'Outlaw', realm: 'Tauri' })).toBeNull();
     expect(guildBadge({ name: 'Tpunisher', realm: 'Evermoon' })).toBeNull();
     expect(guildBadge({ name: 'Miracle', realm: 'Evermoon' })).toBeNull();
     expect(guildBadge({ name: '', realm: 'Evermoon' })).toBeNull();

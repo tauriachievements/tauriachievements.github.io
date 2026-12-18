@@ -4,6 +4,8 @@
 :host(.heading) { width: 40px; height: 35px; margin: -6px 0; }
 :host(.skull-badge) { width: 22px; height: 24px; margin: -2px 0; }
 :host(.skull-badge.heading) { width: 29px; height: 32px; margin: -5px 0; }
+:host(.outlaw-badge) { width: 28px; height: 28px; margin: -4px 0; }
+:host(.outlaw-badge.heading) { width: 36px; height: 36px; margin: -7px 0; }
 svg { width: 100%; height: 100%; overflow: visible; }
 
 .cord { fill: none; stroke: #cbb38a; stroke-width: .9; stroke-linecap: round; }
@@ -29,6 +31,34 @@ svg { width: 100%; height: 100%; overflow: visible; }
 .skull .hole { fill: #111; }
 .skull .outline { stroke: #0a0a0a; stroke-width: 1; }
 
+.flag .pole { stroke: #6e4c2c; stroke-width: 1.3; stroke-linecap: round; }
+.flag .finial { fill: #e6b43c; }
+.flag .cloth { transform-origin: 28.6px 9.6px; }
+.flag .banner { fill: #2a47ad; stroke: #0b1033; stroke-width: .7; stroke-linejoin: round; }
+.flag .ripple { fill: none; stroke: #13205c; stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
+.lion { fill: #e6b43c; }
+.lion-face { fill: none; stroke: #1c2f80; stroke-width: .5; stroke-linecap: round; }
+.outlaw { transform-origin: 19px 39.6px; }
+.outlaw .ear { fill: #e2a27c; stroke: #2a1408; stroke-width: .8; stroke-linejoin: round; }
+.outlaw .ear-inner { fill: none; stroke: #a8604a; stroke-width: .8; stroke-linecap: round; }
+.outlaw .cloak { fill: #1b2a70; }
+.outlaw .pauldron { fill: #4a3424; stroke: #070a18; stroke-width: .8; }
+.outlaw .rivet { fill: #9aa0a6; }
+.outlaw .hood { fill: #2b48b0; }
+.outlaw .hood-shade { fill: #1a2c78; }
+.outlaw .hood-tip { fill: none; stroke: #e6b43c; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.outlaw .face { fill: #0e1019; }
+.outlaw .skin { fill: #c08562; }
+.outlaw .hair { fill: #0e0e14; }
+.outlaw .eye-glow { fill: #4cc3ff; opacity: .18; }
+.outlaw .eye { fill: #a8ecff; stroke: #1d8fe0; stroke-width: .4; }
+.outlaw .wink { transform-origin: 22.5px 18px; }
+.outlaw .brow { fill: none; stroke: #0b0b10; stroke-width: 1; stroke-linecap: round; }
+.outlaw .mask { fill: #2443a8; }
+.outlaw .mask-fold { fill: none; stroke: #172c78; stroke-width: .8; stroke-linecap: round; }
+.outlaw .trim { fill: none; stroke: #e6b43c; stroke-width: 1.3; stroke-linecap: round; }
+.outlaw .outlaw-outline { fill: none; stroke: #070a18; stroke-width: 1; stroke-linejoin: round; }
+
 @include motion-safe {
   .nut-left { animation: mp-nut-swing 2.8s infinite; }
   .nut-right { animation: mp-nut-swing 2.8s -.3s infinite; }
@@ -46,4 +76,17 @@ svg { width: 100%; height: 100%; overflow: visible; }
   :host(:hover) .skull .glare,
   :host-context(a:hover) .skull .glare,
   :host-context(a:focus-visible) .skull .glare { animation: mp-skull-flare 700ms var(--ease-out); }
+
+  .flag .cloth { animation: mp-outlaw-flag-wave 3.2s var(--ease-in-out) infinite; }
+  .flag .ripple { animation: mp-outlaw-flag-ripple 1.6s linear infinite; }
+  .outlaw .eye-glow { animation: mp-outlaw-eye-glow 4.6s infinite; }
+  :host(:hover) .outlaw,
+  :host-context(a:hover) .outlaw,
+  :host-context(a:focus-visible) .outlaw { animation: mp-outlaw-lean 900ms var(--ease-out); }
+  :host(:hover) .outlaw .wink,
+  :host-context(a:hover) .outlaw .wink,
+  :host-context(a:focus-visible) .outlaw .wink { animation: mp-outlaw-wink 900ms; }
+  :host(:hover) .outlaw .eye-glow,
+  :host-context(a:hover) .outlaw .eye-glow,
+  :host-context(a:focus-visible) .outlaw .eye-glow { animation: mp-outlaw-eye-flare 900ms var(--ease-out); }
 }
