@@ -33,8 +33,10 @@ const indexFile: RaidLogsIndexFile = {
   items: []
 };
 
-function member(player: number, spec: number, damage: number): RaidMemberEntry {
-  return [player, spec, 870, damage, 0, 0, 0, 0, 0, 0];
+function member(player: number, spec: number, damage: number, traits?: number): RaidMemberEntry {
+  return traits === undefined
+    ? [player, spec, 870, damage, 0, 0, 0, 0, 0, 0]
+    : [player, spec, 870, damage, 0, 0, 0, 0, 0, 0, '', [], traits];
 }
 
 const nythendraFile: RaidBossFile = {
@@ -324,6 +326,27 @@ describe('RaidLogsLeaderboardPageComponent guild links', () => {
     expect(guildCells(element)).toEqual([
       ['Miracle', '/raid-logs/guild/evermoon/Miracle?difficulty=heroic'],
       ['Pickup Heroes', null]
+    ]);
+  });
+
+  it('ends with Traits from the latest kill whose traits are known, and a dash for a character with none', async () => {
+    const withTraits: RaidBossFile = {
+      ...nythendraFile,
+      logs: [
+        ['Tauri', 10, 1_000, 100_000, 0, 1, 0, 0, 0, [member(0, 64, 100_000_000, 45), member(1, 63, 200_000_000, 50)], []],
+        ['Tauri', 11, 2_000, 100_000, 0, 1, 0, 0, 0, [member(0, 64, 300_000_000), member(2, 64, 150_000_000)], []]
+      ]
+    };
+    const { element } = await openPage(indexFile, { 'raid-log-data/nythendra-mythic.json': withTraits });
+
+    expect([...element.querySelectorAll('thead th')].at(-1)?.textContent?.trim()).toBe('Traits');
+    expect([...element.querySelectorAll('tbody tr')].map(row => [
+      row.querySelector('.character-name')?.textContent,
+      row.querySelector('td:last-child')?.textContent?.trim()
+    ])).toEqual([
+      ['Alpha', '45'],
+      ['Beta', '50'],
+      ['Gamma', '-']
     ]);
   });
 

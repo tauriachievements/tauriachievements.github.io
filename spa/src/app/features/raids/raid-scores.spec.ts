@@ -285,6 +285,20 @@ describe('scoreCharacters', () => {
     expect(scoreCharacters(bosses, bossKills, 'tank').find(entry => entry.character.name === 'Tank')?.faction).toBe(0);
   });
 
+  it('shows the traits of the latest kill whose traits are known, and none when no kill has them', () => {
+    const withTraits = (kills: RaidKillDetails, traits: Record<string, number>): RaidKillDetails =>
+      ({ ...kills, members: kills.members.map(member => ({ ...member, traits: traits[member.character.name] })) });
+    const traitKills = [
+      [withTraits(bossKills[0][0], { Best: 40, Example: 30 })],
+      [withTraits(bossKills[1][0], { Best: 52 })],
+      [withTraits(bossKills[2][0], {})],
+      bossKills[3]
+    ];
+    const scores = scoreCharacters(bosses, traitKills, 'dps');
+    expect(scores.map(entry => [entry.character.name, entry.traits])).toEqual([['Best', 52], ['Example', 30]]);
+    expect(scoreCharacters(bosses, bossKills, 'dps').map(entry => entry.traits)).toEqual([undefined, undefined]);
+  });
+
   it('scores each character on the list of the role they played the most kills as', () => {
     const switcher = character('Switch', 1, 2);
     const mixedKills = [

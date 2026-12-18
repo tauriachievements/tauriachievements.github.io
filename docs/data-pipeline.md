@@ -465,7 +465,10 @@ reads them from the armory when it first exports a kill (`RaidTraitReader`):
   rankings, the log page (`/raid-logs/log/:realm/:id`), and the character page's Traits tile
   and Kill history. The boss page's Avg traits (Fastest and Latest kills) averages only the
   members that have traits, and the character page's boss details give the traits of that
-  boss's first and last kills that have them. A run
+  boss's first and last kills that have them. The character leaderboard
+  (`/raid-logs/leaderboard`) shows, in its last column, the traits of the character's latest kill
+  that has them among the kills it scores (the difficulty, role tab and spec shown), and a dash
+  when none has them. A run
   with no earlier export to go by (boss files it can't read) takes every kill as new and reads
   the traits of all of them, about 12,000 characters.
 - Trait Analytics (`/raid-logs/traits`) reads only the members that have traits, through a
