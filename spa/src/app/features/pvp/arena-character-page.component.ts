@@ -6,13 +6,14 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Observable, Subscription, catchError, combineLatest, of, throwError } from 'rxjs';
 import { DataFileService } from '../../core/data-file.service';
 import { setPageHeader } from '../../core/page-header';
+import { characterSegment } from '../../core/page-links';
 import { getLocalTimeZoneLabel } from '../../core/time-zone-label';
 import { injectQueryParamMap, injectReplaceUrl, parsePage } from '../../core/url-state';
 import { getArmoryUrl } from '../../game/armory';
 import { getClassColor } from '../../game/class-colors';
 import { getClassCrestPath } from '../../game/classIconHelper';
 import { getRaceIconPath } from '../../game/raceIconHelper';
-import { CLASS_NAMES, RACE_NAMES } from '../../game/wow';
+import { CLASS_NAMES, RACE_NAMES, realmFromSlug } from '../../game/wow';
 import { GlideDirective } from '../../shared/motion/glide.directive';
 import { SkeletonComponent } from '../../shared/skeleton.component';
 import { rankChangeLabel, signedChange, valueChangeLabel } from '../../shared/scan-change';
@@ -24,8 +25,7 @@ import {
   arenaCharacterLink,
   arenaStanding,
   findArenaCharacter,
-  gamesIn,
-  realmFromSlug
+  gamesIn
 } from './arena-character';
 import { ArenaCharacterMatchesComponent } from './arena-character-matches.component';
 import {
@@ -105,6 +105,7 @@ export class ArenaCharacterPageComponent implements OnInit {
   readonly days = WEEKDAY_NAMES;
   readonly realmParam = signal('');
   readonly nameParam = signal('');
+  private readonly addressSegment = signal('');
   readonly requestedBracket = signal<ArenaBracket | undefined>(undefined);
   readonly page = signal(1);
   readonly data = signal<ArenaCharacterData | null | undefined>(undefined);
@@ -190,6 +191,7 @@ export class ArenaCharacterPageComponent implements OnInit {
       .subscribe(([params, query]) => {
         const realm = params.get('realm') ?? '';
         const name = params.get('name') ?? '';
+        this.addressSegment.set(params.get('character') ?? '');
         this.requestedBracket.set(query.has('bracket') ? parseArenaBracket(query.get('bracket')) : undefined);
         this.page.set(parsePage(query.get('page')));
         if (realm !== this.realmParam() || name.toLowerCase() !== this.nameParam().toLowerCase()) {
@@ -305,8 +307,9 @@ export class ArenaCharacterPageComponent implements OnInit {
 
   private writeCanonicalUrl(): void {
     const person = this.character()?.person;
-    if (person && (person.name !== this.nameParam() || this.realmParam() !== this.realmParam().toLowerCase())) {
+    if (person && characterSegment(person) !== this.addressSegment()) {
       this.nameParam.set(person.name);
+      this.addressSegment.set(characterSegment(person));
       this.replaceUrl(
         arenaCharacterUrlParams({ bracket: this.bracket(), defaultBracket: this.defaultBracket(), page: this.page() }),
         { path: arenaCharacterLink(person) }

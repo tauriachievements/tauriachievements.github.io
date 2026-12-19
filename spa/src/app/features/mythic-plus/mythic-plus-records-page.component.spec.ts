@@ -118,9 +118,9 @@ describe('MythicPlusRecordsPageComponent', () => {
     expect(texts(element, '.record-card h3')).toEqual(["Neltharion's Lair", 'Maw of Souls', 'Halls of Valor']);
     expect(texts(element, '.record-card:first-child .record-time > *')).toEqual(['29:57', 'of 33:00', '-3:03']);
     expect([...element.querySelectorAll('.record-card:first-child .group a')].map(link => link.getAttribute('href'))).toEqual([
-      '/mythic-plus/character/evermoon/Tank',
-      '/mythic-plus/character/tauri/Healer',
-      '/mythic-plus/character/evermoon/Progtrix'
+      '/tank-evermoon/mythic-plus',
+      '/healer-tauri/mythic-plus',
+      '/progtrix-evermoon/mythic-plus'
     ]);
   });
 
@@ -203,10 +203,10 @@ describe('MythicPlusRecordsPageComponent', () => {
     expect(texts(element, '.runner-timed')).toEqual(['100% in time', '75% in time', '50% in time', '100% in time']);
     expect(element.querySelector('.runner-timed')?.getAttribute('title')).toBe('7 of 7 in time');
     expect([...element.querySelectorAll('.runner a.runner-link')].map(link => link.getAttribute('href'))).toEqual([
-      '/mythic-plus/character/evermoon/Progtrix',
-      '/mythic-plus/character/evermoon/Tank',
-      '/mythic-plus/character/tauri/Healer',
-      '/mythic-plus/character/wod/Arrchangel'
+      '/progtrix-evermoon/mythic-plus',
+      '/tank-evermoon/mythic-plus',
+      '/healer-tauri/mythic-plus',
+      '/arrchangel-wod/mythic-plus'
     ]);
     expect(element.querySelector('a.runner-guild')?.getAttribute('href')).toBe('/mythic-plus/guild/evermoon/The%20Echoes');
   });

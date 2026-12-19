@@ -30,6 +30,8 @@ import {
   rankPlayers,
   rankRuns,
   runIncludesCharacter,
+  ScopeRank,
+  scopeRank,
   runScoreColor,
   seasonScoreColors,
   splitScore,
@@ -39,7 +41,6 @@ import {
 import { scoreColor } from '../../shared/score-quality';
 import {
   CharacterLink,
-  ScopeRank,
   characterParam,
   dungeonRankLabel,
   dungeonRanks,
@@ -51,7 +52,6 @@ import {
   rankChangeLabel,
   runSummary,
   runTimeSpan,
-  scopeRank,
   scoreChangeLabel,
   scoreChart,
   scoreOverTime,
@@ -85,7 +85,7 @@ import { LoadStateComponent } from '../../shared/load-state.component';
 import { PagerComponent } from '../../shared/pager.component';
 import { pageCount, pageSlice } from '../../shared/pager';
 import { setPageHeader } from '../../core/page-header';
-import { mythicPlusProfileLink } from '../../core/page-links';
+import { characterSegment, mythicPlusProfileLink } from '../../core/page-links';
 
 const TEAMMATE_COUNT = 8;
 const SEARCH_RESULT_COUNT = 20;
@@ -428,7 +428,7 @@ export class MythicPlusProfilePageComponent implements OnInit {
     setPageHeader(() => ({ lastEdited: this.lastEdited() }));
     effect(() => {
       const member = this.player()?.member;
-      if (member && (member.name !== this.urlName() || realmSlug(member.realm) !== this.urlRealm())) {
+      if (member && characterSegment(member) !== this.params().get('character')) {
         untracked(() => this.writeUrl());
       }
     });

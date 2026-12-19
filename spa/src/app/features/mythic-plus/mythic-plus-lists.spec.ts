@@ -115,9 +115,9 @@ describe('MythicPlusRunsListComponent', () => {
 
     const tableLink: HTMLAnchorElement = fixture.nativeElement.querySelector('.run-row a.member-link');
     const rosterLink: HTMLAnchorElement = fixture.nativeElement.querySelector('.roster-card a');
-    expect(tableLink.getAttribute('href')).toBe('/mythic-plus/character/evermoon/Tank');
+    expect(tableLink.getAttribute('href')).toBe('/tank-evermoon/mythic-plus');
     expect(tableLink.getAttribute('target')).toBeNull();
-    expect(rosterLink.getAttribute('href')).toBe('/mythic-plus/character/evermoon/Tank');
+    expect(rosterLink.getAttribute('href')).toBe('/tank-evermoon/mythic-plus');
   });
 
   it('asks to toggle a run when its card is tapped, and shows the details it is given', () => {
@@ -232,9 +232,9 @@ describe('MythicPlusPlayersListComponent', () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
 
     (fixture.nativeElement.querySelector('.player-card .card-score') as HTMLElement).click();
-    expect(navigate).toHaveBeenCalledWith(['/mythic-plus', 'character', 'evermoon', 'Alpha']);
+    expect(navigate).toHaveBeenCalledWith(['/alpha-evermoon', 'mythic-plus']);
     expect(fixture.nativeElement.querySelector('.player-card a.card-name').getAttribute('href'))
-      .toBe('/mythic-plus/character/evermoon/Alpha');
+      .toBe('/alpha-evermoon/mythic-plus');
   });
 
   it('links the guild to its ladder in table rows and cards', () => {
@@ -307,9 +307,9 @@ describe('MythicPlusPlayersListComponent', () => {
     const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
     (fixture.nativeElement.querySelector('.player-row .col-rank') as HTMLElement).click();
-    expect(navigate).toHaveBeenCalledWith(['/mythic-plus', 'character', 'evermoon', 'Alpha']);
+    expect(navigate).toHaveBeenCalledWith(['/alpha-evermoon', 'mythic-plus']);
     expect(fixture.nativeElement.querySelector('.player-row a.member-link').getAttribute('href'))
-      .toBe('/mythic-plus/character/evermoon/Alpha');
+      .toBe('/alpha-evermoon/mythic-plus');
   });
 
   it('shows only the immediate profile tooltip on a player row', () => {

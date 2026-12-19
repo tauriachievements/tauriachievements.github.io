@@ -1,0 +1,90 @@
+<main class="character-page">
+  <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['hero', 'switch:4', 'cards:3']" loadingText="Gathering the character..." (retry)="loadData()" />
+
+  @if (!isLoading() && !loadError()) {
+    @if (summary(); as summary) {
+      <header class="hero" [style.--class-color]="color()">
+        @if (crest(); as crest) {
+          <span class="crest"><img [src]="crest" alt="" width="256" height="256" /></span>
+        }
+        <div class="heading">
+          <h1 [style.color]="color()">{{ summary.name }}</h1>
+          <p class="identity">
+            <span>{{ identity() }}</span>
+            <span>{{ summary.realm }}</span>
+            @if (summary.guild) {
+              <span class="guild">&lt;{{ summary.guild }}&gt;</span>
+            }
+          </p>
+          @if (summary.ladder; as ladder) {
+            <p class="ladder">{{ ladder.points | number }} achievement points · #{{ ladder.rank | number }} on the ladder</p>
+          }
+        </div>
+      </header>
+    }
+
+    <app-character-tabs [character]="character()" active="overview" />
+
+    @if (summary()) {
+      <div class="cards">
+        <section class="card raids">
+          <h2>Raids</h2>
+          @if (raid(); as raid) {
+            <p class="context">{{ raid.raid }}</p>
+            <ul class="progress">
+              @for (row of raid.progress; track row.label) {
+                <li><span>{{ row.label }}</span>&ngsp;<strong>{{ row.killed }}/{{ row.bosses }}</strong></li>
+              }
+            </ul>
+            @if (raid.standing; as standing) {
+              <p class="standing">
+                <span>{{ standing.label }} score <strong>{{ standing.score | number }}</strong></span>&ngsp;
+                <span class="rank">#{{ standing.rank | number }} of {{ standing.ranked | number }}</span>
+              </p>
+            }
+          } @else {
+            <p class="empty">No kills in the raid logs.</p>
+          }
+          <a class="section-link" [routerLink]="links().raids">Raid profile <span aria-hidden="true">›</span></a>
+        </section>
+
+        <section class="card mythic-plus">
+          <h2>Mythic+</h2>
+          @if (mythicPlus(); as mythicPlus) {
+            <p class="context">{{ mythicPlus.season }}</p>
+            <p class="score">{{ mythicPlus.score | number: '1.1-1' }}</p>
+            <p class="rank">#{{ mythicPlus.rank | number }} of {{ mythicPlus.ranked | number }} · #{{ mythicPlus.realmRank | number }} on {{ mythicPlus.realm }}</p>
+            @if (mythicPlus.key; as key) {
+              <p class="key">Best key {{ key.label }}@if (!key.timed) {<span class="over-time"> (over time)</span>}</p>
+            }
+          } @else {
+            <p class="empty">No Mythic+ runs this season.</p>
+          }
+          <a class="section-link" [routerLink]="links().mythicPlus">Mythic+ profile <span aria-hidden="true">›</span></a>
+        </section>
+
+        <section class="card pvp">
+          <h2>PvP</h2>
+          @if (arena().length) {
+            <p class="context">Rated arena</p>
+            <ul class="brackets">
+              @for (row of arena(); track row.bracket) {
+                <li>
+                  <span class="bracket">{{ row.bracket }}</span>&ngsp;
+                  <strong>{{ row.rating | number }}</strong>&ngsp;
+                  <span class="rank">#{{ row.rank | number }} of {{ row.ranked | number }}</span>&ngsp;
+                  <span class="record">{{ row.wins | number }}–{{ row.losses | number }}</span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="empty">Not on the rated arena ladders.</p>
+          }
+          <a class="section-link" [routerLink]="links().pvp">Arena profile <span aria-hidden="true">›</span></a>
+        </section>
+      </div>
+    } @else {
+      <p class="card not-found">No raid, Mythic+ or arena records for {{ urlName() }}@if (realm(); as realm) { on {{ realm }}}.</p>
+    }
+  }
+</main>

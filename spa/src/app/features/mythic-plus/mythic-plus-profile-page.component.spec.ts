@@ -13,6 +13,7 @@ import {
 } from './mythic-plus';
 import { MythicPlusProfilePageComponent } from './mythic-plus-profile-page.component';
 import { DataFileService } from '../../core/data-file.service';
+import { characterMatcher } from '../../core/page-links';
 
 const unix = (iso: string) => Date.parse(iso) / 1000;
 
@@ -98,7 +99,7 @@ class FakeDataFiles {
 async function open(url: string, dataFiles = new FakeDataFiles()) {
   TestBed.configureTestingModule({
     providers: [
-      provideRouter([{ path: 'mythic-plus/character/:realm/:name', component: MythicPlusProfilePageComponent }]),
+      provideRouter([{ matcher: characterMatcher('mythic-plus'), component: MythicPlusProfilePageComponent }]),
       { provide: DataFileService, useValue: dataFiles }
     ]
   });
@@ -146,8 +147,14 @@ describe('MythicPlusProfilePageComponent', () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
+  it('shows no profile tabs', async () => {
+    const { element } = await open('/progtrix-evermoon/mythic-plus');
+
+    expect(element.querySelector('app-character-tabs')).toBeNull();
+  });
+
   it('shows the character the URL names: score, ranks, bests, teammates and runs', async () => {
-    const { page, element } = await open('/mythic-plus/character/evermoon/Progtrix');
+    const { page, element } = await open('/progtrix-evermoon/mythic-plus');
 
     expect(page.player()?.key).toBe('Progtrix|Evermoon');
     expect(element.querySelector('h1')?.textContent).toBe('Progtrix');
@@ -184,7 +191,7 @@ describe('MythicPlusProfilePageComponent', () => {
       dht: [[14, 1600000, unix('2026-09-19T18:00:00Z'), 140.3, [], [[0, 0]]]],
       cos: []
     };
-    const { page, element } = await open('/mythic-plus/character/evermoon/Progtrix', new FakeDataFiles(undefined, false, index, bothWeeks));
+    const { page, element } = await open('/progtrix-evermoon/mythic-plus', new FakeDataFiles(undefined, false, index, bothWeeks));
 
     expect(element.querySelector('.profile-score-value')?.textContent).toBe('222.7');
     expect(page.dungeonBests().map(best => [
@@ -208,7 +215,7 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it('lays the best runs across the page and the frequent teammates, then the score line without dots, beside each other', async () => {
-    const { page, element } = await open('/mythic-plus/character/evermoon/Progtrix');
+    const { page, element } = await open('/progtrix-evermoon/mythic-plus');
 
     expect(element.querySelector('.pair section[aria-labelledby="bests-title"]')).toBeNull();
     expect([...element.querySelectorAll('.pair > section')].map(section => section.getAttribute('aria-labelledby')))
@@ -222,7 +229,7 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it("names the season beside the score by the site's name, not the exported one", async () => {
-    const { element } = await open('/mythic-plus/character/evermoon/Progtrix');
+    const { element } = await open('/progtrix-evermoon/mythic-plus');
 
     expect(element.querySelector('.profile-score-label')?.textContent?.replace(/\s+/g, ' ').trim())
       .toBe('Mythic+ score · Season 1 - Patch 7.0.3');
@@ -231,7 +238,7 @@ describe('MythicPlusProfilePageComponent', () => {
   it('lists an invalid run in the history, tagged with its reason, without counting it anywhere else', async () => {
     const reason = 'Court of Stars +17 or higher, before the 9 November fixes';
     const withInvalid = { ...runs, cos: [[20, 1500000, unix('2026-09-21T18:00:00Z'), 200, [], [[1, 1], [0, 0]], reason] as MythicPlusRunEntry] };
-    const { page, harness, element } = await open('/mythic-plus/character/evermoon/Progtrix', new FakeDataFiles(undefined, false, index, withInvalid));
+    const { page, harness, element } = await open('/progtrix-evermoon/mythic-plus', new FakeDataFiles(undefined, false, index, withInvalid));
 
     expect(element.querySelector('.profile-score-value')?.textContent).toBe('145.0');
     expect(fortifiedScores(page)).toEqual([150, 140, undefined]);
@@ -254,7 +261,7 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it('links the guild in the header and ranks the character in it, linking to the guild ladder', async () => {
-    const { element } = await open('/mythic-plus/character/evermoon/Progtrix');
+    const { element } = await open('/progtrix-evermoon/mythic-plus');
 
     expect(element.querySelector('.profile-meta a.guild-link')?.getAttribute('href')).toBe('/mythic-plus/guild/evermoon/The%20Echoes');
     const tile = [...element.querySelectorAll('.rank-tile')].find(link => link.querySelector('.rank-scope')?.textContent === 'Guild');
@@ -264,18 +271,18 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it('has no guild link or Guild tile for a character without a guild', async () => {
-    const { page, element } = await open('/mythic-plus/character/evermoon/Tank');
+    const { page, element } = await open('/tank-evermoon/mythic-plus');
 
     expect(element.querySelector('.guild-link')).toBeNull();
     expect(page.ranks().map(tile => tile.scope)).toEqual(['Overall', 'Realm', 'Class', 'Spec', 'Role']);
   });
 
   it('shows each frequent teammate with their race, and their guild linked to its ladder', async () => {
-    const { element } = await open('/mythic-plus/character/evermoon/Tank');
+    const { element } = await open('/tank-evermoon/mythic-plus');
     const mates = [...element.querySelectorAll('.teammate')];
 
     expect(mates.map(mate => mate.querySelector('a.teammate-name')?.getAttribute('href')))
-      .toEqual(['/mythic-plus/character/evermoon/Progtrix', '/mythic-plus/character/tauri/Healer']);
+      .toEqual(['/progtrix-evermoon/mythic-plus', '/healer-tauri/mythic-plus']);
     expect(mates.map(mate => mate.querySelector('img.teammate-race')?.getAttribute('alt'))).toEqual(['Blood Elf', 'Human']);
     expect(mates.map(mate => mate.querySelector('img.teammate-race')?.getAttribute('src')))
       .toEqual(['assets/race-icons/10-1.gif', 'assets/race-icons/1-0.gif']);
@@ -284,12 +291,12 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it('opens a frequent teammate from anywhere on their row', async () => {
-    const { harness, page, element } = await open('/mythic-plus/character/evermoon/Tank');
+    const { harness, page, element } = await open('/tank-evermoon/mythic-plus');
 
     element.querySelector<HTMLElement>('.teammate .teammate-meta')?.click();
     await harness.fixture.whenStable();
 
-    expect(TestBed.inject(Location).path()).toBe('/mythic-plus/character/evermoon/Progtrix');
+    expect(TestBed.inject(Location).path()).toBe('/progtrix-evermoon/mythic-plus');
     expect(page.player()?.key).toBe('Progtrix|Evermoon');
   });
 
@@ -305,7 +312,7 @@ describe('MythicPlusProfilePageComponent', () => {
       departed: [[gone, 280, 3000000], [gone + 1, 281, 3000000], [gone + 2, 282, 3000000], [gone + 3, 283, 3000000]]
     };
     const { page, harness, element } = await open(
-      '/mythic-plus/character/evermoon/Progtrix',
+      '/progtrix-evermoon/mythic-plus',
       new FakeDataFiles(undefined, false, changedIndex)
     );
 
@@ -331,7 +338,7 @@ describe('MythicPlusProfilePageComponent', () => {
       ],
       cos: []
     };
-    const { element } = await open('/mythic-plus/character/evermoon/Progtrix', new FakeDataFiles(undefined, false, index, mostlyHealing));
+    const { element } = await open('/progtrix-evermoon/mythic-plus', new FakeDataFiles(undefined, false, index, mostlyHealing));
 
     expect([...element.querySelectorAll('.spec-pill')]
       .map(pill => [...pill.querySelectorAll(':scope > span:not(.spec-icon)')].map(span => span.textContent?.trim())))
@@ -339,7 +346,7 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it('shows the profile in one spec when its pill is clicked, and in every spec again', async () => {
-    const { page, harness, element } = await open('/mythic-plus/character/evermoon/Progtrix');
+    const { page, harness, element } = await open('/progtrix-evermoon/mythic-plus');
     const location = TestBed.inject(Location);
     const pills = () => [...element.querySelectorAll<HTMLButtonElement>('button.spec-pill')];
     const click = (pill: number) => {
@@ -349,7 +356,7 @@ describe('MythicPlusProfilePageComponent', () => {
 
     click(2);
     expect(page.selectedSpec()).toBe('Mistweaver');
-    expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix?spec=Mistweaver');
+    expect(location.path()).toBe('/progtrix-evermoon/mythic-plus?spec=Mistweaver');
     expect(pills().map(pill => pill.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
     expect(element.querySelector('.profile-score-value')?.textContent).toBe('60.0');
     expect(element.querySelector('.profile-score-label')?.textContent?.trim()).toMatch(/^Mistweaver score/);
@@ -371,7 +378,7 @@ describe('MythicPlusProfilePageComponent', () => {
 
     click(2);
     expect(page.selectedSpec()).toBeUndefined();
-    expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix');
+    expect(location.path()).toBe('/progtrix-evermoon/mythic-plus');
     expect(element.querySelector('.profile-score-value')?.textContent).toBe('145.0');
     expect(page.historyRows()).toHaveLength(3);
 
@@ -384,22 +391,22 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it('opens in the spec ?spec= names and keeps it when fixing the name in the address bar', async () => {
-    const { page, element } = await open('/mythic-plus/character/evermoon/progtrix?spec=Mistweaver');
+    const { page, element } = await open('/PROGTRIX-Evermoon/mythic-plus?spec=Mistweaver');
 
     expect(page.selectedSpec()).toBe('Mistweaver');
     expect(element.querySelector('.profile-score-value')?.textContent).toBe('60.0');
-    expect(TestBed.inject(Location).path()).toBe('/mythic-plus/character/evermoon/Progtrix?spec=Mistweaver');
+    expect(TestBed.inject(Location).path()).toBe('/progtrix-evermoon/mythic-plus?spec=Mistweaver');
   });
 
   it('ignores a ?spec= the character has not played', async () => {
-    const { page } = await open('/mythic-plus/character/evermoon/Progtrix?spec=Blood');
+    const { page } = await open('/progtrix-evermoon/mythic-plus?spec=Blood');
 
     expect(page.selectedSpec()).toBeUndefined();
     expect(page.shownScore()?.score).toBe(145);
   });
 
   it('keeps the pill of a character with one spec static', async () => {
-    const { page, element } = await open('/mythic-plus/character/evermoon/Tank?spec=Blood');
+    const { page, element } = await open('/tank-evermoon/mythic-plus?spec=Blood');
 
     expect(element.querySelector('button.spec-pill')).toBeNull();
     expect([...element.querySelectorAll('.spec-pill')]
@@ -409,44 +416,43 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it('opens another character in all their specs', async () => {
-    const { harness, page } = await open('/mythic-plus/character/evermoon/Progtrix');
+    const { harness, page } = await open('/progtrix-evermoon/mythic-plus');
     page.selectSpec('Mistweaver');
 
-    await harness.navigateByUrl('/mythic-plus/character/evermoon/Lili', MythicPlusProfilePageComponent);
+    await harness.navigateByUrl('/lili-evermoon/mythic-plus', MythicPlusProfilePageComponent);
     expect(page.selectedSpec()).toBeUndefined();
 
-    await harness.navigateByUrl('/mythic-plus/character/evermoon/Progtrix', MythicPlusProfilePageComponent);
+    await harness.navigateByUrl('/progtrix-evermoon/mythic-plus', MythicPlusProfilePageComponent);
     expect(page.selectedSpec()).toBeUndefined();
   });
 
   it('finds a name typed in another case and puts the real one in the address bar', async () => {
-    const { page } = await open('/mythic-plus/character/Evermoon/progtrix');
+    const { page } = await open('/progtrix-evermoon/mythic-plus');
 
     expect(page.player()?.key).toBe('Progtrix|Evermoon');
-    expect(TestBed.inject(Location).path()).toBe('/mythic-plus/character/evermoon/Progtrix');
+    expect(TestBed.inject(Location).path()).toBe('/progtrix-evermoon/mythic-plus');
   });
 
   it('tells the same name on two realms apart by the realm in the URL', async () => {
-    const { page } = await open('/mythic-plus/character/wod/Progtrix');
+    const { page } = await open('/progtrix-wod/mythic-plus');
     expect(page.player()?.key).toBe('Progtrix|WoD');
   });
 
-  it('lists every character a case-insensitive name matches', async () => {
-    const { page, element } = await open('/mythic-plus/character/evermoon/lili');
+  it('opens the character spelled the way the address capitalizes the name when another differs only in case', async () => {
+    const { page, element } = await open('/LILI-evermoon/mythic-plus');
 
-    expect(page.player()).toBeUndefined();
-    expect(element.querySelector('.not-found h1')?.textContent).toBe('Which lili?');
-    expect([...element.querySelectorAll('.result-name')].map(name => name.textContent)).toEqual(['Lili', 'LILI']);
+    expect(page.player()?.key).toBe('Lili|Evermoon');
+    expect(element.querySelector('.not-found')).toBeNull();
   });
 
   it('shows a friendly page with a search for a character without runs', async () => {
-    const { page, harness, element } = await open('/mythic-plus/character/tauri/Progtrix');
+    const { page, harness, element } = await open('/progtrix-tauri/mythic-plus');
 
     expect(element.querySelector('.not-found h1')?.textContent).toBe('No Mythic+ runs this season');
     expect(element.querySelector('.not-found p')?.textContent).toContain('on Tauri');
     expect([...element.querySelectorAll('.character-results a')].map(link => link.getAttribute('href'))).toEqual([
-      '/mythic-plus/character/evermoon/Progtrix',
-      '/mythic-plus/character/wod/Progtrix'
+      '/progtrix-evermoon/mythic-plus',
+      '/progtrix-wod/mythic-plus'
     ]);
 
     page.searchQuery.set('heal');
@@ -455,14 +461,14 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it('suggests characters from the header search as you type, names that start with it first', async () => {
-    const { harness, element } = await open('/mythic-plus/character/evermoon/Progtrix');
+    const { harness, element } = await open('/progtrix-evermoon/mythic-plus');
 
     typeInSearch(harness, element, 'l');
     expect(suggestions(element)).toEqual(['Lili', 'LILI', 'Healer']);
     expect([...element.querySelectorAll('app-mythic-plus-character-search li a')].map(link => link.getAttribute('href'))).toEqual([
-      '/mythic-plus/character/evermoon/Lili',
-      '/mythic-plus/character/evermoon/LILI',
-      '/mythic-plus/character/tauri/Healer'
+      '/lili-evermoon/mythic-plus',
+      '/lili-evermoon/mythic-plus',
+      '/healer-tauri/mythic-plus'
     ]);
 
     typeInSearch(harness, element, 'zz');
@@ -471,19 +477,19 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it('opens the top suggestion on Enter and empties the header search', async () => {
-    const { harness, page, element } = await open('/mythic-plus/character/evermoon/Progtrix');
+    const { harness, page, element } = await open('/progtrix-evermoon/mythic-plus');
 
     typeInSearch(harness, element, 'l');
     await pressInSearch(harness, element, 'Enter');
 
     expect(page.player()?.key).toBe('Lili|Evermoon');
-    expect(TestBed.inject(Location).path()).toBe('/mythic-plus/character/evermoon/Lili');
+    expect(TestBed.inject(Location).path()).toBe('/lili-evermoon/mythic-plus');
     expect(searchBox(element).value).toBe('');
     expect(suggestions(element)).toEqual([]);
   });
 
   it('opens a clicked suggestion and empties the header search', async () => {
-    const { harness, page, element } = await open('/mythic-plus/character/evermoon/Progtrix');
+    const { harness, page, element } = await open('/progtrix-evermoon/mythic-plus');
 
     typeInSearch(harness, element, 'heal');
     (element.querySelector('app-mythic-plus-character-search li a') as HTMLAnchorElement).click();
@@ -495,7 +501,7 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it('clears the header search on Escape', async () => {
-    const { harness, element } = await open('/mythic-plus/character/evermoon/Progtrix');
+    const { harness, element } = await open('/progtrix-evermoon/mythic-plus');
 
     typeInSearch(harness, element, 'l');
     await pressInSearch(harness, element, 'Escape');
@@ -505,10 +511,10 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it('empties the header search when another character opens', async () => {
-    const { harness, element } = await open('/mythic-plus/character/evermoon/Progtrix');
+    const { harness, element } = await open('/progtrix-evermoon/mythic-plus');
 
     typeInSearch(harness, element, 'heal');
-    await harness.navigateByUrl('/mythic-plus/character/tauri/Healer', MythicPlusProfilePageComponent);
+    await harness.navigateByUrl('/healer-tauri/mythic-plus', MythicPlusProfilePageComponent);
     harness.detectChanges();
 
     expect(searchBox(element).value).toBe('');
@@ -516,10 +522,10 @@ describe('MythicPlusProfilePageComponent', () => {
   });
 
   it('follows a teammate link on the same page', async () => {
-    const { harness, page } = await open('/mythic-plus/character/evermoon/Progtrix');
+    const { harness, page } = await open('/progtrix-evermoon/mythic-plus');
     page.toggleRun(page.historyRows()[0].id);
 
-    const next = await harness.navigateByUrl('/mythic-plus/character/tauri/Healer', MythicPlusProfilePageComponent);
+    const next = await harness.navigateByUrl('/healer-tauri/mythic-plus', MythicPlusProfilePageComponent);
 
     expect(next).toBe(page);
     expect(page.player()?.key).toBe('Healer|Tauri');
@@ -538,7 +544,7 @@ describe('MythicPlusProfilePageComponent', () => {
     }
 
     it('lists 25 runs a page, newest first, with a pager under them', async () => {
-      const { page, element } = await openThirty('/mythic-plus/character/evermoon/Progtrix');
+      const { page, element } = await openThirty('/progtrix-evermoon/mythic-plus');
 
       expect(keyLevels(page)).toEqual(keyLevelsFrom(31, 7));
       expect(element.querySelectorAll('.history tbody tr:not(.details-row)').length).toBe(25);
@@ -547,52 +553,52 @@ describe('MythicPlusProfilePageComponent', () => {
     });
 
     it('has no pager for 25 runs or fewer', async () => {
-      const { element } = await open('/mythic-plus/character/evermoon/Progtrix');
+      const { element } = await open('/progtrix-evermoon/mythic-plus');
 
       expect(element.querySelector('.history app-pager')).toBeNull();
     });
 
     it('opens the page in the URL and writes the page the pager turns to', async () => {
-      const { harness, page, element } = await openThirty('/mythic-plus/character/evermoon/progtrix?page=2');
+      const { harness, page, element } = await openThirty('/progtrix-evermoon/mythic-plus?page=2');
       const location = TestBed.inject(Location);
       const section = element.querySelector('section.history') as HTMLElement;
       section.scrollIntoView = vi.fn();
 
-      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix?page=2');
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus?page=2');
       expect(keyLevels(page)).toEqual(keyLevelsFrom(6, 2));
       page.toggleRun(page.historyRows()[0].id);
 
       clickPager(harness, element, '‹ Prev');
-      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix');
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus');
       expect(section.scrollIntoView).toHaveBeenCalledOnce();
       expect(keyLevels(page)).toEqual(keyLevelsFrom(31, 7));
       expect(page.expandedRunId()).toBeUndefined();
 
       clickPager(harness, element, 'Last »');
-      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix?page=2');
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus?page=2');
       expect(pagerStatus(element)).toBe('Page 2 of 2 · 30 runs');
     });
 
     it('shows the last page for a page past the end', async () => {
-      const { page, element } = await openThirty('/mythic-plus/character/evermoon/Progtrix?page=9');
+      const { page, element } = await openThirty('/progtrix-evermoon/mythic-plus?page=9');
 
       expect(keyLevels(page)).toEqual(keyLevelsFrom(6, 2));
       expect(pagerStatus(element)).toBe('Page 2 of 2 · 30 runs');
     });
 
     it('goes back to the first page in the other order or another spec', async () => {
-      const { harness, page, element } = await openThirty('/mythic-plus/character/evermoon/Progtrix?page=2');
+      const { harness, page, element } = await openThirty('/progtrix-evermoon/mythic-plus?page=2');
       const location = TestBed.inject(Location);
 
       page.setHistoryOrder('best');
       harness.detectChanges();
-      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix');
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus');
       expect(pagerStatus(element)).toBe('Page 1 of 2 · 30 runs');
 
       page.goToRunsPage(2);
       page.selectSpec('Windwalker');
       harness.detectChanges();
-      expect(location.path()).toBe('/mythic-plus/character/evermoon/Progtrix?spec=Windwalker');
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus?spec=Windwalker');
       expect(pagerStatus(element)).toBe('Page 1 of 2 · 29 runs');
 
       page.selectSpec('Mistweaver');
@@ -602,9 +608,9 @@ describe('MythicPlusProfilePageComponent', () => {
     });
 
     it('opens another character on their first page', async () => {
-      const { harness, page } = await openThirty('/mythic-plus/character/evermoon/Progtrix?page=2');
+      const { harness, page } = await openThirty('/progtrix-evermoon/mythic-plus?page=2');
 
-      await harness.navigateByUrl('/mythic-plus/character/evermoon/Tank', MythicPlusProfilePageComponent);
+      await harness.navigateByUrl('/tank-evermoon/mythic-plus', MythicPlusProfilePageComponent);
       harness.detectChanges();
 
       expect(page.player()?.key).toBe('Tank|Evermoon');
@@ -614,7 +620,7 @@ describe('MythicPlusProfilePageComponent', () => {
 
   it('loads everything again once when the dungeon files come from a newer export', async () => {
     const dataFiles = new FakeDataFiles('bbbbbbbbbbbb');
-    const { page } = await open('/mythic-plus/character/evermoon/Progtrix', dataFiles);
+    const { page } = await open('/progtrix-evermoon/mythic-plus', dataFiles);
 
     expect(dataFiles.refreshes).toBe(1);
     expect(page.loadError()).toBeUndefined();
@@ -623,7 +629,7 @@ describe('MythicPlusProfilePageComponent', () => {
 
   it('reports a mismatch a fresh load does not fix', async () => {
     const dataFiles = new FakeDataFiles('bbbbbbbbbbbb', true);
-    const { page } = await open('/mythic-plus/character/evermoon/Progtrix', dataFiles);
+    const { page } = await open('/progtrix-evermoon/mythic-plus', dataFiles);
 
     expect(dataFiles.refreshes).toBe(1);
     expect(page.loadError()).toBe(NEWER_DATA_MESSAGE);

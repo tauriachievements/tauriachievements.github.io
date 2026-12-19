@@ -1,4 +1,5 @@
 const { generateArenaCharacters } = require("./generate-arena-characters");
+const { generateCharacterSummaries } = require("./generate-character-summaries");
 const { generateBattlegroundSnapshots } = require("./generate-battleground-snapshot");
 const { generateChristmasGiveaway } = require("./generate-christmas-giveaway");
 const { generateDataManifest } = require("./generate-data-manifest");
@@ -23,7 +24,12 @@ generateBattlegroundSnapshots();
 generateRaidGenders(snapshots.currentPlayers);
 generateArenaCharacters();
 
-Promise.all([generateHallOfFame(), generateRaidTraits(), generateChristmasGiveaway()])
+Promise.all([
+  generateHallOfFame(),
+  generateRaidTraits(),
+  generateChristmasGiveaway(),
+  generateCharacterSummaries(snapshots.currentPlayers),
+])
   .then(() => generateDataManifest())
   .catch((error) => {
     console.error(error);

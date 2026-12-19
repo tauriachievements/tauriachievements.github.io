@@ -6,10 +6,9 @@ import {
   arenaCharacterLink,
   arenaStanding,
   findArenaCharacter,
-  fnv1a,
-  gamesIn,
-  realmFromSlug
+  gamesIn
 } from './arena-character';
+import { fnv1a } from '../../shared/fnv1a';
 import { ArenaLadderFile, ArenaPlayer } from './arena-games';
 
 const data: ArenaCharacterData = {
@@ -43,12 +42,6 @@ function ladderPlayer(name: string, rating: number, games: number, extra: Partia
 }
 
 describe('arena character files', () => {
-  it('hashes with FNV-1a, as the build script does', () => {
-    expect(fnv1a('')).toBe(0x811c9dc5);
-    expect(fnv1a('a')).toBe(0xe40c292c);
-    expect(fnv1a('foobar')).toBe(0xbf9cf968);
-  });
-
   it('finds a character in the same file whatever the case of the name', () => {
     const key = fnv1a('Evermoon/diaara').toString(16).padStart(8, '0');
 
@@ -58,11 +51,8 @@ describe('arena character files', () => {
     expect(arenaCharacterFile('Evermoon', 'Diaara')).toBe(`assets/data/arena-characters/${key}.json`);
   });
 
-  it('links to the character page with the realm as it appears in URLs', () => {
-    expect(arenaCharacterLink({ name: 'Diaara', realm: 'Evermoon' })).toEqual(['/arena', 'character', 'evermoon', 'Diaara']);
-    expect(realmFromSlug('EVERMOON')).toBe('Evermoon');
-    expect(realmFromSlug('wod')).toBe('WoD');
-    expect(realmFromSlug('nowhere')).toBeUndefined();
+  it('links to the PvP section of the character profile', () => {
+    expect(arenaCharacterLink({ name: 'Diaara', realm: 'Evermoon' })).toEqual(['/diaara-evermoon', 'pvp']);
   });
 });
 

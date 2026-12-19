@@ -1000,6 +1000,24 @@ regenerated on every build:
   9 kB at the 90th percentile and 69 kB for the largest (920 games). The slot's last three
   numbers add 41% (4.4 MB without them); storing damage and healing in thousands would save
   only 11%. The build step takes about 1.2 s.
+- `characters/<bucket>.json`: every character's overview
+  ([frontend.md](frontend.md#character-profiles), `scripts/generate-character-summaries.js`), in
+  256 buckets. `<bucket>` is the low byte of the same hash as the arena files, as 2 hex digits
+  (`characterSummaryFile` in `character-summary.ts`), so the page loads one small file. A
+  bucket is `{ v, generatedAt, raid, season, dungeons, characters }`: `raid` the raid's name,
+  boss count and difficulties with a kill (hardest first), `season` the Mythic+ season's name,
+  `dungeons` each dungeon's name by id, and `characters` one summary per character:
+  `{ name, realm, classId, race, gender, guild, ladder?, raid?, mythicPlus?, arena? }`.
+  `ladder` is `{ points, rank, ranked }`, `raid` `{ kills: { <difficulty>: bosses }, difficulty,
+  role, score, rank, ranked }`, `mythicPlus` `{ score, rank, ranked, realmRank, realmRanked,
+  key: { level, dungeon, timed } }` and `arena` `{ "2v2"?, "3v3"?: { rating, rank, ranked, wins,
+  games } }`. The build reads the raid log, Mythic+ and arena ladder files and works the numbers
+  out with the app's own ranking code (`importAppModule`), so they match the leaderboards; the
+  rules are in [scoring.md](scoring.md#character-overview). A character is in it when they have
+  a counted raid kill, a valid Mythic+ run or an arena ladder row; the ladder only adds its
+  identity (class, race, gender, guild, its spelling of the name) and rank to those. On
+  2026-12-18 that was 20,713 characters, 7.1 MB in all, 3.8–6.1 kB gzipped per bucket (median
+  5.0 kB), in about 3 s of build time.
 - `data-manifest.json`: a content hash for every data file, generated last.
 
 **The previous scans come from git history.** Every `sync data` commit is one scan.
@@ -1073,7 +1091,7 @@ it. The manifest itself is fetched fresh once per session. Its file list comes f
 `assets` entries in `angular.json` plus everything in `assets/data/`. A new data file only
 needs adding to `angular.json`.
 
-A folder `prepare-app.js` generates inside `assets/data/` (`arena-characters/`) gets one entry,
+A folder `prepare-app.js` generates inside `assets/data/` (`arena-characters/`, `characters/`) gets one entry,
 `assets/data/<folder>/`, hashed over every file name and content in it (`folderVersions`), and
 `DataFileService` versions a file inside it with that hash. Listing each of its 1,452 files
 would add about 80 kB to the manifest every visitor fetches; one version for the folder means

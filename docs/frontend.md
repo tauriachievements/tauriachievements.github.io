@@ -12,12 +12,12 @@ folders:
 | Folder | Holds |
 |---|---|
 | `core/` | what the whole app runs on: the header (`update-bar`, `nav-sections.ts`, `page-header.ts`), the back-to-top button, the Christmas theme (`christmas.ts`, `app-snowfall`; [below](#the-christmas-theme)), the giveaway badge (`giveaway.ts`, `app-giveaway-badge`; [below](#the-giveaway-badge)), `url-state.ts`, `page-links.ts` (links into one feature's pages from another's), `DataFileService`, `ObservableCache`, `time-zone-label.ts`, `image-placeholders.ts` |
-| `shared/` | building blocks any page may use: the filter dropdown, the role filter, the mobile filter toggle, `app-load-state`, `app-skeleton` with `skeleton.ts` and `_skeleton.scss`, `app-pager` and `pager.ts`, `app-search-suggestions` and `search-suggestions.ts`, `app-guild-badge` and `guild-badge.ts`, `app-icon-tips`, `appTapTooltip`, `compact-viewport.ts`, `time-format.ts`, `score-quality.ts`, `scan-change.ts`, `_mythic-plus-shared.scss`, `explainer-page.scss` |
+| `shared/` | building blocks any page may use: the filter dropdown, the role filter, the mobile filter toggle, `app-load-state`, `app-skeleton` with `skeleton.ts` and `_skeleton.scss`, `app-pager` and `pager.ts`, `app-search-suggestions` and `search-suggestions.ts`, `app-guild-badge` and `guild-badge.ts`, `fnv1a.ts` (`fnv1a`, `characterHash`: the hash that names a character's file), `app-icon-tips`, `appTapTooltip`, `compact-viewport.ts`, `time-format.ts`, `score-quality.ts`, `scan-change.ts`, `_mythic-plus-shared.scss`, `explainer-page.scss` |
 | `shared/spec-charts/` | the spec and race charts the Mythic+, Raids and Arena statistics share: `spec-popularity.ts`, `spec-performance.ts`, `race-popularity.ts`, `app-race-by-spec`, `app-spec-popularity-chart` (a popularity chart's bars, axis, tooltips and class labels), and `spec-chart.scss`, the chart card's look (frame, header, switches, Reset, the base tooltip) every spec chart lists first in its `styleUrls`. The bars' look is `spec-popularity-chart.component.scss`. The Mythic+ and Raids charts still draw their own bars, so they list it second |
 | `shared/motion/` | the motion directives and their helpers (`motion.ts`, `count-up.ts`, `decode-text.ts`) |
 | `game/` | the game's own tables and links: `wow.ts`, `wow-specs.ts`, `class-colors.ts`, `armory.ts`, the class and race icon helpers, and the asset paths in `classIconHelper.ts` (class icons, class crests, spec art) |
 | `players/` | the ladder's data, `Players.csv` and `RareAchievements.json`: the `Character` model, `DataSyncService`, `LadderLastUpdatedService`, the rare-achievement service, groups and summaries, the realm, faction and class filter options, and the player test fixture. The Ladder, Achievements and Realm Stats pages read it |
-| `features/<area>/` | one folder per menu section (`ladder`, `achievements`, `pvp`, `raids`, `mythic-plus`, `realm-stats`, `hall-of-fame`, `christmas-giveaway`), plus `guild-analysis` (the unlisted guild pages) and `support`. A feature holds its pages, their pure logic and specs, its child components, its data service and its SCSS partial |
+| `features/<area>/` | one folder per menu section (`ladder`, `achievements`, `pvp`, `raids`, `mythic-plus`, `realm-stats`, `hall-of-fame`, `christmas-giveaway`), plus `character` (a character's overview, [below](#character-profiles)), `guild-analysis` (the unlisted guild pages) and `support`. A feature holds its pages, their pure logic and specs, its child components, its data service and its SCSS partial |
 
 Imports point down, never across:
 
@@ -119,6 +119,10 @@ the page's store. The component keeps the URL, the filters and the event handler
   it lived under (`mythic-plus/compare` goes to `mythic-plus`). Guild pages are the exception: the GUID
   in the address is the guild's access key, so a new GUID replaces the old address with no
   redirect, and the owner sends the guild its new link.
+- Character profiles have their own addresses ([below](#character-profiles)). The old ones,
+  `/raid-logs/character/:realm/:name`, `/mythic-plus/character/:realm/:name` and
+  `/arena/character/:realm/:name`, redirect to the matching section with their query and
+  fragment (`legacyCharacterRedirect`).
 - Unlisted routes are unlisted on purpose: a raid's exact full run (`/raid-logs/run/:realm/:id`,
   linked from its final boss log), the guild pages (`<key>-<guid>`), the Rare Items page and its
   New findings page (`<rare items path>/new-findings`, linked only from the Rare Items page), the
@@ -127,6 +131,37 @@ the page's store. The component keeps the URL, the filters and the event handler
   page (`/rated-bg-picker/info`) and its Statistics page (`/rated-bg-picker/statistics`), both
   linked only from the picker. Don't add them to the nav; link them only from the flow they
   belong to.
+### Character profiles
+
+Every character has one address, `/<name>-<realm>` in lower case (`/xyhop-evermoon`): the
+overview. Its sections hang under it: `/xyhop-evermoon/raids`, `/xyhop-evermoon/mythic-plus` and
+`/xyhop-evermoon/pvp` (the raid, Mythic+ and arena character pages, which stay in their own
+features). `core/page-links.ts` builds and reads them:
+
+- `characterLink(character, section?)` builds the link; `raidCharacterLink`,
+  `mythicPlusProfileLink` and `arenaCharacterLink` are its three sections. A name in a table
+  links to its own section (a raid table to Raids), never to the overview.
+- `characterMatcher(section?)` is the route matcher each feature's route file uses. It matches
+  only a first segment whose part after its one hyphen is a known realm slug, so it can't take
+  `/stats`, a guild page's `<key>-<guid>` or any other route. Character names can't hold a
+  hyphen or a dot. It hands the page `name` (the first letter capitalized, the way the game
+  spells names), `realm` (the slug) and `character` (the segment as typed). Capitalizing keeps
+  a first letter whose capital isn't one letter: JavaScript makes `ß` into `SS`, and 14
+  Mythic+ names start with `ß`. Every lookup ignores case anyway.
+- The Mythic+ and arena sections rewrite a segment typed in another case to the lower-case one
+  (`characterSegment(member) !== params.get('character')`).
+- The nav lights up a section's page for its character section through `characterSection` on
+  the page's entry (`raids` on Character Rankings, `mythic-plus` on the Mythic+ Leaderboard,
+  `pvp` on Arena). The overview lights up nothing.
+- The overview opens with its tabs (Overview, Raids, Mythic+, PvP, the overview's own
+  `app-character-tabs` in `features/character/`), which link every section even for a
+  character with no records in it. The three section pages have no tabs.
+- The overview loads one file: the character's bucket in `assets/data/characters/`
+  (`characterSummaryFile(realm, name)`), which `prepare-app.js` writes
+  ([data-pipeline.md](data-pipeline.md#what-prepare-appjs-builds)). A 404, or a bucket without
+  the character, means no records, not an error. What its cards show:
+  [scoring.md](scoring.md#character-overview).
+
 - Pages hosting: GitHub Pages serves `src/404.html` for any unknown path. It redirects to
   `/?p=<path>`, and `index.html` restores the path before Angular starts. Paths that contain a
   dot aren't redirected, so route parameters can't hold dots.
@@ -189,7 +224,7 @@ The query parameters each page reads:
 | Rare Items (unlisted) | `class`, `season` (a season key from `elite-pvp-items.json`: `malevolent`), `item` (a rare item's id) or `weapons` (a season key), `realm` (`evermoon`, `tauri`, `wod`), `page`. `item` and `weapons` replace `season`; a season the class has no pieces in, or an unknown item, is dropped |
 | `/arena` | `bracket`: `2v2` (default) or `3v3`; `games`: the minimum rated games for an active player, `50` (default), `45`, `40`, `35` or `30` ([scoring.md](scoring.md#arena-titles)); `class` (a class id); `spec` (a spec name, only with `class`); `page` |
 | `/arena/stats` | `bracket`: `2v2` (default) or `3v3`; `rating`: a current-rating floor, `1500`, `1750`, `2000`, `2200` or `2500` (every character by default; [scoring.md](scoring.md#spec-and-race-popularity)); `role` |
-| `/arena/character/:realm/:name` | `bracket`: the bracket that isn't the character's default (the one with more recorded games, [scoring.md](scoring.md#arena-character-page)); `page` (the match history). A name in any case opens the page and is rewritten as the character spells it |
+| `/<name>-<realm>/pvp` | `bracket`: the bracket that isn't the character's default (the one with more recorded games, [scoring.md](scoring.md#arena-character-page)); `page` (the match history). A name in any case opens the page and is rewritten in lower case |
 | `/rated-battleground` | `view`: `players` (default) or `matches`; `page` (the players view); `match` (the matches view: the open match's `matchid`). The match explorer always writes `match`, the latest match's too: the latest changes with every sync, so it isn't a default, and a copied address keeps opening the same match. A link that names a match scrolls down to the match explorer and brings that match's card into view in the strip; an id the archive doesn't have opens the latest match |
 | `/rated-bg-picker` (unlisted) | `t`: the whole page in one value (`pickerLink` and `openPickerLink` in `rated-bg-picker-link.ts`), rewritten on every tick, FC mark, dropdown, Ignore role counts toggle, crown, shuffle, Change players and Clear, and left out on a fresh page. It starts with `1` normally or `2` while Ignore role counts is on, then `T` while the teams show or `P` while players are being picked, the Each team melee, ranged and healers as three digits, then 5 characters per player: the player's code (`playerCode`: 4 base64url characters from an FNV-1a hash of their key, `Name-Realm` or `Name-Realm-Spec`, so a code never changes when the list does) and one character whose bits say ticked (1), place (2 and 4 together: first team, second team or bench; while picking, first team marks a person who played the last match), FC (8), back from the bench (16) and has sat out (32). Sat out adds two characters: matches sat out so far and in a row. The players go first team, second team, bench, the rest ticked, then anyone who has sat out and isn't ticked; each team's first is its leader. A value that can't be read says so and is dropped from the address. Older links with `a`, `b` (each team's 10 keys joined by commas) and `leaders` still open, and the address turns them into `t` ([scoring.md](scoring.md#rated-bg-picker-teams)) |
 | `/rated-bg-picker/statistics` (unlisted) | `session`: an id from `rated-bg-sessions.json`; absent for the Every session view, which adds up all the sessions. The session buttons use `replaceState`, so switching keeps the scroll position. An unknown id is dropped. |
@@ -198,10 +233,11 @@ The query parameters each page reads:
 | `/hall-of-fame` | `season`: a sealed season's id (`legion-s1`); the newest season by default, which the season dropdown leaves out of the URL. An unknown id opens the newest |
 | `/mythic-plus/stats` | `season`, `period` |
 | `/mythic-plus/records` | `dungeon` (the server firsts' filter) |
-| `/mythic-plus/character/:realm/:name` | `spec` |
+| `/<name>-<realm>/mythic-plus` | `spec` |
 | `/mythic-plus/guild/:realm/:guild` | `season`, `period`, `dungeon`, `class`, `spec`, `role`, `character` |
 | a guild page (unlisted) | `role` |
-| every `/raid-logs` page | `difficulty`, plus: Guilds `faction`, `realm`, `period` (`week`: the Weekly view, last raid week beside this one), `groups` (`all`: pickup groups too; both in [scoring.md](scoring.md#raid-guild-progression-and-kill-speed)), `page`; Fastest Clears `faction`, `realm`, `groups` (`all`: pickup clears too; [scoring.md](scoring.md#raid-fastest-full-clears)), `page`; Statistics `view`, `role`; Talents `boss`, `role`, `class`, `spec`; Trinkets `boss`, `class`, `spec` (a spec id); Traits `role` (`tank`, `healer`; DPS by default), `spec` (a spec id of that role), and a `difficulty` that defaults to every difficulty rather than the last one picked; Rankings `metric`, `class`, `spec`, `realm`, `q`, `page`; a guild `page` (its kill history); a boss `tab` (`hps`, `fastest`, `latest`; Damage is the default, and the old `ranged` and `melee` open Damage with that role), `role` (on Damage: `tank`, `dps`, `melee`, `ranged`), `class`, `spec`, `realm`, `q`, `page`; a character `metric`, `compare=class`, `spec` (with `compare=class`: a spec of the character's class the metric ranks), `class` (an earlier character with the name, by class id; [data-pipeline.md](data-pipeline.md#raid-log-files)), `page` (its kill history) |
+| every `/raid-logs` page | `difficulty`, plus: Guilds `faction`, `realm`, `period` (`week`: the Weekly view, last raid week beside this one), `groups` (`all`: pickup groups too; both in [scoring.md](scoring.md#raid-guild-progression-and-kill-speed)), `page`; Fastest Clears `faction`, `realm`, `groups` (`all`: pickup clears too; [scoring.md](scoring.md#raid-fastest-full-clears)), `page`; Statistics `view`, `role`; Talents `boss`, `role`, `class`, `spec`; Trinkets `boss`, `class`, `spec` (a spec id); Traits `role` (`tank`, `healer`; DPS by default), `spec` (a spec id of that role), and a `difficulty` that defaults to every difficulty rather than the last one picked; Rankings `metric`, `class`, `spec`, `realm`, `q`, `page`; a guild `page` (its kill history); a boss `tab` (`hps`, `fastest`, `latest`; Damage is the default, and the old `ranged` and `melee` open Damage with that role), `role` (on Damage: `tank`, `dps`, `melee`, `ranged`), `class`, `spec`, `realm`, `q`, `page` |
+| `/<name>-<realm>/raids` | `difficulty`, `metric`, `compare=class`, `spec` (with `compare=class`: a spec of the character's class the metric ranks), `class` (an earlier character with the name, by class id; [data-pipeline.md](data-pipeline.md#raid-log-files)), `page` (its kill history) |
 
 On the Mythic+ leaderboard and guild ladder, a `spec` counts only when it belongs to the
 `class` in the same URL. A `Name-Realm` value splits on its last hyphen: character names can't
@@ -428,9 +464,9 @@ decision (ask first).
 | Building block | Use it for |
 |---|---|
 | `app-update-bar` (`update-bar.component`) | the site header, rendered once by the shell ([below](#the-app-shell-and-the-header-height-contract)). A page sets the timestamp on the right with `setPageHeader()` |
-| `nav-sections.ts` | the header's sections and pages, a page's fixed link parameters (`queryParams`), and route matching for deep routes (`includes`). A long section is built with `groupedSection()`: its `groups` (Raids has Logs & Rankings, Analytics and Realm First Race) hold the pages, and `pages` stays the flat list in group order, so route matching and page counts read it as before. `findNavLocation` also returns the page's `group` |
+| `nav-sections.ts` | the header's sections and pages, a page's fixed link parameters (`queryParams`), and route matching for deep routes (`includes`, and `characterSection` for a character profile's section, [above](#character-profiles)). A long section is built with `groupedSection()`: its `groups` (Raids has Logs & Rankings, Analytics and Realm First Race) hold the pages, and `pages` stays the flat list in group order, so route matching and page counts read it as before. `findNavLocation` also returns the page's `group` |
 | `app-filter-dropdown` + `filter-dropdown.types.ts` | every dropdown filter. The page must list `FilterDropdownCoordinatorService` in its own `providers`, or it fails with NG0201. Pass `widthLabels` (every label it can ever show) to keep the trigger as wide as the longest one, so picking never cuts a name short or moves the toolbar; its container must then size to its content. `compact` (the M+ toolbar look: dark trigger, gold chevron, tighter options) also drops the menu's height cap, so a long list runs past the screen. Rare Items gives its long compact menus the cap back with `::ng-deep .dropdown.compact .dropdown-menu` (the shorter `.dropdown-menu` loses to the component's own rule). `showIcons` draws each option's `icon` (an image URL) in a small square frame; `roundIcons` makes that frame the round dark badge the role icons sit in |
-| `wow.ts` | the game's tables: `CLASS_NAMES`, `CLASSES_BY_NAME` (A–Z), `RACE_NAMES` (the three Pandaren ids all read "Pandaren"), `raceFaction` (0 Alliance, 1 Horde, none for the neutral Pandaren), `REALMS`, `realmSlug` (a realm as it appears in URLs), the `Realm`, `Role` and `RoleFilter` types, and the role filters' `ROLE_FILTERS`, `ROLE_FILTER_LABELS`, `ROLE_FILTER_ICONS` (the blue shield, green cross and red sword as SVG data URLs; Melee and Ranged DPS use the sword), `parseRoleFilter` (`?role=`), `matchesRoleFilter` and `roleFiltersFor` ([scoring.md](scoring.md#role-filters)). Never copy one of them into a page |
+| `wow.ts` | the game's tables: `CLASS_NAMES`, `CLASSES_BY_NAME` (A–Z), `RACE_NAMES` (the three Pandaren ids all read "Pandaren"), `raceFaction` (0 Alliance, 1 Horde, none for the neutral Pandaren), `REALMS`, `realmSlug` (a realm as it appears in URLs), `realmFromSlug` (the realm a slug names, in any case), the `Realm`, `Role` and `RoleFilter` types, and the role filters' `ROLE_FILTERS`, `ROLE_FILTER_LABELS`, `ROLE_FILTER_ICONS` (the blue shield, green cross and red sword as SVG data URLs; Melee and Ranged DPS use the sword), `parseRoleFilter` (`?role=`), `matchesRoleFilter` and `roleFiltersFor` ([scoring.md](scoring.md#role-filters)). Never copy one of them into a page |
 | `CLASS_FILTER_OPTIONS` (`wow.ts`) | a class dropdown's options: "All classes", then every class A–Z with its icon and colour. Filter it when a page offers fewer classes (the raid leaderboard on Tank or Healer) |
 | `REALM_FILTER_OPTIONS`, `parseRealmSlug` (`wow.ts`) | a realm dropdown's options: "All realms", then each realm with its `realmSlug` as the value; `parseRealmSlug` reads `?realm=` back (any case, else `undefined`). The Raids pages and Rare Items use them |
 | `wow-specs.ts` | every Legion spec in the game's order with its id, class, role, icon and, for a damage spec, `range` (`melee` or `ranged`) (`LEGION_SPECS`), and `specFor`, `specById`, `specIconFor`, `specRoleFor`, and `specFilterOptions(classId, role?)`, a spec dropdown's options ("All specs", then the class's specs by name with icons, only the role's when one is given) for Mythic+, its guild pages and Arena. `specsForRole`, `classOptionsFor` and `fitClassAndSpecTo` fit a class dropdown and a picked class and spec to a role ([scoring.md](scoring.md#role-filters)). It's apart from `wow.ts` so the ladder, which loads up front, doesn't carry it |

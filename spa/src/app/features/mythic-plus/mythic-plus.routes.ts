@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { characterMatcher, legacyCharacterRedirect } from '../../core/page-links';
 
 export const MYTHIC_PLUS_ROUTES: Routes = [
   {
@@ -32,9 +33,13 @@ export const MYTHIC_PLUS_ROUTES: Routes = [
     pathMatch: 'full'
   },
   {
-    path: 'mythic-plus/character/:realm/:name',
+    matcher: characterMatcher('mythic-plus'),
     loadComponent: () => import('./mythic-plus-profile-page.component')
       .then(module => module.MythicPlusProfilePageComponent)
+  },
+  {
+    path: 'mythic-plus/character/:realm/:name',
+    redirectTo: legacyCharacterRedirect('mythic-plus')
   },
   {
     path: 'mythic-plus/guild/:realm/:guild',

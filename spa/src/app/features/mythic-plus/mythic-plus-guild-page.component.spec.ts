@@ -128,7 +128,7 @@ describe('MythicPlusGuildPageComponent', () => {
       ['Best score', '145.0', 'Polán'],
       ['Top 100', '3', 'members overall']
     ]);
-    expect(element.querySelector('a.summary-note')?.getAttribute('href')).toBe('/mythic-plus/character/evermoon/Pol%C3%A1n');
+    expect(element.querySelector('a.summary-note')?.getAttribute('href')).toBe('/pol%C3%A1n-evermoon/mythic-plus');
   });
 
   it('links each overall rank to that row on the leaderboard', async () => {

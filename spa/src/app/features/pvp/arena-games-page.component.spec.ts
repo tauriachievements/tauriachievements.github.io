@@ -72,7 +72,7 @@ describe('ArenaGamesPageComponent', () => {
     const fixture = await renderPage([player(0, { name: 'Bushkidô', realm: 'Tauri' })]);
     const link = playerRows(fixture.nativeElement)[0].querySelector('td.character a');
 
-    expect(link?.getAttribute('href')).toBe('/arena/character/tauri/Bushkid%C3%B4');
+    expect(link?.getAttribute('href')).toBe('/bushkid%C3%B4-tauri/pvp');
     expect(link?.getAttribute('target')).toBeNull();
   });
 
