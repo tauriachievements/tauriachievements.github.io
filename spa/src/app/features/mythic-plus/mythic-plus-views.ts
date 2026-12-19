@@ -66,6 +66,7 @@ export interface RunView {
   timerPercent: number;
   cutoffs: CutoffView[];
   score: number;
+  points: number;
   color: string;
   completedAt: string;
   affixes: MythicPlusAffix[];
@@ -354,6 +355,7 @@ export function toRunView(
     cutoffs: upgradeCutoffs(dungeon.timerSeconds)
       .map(cutoff => ({ upgrades: cutoff.upgrades, time: formatClock(cutoff.seconds) })),
     score: run.score,
+    points: keyPoints(run.score),
     color: runScoreColor(run.score, colors),
     completedAt: run.completedAt,
     affixes: run.affixes

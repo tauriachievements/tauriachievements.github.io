@@ -42,6 +42,11 @@ function run(
 describe('toRunView', () => {
   const colors = { tiers: undefined, dungeons: 9 };
 
+  it('carries the run score and the half of it the run adds to a player score', () => {
+    const view = toRunView(run('cos', 18, '2026-11-01T20:00:00.000Z'), dungeon('cos'), new Map(), colors);
+    expect([view.score, view.points]).toEqual([118, 59]);
+  });
+
   it('carries the reason an invalid run does not count, and none for a valid run', () => {
     const reason = 'Court of Stars +17 or higher, before the 9 November fixes';
 

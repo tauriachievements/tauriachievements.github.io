@@ -219,7 +219,10 @@ decision: ask first.** When a rule does change, change its tests first and see t
     `MythicPlusScore.PointTenths`), and the score is the sum of those points. Both sides add
     whole tenths, so the site and the exporter agree to the last decimal, and the points the
     profile shows always add up to the score. A score with an odd tenth gains 0.05 per key from
-    the rounding (150.3 in both weeks makes 150.4).
+    the rounding (150.3 in both weeks makes 150.4). The profile's run history shows each run's
+    points too (`points` on `toRunView`, the runs table's `points` input), with the run score on
+    hover; the leaderboard's Runs tab and the invalid runs page show the run score, which ranks
+    and colours runs.
   - **A key's week** (`run.week`, set by `createRunDecoder`; `MythicPlusWeeks` in the exporter):
     the key's own Fortified (10) or Tyrannical (9) affix, else the week it was played in, found
     from the runs of its own dungeon by the **Weeks** rule below. It never depends on

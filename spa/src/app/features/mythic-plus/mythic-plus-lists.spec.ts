@@ -88,6 +88,18 @@ describe('MythicPlusRunsListComponent', () => {
     expect(list.style.getPropertyValue('--rank-digits')).toBe('5');
   });
 
+  it('shows the points each run adds instead of its run score when asked, with the run score on hover', () => {
+    for (const cards of [true, false]) {
+      const fixture = render(cards);
+      const score = () => fixture.nativeElement.querySelector(cards ? '.card-score' : 'td.col-score') as HTMLElement;
+      expect([score().textContent?.trim(), score().getAttribute('title')]).toEqual([cards ? 'Score 150.0' : '150.0', null]);
+
+      fixture.componentRef.setInput('points', true);
+      fixture.detectChanges();
+      expect([score().textContent?.trim(), score().getAttribute('title')]).toEqual([cards ? 'Score 75.0' : '75.0', 'Run score 150.0']);
+    }
+  });
+
   it('renders the table on wide screens', () => {
     const element: HTMLElement = render(false).nativeElement;
 
