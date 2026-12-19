@@ -363,7 +363,7 @@ describe('MythicPlusPlayersListComponent', () => {
     expect(keys[1].map(key => key.classList.contains('missing'))).toEqual([true, true]);
   });
 
-  it('shows the guild under the player name instead of in a column of its own', () => {
+  it('shows the icons, the name and the guild on one line instead of a realm and a guild column', () => {
     const fixture = TestBed.createComponent(MythicPlusPlayersListComponent);
     fixture.componentRef.setInput('rows', [playerRow('Alpha', 'Skill Issue'), playerRow('Solo')]);
     fixture.componentRef.setInput('dungeons', [dungeon, otherDungeon]);
@@ -374,8 +374,11 @@ describe('MythicPlusPlayersListComponent', () => {
     expect([...element.querySelectorAll('thead th')].map(th => th.firstChild?.textContent?.trim()))
       .toEqual(['Rank', 'Player', 'BRH', 'COS', 'Score']);
     expect(element.querySelector('.col-guild')).toBeNull();
-    expect([...element.querySelectorAll('.player-row')].map(row => row.querySelector('.col-player .player-guild')?.textContent?.trim()))
-      .toEqual(['Skill Issue', undefined]);
+    const rows = [...element.querySelectorAll('.player-row')];
+    expect(rows.map(row => [...(row.querySelector('.player-identity')?.children ?? [])].map(child => child.classList[0])))
+      .toEqual([['player-icons', 'member-link', 'player-guild'], ['player-icons', 'member-link']]);
+    expect(rows.map(row => row.querySelector('.player-guild')?.textContent?.trim())).toEqual(['Skill Issue', undefined]);
+    expect(element.querySelector('.col-player .player-realm')).toBeNull();
   });
 
   it('shows score gained and upward rank movement in tables and cards', () => {
