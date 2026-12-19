@@ -4,8 +4,6 @@ import { Router, RouterLink } from '@angular/router';
 import { MythicPlusDungeon, WEEK_LABELS, WEEK_TYPES, WeekType, upgradeStars } from './mythic-plus';
 import { BestRunCell, PlayerRow, WeekKey, bestRunTitle, raisedScoreLabel } from './mythic-plus-views';
 
-const WEEK_SHORT_LABELS: Readonly<Record<WeekType, string>> = { fortified: 'Fort', tyrannical: 'Tyr' };
-
 @Component({
   selector: 'app-mythic-plus-players-list',
   imports: [RouterLink, DecimalPipe],
@@ -30,7 +28,6 @@ export class MythicPlusPlayersListComponent {
   readonly raisedLabel = raisedScoreLabel;
   readonly weekTypes = WEEK_TYPES;
   readonly weekLabels = WEEK_LABELS;
-  readonly weekShortLabels = WEEK_SHORT_LABELS;
 
   rankChangeLabel(change: number): string {
     return change > 0

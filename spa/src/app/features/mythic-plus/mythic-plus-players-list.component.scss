@@ -120,23 +120,13 @@ td.col-best { color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums
   justify-items: center;
 }
 
-.week-labels {
-  display: grid;
-  margin: 3px auto 0;
-  color: #7d7d7d;
-  font-size: .62rem;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-
-  abbr { text-decoration: none; cursor: help; }
-}
-
 .week-key {
   padding: 2px 0;
 
-  + .week-key { box-shadow: -1px 0 0 #3a3a3a; }
-  &.over-time { color: #8a8a8a; }
+  &.fortified { color: #73d3de; }
+  &.tyrannical { color: #c9a787; }
+  &.fortified.over-time:not(.raised-score) { color: #63969c; }
+  &.tyrannical.over-time:not(.raised-score) { color: #998572; }
   &.missing { color: #555; }
   &.raised-score {
     padding: 2px 3px;

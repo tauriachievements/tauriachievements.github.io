@@ -117,7 +117,7 @@
             <th scope="col">Time</th>
           } @else {
             @for (dungeon of dungeons(); track dungeon.id) {
-              <th scope="col" class="col-best" [title]="dungeon.name">{{ dungeon.shortName }}<span class="week-pair week-labels">@for (week of weekTypes; track week) {<abbr [title]="weekLabels[week]">{{ weekShortLabels[week] }}</abbr>}</span></th>
+              <th scope="col" class="col-best" [title]="dungeon.name">{{ dungeon.shortName }}</th>
             }
           }
           <th scope="col" class="col-score-heading"><span>Score</span></th>
@@ -215,9 +215,9 @@
                   <span class="week-pair">
                     @for (week of weekTypes; track week) {
                       @if (weekKey(best, week); as key) {
-                        <span class="week-key" [class.over-time]="!key.timed" [class.raised-score]="key.raisedScore"><span class="visually-hidden">{{ weekLabels[week] }} </span>+{{ key.keyLevel }}@if (!key.timed) {<span class="visually-hidden"> over time</span>}@if (key.raisedScore) {<span class="visually-hidden">, {{ raisedLabel(key) }}</span>}</span>
+                        <span class="week-key" [class]="week" [class.over-time]="!key.timed" [class.raised-score]="key.raisedScore"><span class="visually-hidden">{{ weekLabels[week] }} </span>+{{ key.keyLevel }}@if (!key.timed) {<span class="visually-hidden"> over time</span>}@if (key.raisedScore) {<span class="visually-hidden">, {{ raisedLabel(key) }}</span>}</span>
                       } @else {
-                        <span class="week-key missing"><span class="visually-hidden">No {{ weekLabels[week] }} key</span><span aria-hidden="true">–</span></span>
+                        <span class="week-key missing" [class]="week"><span class="visually-hidden">No {{ weekLabels[week] }} key</span><span aria-hidden="true">–</span></span>
                       }
                     }
                   </span>

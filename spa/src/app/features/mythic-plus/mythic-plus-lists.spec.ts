@@ -352,8 +352,9 @@ describe('MythicPlusPlayersListComponent', () => {
     const keys = cells.map(cell => [...cell.querySelectorAll('.week-key')]);
 
     expect(element.querySelector('.player-card')).toBeNull();
-    expect([...element.querySelectorAll('th.col-best')].map(th => [...th.querySelectorAll('abbr')].map(abbr => abbr.title)))
-      .toEqual([['Fortified', 'Tyrannical'], ['Fortified', 'Tyrannical']]);
+    expect([...element.querySelectorAll('th.col-best')].map(th => th.textContent?.trim())).toEqual(['BRH', 'COS']);
+    expect(keys.map(week => week.map(key => ['fortified', 'tyrannical'].filter(name => key.classList.contains(name)))))
+      .toEqual([[['fortified'], ['tyrannical']], [['fortified'], ['tyrannical']]]);
     expect(keys.map(week => week.map(key => key.textContent?.replace(/\s+/g, ' ').trim()))).toEqual([
       ['Fortified +15', 'Tyrannical +14 over time'],
       ['No Fortified key–', 'No Tyrannical key–']
