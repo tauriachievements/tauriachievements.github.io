@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { MythicPlusDungeon, MythicPlusMember, MythicPlusRun, WeekType } from './mythic-plus';
 import { dungeonTimers } from './mythic-plus-activity';
 import { rankGuilds } from './mythic-plus-guild';
-import { bestRunCells, bestRunTitle, keyLabel, rankDigits, scoreGainMembers, scoreGains, toGuildRow, toMemberView, toRunView } from './mythic-plus-views';
+import {
+  bestRunCells, bestRunTitle, keyLabel, rankDigits, scoreGainMembers, scoreGains, toGuildRow, toMemberView, toRunView, viewScoreGain
+} from './mythic-plus-views';
 
 function dungeon(id: string): MythicPlusDungeon {
   return { id, challengeId: 1, shortName: id.toUpperCase(), name: id, timerSeconds: 1800, icon: '', runCount: 1, bestScore: 0 };
@@ -239,6 +241,21 @@ describe('scoreGains', () => {
     const gains = scoreGains(specRuns, [pretz], since, member => member.spec === 'Restoration');
 
     expect(gains.get('Pretz|Evermoon')?.earlierBests.get('nl')?.fortified?.keyLevel).toBe(16);
+  });
+});
+
+describe('viewScoreGain', () => {
+  const earlierBests = new Map([
+    ['nl', { fortified: run('nl', 17, '2026-10-21T19:00:00.000Z'), tyrannical: run('nl', 16, '2026-10-20T19:00:00.000Z', [], 1500, 'tyrannical') }]
+  ]);
+
+  it('is the score the view counts now minus the score its earlier best keys gave', () => {
+    expect(viewScoreGain({ score: 130.5 }, { since: '2026-10-30T17:43:31Z', earlierBests })).toBe(14);
+  });
+
+  it('is nothing when the score did not go up or there is no earlier scan', () => {
+    expect(viewScoreGain({ score: 115 }, { since: '2026-10-30T17:43:31Z', earlierBests })).toBeUndefined();
+    expect(viewScoreGain({ score: 130.5 }, undefined)).toBeUndefined();
   });
 });
 

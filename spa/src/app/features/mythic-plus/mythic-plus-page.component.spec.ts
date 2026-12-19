@@ -131,6 +131,8 @@ describe('MythicPlusPageComponent data from two exports', () => {
     page.setSpecFilter('Restoration');
     expect(page.pagedPlayers()[0].bests.map(best => best?.raisedScore)).toEqual([true]);
     expect(page.pagedPlayers()[0].bests[0]?.previousBest).toEqual({ keyLevel: 17, timed: true, points: 90 });
+    expect(page.pagedPlayers()[0].change).toEqual({ score: 8 });
+    expect(page.pagedPlayers()[0].newSinceLastScan).toBe(false);
 
     page.setRole('healer');
     expect(page.pagedPlayers()[0].bests.map(best => best?.raisedScore)).toEqual([true]);

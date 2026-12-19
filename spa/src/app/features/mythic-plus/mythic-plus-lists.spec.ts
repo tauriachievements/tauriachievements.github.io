@@ -464,6 +464,18 @@ describe('MythicPlusPlayersListComponent', () => {
     }
   });
 
+  it('shows the score gained without a rank indicator on a filtered view', () => {
+    const fixture = TestBed.createComponent(MythicPlusPlayersListComponent);
+    fixture.componentRef.setInput('rows', [{ ...playerRow('Alpha'), change: { score: 8 } }]);
+    fixture.componentRef.setInput('dungeons', [dungeon, otherDungeon]);
+    fixture.componentRef.setInput('cards', false);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.rank-change')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.score-metric').classList).toContain('score-gained');
+    expect(fixture.nativeElement.querySelector('.score-tooltip')?.textContent?.trim()).toBe('+8.0 score since the last scan');
+  });
+
   it('does not show a rank indicator when the rank is unchanged', () => {
     const fixture = TestBed.createComponent(MythicPlusPlayersListComponent);
     fixture.componentRef.setInput('rows', [{

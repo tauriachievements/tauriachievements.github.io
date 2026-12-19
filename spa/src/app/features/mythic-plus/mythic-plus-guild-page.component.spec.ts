@@ -168,6 +168,7 @@ describe('MythicPlusGuildPageComponent', () => {
       ['Polán', [false, true]],
       ['Dksmus', [false, undefined]]
     ]);
+    expect(page.rows().map(row => [row.member.name, row.change])).toEqual([['Polán', { score: 10 }], ['Dksmus', undefined]]);
     expect(element.querySelectorAll('.player-row .week-key.raised-score')).toHaveLength(1);
   });
 

@@ -22,7 +22,8 @@ import {
   runScoreColor,
   ScoreColors,
   sortRoster,
-  upgradeCutoffs
+  upgradeCutoffs,
+  weekBestTotals
 } from './mythic-plus';
 import { GuildScore, guildLadderLink, guildOf } from './mythic-plus-guild';
 import { RUN_VIDEOS, RunVideo, runVideoUrl } from './mythic-plus-videos';
@@ -147,7 +148,7 @@ export interface PlayerRow {
   member: MemberView;
   score: number;
   color: string;
-  change?: { score: number; rank: number };
+  change?: { score: number; rank?: number };
   newSinceLastScan?: boolean;
   overall?: { rank: number; queryParams: Params };
   bests: Array<BestRunCell | undefined>;
@@ -269,6 +270,15 @@ export function bestRunCells(
 }
 
 export type ScoreGainScope = 'overall' | 'filtered' | 'off';
+
+export function viewScoreGain(player: Pick<PlayerScore, 'score'>, gain: ScoreGain | undefined): number | undefined {
+  if (!gain) {
+    return undefined;
+  }
+
+  const raised = Math.round((player.score - weekBestTotals(gain.earlierBests).score) * 10) / 10;
+  return raised > 0 ? raised : undefined;
+}
 
 export function scoreGainMembers(
   players: readonly Pick<PlayerScore, 'key' | 'member'>[],

@@ -297,11 +297,14 @@ decision: ask first.** When a rule does change, change its tests first and see t
   ladder) marks the keys that raised that view's own score: on the row of any character of the
   previous scan, overall gain or not, each best key of the view finished after the previous
   scan is green, and its tooltip names the best key the view counted before (a Restoration view
-  names the earlier Restoration key). A character new since the previous scan marks none there
-  either. Picking one dungeon shows no marks. `scoreGainMembers` in `mythic-plus-views.ts` picks
-  the rows for each scope. The players table shows each dungeon's best Fortified key, then
-  its best Tyrannical key, and marks each one that raised the score, so a raised key under a
-  higher key of the other week is green too. A card on a phone has room for one chip per
+  names the earlier Restoration key). The row's score turns green with the view's own gain
+  (`viewScoreGain`): its score now minus the score its best keys from before the previous scan
+  give, shown only when it went up. A filtered view shows no rank arrows. A character new since
+  the previous scan marks none there either. Picking one dungeon shows no marks.
+  `scoreGainMembers` in `mythic-plus-views.ts` picks the rows for each scope.
+  The players table shows each dungeon's best Fortified key, then its best Tyrannical key, and
+  marks each one that raised the score, so a raised key under a higher key of the other week is
+  green too. A card on a phone has room for one chip per
   dungeon, the best key of either week, which is green only when that key raised the score; the
   card's other week key can raise the score without a green chip.
   The exporter stamps a scan when it has finished reading, so a key finished during the previous

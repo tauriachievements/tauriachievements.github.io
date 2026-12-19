@@ -50,7 +50,8 @@ import {
   scoreGains,
   toGuildRow,
   toMemberView,
-  toRunView
+  toRunView,
+  viewScoreGain
 } from './mythic-plus-views';
 import { MythicPlusWeekAffixesComponent } from './mythic-plus-week-affixes.component';
 import { MythicPlusSeasonSwitchComponent } from './mythic-plus-season-switch.component';
@@ -417,7 +418,9 @@ export class MythicPlusPageComponent implements OnInit {
 
     const playerColor = this.playerColor();
     return shown.map(({ player, rank }) => {
-      const change = changeOf(player.key);
+      const gain = gains.get(player.key);
+      const viewGain = scope === 'filtered' ? viewScoreGain(player, gain) : undefined;
+      const change = changeOf(player.key) ?? (viewGain === undefined ? undefined : { score: viewGain });
       return {
         key: player.key,
         rank,
@@ -426,7 +429,7 @@ export class MythicPlusPageComponent implements OnInit {
         color: playerColor(player.score),
         change,
         newSinceLastScan: showChanges && !change,
-        bests: bestRunCells(player, dungeons, gains.get(player.key))
+        bests: bestRunCells(player, dungeons, gain)
       };
     });
   });

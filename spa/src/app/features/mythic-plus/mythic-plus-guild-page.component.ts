@@ -24,6 +24,7 @@ import {
   MythicPlusAffix,
   MythicPlusIndex,
   MythicPlusRun,
+  PlayerScore,
   characterKey,
   currentAffixWeek,
   currentPlayers,
@@ -61,7 +62,8 @@ import {
   ScoreGainScope,
   scoreGainMembers,
   scoreGains,
-  toMemberView
+  toMemberView,
+  viewScoreGain
 } from './mythic-plus-views';
 import { MythicPlusWeekAffixesComponent } from './mythic-plus-week-affixes.component';
 import { MythicPlusSeasonSwitchComponent } from './mythic-plus-season-switch.component';
@@ -285,6 +287,11 @@ export class MythicPlusGuildPageComponent implements OnInit {
       this.index()?.previousGeneratedAt,
       this.includedMember());
 
+    const viewChange = (player: PlayerScore) => {
+      const score = scope === 'filtered' ? viewScoreGain(player, gains.get(player.key)) : undefined;
+      return score === undefined ? undefined : { score };
+    };
+
     return shown.map(({ player, rank, overallRank, overallPosition }) => {
       const rankChange = changes?.get(player.key);
       const page = pageOfRank(overallPosition, pageSize);
@@ -294,7 +301,7 @@ export class MythicPlusGuildPageComponent implements OnInit {
         member: toMemberView({ ...player.member, spec: player.primarySpec }),
         score: player.score,
         color: playerColor(player.score),
-        change: rankChange === undefined ? undefined : { rank: rankChange, score: scoreChangeOf(player.key) },
+        change: rankChange === undefined ? viewChange(player) : { rank: rankChange, score: scoreChangeOf(player.key) },
         newSinceLastScan: !!changes && rankChange === undefined,
         overall: {
           rank: overallRank,
