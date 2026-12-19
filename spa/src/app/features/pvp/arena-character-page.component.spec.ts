@@ -83,11 +83,10 @@ async function render(url: string, games: readonly ArenaDataGame[] | undefined) 
 }
 
 describe('ArenaCharacterPageComponent', () => {
-  it('shows the profile tabs with PvP picked, also for a character without games', async () => {
+  it('shows no profile tabs', async () => {
     const { element } = await render('/nobody-evermoon/pvp', undefined);
 
-    expect(element.querySelector('app-character-tabs a')?.getAttribute('href')).toBe('/nobody-evermoon');
-    expect(element.querySelector('app-character-tabs a[aria-current="page"]')?.textContent?.trim()).toBe('PvP');
+    expect(element.querySelector('app-character-tabs')).toBeNull();
   });
 
   it('shows the profile from the character file and the ladder', async () => {

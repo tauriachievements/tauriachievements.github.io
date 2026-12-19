@@ -49,7 +49,6 @@ import { RaidLogsDataService } from './raid-logs-data.service';
 import { CLASS_NAMES, ROLE_FILTER_LABELS, realmSlug } from '../../game/wow';
 import { injectReplaceUrl, parseInteger, parsePage } from '../../core/url-state';
 import { PagerComponent } from '../../shared/pager.component';
-import { CharacterTabsComponent } from '../../shared/character-tabs.component';
 import { LoadStateComponent } from '../../shared/load-state.component';
 import { setPageHeader } from '../../core/page-header';
 
@@ -98,7 +97,6 @@ const NOT_RANKED = 'Earlier character, not ranked';
   selector: 'app-raid-logs-character-page',
   imports: [
     RouterLink,
-    CharacterTabsComponent,
     FilterDropdownComponent,
     RaidDifficultySwitchComponent,
     RaidKillChartComponent,
@@ -124,7 +122,6 @@ export class RaidLogsCharacterPageComponent {
   private readonly replaceUrl = injectReplaceUrl();
 
   private readonly params = toSignal(this.route.paramMap, { initialValue: this.route.snapshot.paramMap });
-  readonly profileCharacter = computed(() => ({ name: this.params().get('name') ?? '', realm: this.params().get('realm') ?? '' }));
 
   readonly index = signal<RaidLogsIndex | undefined>(undefined);
   readonly loaded = signal<Loaded | undefined>(undefined);

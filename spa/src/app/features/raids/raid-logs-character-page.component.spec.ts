@@ -243,12 +243,10 @@ describe('RaidLogsCharacterPageComponent with an invalid log', () => {
   const flagged: RaidLogsIndexFile = { ...indexFile, invalidLogs: [['Tauri', 11, 'Invalid log, bug abusing']] };
 
 
-  it('shows the profile tabs with Raids picked', async () => {
+  it('shows no profile tabs', async () => {
     const { element } = await open('/kael-tauri/raids', flagged);
 
-    expect([...element.querySelectorAll('app-character-tabs a')].map(link => link.getAttribute('href')))
-      .toEqual(['/kael-tauri', '/kael-tauri/raids', '/kael-tauri/mythic-plus', '/kael-tauri/pvp']);
-    expect(element.querySelector('app-character-tabs a[aria-current="page"]')?.textContent?.trim()).toBe('Raids');
+    expect(element.querySelector('app-character-tabs')).toBeNull();
   });
 
   it('leaves the invalid kill out of the scores and ranks', async () => {

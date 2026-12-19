@@ -10,7 +10,7 @@ import { characterLink } from '../../core/page-links';
 import { getClassColor } from '../../game/class-colors';
 import { getClassCrestPath } from '../../game/classIconHelper';
 import { realmFromSlug } from '../../game/wow';
-import { CharacterTabsComponent } from '../../shared/character-tabs.component';
+import { CharacterTabsComponent } from './character-tabs.component';
 import { LoadStateComponent } from '../../shared/load-state.component';
 import {
   CharacterSummaryFile,

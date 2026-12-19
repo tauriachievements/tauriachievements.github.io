@@ -14,7 +14,6 @@ import { getClassColor } from '../../game/class-colors';
 import { getClassCrestPath } from '../../game/classIconHelper';
 import { getRaceIconPath } from '../../game/raceIconHelper';
 import { CLASS_NAMES, RACE_NAMES, realmFromSlug } from '../../game/wow';
-import { CharacterTabsComponent } from '../../shared/character-tabs.component';
 import { GlideDirective } from '../../shared/motion/glide.directive';
 import { SkeletonComponent } from '../../shared/skeleton.component';
 import { rankChangeLabel, signedChange, valueChangeLabel } from '../../shared/scan-change';
@@ -79,7 +78,6 @@ const MATCHUPS_SHOWN = 6;
   templateUrl: './arena-character-page.component.html',
   styleUrls: ['./arena-character-page.component.scss', './arena-character-page.component.phone.scss'],
   imports: [
-    CharacterTabsComponent,
     ArenaActivityHeatmapComponent,
     ArenaCharacterMatchesComponent,
     ArenaPeopleListComponent,
@@ -117,7 +115,6 @@ export class ArenaCharacterPageComponent implements OnInit {
   readonly loadError = signal<string | undefined>(undefined);
 
   readonly realm = computed(() => realmFromSlug(this.realmParam()));
-  readonly profileCharacter = computed(() => ({ name: this.nameParam(), realm: this.realmParam() }));
   readonly character = computed(() => {
     const data = this.data();
     const realm = this.realm();

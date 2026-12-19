@@ -147,11 +147,10 @@ describe('MythicPlusProfilePageComponent', () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
-  it('shows the profile tabs with Mythic+ picked', async () => {
+  it('shows no profile tabs', async () => {
     const { element } = await open('/progtrix-evermoon/mythic-plus');
 
-    expect(element.querySelector('app-character-tabs a')?.getAttribute('href')).toBe('/progtrix-evermoon');
-    expect(element.querySelector('app-character-tabs a[aria-current="page"]')?.textContent?.trim()).toBe('Mythic+');
+    expect(element.querySelector('app-character-tabs')).toBeNull();
   });
 
   it('shows the character the URL names: score, ranks, bests, teammates and runs', async () => {

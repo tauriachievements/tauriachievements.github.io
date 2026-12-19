@@ -81,7 +81,6 @@ import { SpotlightDirective } from '../../shared/motion/spotlight.directive';
 import { CLASS_NAMES, Role, realmSlug } from '../../game/wow';
 import { specIconFor, specRoleFor } from '../../game/wow-specs';
 import { injectReplaceUrl, parsePage } from '../../core/url-state';
-import { CharacterTabsComponent } from '../../shared/character-tabs.component';
 import { LoadStateComponent } from '../../shared/load-state.component';
 import { PagerComponent } from '../../shared/pager.component';
 import { pageCount, pageSlice } from '../../shared/pager';
@@ -120,7 +119,6 @@ interface TeammateView {
   selector: 'app-mythic-plus-profile-page',
   imports: [
     RouterLink,
-    CharacterTabsComponent,
     MythicPlusRunsListComponent,
     MythicPlusCharacterSearchComponent,
     MythicPlusDungeonBestsComponent,
@@ -159,7 +157,6 @@ export class MythicPlusProfilePageComponent implements OnInit {
   private readonly params = toSignal(this.route.paramMap, { initialValue: this.route.snapshot.paramMap });
   readonly urlRealm = computed(() => this.params().get('realm') ?? '');
   readonly urlName = computed(() => this.params().get('name') ?? '');
-  readonly profileCharacter = computed(() => ({ name: this.urlName(), realm: this.urlRealm() }));
   private readonly queryParams = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
 
   readonly dungeons = computed(() => this.index()?.dungeons ?? []);

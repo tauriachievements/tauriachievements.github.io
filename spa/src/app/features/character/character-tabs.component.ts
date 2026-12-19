@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CharacterSection, characterLink } from '../core/page-links';
+import { CharacterSection, characterLink } from '../../core/page-links';
 
 export type CharacterTab = 'overview' | CharacterSection;
 
