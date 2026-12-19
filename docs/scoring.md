@@ -292,7 +292,14 @@ decision: ask first.** When a rule does change, change its tests first and see t
   The key's tooltip names the best key it replaced: the character's best key of the same week
   type in that dungeon finished by the previous scan, or "first Fortified (Tyrannical) key in
   this dungeon". `scoreGains` finds those runs only for the gaining rows the page shows, in one
-  pass over the season's runs. The players table shows each dungeon's best Fortified key, then
+  pass over the season's runs.
+  A filtered view (realm, role, class, spec or This week, on the leaderboard and on a guild's
+  ladder) marks the keys that raised that view's own score: on the row of any character of the
+  previous scan, overall gain or not, each best key of the view finished after the previous
+  scan is green, and its tooltip names the best key the view counted before (a Restoration view
+  names the earlier Restoration key). A character new since the previous scan marks none there
+  either. Picking one dungeon shows no marks. `scoreGainMembers` in `mythic-plus-views.ts` picks
+  the rows for each scope. The players table shows each dungeon's best Fortified key, then
   its best Tyrannical key, and marks each one that raised the score, so a raised key under a
   higher key of the other week is green too. A card on a phone has room for one chip per
   dungeon, the best key of either week, which is green only when that key raised the score; the

@@ -120,6 +120,32 @@ describe('MythicPlusPageComponent data from two exports', () => {
     expect(page.pagedPlayers()[0].bests.map(best => best?.raisedScore)).toEqual([false]);
   });
 
+  it('marks the key that raised the score of a class and spec view, whatever the overall score did', () => {
+    const flat = exportOf('gggggggggggg', [['Exkeito', 'Evermoon', '', 11, 4, 0]]);
+    flat.index.previousGeneratedAt = '2026-10-06T09:00:00Z';
+    flat.index.scores = [[196, 1297289, 0, 0]];
+    flat.cos.runs.push([17, 1500000, Date.parse('2026-10-05T11:00:00Z') / 1000, 180, [], [[0, 0]]]);
+    const page = createPage(new FakeDataFiles(flat.index, flat));
+
+    page.setClassFilter(11);
+    page.setSpecFilter('Restoration');
+    expect(page.pagedPlayers()[0].bests.map(best => best?.raisedScore)).toEqual([true]);
+    expect(page.pagedPlayers()[0].bests[0]?.previousBest).toEqual({ keyLevel: 17, timed: true, points: 90 });
+
+    page.setRole('healer');
+    expect(page.pagedPlayers()[0].bests.map(best => best?.raisedScore)).toEqual([true]);
+  });
+
+  it('marks no key of a character new since the last scan on a filtered view', () => {
+    const fresh = exportOf('hhhhhhhhhhhh', [['Exkeito', 'Evermoon', '', 11, 4, 0]]);
+    fresh.index.previousGeneratedAt = '2026-10-06T09:00:00Z';
+    fresh.index.scores = [[196, 1297289]];
+    const page = createPage(new FakeDataFiles(fresh.index, fresh));
+
+    page.setClassFilter(11);
+    expect(page.pagedPlayers()[0].bests.map(best => best?.raisedScore)).toEqual([false]);
+  });
+
   it('marks no run when the score did not go up since the last scan', () => {
     const flat = exportOf('ffffffffffff', [['Exkeito', 'Evermoon', '', 11, 4, 0]]);
     flat.index.previousGeneratedAt = '2026-10-06T09:00:00Z';

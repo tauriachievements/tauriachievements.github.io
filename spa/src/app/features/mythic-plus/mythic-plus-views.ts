@@ -268,10 +268,24 @@ export function bestRunCells(
   });
 }
 
+export type ScoreGainScope = 'overall' | 'filtered' | 'off';
+
+export function scoreGainMembers(
+  players: readonly Pick<PlayerScore, 'key' | 'member'>[],
+  changes: ReadonlyMap<string, { score: number }>,
+  scope: ScoreGainScope
+): MythicPlusMember[] {
+  const checked = (key: string) => scope === 'overall'
+    ? (changes.get(key)?.score ?? 0) > 0
+    : scope === 'filtered' && changes.has(key);
+  return players.filter(player => checked(player.key)).map(player => player.member);
+}
+
 export function scoreGains(
   runs: readonly MythicPlusRun[],
   players: readonly Pick<MythicPlusMember, 'name' | 'realm'>[],
-  since: string | undefined
+  since: string | undefined,
+  include?: (member: MythicPlusMember) => boolean
 ): Map<string, ScoreGain> {
   if (!since || !players.length) {
     return new Map();
@@ -286,7 +300,7 @@ export function scoreGains(
     }
 
     for (const member of run.roster) {
-      const bests = names.has(member.name) ? earlierBests.get(characterKey(member)) : undefined;
+      const bests = names.has(member.name) && (!include || include(member)) ? earlierBests.get(characterKey(member)) : undefined;
       if (!bests) {
         continue;
       }

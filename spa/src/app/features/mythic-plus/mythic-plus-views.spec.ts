@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { MythicPlusDungeon, MythicPlusMember, MythicPlusRun, WeekType } from './mythic-plus';
 import { dungeonTimers } from './mythic-plus-activity';
 import { rankGuilds } from './mythic-plus-guild';
-import { bestRunCells, bestRunTitle, keyLabel, rankDigits, scoreGains, toGuildRow, toMemberView, toRunView } from './mythic-plus-views';
+import { bestRunCells, bestRunTitle, keyLabel, rankDigits, scoreGainMembers, scoreGains, toGuildRow, toMemberView, toRunView } from './mythic-plus-views';
 
 function dungeon(id: string): MythicPlusDungeon {
   return { id, challengeId: 1, shortName: id.toUpperCase(), name: id, timerSeconds: 1800, icon: '', runCount: 1, bestScore: 0 };
@@ -228,5 +228,37 @@ describe('scoreGains', () => {
   it('finds nothing without a previous scan or a gaining player', () => {
     expect(scoreGains(runs, [pretz], undefined).size).toBe(0);
     expect(scoreGains(runs, [], since).size).toBe(0);
+  });
+
+  it('takes the earlier best keys only from the runs a filtered view counts', () => {
+    const resto = { ...pretz, class: 11, spec: 'Restoration' };
+    const specRuns = [
+      run('nl', 21, '2026-10-25T19:00:00.000Z', [pretz]),
+      run('nl', 16, '2026-10-26T19:00:00.000Z', [resto])
+    ];
+    const gains = scoreGains(specRuns, [pretz], since, member => member.spec === 'Restoration');
+
+    expect(gains.get('Pretz|Evermoon')?.earlierBests.get('nl')?.fortified?.keyLevel).toBe(16);
+  });
+});
+
+describe('scoreGainMembers', () => {
+  const players = ['Rose', 'Flat', 'Fell', 'Fresh'].map(name => ({ key: `${name}|Evermoon`, member: member(name) }));
+  const changes = new Map([
+    ['Rose|Evermoon', { score: 4.5 }],
+    ['Flat|Evermoon', { score: 0 }],
+    ['Fell|Evermoon', { score: -2 }]
+  ]);
+
+  it('checks only the rows whose overall score went up on the overall ranking', () => {
+    expect(scoreGainMembers(players, changes, 'overall').map(entry => entry.name)).toEqual(['Rose']);
+  });
+
+  it('checks every character of the last scan on a filtered view, whose own score the keys explain', () => {
+    expect(scoreGainMembers(players, changes, 'filtered').map(entry => entry.name)).toEqual(['Rose', 'Flat', 'Fell']);
+  });
+
+  it('checks no row where the keys are not shown', () => {
+    expect(scoreGainMembers(players, changes, 'off')).toEqual([]);
   });
 });

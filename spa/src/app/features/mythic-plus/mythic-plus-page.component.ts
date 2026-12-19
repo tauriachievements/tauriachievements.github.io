@@ -45,6 +45,8 @@ import {
   PlayerRow,
   RunRow,
   bestRunCells,
+  ScoreGainScope,
+  scoreGainMembers,
   scoreGains,
   toGuildRow,
   toMemberView,
@@ -307,14 +309,15 @@ export class MythicPlusPageComponent implements OnInit {
     this.syncQueryParams();
   }
 
+  private readonly includedMember = computed(() => memberFilter({
+    realm: this.realmFilter(),
+    classId: this.classFilter(),
+    spec: this.specFilter(),
+    role: this.roleFilter()
+  }));
+
   private readonly rankedPlayers = computed<RankedPlayer[]>(() => {
-    const include = memberFilter({
-      realm: this.realmFilter(),
-      classId: this.classFilter(),
-      spec: this.specFilter(),
-      role: this.roleFilter()
-    });
-    const ranking = rankPlayers(this.dungeonRuns(), include);
+    const ranking = rankPlayers(this.dungeonRuns(), this.includedMember());
     const ranks = playerRanks(ranking);
     return ranking.map((player, index) => ({ player, rank: ranks[index] }));
   });
@@ -405,10 +408,12 @@ export class MythicPlusPageComponent implements OnInit {
     const changes = this.standingChanges();
     const changeOf = (key: string) => showChanges ? changes.get(key) : undefined;
     const shown = pageSlice(this.filteredPlayers(), this.currentPage(), this.pageSize());
+    const scope: ScoreGainScope = showChanges ? 'overall' : this.selectedDungeon() ? 'off' : 'filtered';
     const gains = scoreGains(
       this.dungeonRuns(),
-      shown.filter(({ player }) => (changeOf(player.key)?.score ?? 0) > 0).map(({ player }) => player.member),
-      this.index()?.previousGeneratedAt);
+      scoreGainMembers(shown.map(({ player }) => player), changes, scope),
+      this.index()?.previousGeneratedAt,
+      this.includedMember());
 
     const playerColor = this.playerColor();
     return shown.map(({ player, rank }) => {
