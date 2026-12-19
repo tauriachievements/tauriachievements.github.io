@@ -122,7 +122,9 @@ td.col-best { color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums
 
 .week-key {
   padding: 2px 0;
+  font-weight: 700;
 
+  &.over-time, &.missing { font-weight: 400; }
   &.fortified { color: #73d3de; }
   &.tyrannical { color: #c9a787; }
   &.fortified.over-time:not(.raised-score) { color: #63969c; }
