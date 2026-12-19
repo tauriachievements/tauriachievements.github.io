@@ -157,8 +157,19 @@ describe('MythicPlusGuildPageComponent', () => {
       ['Dksmus', [false, false]],
       ['Newbie', [undefined, false]]
     ]);
-    expect(element.querySelectorAll('.player-row td.raised-score')).toHaveLength(1);
+    expect(element.querySelectorAll('.player-row .week-key.raised-score')).toHaveLength(1);
     expect(page.rows()[0].bests[1]?.previousBest).toEqual({ keyLevel: 13, timed: true, points: 65 });
+  });
+
+  it('marks the key that raised a member\'s score in a role view too', async () => {
+    const { page, element } = await open('/mythic-plus/guild/evermoon/Skill%20Issue?role=melee');
+
+    expect(page.rows().map(row => [row.member.name, row.bests.map(best => best?.raisedScore)])).toEqual([
+      ['Polán', [false, true]],
+      ['Dksmus', [false, undefined]]
+    ]);
+    expect(page.rows().map(row => [row.member.name, row.change])).toEqual([['Polán', { score: 10 }], ['Dksmus', undefined]]);
+    expect(element.querySelectorAll('.player-row .week-key.raised-score')).toHaveLength(1);
   });
 
   it('ranks one role, renumbering the guild and the overall ranks and hiding the movement', async () => {

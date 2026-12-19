@@ -22,7 +22,8 @@ import {
   runScoreColor,
   ScoreColors,
   sortRoster,
-  upgradeCutoffs
+  upgradeCutoffs,
+  weekBestTotals
 } from './mythic-plus';
 import { GuildScore, guildLadderLink, guildOf } from './mythic-plus-guild';
 import { RUN_VIDEOS, RunVideo, runVideoUrl } from './mythic-plus-videos';
@@ -65,6 +66,7 @@ export interface RunView {
   timerPercent: number;
   cutoffs: CutoffView[];
   score: number;
+  points: number;
   color: string;
   completedAt: string;
   affixes: MythicPlusAffix[];
@@ -111,6 +113,8 @@ export interface PreviousBest {
 
 export interface WeekKey extends PreviousBest {
   week: WeekType;
+  raisedScore: boolean;
+  previousBest?: PreviousBest;
 }
 
 export function keyLabel({ keyLevel, timed, points }: PreviousBest): string {
@@ -119,12 +123,14 @@ export function keyLabel({ keyLevel, timed, points }: PreviousBest): string {
 
 export function bestRunTitle(best: BestRunCell | undefined): string {
   return best
-    ? [best.dungeon.name, ...best.weeks.map(key => `${WEEK_LABELS[key.week]} ${keyLabel(key)}`)].join(' · ')
-      + (best.raisedScore ? ` · +${best.keyLevel} ${raisedScoreLabel(best)}` : '')
+    ? [
+      best.dungeon.name,
+      ...best.weeks.map(key => `${WEEK_LABELS[key.week]} ${keyLabel(key)}${key.raisedScore ? `, ${raisedScoreLabel(key)}` : ''}`)
+    ].join(' · ')
     : '';
 }
 
-export function raisedScoreLabel(best: BestRunCell): string {
+export function raisedScoreLabel(best: Pick<BestRunCell, 'week' | 'previousBest'>): string {
   const week = WEEK_LABELS[best.week];
   const previous = best.previousBest;
   return `raised the score since the last scan, ${previous
@@ -143,7 +149,7 @@ export interface PlayerRow {
   member: MemberView;
   score: number;
   color: string;
-  change?: { score: number; rank: number };
+  change?: { score: number; rank?: number };
   newSinceLastScan?: boolean;
   overall?: { rank: number; queryParams: Params };
   bests: Array<BestRunCell | undefined>;
@@ -236,8 +242,11 @@ export function bestRunCells(
       points: keyPoints(key.score)
     });
     const upgrades = keystoneUpgrades(run.clearTimeSeconds, dungeon.timerSeconds);
-    const raisedScore = Date.parse(run.completedAt) > raisedAfter;
-    const previous = raisedScore ? gain?.earlierBests.get(dungeon.id)?.[run.week] : undefined;
+    const raised = (key: MythicPlusRun) => Date.parse(key.completedAt) > raisedAfter;
+    const previousOf = (key: MythicPlusRun) => {
+      const previous = raised(key) ? gain?.earlierBests.get(dungeon.id)?.[key.week] : undefined;
+      return previous && keyOf(previous);
+    };
     return {
       dungeon,
       week: run.week,
@@ -246,20 +255,48 @@ export function bestRunCells(
       upgrades,
       clearTime: formatDuration(run.clearTimeSeconds),
       score: run.score,
-      raisedScore,
-      previousBest: previous && keyOf(previous),
+      raisedScore: raised(run),
+      previousBest: previousOf(run),
       weeks: WEEK_TYPES.flatMap(week => {
         const key = bests[week];
-        return key ? [{ week, ...keyOf(key) }] : [];
+        if (!key) {
+          return [];
+        }
+
+        const previousBest = previousOf(key);
+        return [{ week, ...keyOf(key), raisedScore: raised(key), ...(previousBest ? { previousBest } : {}) }];
       })
     };
   });
 }
 
+export type ScoreGainScope = 'overall' | 'filtered' | 'off';
+
+export function viewScoreGain(player: Pick<PlayerScore, 'score'>, gain: ScoreGain | undefined): number | undefined {
+  if (!gain) {
+    return undefined;
+  }
+
+  const raised = Math.round((player.score - weekBestTotals(gain.earlierBests).score) * 10) / 10;
+  return raised > 0 ? raised : undefined;
+}
+
+export function scoreGainMembers(
+  players: readonly Pick<PlayerScore, 'key' | 'member'>[],
+  changes: ReadonlyMap<string, { score: number }>,
+  scope: ScoreGainScope
+): MythicPlusMember[] {
+  const checked = (key: string) => scope === 'overall'
+    ? (changes.get(key)?.score ?? 0) > 0
+    : scope === 'filtered' && changes.has(key);
+  return players.filter(player => checked(player.key)).map(player => player.member);
+}
+
 export function scoreGains(
   runs: readonly MythicPlusRun[],
   players: readonly Pick<MythicPlusMember, 'name' | 'realm'>[],
-  since: string | undefined
+  since: string | undefined,
+  include?: (member: MythicPlusMember) => boolean
 ): Map<string, ScoreGain> {
   if (!since || !players.length) {
     return new Map();
@@ -274,7 +311,7 @@ export function scoreGains(
     }
 
     for (const member of run.roster) {
-      const bests = names.has(member.name) ? earlierBests.get(characterKey(member)) : undefined;
+      const bests = names.has(member.name) && (!include || include(member)) ? earlierBests.get(characterKey(member)) : undefined;
       if (!bests) {
         continue;
       }
@@ -318,6 +355,7 @@ export function toRunView(
     cutoffs: upgradeCutoffs(dungeon.timerSeconds)
       .map(cutoff => ({ upgrades: cutoff.upgrades, time: formatClock(cutoff.seconds) })),
     score: run.score,
+    points: keyPoints(run.score),
     color: runScoreColor(run.score, colors),
     completedAt: run.completedAt,
     affixes: run.affixes

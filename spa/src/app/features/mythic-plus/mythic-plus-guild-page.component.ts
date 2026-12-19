@@ -24,6 +24,7 @@ import {
   MythicPlusAffix,
   MythicPlusIndex,
   MythicPlusRun,
+  PlayerScore,
   characterKey,
   currentAffixWeek,
   currentPlayers,
@@ -58,8 +59,11 @@ import {
   MYTHIC_PLUS_PAGE_SIZE,
   PlayerRow,
   bestRunCells,
+  ScoreGainScope,
+  scoreGainMembers,
   scoreGains,
-  toMemberView
+  toMemberView,
+  viewScoreGain
 } from './mythic-plus-views';
 import { MythicPlusWeekAffixesComponent } from './mythic-plus-week-affixes.component';
 import { MythicPlusSeasonSwitchComponent } from './mythic-plus-season-switch.component';
@@ -199,18 +203,22 @@ export class MythicPlusGuildPageComponent implements OnInit {
 
   private readonly seasonRanking = computed(() => rankPlayers(this.allRuns()));
 
-  private readonly ranking = computed(() => {
+  private readonly scopeRuns = computed(() => {
     if (this.defaultScope()) {
-      return this.seasonRanking();
+      return this.allRuns();
     }
 
     const since = this.period() === 'week' ? this.affixWeek()?.since : undefined;
     const dungeon = this.selectedDungeon();
-    const runs = this.allRuns().filter(run =>
+    return this.allRuns().filter(run =>
       (!dungeon || run.dungeon === dungeon.id) && (since === undefined || Date.parse(run.completedAt) >= since));
-    const include = memberFilter({ classId: this.classFilter(), spec: this.specFilter(), role: this.roleFilter() });
-    return rankPlayers(runs, include);
   });
+
+  private readonly includedMember = computed(() =>
+    memberFilter({ classId: this.classFilter(), spec: this.specFilter(), role: this.roleFilter() }));
+
+  private readonly ranking = computed(() =>
+    this.defaultScope() ? this.seasonRanking() : rankPlayers(this.scopeRuns(), this.includedMember()));
 
   readonly ladder = computed<GuildLadderEntry[]>(() => {
     const guild = this.guild();
@@ -272,10 +280,17 @@ export class MythicPlusGuildPageComponent implements OnInit {
     const pageSize = this.pageSize();
     const scoreChangeOf = (key: string) => changes?.has(key) ? overallChanges.get(key)?.score ?? 0 : 0;
     const shown = this.filteredLadder().slice(0, this.shownCount());
+    const scope: ScoreGainScope = this.defaultScope() ? 'overall' : this.selectedDungeon() ? 'off' : 'filtered';
     const gains = scoreGains(
-      this.allRuns(),
-      shown.filter(({ player }) => scoreChangeOf(player.key) > 0).map(({ player }) => player.member),
-      this.index()?.previousGeneratedAt);
+      this.scopeRuns(),
+      scoreGainMembers(shown.map(({ player }) => player), overallChanges, scope),
+      this.index()?.previousGeneratedAt,
+      this.includedMember());
+
+    const viewChange = (player: PlayerScore) => {
+      const score = scope === 'filtered' ? viewScoreGain(player, gains.get(player.key)) : undefined;
+      return score === undefined ? undefined : { score };
+    };
 
     return shown.map(({ player, rank, overallRank, overallPosition }) => {
       const rankChange = changes?.get(player.key);
@@ -286,7 +301,7 @@ export class MythicPlusGuildPageComponent implements OnInit {
         member: toMemberView({ ...player.member, spec: player.primarySpec }),
         score: player.score,
         color: playerColor(player.score),
-        change: rankChange === undefined ? undefined : { rank: rankChange, score: scoreChangeOf(player.key) },
+        change: rankChange === undefined ? viewChange(player) : { rank: rankChange, score: scoreChangeOf(player.key) },
         newSinceLastScan: !!changes && rankChange === undefined,
         overall: {
           rank: overallRank,

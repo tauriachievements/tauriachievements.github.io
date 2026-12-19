@@ -219,7 +219,10 @@ decision: ask first.** When a rule does change, change its tests first and see t
     `MythicPlusScore.PointTenths`), and the score is the sum of those points. Both sides add
     whole tenths, so the site and the exporter agree to the last decimal, and the points the
     profile shows always add up to the score. A score with an odd tenth gains 0.05 per key from
-    the rounding (150.3 in both weeks makes 150.4).
+    the rounding (150.3 in both weeks makes 150.4). The profile's run history shows each run's
+    points too (`points` on `toRunView`, the runs table's `points` input), with the run score on
+    hover; the leaderboard's Runs tab and the invalid runs page show the run score, which ranks
+    and colours runs.
   - **A key's week** (`run.week`, set by `createRunDecoder`; `MythicPlusWeeks` in the exporter):
     the key's own Fortified (10) or Tyrannical (9) affix, else the week it was played in, found
     from the runs of its own dungeon by the **Weeks** rule below. It never depends on
@@ -292,9 +295,21 @@ decision: ask first.** When a rule does change, change its tests first and see t
   The key's tooltip names the best key it replaced: the character's best key of the same week
   type in that dungeon finished by the previous scan, or "first Fortified (Tyrannical) key in
   this dungeon". `scoreGains` finds those runs only for the gaining rows the page shows, in one
-  pass over the season's runs. A cell shows the dungeon's best key of either week, so a new key
-  that beats only the other week type's best raises the score without a green key; the cell's
-  tooltip still lists it.
+  pass over the season's runs.
+  A filtered view (realm, role, class, spec or This week, on the leaderboard and on a guild's
+  ladder) marks the keys that raised that view's own score: on the row of any character of the
+  previous scan, overall gain or not, each best key of the view finished after the previous
+  scan is green, and its tooltip names the best key the view counted before (a Restoration view
+  names the earlier Restoration key). The row's score turns green with the view's own gain
+  (`viewScoreGain`): its score now minus the score its best keys from before the previous scan
+  give, shown only when it went up. A filtered view shows no rank arrows. A character new since
+  the previous scan marks none there either. Picking one dungeon shows no marks.
+  `scoreGainMembers` in `mythic-plus-views.ts` picks the rows for each scope.
+  The players table shows each dungeon's best Fortified key, then its best Tyrannical key, and
+  marks each one that raised the score, so a raised key under a higher key of the other week is
+  green too. A card on a phone has room for one chip per
+  dungeon, the best key of either week, which is green only when that key raised the score; the
+  card's other week key can raise the score without a green chip.
   The exporter stamps a scan when it has finished reading, so a key finished during the previous
   scan, after its dungeon was read, raises the score without being marked.
 - An invalid run counts nowhere ([below](#invalid-mythic-runs)).

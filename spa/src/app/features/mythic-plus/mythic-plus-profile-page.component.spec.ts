@@ -182,6 +182,15 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(page.timeline().at(-1)?.score).toBe(145);
   });
 
+  it('shows in the run history the points each run adds, half its run score', async () => {
+    const { page, element } = await open('/progtrix-evermoon/mythic-plus');
+    const cells = [...element.querySelectorAll('.runs-table td.col-score, .run-card .card-score')];
+
+    expect(cells.map(cell => cell.textContent?.replace('Score', '').trim()))
+      .toEqual(page.historyRows().map(row => (row.score / 2).toFixed(1)));
+    expect(cells[0].getAttribute('title')).toBe(`Run score ${page.historyRows()[0].score.toFixed(1)}`);
+  });
+
   it('shows the best Fortified and Tyrannical key of each dungeon and the points each adds', async () => {
     const bothWeeks: Record<string, MythicPlusRunEntry[]> = {
       nl: [
