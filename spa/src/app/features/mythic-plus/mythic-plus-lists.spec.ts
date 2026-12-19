@@ -51,7 +51,7 @@ function playerRow(name: string, guild?: string): PlayerRow {
     bests: [
       {
         dungeon, week: 'fortified', keyLevel: 15, timed: true, upgrades: 2, clearTime: '00:30:00', score: 150, raisedScore: false,
-        weeks: [{ week: 'fortified', keyLevel: 15, timed: true, points: 75 }]
+        weeks: [{ week: 'fortified', keyLevel: 15, timed: true, points: 75, raisedScore: false }]
       },
       undefined
     ]
@@ -331,10 +331,50 @@ describe('MythicPlusPlayersListComponent', () => {
     expect(fixture.nativeElement.querySelector('.player-row').classList).toContain('highlighted');
   });
 
-  it('keeps a best-key column per dungeon in the wide table', () => {
-    const element: HTMLElement = render(false).nativeElement;
-    expect(element.querySelectorAll('td.col-best').length).toBe(2);
+  it('shows the Fortified and then the Tyrannical key of each dungeon in the wide table, a dash for a week without one', () => {
+    const fixture = TestBed.createComponent(MythicPlusPlayersListComponent);
+    const row = playerRow('Alpha');
+    fixture.componentRef.setInput('rows', [{
+      ...row,
+      bests: [{
+        ...row.bests[0]!,
+        weeks: [
+          { week: 'fortified', keyLevel: 15, timed: true, points: 75, raisedScore: false },
+          { week: 'tyrannical', keyLevel: 14, timed: false, points: 62.5, raisedScore: false }
+        ]
+      }, undefined]
+    }]);
+    fixture.componentRef.setInput('dungeons', [dungeon, otherDungeon]);
+    fixture.componentRef.setInput('cards', false);
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    const cells = [...element.querySelectorAll('td.col-best')];
+    const keys = cells.map(cell => [...cell.querySelectorAll('.week-key')]);
+
     expect(element.querySelector('.player-card')).toBeNull();
+    expect([...element.querySelectorAll('th.col-best')].map(th => [...th.querySelectorAll('abbr')].map(abbr => abbr.title)))
+      .toEqual([['Fortified', 'Tyrannical'], ['Fortified', 'Tyrannical']]);
+    expect(keys.map(week => week.map(key => key.textContent?.replace(/\s+/g, ' ').trim()))).toEqual([
+      ['Fortified +15', 'Tyrannical +14 over time'],
+      ['No Fortified key–', 'No Tyrannical key–']
+    ]);
+    expect(keys[0].map(key => key.classList.contains('over-time'))).toEqual([false, true]);
+    expect(keys[1].map(key => key.classList.contains('missing'))).toEqual([true, true]);
+  });
+
+  it('shows the guild under the player name instead of in a column of its own', () => {
+    const fixture = TestBed.createComponent(MythicPlusPlayersListComponent);
+    fixture.componentRef.setInput('rows', [playerRow('Alpha', 'Skill Issue'), playerRow('Solo')]);
+    fixture.componentRef.setInput('dungeons', [dungeon, otherDungeon]);
+    fixture.componentRef.setInput('cards', false);
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect([...element.querySelectorAll('thead th')].map(th => th.firstChild?.textContent?.trim()))
+      .toEqual(['Rank', 'Player', 'BRH', 'COS', 'Score']);
+    expect(element.querySelector('.col-guild')).toBeNull();
+    expect([...element.querySelectorAll('.player-row')].map(row => row.querySelector('.col-player .player-guild')?.textContent?.trim()))
+      .toEqual(['Skill Issue', undefined]);
   });
 
   it('shows score gained and upward rank movement in tables and cards', () => {
@@ -375,15 +415,24 @@ describe('MythicPlusPlayersListComponent', () => {
           {
             ...best, keyLevel: 21, raisedScore: true, previousBest: { keyLevel: 20, timed: true, points: 70.1 },
             weeks: [
-              { week: 'fortified', keyLevel: 21, timed: true, points: 75 },
-              { week: 'tyrannical', keyLevel: 14, timed: false, points: 62.5 }
+              {
+                week: 'fortified', keyLevel: 21, timed: true, points: 75, raisedScore: true,
+                previousBest: { keyLevel: 20, timed: true, points: 70.1 }
+              },
+              { week: 'tyrannical', keyLevel: 14, timed: false, points: 62.5, raisedScore: false }
             ]
           },
-          { ...best, dungeon: otherDungeon, keyLevel: 18, raisedScore: true, weeks: [{ week: 'fortified', keyLevel: 18, timed: true, points: 75 }] },
+          {
+            ...best, dungeon: otherDungeon, keyLevel: 18, raisedScore: true,
+            weeks: [{ week: 'fortified', keyLevel: 18, timed: true, points: 75, raisedScore: true }]
+          },
           {
             ...best, dungeon: thirdDungeon, week: 'tyrannical', keyLevel: 17, raisedScore: true,
             previousBest: { keyLevel: 17, timed: false, points: 47.5 },
-            weeks: [{ week: 'tyrannical', keyLevel: 17, timed: true, points: 75 }]
+            weeks: [{
+              week: 'tyrannical', keyLevel: 17, timed: true, points: 75, raisedScore: true,
+              previousBest: { keyLevel: 17, timed: false, points: 47.5 }
+            }]
           },
           { ...best, dungeon: fourthDungeon, keyLevel: 16 }
         ]
@@ -398,13 +447,19 @@ describe('MythicPlusPlayersListComponent', () => {
         'raised the score since the last scan, first Fortified key in this dungeon',
         'raised the score since the last scan, previous Tyrannical best +17 over time (47.5 points)'
       ];
-      expect(raised.map(node => node.getAttribute('title'))).toEqual(cards ? labels : [
-        `Black Rook Hold · Fortified +21 (75.0 points) · Tyrannical +14 over time (62.5 points) · +21 ${labels[0]}`,
-        `Court of Stars · Fortified +18 (75.0 points) · +18 ${labels[1]}`,
-        `Neltharion's Lair · Tyrannical +17 (75.0 points) · +17 ${labels[2]}`
-      ]);
+      if (cards) {
+        expect(raised.map(node => node.getAttribute('title'))).toEqual(labels);
+        expect(raised[0].querySelector('.visually-hidden')?.textContent).toBe(`, ${labels[0]}`);
+      } else {
+        expect(raised.map(node => node.closest('td')?.getAttribute('title'))).toEqual([
+          `Black Rook Hold · Fortified +21 (75.0 points), ${labels[0]} · Tyrannical +14 over time (62.5 points)`,
+          `Court of Stars · Fortified +18 (75.0 points), ${labels[1]}`,
+          `Neltharion's Lair · Tyrannical +17 (75.0 points), ${labels[2]}`
+        ]);
+        expect(raised.map(node => node.classList.contains('week-key'))).toEqual([true, true, true]);
+        expect(raised[0].querySelector('.visually-hidden:last-child')?.textContent).toBe(`, ${labels[0]}`);
+      }
       expect(raised[0].textContent).toContain('+21');
-      expect(raised[0].querySelector('.visually-hidden')?.textContent).toBe(`, ${labels[0]}`);
     }
   });
 
@@ -454,7 +509,7 @@ describe('MythicPlusPlayersListComponent', () => {
 describe('MythicPlusGuildsListComponent', () => {
   const best = {
     dungeon, week: 'fortified' as const, keyLevel: 15, timed: true, upgrades: 2, clearTime: '00:30:00', score: 150, raisedScore: false,
-    weeks: [{ week: 'fortified' as const, keyLevel: 15, timed: true, points: 75 }]
+    weeks: [{ week: 'fortified' as const, keyLevel: 15, timed: true, points: 75, raisedScore: false }]
   };
   function guildRow(name: string, link?: string[]): GuildRow {
     return {

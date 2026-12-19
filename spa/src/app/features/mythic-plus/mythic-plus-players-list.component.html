@@ -109,9 +109,6 @@
         <tr>
           <th scope="col">Rank</th>
           <th scope="col" class="col-player">Player</th>
-          @if (ladder() === 'server') {
-            <th scope="col" class="col-guild">Guild</th>
-          }
           @if (ladder() === 'guild') {
             <th scope="col" class="col-overall" title="Rank on the whole leaderboard">Overall</th>
           }
@@ -120,9 +117,7 @@
             <th scope="col">Time</th>
           } @else {
             @for (dungeon of dungeons(); track dungeon.id) {
-              <th scope="col" class="col-best" [title]="dungeon.name">
-                {{ dungeon.shortName }}
-              </th>
+              <th scope="col" class="col-best" [title]="dungeon.name">{{ dungeon.shortName }}<span class="week-pair week-labels">@for (week of weekTypes; track week) {<abbr [title]="weekLabels[week]">{{ weekShortLabels[week] }}</abbr>}</span></th>
             }
           }
           <th scope="col" class="col-score-heading"><span>Score</span></th>
@@ -164,28 +159,32 @@
                   }
                   <img class="race-icon" [src]="row.member.raceIcon" [alt]="row.member.raceName" />
                 </span>
-                <a
-                  class="member-link"
-                  [routerLink]="row.member.profileLink"
-                  [style.color]="row.member.color"
-                  [attr.aria-label]="'Open the profile of ' + row.member.name"
-                  (click)="$event.stopPropagation()">{{ row.member.name }}<span class="profile-tooltip" aria-hidden="true">
-                    Open the profile of {{ row.member.name }}
-                  </span></a>
-                <span class="player-realm">{{ row.member.realm }}</span>
+                <span class="player-text">
+                  <span class="player-line">
+                    <a
+                      class="member-link"
+                      [routerLink]="row.member.profileLink"
+                      [style.color]="row.member.color"
+                      [attr.aria-label]="'Open the profile of ' + row.member.name"
+                      (click)="$event.stopPropagation()">{{ row.member.name }}<span class="profile-tooltip" aria-hidden="true">
+                        Open the profile of {{ row.member.name }}
+                      </span></a>
+                    <span class="player-realm">{{ row.member.realm }}</span>
+                  </span>
+                  @if (ladder() === 'server' && row.member.guild) {
+                    @if (row.member.guildLink) {
+                      <a
+                        class="player-guild guild-link"
+                        [routerLink]="row.member.guildLink"
+                        [title]="'Open the guild ladder of ' + row.member.guild"
+                        (click)="$event.stopPropagation()">{{ row.member.guild }}</a>
+                    } @else {
+                      <span class="player-guild">{{ row.member.guild }}</span>
+                    }
+                  }
+                </span>
               </span>
             </td>
-            @if (ladder() === 'server') {
-              <td class="col-guild">
-                @if (row.member.guildLink) {
-                  <a
-                    class="guild-link"
-                    [routerLink]="row.member.guildLink"
-                    [title]="'Open the guild ladder of ' + row.member.guild"
-                    (click)="$event.stopPropagation()">{{ row.member.guild }}</a>
-                } @else {{{ row.member.guild }}}
-              </td>
-            }
             @if (ladder() === 'guild') {
               <td class="col-overall">
                 @if (row.overall; as overall) {
@@ -212,16 +211,16 @@
               }
             } @else {
               @for (best of row.bests; track best) {
-                <td
-                  class="col-best"
-                  [class.over-time]="!best?.timed"
-                  [class.raised-score]="best?.raisedScore"
-                  [title]="bestTitle(best)">
-                  @if (best && best.raisedScore) {
-                    <span class="raised-key">+{{ best.keyLevel }}</span><span class="visually-hidden">, {{ raisedLabel(best) }}</span>
-                  } @else {
-                    {{ best ? '+' + best.keyLevel : '–' }}
-                  }
+                <td class="col-best" [title]="bestTitle(best)">
+                  <span class="week-pair">
+                    @for (week of weekTypes; track week) {
+                      @if (weekKey(best, week); as key) {
+                        <span class="week-key" [class.over-time]="!key.timed" [class.raised-score]="key.raisedScore"><span class="visually-hidden">{{ weekLabels[week] }} </span>+{{ key.keyLevel }}@if (!key.timed) {<span class="visually-hidden"> over time</span>}@if (key.raisedScore) {<span class="visually-hidden">, {{ raisedLabel(key) }}</span>}</span>
+                      } @else {
+                        <span class="week-key missing"><span class="visually-hidden">No {{ weekLabels[week] }} key</span><span aria-hidden="true">–</span></span>
+                      }
+                    }
+                  </span>
                 </td>
               }
             }
@@ -246,7 +245,7 @@
 
         @if (rows().length === 0) {
           <tr class="empty-row">
-            <td [attr.colspan]="singleDungeon() ? 6 : dungeons().length + 4">{{ emptyMessage() }}</td>
+            <td [attr.colspan]="(singleDungeon() ? 2 : dungeons().length) + (ladder() === 'guild' ? 4 : 3)">{{ emptyMessage() }}</td>
           </tr>
         }
       </tbody>

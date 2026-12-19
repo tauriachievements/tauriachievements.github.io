@@ -292,9 +292,11 @@ decision: ask first.** When a rule does change, change its tests first and see t
   The key's tooltip names the best key it replaced: the character's best key of the same week
   type in that dungeon finished by the previous scan, or "first Fortified (Tyrannical) key in
   this dungeon". `scoreGains` finds those runs only for the gaining rows the page shows, in one
-  pass over the season's runs. A cell shows the dungeon's best key of either week, so a new key
-  that beats only the other week type's best raises the score without a green key; the cell's
-  tooltip still lists it.
+  pass over the season's runs. The players table shows each dungeon's best Fortified key, then
+  its best Tyrannical key, and marks each one that raised the score, so a raised key under a
+  higher key of the other week is green too. A card on a phone has room for one chip per
+  dungeon, the best key of either week, which is green only when that key raised the score; the
+  card's other week key can raise the score without a green chip.
   The exporter stamps a scan when it has finished reading, so a key finished during the previous
   scan, after its dungeon was read, raises the score without being marked.
 - An invalid run counts nowhere ([below](#invalid-mythic-runs)).

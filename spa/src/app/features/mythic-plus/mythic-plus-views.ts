@@ -111,6 +111,8 @@ export interface PreviousBest {
 
 export interface WeekKey extends PreviousBest {
   week: WeekType;
+  raisedScore: boolean;
+  previousBest?: PreviousBest;
 }
 
 export function keyLabel({ keyLevel, timed, points }: PreviousBest): string {
@@ -119,12 +121,14 @@ export function keyLabel({ keyLevel, timed, points }: PreviousBest): string {
 
 export function bestRunTitle(best: BestRunCell | undefined): string {
   return best
-    ? [best.dungeon.name, ...best.weeks.map(key => `${WEEK_LABELS[key.week]} ${keyLabel(key)}`)].join(' · ')
-      + (best.raisedScore ? ` · +${best.keyLevel} ${raisedScoreLabel(best)}` : '')
+    ? [
+      best.dungeon.name,
+      ...best.weeks.map(key => `${WEEK_LABELS[key.week]} ${keyLabel(key)}${key.raisedScore ? `, ${raisedScoreLabel(key)}` : ''}`)
+    ].join(' · ')
     : '';
 }
 
-export function raisedScoreLabel(best: BestRunCell): string {
+export function raisedScoreLabel(best: Pick<BestRunCell, 'week' | 'previousBest'>): string {
   const week = WEEK_LABELS[best.week];
   const previous = best.previousBest;
   return `raised the score since the last scan, ${previous
@@ -236,8 +240,11 @@ export function bestRunCells(
       points: keyPoints(key.score)
     });
     const upgrades = keystoneUpgrades(run.clearTimeSeconds, dungeon.timerSeconds);
-    const raisedScore = Date.parse(run.completedAt) > raisedAfter;
-    const previous = raisedScore ? gain?.earlierBests.get(dungeon.id)?.[run.week] : undefined;
+    const raised = (key: MythicPlusRun) => Date.parse(key.completedAt) > raisedAfter;
+    const previousOf = (key: MythicPlusRun) => {
+      const previous = raised(key) ? gain?.earlierBests.get(dungeon.id)?.[key.week] : undefined;
+      return previous && keyOf(previous);
+    };
     return {
       dungeon,
       week: run.week,
@@ -246,11 +253,16 @@ export function bestRunCells(
       upgrades,
       clearTime: formatDuration(run.clearTimeSeconds),
       score: run.score,
-      raisedScore,
-      previousBest: previous && keyOf(previous),
+      raisedScore: raised(run),
+      previousBest: previousOf(run),
       weeks: WEEK_TYPES.flatMap(week => {
         const key = bests[week];
-        return key ? [{ week, ...keyOf(key) }] : [];
+        if (!key) {
+          return [];
+        }
+
+        const previousBest = previousOf(key);
+        return [{ week, ...keyOf(key), raisedScore: raised(key), ...(previousBest ? { previousBest } : {}) }];
       })
     };
   });

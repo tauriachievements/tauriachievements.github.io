@@ -13,7 +13,7 @@
 .players-table {
   @include leaderboard-table;
 
-  .col-player, .col-guild, .col-overall { text-align: left; }
+  .col-player, .col-overall { text-align: left; }
   .col-player { padding-left: 40px; }
 }
 
@@ -101,8 +101,6 @@
   opacity: 1;
   visibility: visible;
 }
-.col-guild { max-width: 200px; overflow: hidden; color: #9a9a9a; font-size: .8rem; text-overflow: ellipsis; }
-
 .guild-link,
 .overall-link {
   color: inherit;
@@ -113,17 +111,42 @@
 }
 
 .col-overall { width: 120px; color: #9a9a9a; font-size: .85rem; font-variant-numeric: tabular-nums; }
-.col-best { width: 52px; color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums; }
-td.over-time { color: #8a8a8a; }
-td.raised-score { color: #7ef0a1; font-weight: 700; }
+.players-table .col-best { padding: 0 4px; }
+td.col-best { color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums; }
 
-.raised-key {
-  display: inline-block;
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: rgba(97, 216, 135, .18);
-  box-shadow: inset 0 0 0 1px rgba(97, 216, 135, .55), 0 0 12px rgba(97, 216, 135, .45);
-  text-shadow: 0 0 8px rgba(97, 216, 135, .8);
+.week-pair {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 29px);
+  justify-items: center;
+}
+
+.week-labels {
+  display: grid;
+  margin: 3px auto 0;
+  color: #7d7d7d;
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+
+  abbr { text-decoration: none; cursor: help; }
+}
+
+.week-key {
+  padding: 2px 0;
+
+  + .week-key { box-shadow: -1px 0 0 #3a3a3a; }
+  &.over-time { color: #8a8a8a; }
+  &.missing { color: #555; }
+  &.raised-score {
+    padding: 2px 3px;
+    border-radius: 4px;
+    background: rgba(97, 216, 135, .18);
+    box-shadow: inset 0 0 0 1px rgba(97, 216, 135, .55), 0 0 10px rgba(97, 216, 135, .45);
+    color: #7ef0a1;
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(97, 216, 135, .8);
+  }
 }
 
 .player-identity {
@@ -142,6 +165,18 @@ td.raised-score { color: #7ef0a1; font-weight: 700; }
 }
 
 .player-realm { color: #8a8a8a; font-size: .75rem; }
+
+.player-text { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.player-line { display: inline-flex; align-items: baseline; gap: 8px; }
+.player-text .member-link { padding-block: 2px; }
+
+.player-guild {
+  max-width: 220px;
+  overflow: hidden;
+  color: #8f8f8f;
+  font-size: .72rem;
+  text-overflow: ellipsis;
+}
 
 .member-link {
   position: relative;

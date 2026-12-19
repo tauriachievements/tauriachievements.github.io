@@ -110,11 +110,31 @@ describe('bestRunCells', () => {
   it('lists the best key of each week with the points it adds', () => {
     expect(bestRunCells(player, dungeons).map(cell => cell?.weeks)).toEqual([
       [
-        { week: 'fortified', keyLevel: 21, timed: true, points: 60.5 },
-        { week: 'tyrannical', keyLevel: 18, timed: false, points: 59 }
+        { week: 'fortified', keyLevel: 21, timed: true, points: 60.5, raisedScore: false },
+        { week: 'tyrannical', keyLevel: 18, timed: false, points: 59, raisedScore: false }
       ],
-      [{ week: 'fortified', keyLevel: 20, timed: true, points: 60 }],
+      [{ week: 'fortified', keyLevel: 20, timed: true, points: 60, raisedScore: false }],
       undefined
+    ]);
+  });
+
+  it('marks the key of each week that raised the score, also under a higher key of the other week', () => {
+    const earlierBests = new Map([['nl', { fortified: nlFortified, tyrannical: run('nl', 16, '2026-10-21T19:00:00.000Z', [], 1250, 'tyrannical') }]]);
+    const [nl] = bestRunCells(player, dungeons, { since: '2026-10-29T19:00:00Z', earlierBests: new Map() });
+    const [later] = bestRunCells(
+      { weekBests: new Map([['nl', { fortified: nlFortified, tyrannical: { ...nlTyrannical, completedAt: '2026-10-31T20:00:00.000Z' } }]]) },
+      dungeons,
+      { since: '2026-10-30T21:00:00Z', earlierBests }
+    );
+
+    expect(nl?.weeks.map(key => key.raisedScore)).toEqual([true, true]);
+    expect(later?.raisedScore).toBe(false);
+    expect(later?.weeks).toEqual([
+      { week: 'fortified', keyLevel: 21, timed: true, points: 60.5, raisedScore: false },
+      {
+        week: 'tyrannical', keyLevel: 18, timed: false, points: 59, raisedScore: true,
+        previousBest: { keyLevel: 16, timed: true, points: 58 }
+      }
     ]);
   });
 });
@@ -152,15 +172,18 @@ describe('toGuildRow', () => {
 });
 
 describe('bestRunTitle', () => {
-  it('names the dungeon and the best key of each week, and what a raised key replaced', () => {
-    const [nl] = bestRunCells(
-      { weekBests: new Map([['nl', { fortified: run('nl', 21, '2026-10-30T20:11:37.000Z'), tyrannical: run('nl', 18, '2026-10-29T20:00:00.000Z', [], 1900, 'tyrannical') }]]) },
-      [dungeon('nl')],
-      { since: '2026-10-30T17:43:31Z', earlierBests: new Map() });
+  it('names the dungeon and each week key, with what a raised key replaced', () => {
+    const [nl, dht] = bestRunCells(
+      { weekBests: new Map([['nl', { fortified: run('nl', 21, '2026-10-30T20:11:37.000Z'), tyrannical: run('nl', 18, '2026-10-31T20:00:00.000Z', [], 1900, 'tyrannical') }]]) },
+      [dungeon('nl'), dungeon('dht')],
+      { since: '2026-10-30T21:00:00Z', earlierBests: new Map() }
+    );
 
     expect(bestRunTitle(nl)).toBe(
-      'nl · Fortified +21 (60.5 points) · Tyrannical +18 over time (59.0 points) · +21 raised the score since the last scan, first Fortified key in this dungeon');
-    expect(bestRunTitle(undefined)).toBe('');
+      'nl · Fortified +21 (60.5 points) · Tyrannical +18 over time (59.0 points), '
+      + 'raised the score since the last scan, first Tyrannical key in this dungeon'
+    );
+    expect(bestRunTitle(dht)).toBe('');
   });
 });
 

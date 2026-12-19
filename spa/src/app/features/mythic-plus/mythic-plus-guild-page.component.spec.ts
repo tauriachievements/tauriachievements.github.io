@@ -157,7 +157,7 @@ describe('MythicPlusGuildPageComponent', () => {
       ['Dksmus', [false, false]],
       ['Newbie', [undefined, false]]
     ]);
-    expect(element.querySelectorAll('.player-row td.raised-score')).toHaveLength(1);
+    expect(element.querySelectorAll('.player-row .week-key.raised-score')).toHaveLength(1);
     expect(page.rows()[0].bests[1]?.previousBest).toEqual({ keyLevel: 13, timed: true, points: 65 });
   });
 
