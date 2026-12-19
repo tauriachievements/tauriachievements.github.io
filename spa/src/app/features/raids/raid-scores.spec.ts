@@ -3,6 +3,7 @@ import {
   MAX_SCORE,
   bestStanding,
   bossStanding,
+  countsForScore,
   fitClassAndSpec,
   killsBefore,
   leaderboardRole,
@@ -353,6 +354,41 @@ describe('scoreCharacters', () => {
     expect(rankCharacters(withFormer[0], 'dps').map(entry => entry.member.character.name)).toEqual(['Best', 'Example']);
     expect(bossStanding(withFormer[0], 'dps', characterKey(former))).toEqual({ rank: 2, ranked: 2, relative: 10 / 400 });
     expect(scoresBySpec(bosses, withFormer).get(protection)?.map(entry => entry.character.name)).toEqual(['Tank']);
+  });
+
+  describe('Elerethe Renferal', () => {
+    const withElerethe = bosses.map(boss => boss.index === 3 ? { ...boss, slug: 'elerethe-renferal' } : boss);
+    const buggedKills = [
+      ...bossKills.slice(0, 3),
+      [kill(3, 4, [[character('Best'), fire, 1000], [character('Example'), frost, 100_000]])]
+    ];
+
+    it('is the one boss that does not count for the score', () => {
+      expect(withElerethe.map(countsForScore)).toEqual([true, true, true, false]);
+    });
+
+    it('leaves the boss out of the average, but keeps its kills and its share', () => {
+      const scores = scoreCharacters(withElerethe, buggedKills, 'dps');
+      expect(scores.map(entry => [entry.character.name, entry.score, entry.killed])).toEqual([
+        ['Best', MAX_SCORE, 4],
+        ['Example', Math.floor(MAX_SCORE * (.1 + .8 + .3) / 3), 4]
+      ]);
+      expect(scores[1].bosses[3]).toMatchObject({ value: 100_000, relative: 1 });
+    });
+
+    it('leaves a character who killed only that boss off the list', () => {
+      const onlyElerethe = [[kill(0, 1, [[character('Best'), fire, 100]])], [], [], buggedKills[3]];
+      expect(scoreCharacters(withElerethe, onlyElerethe, 'dps').map(entry => [entry.character.name, entry.score])).toEqual([
+        ['Best', MAX_SCORE]
+      ]);
+      expect(scoreCharacters(withElerethe, [[], [], [], buggedKills[3]], 'dps')).toEqual([]);
+    });
+
+    it('leaves the boss out of the spec scores too', () => {
+      const bySpec = scoresBySpec(withElerethe, buggedKills);
+      expect(bySpec.get(frost)?.map(entry => entry.score)).toEqual([Math.floor(MAX_SCORE * (.8 + .3) / 3)]);
+      expect(bySpec.get(fire)?.map(entry => entry.score)).toEqual([MAX_SCORE, Math.floor(MAX_SCORE * .1 / 3)]);
+    });
   });
 
   describe('by spec', () => {

@@ -473,7 +473,19 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   the character hasn't killed counts as 0; a boss nobody on the list has killed is left out of
   the average.
 - **The formula reproduces tauriprogress's character score exactly.** Don't "fix" it. The three
-  lists below are this site's own.
+  lists below are this site's own, and so is the boss left out below.
+- **Elerethe Renferal doesn't count for any score**, on every difficulty (`UNSCORED_BOSSES` and
+  `countsForScore` in `raid-scores.ts`). The owner chose this in Dec 2026: the fight is bugged
+  and gives impossible damage logs (the best on Normal is 2.98M DPS, measured Dec 19). It
+  is left out of the average for the leaderboard, the character page's score tile, the
+  played-role scores (the character profile, the Christmas Giveaway) and the spec scores
+  (`scoresBySpec`: Spec Performance, the Tier List, Talent and Trinket Analytics, the Hall of
+  Fame's spec champions). Its kills still count everywhere else: the leaderboard's Bosses
+  column, item level and spec, the boss page and its rankings, the character page's boss rows,
+  progression, kill history and clears. A character whose only kill is Elerethe has no score.
+  The leaderboard's explanation shows "Little spiders hehe" (the owner's wording) in place of
+  the boss's best, and its note says a bugged fight is left out. To leave out another boss,
+  add its slug to `UNSCORED_BOSSES`.
 - **Three lists, by the role of the spec played** (`scoreCharacters` takes the role, and
   `roleMetric` gives what it's measured on). The tabs are DPS, Tank and Healer, in that order,
   and `?role=tank` or `?role=healer` keeps the tab in the URL. An old `?metric=hps` link opens
