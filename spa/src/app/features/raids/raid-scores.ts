@@ -138,6 +138,24 @@ export function bossBest(kills: readonly RaidKillDetails[], metric: RaidMetric, 
 
 export const MAX_SCORE = 6969;
 
+const UNSCORED_BOSSES: ReadonlySet<string> = new Set(['elerethe-renferal']);
+
+export function countsForScore(boss: Pick<RaidBoss, 'slug'>): boolean {
+  return !UNSCORED_BOSSES.has(boss.slug);
+}
+
+function averageShare(values: readonly number[], tops: readonly number[], scored: readonly boolean[]): number {
+  let sum = 0;
+  let bosses = 0;
+  values.forEach((value, bossIndex) => {
+    if (scored[bossIndex] && tops[bossIndex] > 0) {
+      sum += value / tops[bossIndex];
+      bosses++;
+    }
+  });
+  return bosses ? sum / bosses : 0;
+}
+
 interface Appearance {
   member: RaidMember;
   kill: RaidKillDetails;
@@ -299,18 +317,19 @@ export function scoreCharacters(
     }
   });
 
-  const scoredBosses = tops.filter(top => top > 0).length;
-  if (!scoredBosses) {
+  const scored = bosses.map(countsForScore);
+  if (!tops.some((top, bossIndex) => top > 0 && scored[bossIndex])) {
     return [];
   }
+  const scoredTally = (tally: Tally) => tally.bests.some((best, bossIndex) => best && scored[bossIndex]);
 
-  const scores = [...tallies.values()].map((tally): CharacterScore => {
+  const scores = [...tallies.values()].filter(scoredTally).map((tally): CharacterScore => {
     const performances = bosses.map((boss, bossIndex): BossPerformance => {
       const best = tally.bests[bossIndex];
       const value = best ? best.member[metric] : 0;
       return { boss, best, value, relative: tops[bossIndex] > 0 ? value / tops[bossIndex] : 0 };
     });
-    const performance = performances.reduce((sum, entry) => sum + entry.relative, 0) / scoredBosses;
+    const performance = averageShare(performances.map(entry => entry.value), tops, scored);
     const { member, kill } = tally.latest;
     const spec = [...tally.specs.entries()].sort((a, b) => b[1].count - a[1].count || b[1].at - a[1].at)[0]?.[0];
 
@@ -352,6 +371,10 @@ export function scoresBySpec(
   const bests = new Map<RaidSpec, Map<string, { character: RaidCharacter; values: number[] }>>();
 
   bosses.forEach((boss, bossIndex) => {
+    if (!countsForScore(boss)) {
+      return;
+    }
+
     for (const kill of bossKills[bossIndex] ?? []) {
       for (const member of kill.members) {
         if (!member.spec) {

@@ -22,6 +22,7 @@ import { raidCharacterLink } from '../../core/page-links';
 import {
   MAX_SCORE,
   RankedScore,
+  countsForScore,
   fitClassAndSpec,
   killsBefore,
   rankScores,
@@ -56,6 +57,7 @@ interface Loaded {
 
 interface BossTop {
   boss: RaidBoss;
+  scored: boolean;
   best?: { value: number; character: RaidCharacter };
 }
 
@@ -187,7 +189,7 @@ export class RaidLogsLeaderboardPageComponent {
           best = { value, character: entry.character };
         }
       }
-      return { boss, best };
+      return { boss, scored: countsForScore(boss), best };
     });
   });
 

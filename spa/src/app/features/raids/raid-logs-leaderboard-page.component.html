@@ -136,7 +136,9 @@
                   <li>
                     <img [src]="top.boss.portrait" alt="" loading="lazy" />
                     <span class="top-boss">{{ top.boss.shortName }}</span>
-                    @if (top.best; as best) {
+                    @if (!top.scored) {
+                      <span class="muted">Little spiders hehe</span>
+                    } @else if (top.best; as best) {
                       <span class="top-value">
                         <strong>{{ formatPerSecond(best.value) }}</strong>
                         <span [style.color]="classColor(best.character.classId)">{{ best.character.name }}</span>
@@ -148,7 +150,8 @@
                 }
               </ol>
               <p class="muted">
-                Each boss counts the character's best kill on this difficulty. A boss nobody has killed is left out.
+                Each boss counts the character's best kill on this difficulty. A boss nobody has killed is left out,
+                and so is a bugged fight that gives impossible numbers.
                 A score is always measured against these bests. With a spec picked, each character is scored
                 on the kills they played as that spec; the other filters only hide rows.
               </p>

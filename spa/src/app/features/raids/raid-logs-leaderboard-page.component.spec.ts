@@ -382,3 +382,21 @@ describe('RaidLogsLeaderboardPageComponent guild links', () => {
     ]);
   });
 });
+
+describe('RaidLogsLeaderboardPageComponent score explanation', () => {
+  it('lists Elerethe Renferal as a boss that does not count for the score', async () => {
+    const elerethe = { id: 1876, slug: 'elerethe-renferal', name: 'Elerethe Renferal' };
+    const eleretheFile: RaidBossFile = { ...nythendraFile, boss: 'elerethe-renferal' };
+    const { harness, element } = await openPage(
+      { ...indexFile, bosses: [...indexFile.bosses, elerethe] },
+      { 'raid-log-data/elerethe-renferal-mythic.json': eleretheFile });
+
+    element.querySelector<HTMLButtonElement>('.info-button')!.click();
+    harness.detectChanges();
+
+    const tops = [...element.querySelectorAll('.top-list li')].map(item =>
+      [item.querySelector('.top-boss')?.textContent, item.querySelector('.top-value, .muted')?.textContent?.trim()]);
+    expect(tops.find(([boss]) => boss === 'Elerethe')).toEqual(['Elerethe', 'Little spiders hehe']);
+    expect(tops.find(([boss]) => boss === 'Nythendra')?.[1]).toContain('Alpha');
+  });
+});

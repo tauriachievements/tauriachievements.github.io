@@ -658,7 +658,7 @@ describe('RaidLogsCharacterPageComponent comparison', () => {
     expect(page.bossRows().map(row => row.relative)).toEqual(page.score()?.bosses.map(entry => entry.relative));
     expect(cells(element)).toEqual([['Nythendra', '80%', '#2 / 4'], ["Il'gynoth", '37%', '#3 / 3'], ['Elerethe', '', '']]);
 
-    expect(summaryTile(element, 'DPS score')).toEqual({ value: '2729', note: '#3 of 3 on the leaderboard' });
+    expect(summaryTile(element, 'DPS score')).toEqual({ value: '4094', note: '#3 of 3 on the leaderboard' });
     expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '#2', note: 'Nythendra, of 4' });
     expect(element.querySelector('.bosses-table th[title]')?.getAttribute('title')).toBe('The best kill against the best anyone did on the boss');
     expect(element.querySelector('.list-note')).toBeNull();
@@ -679,7 +679,7 @@ describe('RaidLogsCharacterPageComponent comparison', () => {
     ]);
     expect(cells(element)).toEqual([['Nythendra', '100%', '#1 / 2'], ["Il'gynoth", '50%', '#2 / 2'], ['Elerethe', '', '']]);
 
-    expect(summaryTile(element, 'DPS score')).toEqual({ value: '2729', note: '#3 of 3 among all players' });
+    expect(summaryTile(element, 'DPS score')).toEqual({ value: '4094', note: '#3 of 3 among all players' });
     expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '#1', note: 'Nythendra, of 2 Mages' });
     expect([...element.querySelectorAll('.bosses-table th[title]')].map(th => th.getAttribute('title'))).toEqual([
       'The best kill against the best any Mage did on the boss',
@@ -756,7 +756,7 @@ describe('RaidLogsCharacterPageComponent spec comparison', () => {
     expect(cells(element)).toEqual([['Nythendra', '92%', '#2 / 2'], ["Il'gynoth", '', ''], ['Elerethe', '', '']]);
     expect([logCell(element, 1), logCell(element, 2)]).toEqual(['Not as Fire', 'Not killed']);
 
-    expect(summaryTile(element, 'DPS score')).toEqual({ value: '2729', note: '#3 of 3 among all players' });
+    expect(summaryTile(element, 'DPS score')).toEqual({ value: '4094', note: '#3 of 3 among all players' });
     expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '#2', note: 'Nythendra, of 2 Fire Mages' });
     expect([...element.querySelectorAll('.bosses-table th[title]')].map(th => th.getAttribute('title'))).toEqual([
       'The best kill against the best any Fire Mage did on the boss',
