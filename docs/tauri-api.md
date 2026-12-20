@@ -120,6 +120,13 @@ response first.
   all 8 tries (5m 38s each), and Halls of Valor took 5m 24s; the 00:01 daily update had failed
   on the same step. The exporter reads failed leaderboards again in later rounds
   ([data-pipeline.md](data-pipeline.md#publishing-safety)).
+- `challenge-leaderboard` sends the dungeon's whole season, uncompressed: the server ignores
+  `Accept-Encoding: gzip`. Measured 2026-12-20: Evermoon's Court of Stars (about 10,850 runs)
+  was 25.3 MB, about 2.3 KB per run, so the season's 136,000 runs are about 320 MB a read;
+  WoD's was 0.1 MB. The 30-second request timeout covers the whole download, so on a
+  19 Mbit/s line four leaderboards read at once took 31–44 s each and timed out over and over,
+  filling the line for minutes. `ChallengeLeaderboardReader` reads one leaderboard at a time:
+  alone, a dungeon took 11.5 s (#385).
 - A run's `guildrank` and `guildinfo` name the guild the armory credits it to: `guildinfo.name`
   when `guildrank` is above 0. A run that isn't a guild run has `guildrank` 0 and
   `guildinfo: {}`. Observed 2026-12-07: about 400 credited runs of the season have an empty
