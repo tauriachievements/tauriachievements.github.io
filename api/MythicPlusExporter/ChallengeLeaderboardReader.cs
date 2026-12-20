@@ -18,7 +18,7 @@ public sealed class ChallengeLeaderboardReader(
 {
     private const string IndexEndpoint = "challenge-index";
     private const string LeaderboardEndpoint = "challenge-leaderboard";
-    private const int MaxParallelLeaderboards = 4;
+    private const int MaxParallelLeaderboards = 1;
 
     private readonly TextWriter _progress = progress ?? Console.Out;
 
