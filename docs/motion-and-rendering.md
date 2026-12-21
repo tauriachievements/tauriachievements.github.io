@@ -113,6 +113,17 @@ touching motion or layering.
   `opacity`). Hovering him, or hovering or focusing a link around him, plays `mp-outlaw-lean`
   once: he leans in and grows a little from his shoulders (`rotate` and `scale`), winks his
   right eye (`mp-outlaw-wink`, `scale` on the eye) and his eyes stay lit (`mp-outlaw-eye-flare`).
+- **Endless' infinity logo** is the guild's own silver logo, not a drawing:
+  `assets/guild-badges/endless.webp` (the logo cropped to its edges, 120 × 110), an SVG `<image>`
+  shown at 28 × 26 px (36 × 33 beside a heading). Every 4.8 s a glint sweeps across it in 0.7 s
+  (`mp-endless-glint`): a brightened copy of the logo (`endless-glint.webp`) shows through a
+  narrow slanted window, a nested `<svg>`, which clips without an id. The window slides across
+  while the copy inside it slides back by the same amount (`mp-endless-glint-hold`), so the copy
+  stays on the logo and the glint never draws outside it. The badge references no ids
+  (`url(#…)`), so nothing depends on how a browser resolves a fragment against
+  `<base href="/">`. Hovering it, or hovering or focusing a link around it, plays
+  `mp-endless-turn` once: it turns and swells from its centre (`rotate` and `scale`), while
+  `mp-endless-sweep` and `mp-endless-sweep-hold` run the glint across straight away.
 - **Christmas snow** (`app-snowfall`) moves each flake with two animations and nothing else:
   `mp-snow-fall` slides the `translate` property from just above the screen to just below it, at
   the flake's own speed, and `mp-snow-sway` swings its `transform` from side to side by the flake's
@@ -172,6 +183,12 @@ the glow.
 
 **`background-size` keyframes** need one value per background layer, or the browser can't
 interpolate and jumps at 50%.
+
+**A hover animation that reuses the looping animation's keyframes plays nothing.** When a rule
+changes only the duration, delay or iteration count of a running CSS animation, the animation
+keeps its elapsed time instead of restarting. A one-shot hover rule with the same keyframe name
+therefore finishes the moment it applies, since the loop has been running since the page
+loaded. Give the hover its own keyframes, as every guild badge does.
 
 ## Product rules
 

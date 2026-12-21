@@ -28,7 +28,8 @@ const OUTLAW_OUTLINE = 'M18.8 1.2C24.8 4.2 30.6 9.6 30.6 18.6C30.6 23.8 29.6 27.
     class: 'guild-badge',
     '[class.heading]': "size() === 'heading'",
     '[class.skull-badge]': "badge() === 'skull'",
-    '[class.outlaw-badge]': "badge() === 'outlaw'"
+    '[class.outlaw-badge]': "badge() === 'outlaw'",
+    '[class.endless-badge]': "badge() === 'endless'"
   },
   templateUrl: './guild-badge.component.html',
   styleUrl: './guild-badge.component.scss',

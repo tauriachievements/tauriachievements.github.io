@@ -17,10 +17,17 @@ describe('guildBadge', () => {
     expect(guildBadge({ name: 'OUTLAWS', realm: 'tauri' })).toBe('outlaw');
   });
 
+  it('puts the infinity logo on Endless of Evermoon, in any case', () => {
+    expect(guildBadge({ name: 'Endless', realm: 'Evermoon' })).toBe('endless');
+    expect(guildBadge({ name: 'ENDLESS', realm: 'evermoon' })).toBe('endless');
+  });
+
   it('gives a namesake on another realm, a near namesake, every other guild and no guild no badge', () => {
     expect(guildBadge({ name: 'deeznuts', realm: 'Tauri' })).toBeNull();
     expect(guildBadge({ name: 'Punishers', realm: 'Tauri' })).toBeNull();
     expect(guildBadge({ name: 'Outlaws', realm: 'Evermoon' })).toBeNull();
+    expect(guildBadge({ name: 'Endless', realm: 'Tauri' })).toBeNull();
+    expect(guildBadge({ name: 'Endless Night', realm: 'Evermoon' })).toBeNull();
     expect(guildBadge({ name: 'Outlaw', realm: 'Tauri' })).toBeNull();
     expect(guildBadge({ name: 'Tpunisher', realm: 'Evermoon' })).toBeNull();
     expect(guildBadge({ name: 'Miracle', realm: 'Evermoon' })).toBeNull();
