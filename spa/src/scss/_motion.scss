@@ -254,3 +254,30 @@ $gold: #f7b500;
   0%, 100% { opacity: .18; }
   20%, 70% { opacity: .8; }
 }
+
+@keyframes mp-endless-glint {
+  0%, 75% { translate: 0 0; }
+  90%, 100% { translate: 210px 0; }
+}
+
+@keyframes mp-endless-glint-hold {
+  0%, 75% { translate: 0 0; }
+  90%, 100% { translate: -210px 0; }
+}
+
+@keyframes mp-endless-sweep {
+  0% { translate: 0 0; }
+  60%, 100% { translate: 210px 0; }
+}
+
+@keyframes mp-endless-sweep-hold {
+  0% { translate: 0 0; }
+  60%, 100% { translate: -210px 0; }
+}
+
+@keyframes mp-endless-turn {
+  0%, 100% { rotate: 0deg; scale: 1; }
+  24% { rotate: -9deg; scale: 1.12; }
+  58% { rotate: 3deg; scale: 1.03; }
+  80% { rotate: -1deg; scale: 1; }
+}

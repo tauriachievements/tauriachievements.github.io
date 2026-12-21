@@ -6,7 +6,9 @@
 :host(.skull-badge.heading) { width: 29px; height: 32px; margin: -5px 0; }
 :host(.outlaw-badge) { width: 28px; height: 28px; margin: -4px 0; }
 :host(.outlaw-badge.heading) { width: 36px; height: 36px; margin: -7px 0; }
-svg { width: 100%; height: 100%; overflow: visible; }
+:host(.endless-badge) { width: 28px; height: 26px; margin: -3px 0; }
+:host(.endless-badge.heading) { width: 36px; height: 33px; margin: -5px 0; }
+:host > svg { width: 100%; height: 100%; overflow: visible; }
 
 .cord { fill: none; stroke: #cbb38a; stroke-width: .9; stroke-linecap: round; }
 .shell { fill: #e07b22; }
@@ -59,6 +61,10 @@ svg { width: 100%; height: 100%; overflow: visible; }
 .outlaw .trim { fill: none; stroke: #e6b43c; stroke-width: 1.3; stroke-linecap: round; }
 .outlaw .outlaw-outline { fill: none; stroke: #070a18; stroke-width: 1; stroke-linejoin: round; }
 
+.endless { transform-origin: 60px 55px; }
+.endless .glint svg { overflow: hidden; }
+.endless .glint-logo { opacity: .9; }
+
 @include motion-safe {
   .nut-left { animation: mp-nut-swing 2.8s infinite; }
   .nut-right { animation: mp-nut-swing 2.8s -.3s infinite; }
@@ -89,4 +95,16 @@ svg { width: 100%; height: 100%; overflow: visible; }
   :host(:hover) .outlaw .eye-glow,
   :host-context(a:hover) .outlaw .eye-glow,
   :host-context(a:focus-visible) .outlaw .eye-glow { animation: mp-outlaw-eye-flare 900ms var(--ease-out); }
+
+  .endless .glint { animation: mp-endless-glint 4.8s var(--ease-in-out) infinite; }
+  .endless .glint-logo { animation: mp-endless-glint-hold 4.8s var(--ease-in-out) infinite; }
+  :host(:hover) .endless,
+  :host-context(a:hover) .endless,
+  :host-context(a:focus-visible) .endless { animation: mp-endless-turn 900ms var(--ease-out); }
+  :host(:hover) .endless .glint,
+  :host-context(a:hover) .endless .glint,
+  :host-context(a:focus-visible) .endless .glint { animation: mp-endless-sweep 900ms var(--ease-in-out); }
+  :host(:hover) .endless .glint-logo,
+  :host-context(a:hover) .endless .glint-logo,
+  :host-context(a:focus-visible) .endless .glint-logo { animation: mp-endless-sweep-hold 900ms var(--ease-in-out); }
 }

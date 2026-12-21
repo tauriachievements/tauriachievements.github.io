@@ -118,12 +118,13 @@ describe('RaidLogsProgressionPageComponent guild emblems', () => {
       .toEqual(['deeznuts', 'Evermoon', 'app-guild-badge']);
   });
 
-  it('puts the skull beside Punishers, the hooded outlaw beside Outlaws of Tauri, and the nuts only beside deeznuts', async () => {
+  it('puts the skull beside Punishers, the hooded outlaw beside Outlaws of Tauri, the infinity logo beside Endless, and the nuts only beside deeznuts', async () => {
     const { element } = await open({
       ...indexFile,
       previousGeneratedAt: undefined,
       newLogs: undefined,
-      guilds: [['Punishers', 'Evermoon', 1, 1], ['Outlaws', 'Tauri', 0, 2], ['deeznuts', 'Evermoon', 1, 8466]]
+      guilds: [['Punishers', 'Evermoon', 1, 1], ['Outlaws', 'Tauri', 0, 2], ['Endless', 'Evermoon', 1, 3], ['deeznuts', 'Evermoon', 1, 8466]],
+      logs: [...indexFile.logs, ['Tauri', 16, 0, 16, 7_000, 100_000, 3, 1, 0, 0, 20]]
     });
 
     const badges = [...element.querySelectorAll('tbody tr')]
@@ -132,9 +133,22 @@ describe('RaidLogsProgressionPageComponent guild emblems', () => {
         row.querySelector('.guild-name .strong')?.textContent,
         row.querySelectorAll('app-guild-badge .skull').length,
         row.querySelectorAll('app-guild-badge .nut').length,
-        row.querySelectorAll('app-guild-badge .outlaw').length
+        row.querySelectorAll('app-guild-badge .outlaw').length,
+        row.querySelectorAll('app-guild-badge .endless').length
       ]);
-    expect(badges).toEqual([['Punishers', 1, 0, 0], ['Outlaws', 0, 0, 1], ['deeznuts', 0, 2, 0]]);
+    expect(badges).toEqual([['Punishers', 1, 0, 0, 0], ['Outlaws', 0, 0, 1, 0], ['Endless', 0, 0, 0, 1], ['deeznuts', 0, 2, 0, 0]]);
+  });
+
+  it('draws the Endless badge from its logo image, with the glinting copy of it', async () => {
+    const { element } = await open({
+      ...indexFile,
+      previousGeneratedAt: undefined,
+      newLogs: undefined,
+      guilds: [['Endless', 'Evermoon', 1, 3]]
+    });
+
+    expect([...element.querySelectorAll('app-guild-badge .endless image')].map(image => image.getAttribute('href')))
+      .toEqual(['assets/guild-badges/endless.webp', 'assets/guild-badges/endless-glint.webp']);
   });
 });
 
