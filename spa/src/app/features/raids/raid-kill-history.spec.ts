@@ -69,9 +69,19 @@ describe('killHistory', () => {
   });
 
   it('keeps only the kills played as the spec when one is given', () => {
-    const history = killHistory([appearance(1, 1_000, 400), appearance(2, 2_000, 800, frost)], 'dps', 63);
+    const history = killHistory([appearance(1, 1_000, 400), appearance(2, 2_000, 800, frost)], 'dps', { specId: 63 });
 
     expect(logIds(history.kills)).toEqual([1]);
+  });
+
+  it('keeps only the kills played in the role when one is given', () => {
+    const history = killHistory([
+      appearance(1, 1_000, 400),
+      appearance(2, 2_000, 300, guardian),
+      appearance(3, 3_000, 800, frost)
+    ], 'dps', { role: 'tank' });
+
+    expect(logIds(history.kills)).toEqual([2]);
   });
 
   it('picks the best kill, the earlier on a tie', () => {
@@ -136,7 +146,7 @@ describe('killHistory prediction', () => {
       appearance(2, 2_000, 9_000, frost),
       appearance(3, 3_000, 500),
       appearance(4, 4_000, 600)
-    ], 'dps', 63);
+    ], 'dps', { specId: 63 });
 
     expect(history.trend?.next).toBeCloseTo(700);
   });

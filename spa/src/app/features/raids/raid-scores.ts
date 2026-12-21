@@ -90,7 +90,7 @@ export function rankCharacters(
     .map((entry, index) => ({ ...entry, rank: index + 1 }));
 }
 
-function matchesFilter(member: RaidMember, filter: RankingFilter): boolean {
+export function matchesFilter(member: RaidMember, filter: RankingFilter): boolean {
   return (filter.classId === undefined || member.character.classId === filter.classId)
     && (filter.specId === undefined || member.spec?.id === filter.specId)
     && (filter.role === undefined || (member.spec !== undefined && matchesRoleFilter(member.spec, filter.role)))

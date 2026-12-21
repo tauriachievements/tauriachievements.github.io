@@ -161,8 +161,8 @@
                     @if (!row.kills) {
                       <span class="muted">Not killed</span>
                     }
-                    @if (row.kills && !row.best && comparedSpec(); as spec) {
-                      <span class="muted phone-hidden">Not as {{ spec.name }}</span>
+                    @if (row.kills && !row.best && missingComparison(); as missing) {
+                      <span class="muted phone-hidden">Not as {{ missing }}</span>
                     }
                   </td>
                 </tr>

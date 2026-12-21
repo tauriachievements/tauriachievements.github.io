@@ -198,6 +198,7 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'state-raid-log-clear', path: '/raid-logs/log/tauri/1753931' },
   { name: 'state-raid-log-long-guild', path: '/raid-logs/log/wod/295450', wide: true },
   { name: 'state-raid-logs-character-class', path: '/gankuh-evermoon/raids?difficulty=mythic&metric=dps&compare=class' },
+  { name: 'state-raid-logs-character-tank', path: '/bobabrew-evermoon/raids?difficulty=mythic&metric=dps&compare=tank' },
   { name: 'state-raid-logs-character-predict', path: '/gankuh-evermoon/raids?difficulty=mythic&metric=dps&predict=1', clicks: ['button.detail-toggle >> nth=0'] },
   { name: 'state-raid-logs-stats-performance', path: '/raid-logs/stats?view=performance&role=healer' },
   { name: 'state-raid-logs-stats-role-menu', path: '/raid-logs/stats?role=ranged', clicks: ['#raidSpecChartRoleTrigger'] },
