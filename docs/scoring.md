@@ -548,11 +548,14 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   boss's ranking tabs do (`countsFor`, [below](#raid-boss-rankings)), so a tank is on both.
   "Of best" and Rank put the character's best
   kill of the boss among every character's best, and the "Compare with" dropdown narrows that
-  to the character's class (All Death Knights) or one of its specs (Blood). With a spec, only
-  kills played as that spec count, the character's own included, so a boss they never killed
-  as that spec has no rank. The dropdown lists the specs the metric ranks, and a picked spec
-  the other metric doesn't rank is dropped on switching. The score tile always compares with
-  all players.
+  to the tanks (All Tanks), the character's class (All Death Knights) or one of its specs
+  (Blood). With a spec, only kills played as that spec count, the character's own included, so
+  a boss they never killed as that spec has no rank. All Tanks works the same way on the tank
+  specs, so a tank is measured against the best tank, as on the leaderboard's Tank list
+  (`?compare=tank`). It is offered on Damage only, and only to a class with a tank spec: Healing
+  ranks the tanks with the healers, and the boss page's Tank role is on Damage too. The dropdown
+  lists the specs the metric ranks, and a picked spec or All Tanks that the other metric doesn't
+  offer is dropped on switching. The score tile always compares with all players.
 - **Character page, score tile** (`leaderboardRole`): the character's score and rank on one of
   the leaderboard's lists. Healing shows Healer. Damage shows Tank or DPS, whichever the
   character has more kills as among their tank and damage specs, the latest on a tie. So a

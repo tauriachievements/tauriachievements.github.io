@@ -1,5 +1,5 @@
 import { RaidKillDetails, RaidMember } from './raid-logs.types';
-import { RaidMetric, countsFor, performanceQuality } from './raid-scores';
+import { RaidMetric, RankingFilter, countsFor, matchesFilter, performanceQuality } from './raid-scores';
 
 export interface KillAppearance {
   kill: RaidKillDetails;
@@ -87,9 +87,9 @@ const LABEL_UNDER_FLOOR = 22;
 const PREDICTION_MIN_KILLS = 3;
 const PREDICTION_WINDOW = 6;
 
-export function killHistory(appearances: readonly KillAppearance[], metric: RaidMetric, specId?: number): KillHistory {
+export function killHistory(appearances: readonly KillAppearance[], metric: RaidMetric, filter: RankingFilter = {}): KillHistory {
   const kills = appearances
-    .filter(({ member }) => countsFor(metric, member.spec) && (specId === undefined || member.spec?.id === specId))
+    .filter(({ member }) => countsFor(metric, member.spec) && matchesFilter(member, filter))
     .map(appearance => ({ ...appearance, value: appearance.member[metric] }))
     .sort((a, b) => a.kill.killedAt - b.kill.killedAt);
   const latest = kills[kills.length - 1];

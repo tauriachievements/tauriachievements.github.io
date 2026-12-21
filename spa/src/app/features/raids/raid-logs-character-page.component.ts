@@ -26,6 +26,7 @@ import { raidGuildLink, raidLogLink } from '../../core/page-links';
 import {
   RaidMetric,
   RankedScore,
+  RankingFilter,
   bestStanding,
   bossBest,
   bossStanding,
@@ -46,7 +47,7 @@ import {
 } from './raid-logs.types';
 import { TraitProgress, characterKey, formerCharactersOf, logKey, traitProgress } from './raid-logs';
 import { RaidLogsDataService } from './raid-logs-data.service';
-import { CLASS_NAMES, ROLE_FILTER_LABELS, realmSlug } from '../../game/wow';
+import { CLASS_NAMES, ROLE_FILTER_ICONS, ROLE_FILTER_LABELS, realmSlug } from '../../game/wow';
 import { injectReplaceUrl, parseInteger, parsePage } from '../../core/url-state';
 import { PagerComponent } from '../../shared/pager.component';
 import { LoadStateComponent } from '../../shared/load-state.component';
@@ -57,7 +58,7 @@ interface Appearance {
   member: RaidMember;
 }
 
-export type RaidComparison = 'all' | 'class';
+export type RaidComparison = 'all' | 'class' | 'tank';
 
 interface BossRow {
   boss: RaidBoss;
@@ -131,7 +132,7 @@ export class RaidLogsCharacterPageComponent {
 
   private readonly requestedDifficulty = signal(this.route.snapshot.queryParamMap.get('difficulty') ?? undefined);
   private readonly pickedMetric = signal<RaidMetric | undefined>(parseMetric(this.route.snapshot.queryParamMap.get('metric')));
-  readonly comparison = signal<RaidComparison>(parseComparison(this.route.snapshot.queryParamMap.get('compare')));
+  private readonly requestedComparison = signal<RaidComparison>(parseComparison(this.route.snapshot.queryParamMap.get('compare')));
   private readonly pickedSpec = signal(parseInteger(this.route.snapshot.queryParamMap.get('spec')));
   private readonly requestedClass = signal(parseClass(this.route.snapshot.queryParamMap.get('class')));
   readonly predict = signal(this.route.snapshot.queryParamMap.get('predict') === '1');
@@ -181,38 +182,65 @@ export class RaidLogsCharacterPageComponent {
     return index ? rankedSpecs(index.specs, this.character()?.classId, this.metric()) : [];
   });
 
+  private readonly tanksComparable = computed(() =>
+    this.metric() === 'dps' && this.comparableSpecs().some(spec => spec.role === 'tank'));
+
+  readonly comparison = computed<RaidComparison>(() => {
+    const requested = this.requestedComparison();
+    return requested === 'tank' && !this.tanksComparable() ? 'all' : requested;
+  });
+
   readonly comparedSpec = computed<RaidSpec | undefined>(() => {
     const specId = this.pickedSpec();
     return this.comparison() === 'class' ? this.comparableSpecs().find(spec => spec.id === specId) : undefined;
   });
 
-  readonly comparedMember = computed(() => [this.comparedSpec()?.name, this.ownClass()].filter(Boolean).join(' '));
+  readonly comparedMember = computed(() => this.comparison() === 'tank'
+    ? ROLE_FILTER_LABELS.tank
+    : [this.comparedSpec()?.name, this.ownClass()].filter(Boolean).join(' '));
   readonly comparedPlural = computed(() => `${this.comparedMember()}s`);
 
   readonly comparisonOptions = computed<FilterDropdownOption[]>(() => {
     const classId = this.character()?.classId;
     return classId === undefined ? [] : [
       { value: undefined, label: 'All players' },
+      ...this.tanksComparable() ? [{ value: 'tank', label: `All ${ROLE_FILTER_LABELS.tank}s`, icon: ROLE_FILTER_ICONS.tank }] : [],
       { value: 'class', label: `All ${this.classPlural()}`, icon: getClassIconPath(classId), color: getClassColor(classId) },
       ...this.comparableSpecs().map(spec => ({ value: spec.id, label: spec.name, icon: spec.icon }))
     ];
   });
 
-  readonly comparisonValue = computed<FilterDropdownValue>(() =>
-    this.comparison() === 'class' ? this.comparedSpec()?.id ?? 'class' : undefined);
+  readonly comparisonValue = computed<FilterDropdownValue>(() => {
+    const comparison = this.comparison();
+    return comparison === 'class' ? this.comparedSpec()?.id ?? 'class' : comparison === 'tank' ? 'tank' : undefined;
+  });
 
   readonly comparisonWidthLabels = computed(() => this.comparisonOptions().map(option => option.label));
 
-  readonly columnTitles = computed(() => this.comparison() === 'class'
+  readonly columnTitles = computed(() => this.comparison() !== 'all'
     ? { relative: `The best kill against the best any ${this.comparedMember()} did on the boss`, rank: `Among every ${this.comparedMember()}'s best kill of the boss` }
     : { relative: 'The best kill against the best anyone did on the boss', rank: "Among every character's best kill of the boss" });
 
   readonly bossQueryParams = computed(() => ({
     difficulty: this.loaded()?.difficulty.slug,
     tab: this.metric(),
+    role: this.comparison() === 'tank' ? 'tank' : null,
     class: this.comparedClass() ?? null,
     spec: this.comparedSpec()?.id ?? null
   }));
+
+  readonly missingComparison = computed(() => this.comparison() === 'tank' ? ROLE_FILTER_LABELS.tank : this.comparedSpec()?.name);
+
+  private readonly comparedFilter = computed<RankingFilter>(() => {
+    switch (this.comparison()) {
+      case 'tank':
+        return { role: 'tank' };
+      case 'class':
+        return { classId: this.character()?.classId, specId: this.comparedSpec()?.id };
+      default:
+        return {};
+    }
+  });
 
   readonly mainSpec = computed<RaidSpec | undefined>(() => {
     const counts = new Map<RaidSpec, number>();
@@ -248,15 +276,13 @@ export class RaidLogsCharacterPageComponent {
     }
 
     const metric = this.metric();
-    const byClass = this.comparison() === 'class';
-    const spec = this.comparedSpec();
+    const filter = this.comparedFilter();
     const earlier = this.formerClass() !== undefined;
     return index.bosses.map(boss => {
       const kills = loaded.bossKills[boss.index] ?? [];
       const own = this.appearances().filter(appearance => appearance.kill.boss === boss);
-      const history = killHistory(own, metric, spec?.id);
+      const history = killHistory(own, metric, filter);
       const best = history.best;
-      const filter = best && byClass ? { classId: best.member.character.classId, specId: spec?.id } : {};
       const standing = best && !earlier ? bossStanding(kills, metric, loaded.key, filter) : undefined;
       const top = best ? bossBest(kills, metric, filter) : 0;
       return {
@@ -277,7 +303,7 @@ export class RaidLogsCharacterPageComponent {
 
   readonly openBoss = signal<string | undefined>(undefined);
 
-  readonly referenceLabel = computed(() => this.comparison() === 'class' ? `#1 ${this.comparedMember()}` : '#1');
+  readonly referenceLabel = computed(() => this.comparison() !== 'all' ? `#1 ${this.comparedMember()}` : '#1');
 
   private readonly clears = computed(() => {
     const index = this.index();
@@ -296,6 +322,7 @@ export class RaidLogsCharacterPageComponent {
     const spec = this.mainSpec();
     const score = this.score();
     const byClass = this.comparison() === 'class';
+    const narrowed = this.comparison() !== 'all';
     const unranked = this.formerClass() === undefined ? 'No ranked kill' : NOT_RANKED;
     return [
       { label: 'Bosses killed', value: `${killed.length}/${rows.length}`, note: `${this.appearances().length} kills` },
@@ -310,7 +337,7 @@ export class RaidLogsCharacterPageComponent {
         label: `Best ${this.metric() === 'hps' ? 'healing' : 'damage'} rank`,
         value: bestRank ? `#${bestRank.rank}` : '-',
         note: bestRank
-          ? `${bestRank.boss.shortName}, of ${bestRank.ranked.toLocaleString('en-US')}${byClass ? ` ${this.comparedPlural()}` : ''}`
+          ? `${bestRank.boss.shortName}, of ${bestRank.ranked.toLocaleString('en-US')}${narrowed ? ` ${this.comparedPlural()}` : ''}`
           : unranked
       },
       { label: 'Main spec', value: spec?.name ?? '-', note: spec ? CLASS_NAMES[spec.classId] ?? '' : '' },
@@ -389,12 +416,13 @@ export class RaidLogsCharacterPageComponent {
 
   setMetric(metric: RaidMetric): void {
     this.pickedMetric.set(metric);
+    this.requestedComparison.set(this.comparison());
     this.pickedSpec.set(this.comparedSpec()?.id);
     this.writeUrl();
   }
 
   setComparison(value: FilterDropdownValue): void {
-    this.comparison.set(value === undefined ? 'all' : 'class');
+    this.requestedComparison.set(value === undefined ? 'all' : value === 'tank' ? 'tank' : 'class');
     this.pickedSpec.set(typeof value === 'number' ? value : undefined);
     this.writeUrl();
   }
@@ -515,7 +543,7 @@ export class RaidLogsCharacterPageComponent {
     this.replaceUrl({
       difficulty: this.requestedDifficulty() ?? null,
       metric: this.pickedMetric() ?? null,
-      compare: this.comparison() === 'class' ? 'class' : null,
+      compare: this.comparison() === 'all' ? null : this.comparison(),
       spec: this.comparedSpec()?.id ?? null,
       class: this.formerClass() ?? null,
       predict: this.predict() ? 1 : null,
@@ -533,7 +561,7 @@ function parseMetric(value: string | null): RaidMetric | undefined {
 }
 
 function parseComparison(value: string | null): RaidComparison {
-  return value === 'class' ? 'class' : 'all';
+  return value === 'class' || value === 'tank' ? value : 'all';
 }
 
 function parseClass(value: string | null): number | undefined {

@@ -94,6 +94,14 @@ const steadyBossFiles: Record<string, RaidBossFile> = {
   ])
 };
 
+const tankBossFiles: Record<string, RaidBossFile> = {
+  ...bossFiles,
+  'raid-log-data/nythendra-mythic.json': bossFile('nythendra', 'mythic', [
+    log(10, 1_000, [member(RET, 70, 1_000), member(FROSTY, 64, 800), member(KAEL, 63, 600), member(LIGHT, 65, 0, 500)]),
+    log(11, 2_000, [member(KAEL, 63, 700), member(FROSTY, 63, 650), member(TANK, 66, 300), member(RET, 66, 450)])
+  ])
+};
+
 class FakeDataFiles {
   constructor(private readonly index: RaidLogsIndexFile, private readonly files: Record<string, RaidBossFile>) {}
 
@@ -739,6 +747,68 @@ describe('RaidLogsCharacterPageComponent comparison', () => {
   });
 });
 
+describe('RaidLogsCharacterPageComponent tank comparison', () => {
+  it('offers All Tanks on Damage to a class with a tank spec', async () => {
+    const { element } = await open('/ret-tauri/raids', indexFile, tankBossFiles);
+
+    expect(comparison(element).options).toEqual(['All players', 'All Tanks', 'All Paladins', 'Protection', 'Retribution']);
+  });
+
+  it('compares with all players on ?compare=tank for a class without a tank spec', async () => {
+    const { page, element } = await open('/frosty-evermoon/raids?compare=tank', indexFile, tankBossFiles);
+
+    expect(comparison(element)).toEqual({ selected: 'All players', options: ['All players', 'All Mages', 'Fire', 'Frost'] });
+    expect(rows(page)[0]).toEqual(['Nythendra', .8, 2, 4]);
+  });
+
+  it("compares with every tank's best kill, on the character's kills as a tank", async () => {
+    const { page, harness, element, location } = await open('/ret-tauri/raids', indexFile, tankBossFiles);
+
+    compareWith(harness, element, 'All Tanks');
+
+    expect(page.comparison()).toBe('tank');
+    expect(location.path()).toBe('/ret-tauri/raids?compare=tank');
+    expect(comparison(element).selected).toBe('All Tanks');
+    expect(rows(page)).toEqual([
+      ['Nythendra', 1, 1, 2],
+      ["Il'gynoth", 0, undefined, 0],
+      ['Elerethe', 0, undefined, 0]
+    ]);
+    expect(page.bossRows()[0].best?.kill.logId).toBe(11);
+    expect([logCell(element, 1), logCell(element, 2)]).toEqual(['Not as Tank', 'Not killed']);
+
+    expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '#1', note: 'Nythendra, of 2 Tanks' });
+    expect([...element.querySelectorAll('.bosses-table th[title]')].map(th => th.getAttribute('title'))).toEqual([
+      'The best kill against the best any Tank did on the boss',
+      "Among every Tank's best kill of the boss"
+    ]);
+    expect(page.referenceLabel()).toBe('#1 Tank');
+    expect(bossHref(element)).toBe('/raid-logs/boss/nythendra?difficulty=mythic&tab=dps&role=tank');
+
+    compareWith(harness, element, 'All players');
+    expect(page.comparison()).toBe('all');
+    expect(location.path()).toBe('/ret-tauri/raids');
+  });
+
+  it("ranks a tank among the tanks, keeping the Tank score's tile", async () => {
+    const { page, element } = await open('/tank-tauri/raids?compare=tank', indexFile, tankBossFiles);
+
+    expect(comparison(element).selected).toBe('All Tanks');
+    expect(rows(page)[0]).toEqual(['Nythendra', 300 / 450, 2, 2]);
+    expect(summaryTile(element, 'Tank score').note).toBe('#2 of 2 on the leaderboard');
+  });
+
+  it('drops All Tanks on switching to Healing, which ranks tanks with the healers', async () => {
+    const { page, harness, element, location } = await open('/ret-tauri/raids?compare=tank', indexFile, tankBossFiles);
+
+    [...element.querySelectorAll<HTMLButtonElement>('[role="tab"]')][1].click();
+    harness.detectChanges();
+    expect(location.path()).toBe('/ret-tauri/raids?metric=hps');
+    expect(comparison(element)).toEqual({ selected: 'All players', options: ['All players', 'All Paladins', 'Holy', 'Protection'] });
+    expect(page.comparison()).toBe('all');
+  });
+});
+
 describe('RaidLogsCharacterPageComponent spec comparison', () => {
   it("compares with one spec of the class, on the character's kills as that spec", async () => {
     const { page, harness, element, location } = await open('/frosty-evermoon/raids');
@@ -779,7 +849,7 @@ describe('RaidLogsCharacterPageComponent spec comparison', () => {
     const { page, harness, element, location } = await open('/ret-tauri/raids?compare=class&spec=70');
 
     expect(page.comparedSpec()?.name).toBe('Retribution');
-    expect(comparison(element)).toEqual({ selected: 'Retribution', options: ['All players', 'All Paladins', 'Protection', 'Retribution'] });
+    expect(comparison(element)).toEqual({ selected: 'Retribution', options: ['All players', 'All Tanks', 'All Paladins', 'Protection', 'Retribution'] });
     expect(rows(page)[0]).toEqual(['Nythendra', 1, 1, 1]);
 
     [...element.querySelectorAll<HTMLButtonElement>('[role="tab"]')][1].click();
