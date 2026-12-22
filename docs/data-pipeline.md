@@ -1060,14 +1060,16 @@ which `scripts/generate-hall-of-fame.js` writes on every build. It is
 Who counts is in [scoring.md](scoring.md#hall-of-fame).
 
 **The site's own code works the champions out.** The script loads `mythic-plus.ts`,
-`mythic-plus-seasons.ts`, `raid-logs.ts`, `raid-scores.ts`, `raid-tier-list.ts`,
-`raid-clears.ts` and `arena-games.ts` through `importAppModule` (`scripts/app-modules.js`), which compiles each
+`mythic-plus-seasons.ts`, `raid-logs.ts`, `raid-scores.ts`, `shared/tier-list/tier-list.ts`,
+`raid-tier-list.ts`, `raid-clears.ts` and `arena-games.ts` through `importAppModule` (`scripts/app-modules.js`), which compiles each
 TypeScript file with the installed `typescript` as Node loads it (`app-typescript-hooks.mjs`).
 So the page can't disagree with the leaderboards or the tier list, no feature imports another,
 and the page downloads 1.7 kB gzipped instead of every Mythic+ dungeon file, every Mythic boss
 file and both ladders (5.2 MB gzipped on 10 December 2026). A file the script loads, and
 everything it imports, stays free of Angular; an import used only as a type is fine, since
-compiling drops it. Over the real data the step takes about a second. Reading every Mythic boss
+compiling drops it. That's why the raid tier list image's header (`raidImageInfo`, which reads
+`raid-display.ts` and through it the router) sits in `raid-tier-list-image.ts`, apart from
+`raid-tier-list.ts`. Over the real data the step takes about a second. Reading every Mythic boss
 file's counted kills (invalid logs left out) is `readCountedBossKills` in
 `scripts/raid-log-files.js`, which the Christmas Giveaway's script shares.
 

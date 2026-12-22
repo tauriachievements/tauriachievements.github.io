@@ -18,6 +18,11 @@ export const MYTHIC_PLUS_ROUTES: Routes = [
       .then(module => module.MythicPlusStatsPageComponent)
   },
   {
+    path: 'mythic-plus/tier-list',
+    loadComponent: () => import('./mythic-plus-tier-list-page.component')
+      .then(module => module.MythicPlusTierListPageComponent)
+  },
+  {
     path: 'mythic-plus/records',
     loadComponent: () => import('./mythic-plus-records-page.component')
       .then(module => module.MythicPlusRecordsPageComponent)

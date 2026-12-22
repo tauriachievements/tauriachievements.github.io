@@ -1,0 +1,61 @@
+@use '../../shared/mythic-plus-shared' as shared;
+
+:host { display: block; width: 100%; }
+
+@include shared.visually-hidden;
+
+.tier-list-page {
+  display: flex;
+  width: min(1240px, 100%);
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 auto;
+  padding: 48px 16px;
+  color: #e0e0e0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.meta-title { margin: 0; color: #fff; font-size: 1.15rem; }
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #111;
+  @include shared.glide-pill;
+
+  button {
+    padding: 7px 14px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #bdbdbd;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) { color: #fff; }
+    &.active { background: #2e2716; color: shared.$gold; }
+    &:focus-visible { outline: 2px solid shared.$gold; outline-offset: 1px; }
+  }
+}
+
+.method-note { margin: 8px 0 0; color: #9a9a9a; font-size: .78rem; line-height: 1.5; }
+.method-note a { color: shared.$gold; }
+
+@media (pointer: coarse) {
+  .segmented button { min-height: 40px; }
+}
+
+@media (max-width: 640px) {
+  .tier-list-page { padding-top: 32px; }
+  .segmented button { padding: 7px 10px; }
+}

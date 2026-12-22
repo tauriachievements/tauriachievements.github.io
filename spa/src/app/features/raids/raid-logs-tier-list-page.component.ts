@@ -1,4 +1,3 @@
-import { DOCUMENT, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ParamMap, RouterLink } from '@angular/router';
@@ -6,25 +5,26 @@ import { RaidDifficulty, RaidKillDetails, RaidLogsIndex } from './raid-logs.type
 import { defaultDifficulty } from './raid-logs';
 import { scoresBySpecForKills } from './raid-scores';
 import { SPEC_TOP_SCORES } from '../../shared/spec-charts/spec-performance';
-import { FEW_PLAYERS, TIER_LIST_ROLES, describeTiers, roleTierList } from './raid-tier-list';
-import { TierListImageInfo, renderTierListImage, saveImage, tierListImageName } from './raid-tier-list-image';
+import { FEW_PLAYERS, TIER_LIST_ROLES, describeTiers } from '../../shared/tier-list/tier-list';
+import { SpecTierListComponent } from '../../shared/tier-list/spec-tier-list.component';
+import { TierListDownloadComponent } from '../../shared/tier-list/tier-list-download.component';
+import { raidTierList } from './raid-tier-list';
+import { raidImageInfo } from './raid-tier-list-image';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { RaidDifficultySwitchComponent } from './raid-difficulty-switch.component';
-import { IconTipsComponent } from '../../shared/icon-tips.component';
 import { LoadStateComponent } from '../../shared/load-state.component';
 import { injectQueryParamMap, injectReplaceUrl } from '../../core/url-state';
 import { setPageHeader } from '../../core/page-header';
 
 @Component({
   selector: 'app-raid-logs-tier-list-page',
-  imports: [RaidDifficultySwitchComponent, IconTipsComponent, LoadStateComponent, RouterLink, DecimalPipe],
+  imports: [RaidDifficultySwitchComponent, SpecTierListComponent, TierListDownloadComponent, LoadStateComponent, RouterLink],
   templateUrl: './raid-logs-tier-list-page.component.html',
   styleUrl: './raid-logs-tier-list-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RaidLogsTierListPageComponent implements OnInit {
   private readonly data = inject(RaidLogsDataService);
-  private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly replaceUrl = injectReplaceUrl();
   private readonly queryParamMap = injectQueryParamMap();
@@ -38,8 +38,6 @@ export class RaidLogsTierListPageComponent implements OnInit {
   readonly kills = signal<readonly RaidKillDetails[]>([]);
   readonly killsLoading = signal(false);
   readonly killsError = signal<string | undefined>(undefined);
-  readonly saving = signal(false);
-  readonly saveFailed = signal(false);
   readonly lastEdited = computed(() => this.index()?.generatedAt);
 
   private readonly requestedDifficulty = signal(this.data.lastDifficulty());
@@ -53,10 +51,18 @@ export class RaidLogsTierListPageComponent implements OnInit {
   readonly tierLists = computed(() => {
     const scores = scoresBySpecForKills(this.index()?.bosses ?? [], this.kills());
     const difficulty = this.difficulty()?.slug ?? '';
-    return TIER_LIST_ROLES.map(({ role, title }) => roleTierList(scores, role, title, difficulty));
+    return TIER_LIST_ROLES.map(({ role, title }) => raidTierList(scores, role, title, difficulty));
   });
 
   readonly hasLogs = computed(() => this.tierLists().some(list => list.characterCount > 0));
+
+  readonly scope = computed(() => `on ${this.difficulty()?.name ?? ''}`);
+
+  readonly imageInfo = computed(() => {
+    const index = this.index();
+    const difficulty = this.difficulty();
+    return index && difficulty ? raidImageInfo(index.raid, difficulty) : undefined;
+  });
 
   private killsRequest = 0;
 
@@ -99,32 +105,6 @@ export class RaidLogsTierListPageComponent implements OnInit {
     this.data.lastDifficulty.set(slug);
     this.writeUrl();
     this.retryKills();
-  }
-
-  async download(): Promise<void> {
-    const index = this.index();
-    const difficulty = this.difficulty();
-    if (!index || !difficulty || this.saving()) {
-      return;
-    }
-
-    this.saving.set(true);
-    this.saveFailed.set(false);
-    const info: TierListImageInfo = {
-      raidName: index.raid.name,
-      raidSlug: index.raid.slug,
-      difficultySlug: difficulty.slug,
-      difficultyName: difficulty.name,
-      date: new Date()
-    };
-    try {
-      saveImage(this.document, await renderTierListImage(this.document, this.tierLists(), info), tierListImageName(info));
-    } catch (error) {
-      console.error('Failed to save the tier list image:', error);
-      this.saveFailed.set(true);
-    } finally {
-      this.saving.set(false);
-    }
   }
 
   retryKills(): void {

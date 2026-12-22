@@ -144,6 +144,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
         characterSection: 'mythic-plus'
       },
       { label: 'Statistics', tab: 'Activity', path: '/mythic-plus/stats' },
+      { label: 'Tier List', path: '/mythic-plus/tier-list' },
       { label: 'Records', path: '/mythic-plus/records' },
       { label: 'Addon', path: '/legion-key-history-addon' }
     ]

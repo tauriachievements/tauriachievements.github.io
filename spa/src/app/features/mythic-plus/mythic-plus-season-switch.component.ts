@@ -15,6 +15,7 @@ export class MythicPlusSeasonSwitchComponent {
   readonly selected = input<SeasonChoice>();
   readonly week = input(false);
   readonly weekReady = input(false);
+  readonly weekToggle = input(true);
 
   readonly seasonChange = output<string>();
   readonly weekChange = output<boolean>();

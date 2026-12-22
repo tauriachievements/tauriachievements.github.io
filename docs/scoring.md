@@ -518,6 +518,7 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   and Reset ignores it while hidden.
 - Clicking a bar opens the leaderboard's players with that class and spec picked, ranked by
   the same scores the bar averages.
+- The Tier List page sorts it into tiers ([below](#mythic-spec-tier-list)).
 - The switch isn't kept in the URL, like the chart's key level and count switches.
 - **Tests:** `mythic-plus.spec.ts` (`rankPlayersBySpec`), `spec-performance.spec.ts`,
   `mythic-plus-spec-chart.component.spec.ts`.
@@ -818,16 +819,15 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 - **Tests:** `raid-scores.spec.ts`, `raid-analytics.spec.ts`, `spec-performance.spec.ts`,
   `raid-spec-popularity-chart.component.spec.ts`.
 
-## Raid spec tier list
+## Spec tier lists
 
-- **Code:** `roleTierList`, `percentOfBest` and `tierFor` in
-  `spa/src/app/features/raids/raid-tier-list.ts`; the page is `/raid-logs/tier-list`.
-  `tierListOrder` gives a list's specs in the order it reads, for the
-  [Hall of Fame](#hall-of-fame).
-- Three lists, DPS, Heal and Tank, each from the spec performance above on the picked
-  difficulty: HPS for healers, DPS for tanks and damage dealers. A spec's icon links to its
-  role's tab of the leaderboard with the spec picked, and its tooltip names the score after that
-  tab (DPS, Tank or Healer score).
+The rules both tier lists share, the raid one ([below](#raid-spec-tier-list)) and the Mythic+ one
+([below](#mythic-spec-tier-list)).
+
+- **Code:** `roleTierList`, `percentOfBest`, `tierFor` and `tierListOrder` in
+  `spa/src/app/shared/tier-list/tier-list.ts`. Each takes a role's spec performance
+  (`summarizeSpecScores`), so a page only says which scores, which score name and which link.
+- Three lists, DPS, Heal and Tank (`TIER_LIST_ROLES`).
 - A spec's share is its performance against the best spec in its role, as a whole percent
   rounded down, so 94.8% shows and counts as 94%. The tier is the highest it reaches
   (`SPEC_TIERS`): S from 95%, A from 85%, B from 75%, C from 60%, F below. Every tier is
@@ -836,7 +836,34 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 - A spec fewer than `FEW_PLAYERS` (10, the same as `SPEC_TOP_SCORES`) characters played keeps
   its tier, with its character count on the icon. A spec nobody played gets no tier and is
   listed by name under the role's list.
+- `tierListOrder` gives a list's specs in the order it reads, then the specs nobody played in
+  the game's order.
+- **Tests:** `tier-list.spec.ts`, `spec-tier-list.component.spec.ts`.
+
+## Raid spec tier list
+
+- **Code:** `raidTierList` and `raidTierListOrder` (for the [Hall of Fame](#hall-of-fame)) in
+  `spa/src/app/features/raids/raid-tier-list.ts`, on the [shared rules](#spec-tier-lists); the
+  page is `/raid-logs/tier-list`.
+- Each list is the spec performance above on the picked difficulty: HPS for healers, DPS for
+  tanks and damage dealers. A spec's icon links to its role's tab of the leaderboard with the
+  spec picked, and its tooltip names the score after that tab (DPS, Tank or Healer score).
 - **Tests:** `raid-tier-list.spec.ts`.
+
+## Mythic+ spec tier list
+
+The owner's choices of 22 December 2026 (issue #392).
+
+- **Code:** `mythicPlusTierLists` in `spa/src/app/features/mythic-plus/mythic-plus-tier-list.ts`,
+  on the [shared rules](#spec-tier-lists); the page is `/mythic-plus/tier-list`.
+- Each list is the [Mythic+ spec performance](#mythic-spec-performance) of its role: a spec's
+  top 10 [player scores](#mythic), each character scored on their runs as that spec, averaged.
+  The tooltip names it "Mythic+ score". A spec's icon opens the leaderboard's players with that
+  class and spec picked.
+- The season dropdown picks the season; there is no This week switch. The key level switch
+  (`KEY_LEVEL_FLOORS`: All keys, +5, +10, +15) scores only the keys at or above it, as the
+  spec chart's does. A level the switch doesn't offer reads as All keys (`parseKeyLevel`).
+- **Tests:** `mythic-plus-tier-list.spec.ts`, `mythic-plus-tier-list-page.component.spec.ts`.
 
 ## Talent Analytics
 
@@ -1299,7 +1326,7 @@ puts everyone else on the bench, taking turns from match to match.
 The Season Champions page, `/hall-of-fame` (issue #293): each season's best player of every
 spec, its arena Gladiators, and the fastest guilds in its raid.
 
-- **Code:** `specChampions` in `mythic-plus.ts` and in `raid-scores.ts`, `tierListOrder` in
+- **Code:** `specChampions` in `mythic-plus.ts` and in `raid-scores.ts`, `raidTierListOrder` in
   `raid-tier-list.ts`, `guildSpeedRecords` in `raid-clears.ts`, `topTitleHolders` in
   `arena-games.ts`. The build writes their results
   ([data-pipeline.md](data-pipeline.md#hall-of-fame)) and `hall-of-fame.ts` lays them out.
@@ -1325,7 +1352,7 @@ spec, its arena Gladiators, and the fastest guilds in its raid.
 - A spec nobody played reads "Unclaimed". Below the Gladiators the specs are grouped Damage,
   Healers and Tanks, the order of the [tier list](#raid-spec-tier-list)'s DPS, Heal and Tank
   lists. Inside each group they follow that list on Mythic: as it reads, best first, then the
-  specs nobody played in the game's order (`tierListOrder`). The build keeps the order with the
+  specs nobody played in the game's order (`raidTierListOrder`). The build keeps the order with the
   season, so a sealed season keeps the order it ended with. A season without a Mythic raid shows
   the game's spec order.
 - A live season's names link to the Mythic+ profile and the raid character page, a guild to its
@@ -1334,7 +1361,7 @@ spec, its arena Gladiators, and the fastest guilds in its raid.
   the site's pages have moved on to a later season. Arena names always link to the armory.
 - **Tests:** `mythic-plus.spec.ts` and `raid-scores.spec.ts` (`specChampions`),
   `raid-clears.spec.ts` (`guildSpeedRecords`),
-  `raid-tier-list.spec.ts` (`tierListOrder`), `arena-games.spec.ts` (`topTitleHolders`),
+  `raid-tier-list.spec.ts` (`raidTierListOrder`), `arena-games.spec.ts` (`topTitleHolders`),
   `hall-of-fame.spec.ts`,
   `hall-of-fame-page.component.spec.ts`, `scripts/generate-hall-of-fame.test.js`.
 

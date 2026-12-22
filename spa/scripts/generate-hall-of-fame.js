@@ -20,15 +20,17 @@ function loadModules() {
     importAppModule("features/mythic-plus/mythic-plus-seasons.ts"),
     importAppModule("features/raids/raid-logs.ts"),
     importAppModule("features/raids/raid-scores.ts"),
+    importAppModule("shared/tier-list/tier-list.ts"),
     importAppModule("features/raids/raid-tier-list.ts"),
     importAppModule("features/raids/raid-clears.ts"),
     importAppModule("features/pvp/arena-games.ts"),
-  ]).then(([mythicPlus, seasons, raidLogs, raidScores, tierList, raidClears, arena]) => ({
+  ]).then(([mythicPlus, seasons, raidLogs, raidScores, tierList, raidTierList, raidClears, arena]) => ({
     mythicPlus,
     seasons,
     raidLogs,
     raidScores,
     tierList,
+    raidTierList,
     raidClears,
     arena,
   }));
@@ -93,7 +95,7 @@ function speedRecords(index, difficulty, { raidClears }) {
 }
 
 function raidChampions(srcDir, modules) {
-  const { raidLogs, raidScores, tierList } = modules;
+  const { raidLogs, raidScores, tierList, raidTierList } = modules;
   const { file, index, difficulty, bossKills } = readCountedBossKills(srcDir, raidLogs, RAID_DIFFICULTY);
   if (!difficulty) {
     return { generatedAt: file.generatedAt };
@@ -110,7 +112,7 @@ function raidChampions(srcDir, modules) {
       score,
     })),
   }));
-  const specOrder = tierList.TIER_LIST_ROLES.flatMap(({ role }) => tierList.tierListOrder(scores, role));
+  const specOrder = tierList.TIER_LIST_ROLES.flatMap(({ role }) => raidTierList.raidTierListOrder(scores, role));
   return {
     generatedAt: file.generatedAt,
     raid: {

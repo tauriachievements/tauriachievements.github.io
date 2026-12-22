@@ -14,6 +14,7 @@ folders:
 | `core/` | what the whole app runs on: the header (`update-bar`, `nav-sections.ts`, `page-header.ts`), the back-to-top button, the Christmas theme (`christmas.ts`, `app-snowfall`; [below](#the-christmas-theme)), the giveaway badge (`giveaway.ts`, `app-giveaway-badge`; [below](#the-giveaway-badge)), `url-state.ts`, `page-links.ts` (links into one feature's pages from another's), `DataFileService`, `ObservableCache`, `time-zone-label.ts`, `image-placeholders.ts` |
 | `shared/` | building blocks any page may use: the filter dropdown, the role filter, the mobile filter toggle, `app-load-state`, `app-skeleton` with `skeleton.ts` and `_skeleton.scss`, `app-pager` and `pager.ts`, `app-search-suggestions` and `search-suggestions.ts`, `app-guild-badge` and `guild-badge.ts`, `fnv1a.ts` (`fnv1a`, `characterHash`: the hash that names a character's file), `app-icon-tips`, `appTapTooltip`, `compact-viewport.ts`, `time-format.ts`, `score-quality.ts`, `scan-change.ts`, `places.ts`, `_mythic-plus-shared.scss`, `explainer-page.scss` |
 | `shared/spec-charts/` | the spec and race charts the Mythic+, Raids and Arena statistics share: `spec-popularity.ts`, `spec-performance.ts`, `race-popularity.ts`, `app-race-by-spec`, `app-spec-popularity-chart` (a popularity chart's bars, axis, tooltips and class labels), and `spec-chart.scss`, the chart card's look (frame, header, switches, Reset, the base tooltip) every spec chart lists first in its `styleUrls`. The bars' look is `spec-popularity-chart.component.scss`. The Mythic+ and Raids charts still draw their own bars, so they list it second |
+| `shared/tier-list/` | the spec tier lists the Raids and Mythic+ Tier List pages share: `tier-list.ts` (the tiers and how a role's list is built, [scoring.md](scoring.md#spec-tier-lists)), `app-spec-tier-list` (the tables), `app-tier-list-download` and `tier-list-image.ts` (the PNG) |
 | `shared/motion/` | the motion directives and their helpers (`motion.ts`, `count-up.ts`, `decode-text.ts`) |
 | `game/` | the game's own tables and links: `wow.ts`, `wow-specs.ts`, `class-colors.ts`, `armory.ts`, the class and race icon helpers, and the asset paths in `classIconHelper.ts` (class icons, class crests, spec art) |
 | `players/` | the ladder's data, `Players.csv` and `RareAchievements.json`: the `Character` model, `DataSyncService`, `LadderLastUpdatedService`, the rare-achievement service, groups and summaries, the realm, faction and class filter options, and the player test fixture. The Ladder, Achievements and Realm Stats pages read it |
@@ -48,7 +49,7 @@ A file's name says what it is:
 
 Outside `app/`: `src/scss/` (`styles.scss`, `_motion.scss`) and `src/assets/`. In the assets,
 `spec-art/<class>-<spec>.webp` (`hunter-beast-mastery.webp`, `death-knight-blood.webp`: the names
-in lower case, spaces as hyphens, built by `getSpecArtPath`) is the art the Tier List page shows,
+in lower case, spaces as hyphens, built by `getSpecArtPath`) is the art the raid and Mythic+ Tier List pages show,
 one per Legion spec: the images of
 TierMaker's [All Class Specs](https://tiermaker.com/create/all-class-specs---world-of-warcraft-17396518-2)
 template, resized to 160 px (sharp on high-density screens at the 60 px they show at) and
@@ -78,15 +79,18 @@ boss icons are the game's 36 px icons from `https://legion-static.tauri.hu/image
 `achievement_boss_guarm`. The server has no Helya icon, so `03-helya.png` is a copy of the
 Realm First History page's `realm-first-guild-achievements/helya.png`.
 
-"Download Tier List Image", at the end of the Tier List page's difficulty row, saves the three
-lists as one PNG, laid out like the page: DPS across the top, Heal and Tank side by side below.
-The PNG is drawn on a `<canvas>` from the lists' data (`raid-tier-list-image.ts`: `imageLayout`
-places the tables, `renderTierListImage` draws them), at twice its layout size. It's not a
-picture of the page, so what is only on the page (the button, the character count in each list's
-corner) never shows in it, and the image has its own header (raid, difficulty, date, the site's
-address), a heading and character count over each list, and a footer. Every image it draws must
-be served from the site itself: a picture from another origin (the `legion-static` icons) taints
-the canvas, and the export then fails.
+"Download Tier List Image", at the end of each Tier List page's controls row
+(`app-tier-list-download`), saves the three lists as one PNG, laid out like the page: DPS across
+the top, Heal and Tank side by side below. The PNG is drawn on a `<canvas>` from the lists' data
+(`shared/tier-list/tier-list-image.ts`: `imageLayout` places the tables, `renderTierListImage`
+draws them), at twice its layout size. It's not a picture of the page, so what is only on the
+page (the button, the character count in each list's corner) never shows in it, and the image
+has its own header, a heading and character count over each list, and a footer. The page hands
+over the header and footer in a `TierListImageInfo`: the kicker, the scope and a coloured tag
+(the raid and its difficulty, `raidImageInfo` in `raid-tier-list-image.ts`; the season and its
+keys, `mythicPlusImageInfo` in `mythic-plus-tier-list.ts`), the footer's first sentence and the
+file name's stem. Every image it draws must be served from the site itself: a picture from
+another origin (the `legion-static` icons) taints the canvas, and the export then fails.
 
 Keep components thin. A ranking, filter, count or empty-state message goes into the pure
 `<feature>.ts`, where a spec, written first ([testing.md](testing.md)), can pin it down without
@@ -211,7 +215,7 @@ difficulty, the page number. Defaults are left out of it.
   that its own link should reset reads its parameters through `injectQueryParamMap()`
   (`url-state.ts`), which hands over the route's parameters after every navigation. The ladder,
   Raid Statistics, Tier List, Talent Analytics, Trinket Analytics, Trait Analytics, Realm Stats, Arena, Arena
-  Statistics, Played Since Legion and Season Champions do this.
+  Statistics, Played Since Legion, Season Champions and the Mythic+ Tier List do this.
 
 The query parameters each page reads:
 
@@ -232,6 +236,7 @@ The query parameters each page reads:
 | `/stats` | `realm` (`evermoon`, `tauri`, `wod`; all realms by default), `level` (`100`, `90`, `80`, `all`; 110 by default) |
 | `/hall-of-fame` | `season`: a sealed season's id (`legion-s1`); the newest season by default, which the season dropdown leaves out of the URL. An unknown id opens the newest |
 | `/mythic-plus/stats` | `season`, `period` |
+| `/mythic-plus/tier-list` | `season`, `level` (the minimum key level: `5`, `10` or `15`; every key by default, and any other value reads as every key; [scoring.md](scoring.md#mythic-spec-tier-list)) |
 | `/mythic-plus/records` | `dungeon` (the server firsts' filter) |
 | `/<name>-<realm>/mythic-plus` | `spec` |
 | `/mythic-plus/guild/:realm/:guild` | `season`, `period`, `dungeon`, `class`, `spec`, `role`, `character` |
@@ -264,8 +269,9 @@ instead.
 
 ### Mythic+ seasons
 
-The Mythic+ leaderboard, Stats and guild pages pick their season from a dropdown, with This
-week as a separate toggle beside it (`app-mythic-plus-season-switch`). `MYTHIC_PLUS_SEASONS`
+The Mythic+ leaderboard, Stats, Tier List and guild pages pick their season from a dropdown, with
+This week as a separate toggle beside it (`app-mythic-plus-season-switch`; the Tier List has no
+This week). `MYTHIC_PLUS_SEASONS`
 (`mythic-plus-seasons.ts`) lists every season the site knows, oldest first, by id with the name
 it shows ("Season 1 - Patch 7.0.3"). `seasonChoices` lists the exported season, `index.json`'s
 `season`, first, then the seasons after it in that list, which haven't started ("Season 2 - Patch
@@ -482,8 +488,9 @@ decision (ask first).
 | `app-raid-talent-icons` | a character's talents as a row of icons, one per tier, from `memberTalents`: `<app-raid-talent-icons [talents]="row.talents" />`. Each icon links to TauriShoot and carries the `data-tip` and `data-tip-spell` an `app-icon-tips` around it reads; a tier with no pick is a dashed empty square, and no talents at all is a grey "-". The icons are 22 px; a page shrinks them with `--raid-icon-size` and their gap with `gap` on the element (the boss rankings on narrow phones, Talent Analytics on phones). The log page's players, the boss rankings and Talent Analytics' builds use it |
 | `app-raid-trinket-icons` | a character's trinkets as icons: `<app-raid-trinket-icons [trinkets]="row.member.trinkets" />`. Each icon is framed in its item quality colour, links to the item on TauriShoot, and carries the `data-tip` (the name, in the quality colour) and `data-tip-note` (the item level) an `app-icon-tips` around it reads; no trinkets is a grey "-". It shares its size, `--raid-icon-size`, and its look with `app-raid-talent-icons` (the `raid-icons` mixin). The log page's players and the boss rankings use it |
 | `spec-charts/` | `app-race-by-spec` (the most-popular-race boxes); `app-spec-popularity-chart`, which draws a `specPopularity` result: `<app-spec-popularity-chart [popularity]="popularity()" unit="characters" />`. The page around it owns the card, its header, the filters and the empty, loading and error states (Arena Statistics). `specPopularity`, `shareTicks`, `formatShare` and `compareSpecLists` work out a spec popularity chart's numbers and order, and `popularityChart` turns them into gridlines and bars. `spec-performance.ts` does the same for a Performance view: `summarizeSpecScores` averages each spec's best `SPEC_TOP_SCORES` scores and orders the classes, `performanceChart` draws them, and `CHART_VIEWS` / `ChartView` are the Popularity / Performance switch. Both charts return one `SpecChart` shape (gridlines with a `label`, groups and bars with a `valueLabel`), so a chart with both views draws them with one template |
+| `tier-list/` | `roleTierList(summary, { role, title, scoreName, rankingsQuery })` turns a role's `summarizeSpecScores` result into its tier list, and `TIER_LIST_ROLES` names the three lists. `<app-spec-tier-list [lists]="tierLists()" link="/mythic-plus" [scope]="scope()" />` draws them: `link` is where a spec's icon goes, with its `rankingsQuery`, and `scope` ends "Not played …" and "No DPS scores were logged …" ("on Mythic", "on keys +10 and higher"). `<app-tier-list-download [lists]="tierLists()" [info]="imageInfo()" [disabled]="…" />` is the "Download Tier List Image" button; its host is `display: contents`, so the button is an item of the page's controls row (the image itself: [Where things go](#where-things-go)) |
 | `app-mythic-plus-week-affixes` | this week's affixes with their descriptions (leaderboard and stats page). On phones it shows icons only and its tooltips position against the row around it, which needs `position: relative` |
-| `app-mythic-plus-season-switch` | the season dropdown and the This week toggle of the Mythic+ leaderboard, Stats and guild pages ([Mythic+ seasons](#mythic-seasons)): `<app-mythic-plus-season-switch [seasons]="seasons()" [selected]="season()" [week]="period() === 'week'" [weekReady]="!!affixWeek()" (seasonChange)="pickSeason($event)" (weekChange)="setPeriod($event ? 'week' : 'season')" />`. Its host is `display: contents`, so the dropdown and the toggle are items of the page's period bar and wrap with the affixes and links on phones. The toggle is disabled until there is an affix week, and off and disabled for a season that hasn't started. The page lists `FilterDropdownCoordinatorService` in its `providers` |
+| `app-mythic-plus-season-switch` | the season dropdown and the This week toggle of the Mythic+ leaderboard, Stats and guild pages ([Mythic+ seasons](#mythic-seasons)): `<app-mythic-plus-season-switch [seasons]="seasons()" [selected]="season()" [week]="period() === 'week'" [weekReady]="!!affixWeek()" (seasonChange)="pickSeason($event)" (weekChange)="setPeriod($event ? 'week' : 'season')" />`. Its host is `display: contents`, so the dropdown and the toggle are items of the page's period bar and wrap with the affixes and links on phones. The toggle is disabled until there is an affix week, and off and disabled for a season that hasn't started; `[weekToggle]="false"` leaves it out (the Tier List). The page lists `FilterDropdownCoordinatorService` in its `providers` |
 | `app-mythic-plus-season-waiting` | what those pages show for a season that hasn't started, in place of their data: the season's name, a queue card whose time in queue counts up every second, and Leave queue, which emits the exported season's id: `<app-mythic-plus-season-waiting [season]="upcoming" [current]="seasons()[0]" (leave)="pickSeason($event)" />` |
 | `app-back-to-top-button` | the floating back-to-top button |
 | `app-giveaway-badge` | the "Giveaway!" mount in the bottom-left corner, a link to the Discord invite ([below](#the-giveaway-badge)) |
