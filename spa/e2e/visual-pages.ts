@@ -85,6 +85,9 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'mythic-plus-stats', path: '/mythic-plus/stats', wide: true },
   { name: 'mythic-plus-stats-week', path: '/mythic-plus/stats?period=week', wide: true },
   { name: 'mythic-plus-stats-season-2', path: '/mythic-plus/stats?season=legion-s2' },
+  { name: 'mythic-plus-tier-list', path: '/mythic-plus/tier-list', wide: true },
+  { name: 'mythic-plus-tier-list-plus-15', path: '/mythic-plus/tier-list?level=15' },
+  { name: 'mythic-plus-tier-list-season-2', path: '/mythic-plus/tier-list?season=legion-s2' },
   { name: 'mythic-plus-records', path: '/mythic-plus/records' },
   { name: 'mythic-plus-invalid', path: '/mythic-plus/invalid', wide: true },
   { name: 'mythic-plus-character', path: '/pashao-evermoon/mythic-plus', wide: true },
@@ -225,6 +228,7 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
 
   { name: 'state-loading-mythic-plus', path: '/mythic-plus', hold: ['mythic-plus-data/index\\.json'] },
   { name: 'state-loading-mythic-plus-runs', path: '/mythic-plus', hold: ['mythic-plus-data/(?!index)'] },
+  { name: 'state-loading-mythic-plus-tier-list', path: '/mythic-plus/tier-list', hold: ['mythic-plus-data/'] },
   { name: 'state-error-mythic-plus-stats', path: '/mythic-plus/stats', fail: ['mythic-plus-data/'] },
   { name: 'state-error-mythic-plus-profile', path: '/pashao-evermoon/mythic-plus', fail: ['mythic-plus-data/'] },
   { name: 'state-loading-raid-logs', path: '/raid-logs', hold: ['raid-log-data/index\\.json'] },

@@ -1,0 +1,45 @@
+<app-icon-tips class="tier-lists">
+  @for (list of lists(); track list.role) {
+    <section class="tier-section" [class]="list.role" [attr.aria-labelledby]="'tier-list-' + list.role">
+      <h3 class="visually-hidden" [id]="'tier-list-' + list.role">{{ list.title }} tier list</h3>
+
+      @if (list.characterCount) {
+        <div class="tier-table">
+          @for (row of list.rows; track row.tier.key; let last = $last) {
+            <div class="tier-row" [class.has-corner]="last">
+              <span class="tier-label" [style.background]="row.tier.color" aria-hidden="true">{{ row.tier.label }}</span>
+              <ul class="tier-specs" [attr.aria-label]="row.tier.label + ' tier'">
+                @for (spec of row.specs; track spec.id) {
+                  <li>
+                    <a
+                      class="tier-spec"
+                      [routerLink]="link()"
+                      [queryParams]="spec.rankingsQuery"
+                      [attr.aria-label]="spec.label"
+                      [attr.data-tip]="spec.name"
+                      [attr.data-tip-color]="spec.color"
+                      [attr.data-tip-note]="spec.note">
+                      <img [src]="spec.art" alt="" width="60" height="60" loading="lazy" />
+                      @if (spec.fewPlayers) {
+                        <span class="few-players" aria-hidden="true">{{ spec.count }}</span>
+                      }
+                    </a>
+                  </li>
+                }
+              </ul>
+              @if (last) {
+                <span class="tier-count">{{ list.characterCount | number }} {{ list.characterCount === 1 ? 'character' : 'characters' }}</span>
+              }
+            </div>
+          }
+        </div>
+
+        @if (list.unplayed.length) {
+          <p class="unplayed">Not played {{ scope() }}: {{ list.unplayed.join(', ') }}.</p>
+        }
+      } @else {
+        <p class="empty-note">No {{ list.title }} scores were logged {{ scope() }}.</p>
+      }
+    </section>
+  }
+</app-icon-tips>
