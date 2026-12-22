@@ -7,7 +7,7 @@ const keyFloor = (value: number) => ({ value, label: `+${value}`, title: `Keys +
 
 export const KEY_LEVEL_FLOORS: ReadonlyArray<{ value: number; label: string; title: string }> = [
   { value: 0, label: 'All keys', title: 'Keys of every level' },
-  ...[5, 10, 15, 20].map(keyFloor)
+  ...[5, 10, 15].map(keyFloor)
 ];
 
 export function parseKeyLevel(value: string | null): number {

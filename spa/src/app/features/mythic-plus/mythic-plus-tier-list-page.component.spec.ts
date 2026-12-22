@@ -81,7 +81,7 @@ describe('MythicPlusTierListPageComponent', () => {
 
     expect(element.querySelector('#mythicPlusSeasonTrigger .trigger-current')?.textContent?.trim()).toBe('Season 1 - Patch 7.0.3');
     expect(element.querySelector('.week-toggle')).toBeNull();
-    expect(levelButtons(element).map(button => button.textContent?.trim())).toEqual(['All keys', '+5', '+10', '+15', '+20']);
+    expect(levelButtons(element).map(button => button.textContent?.trim())).toEqual(['All keys', '+5', '+10', '+15']);
     expect(pressed(element)).toBe('All keys');
     expect(specLinks(element)).toEqual([
       '/mythic-plus?view=players&class=6&spec=Unholy',
@@ -97,14 +97,24 @@ describe('MythicPlusTierListPageComponent', () => {
     expect(specLinks(element)).not.toContain('/mythic-plus?view=players&class=11&spec=Restoration');
     expect(element.querySelector('.healer .empty-note')?.textContent?.trim()).toBe('No Heal scores were logged on keys +10 and higher.');
 
-    levelButtons(element).find(button => button.textContent?.trim() === '+20')?.click();
+    levelButtons(element).find(button => button.textContent?.trim() === '+15')?.click();
     harness.detectChanges();
-    expect(location.path()).toBe('/mythic-plus/tier-list?level=20');
-    expect(specLinks(element)).toEqual([]);
+    expect(location.path()).toBe('/mythic-plus/tier-list?level=15');
+    expect(specLinks(element)).toEqual([
+      '/mythic-plus?view=players&class=6&spec=Unholy',
+      '/mythic-plus?view=players&class=6&spec=Blood'
+    ]);
 
     levelButtons(element)[0].click();
     harness.detectChanges();
     expect(location.path()).toBe('/mythic-plus/tier-list');
+    expect(specLinks(element)).toHaveLength(3);
+  });
+
+  it('reads a key level the switch no longer offers as every key', async () => {
+    const { element } = await open('/mythic-plus/tier-list?level=20');
+
+    expect(pressed(element)).toBe('All keys');
     expect(specLinks(element)).toHaveLength(3);
   });
 

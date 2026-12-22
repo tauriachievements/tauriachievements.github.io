@@ -861,7 +861,7 @@ The owner's choices of 22 December 2026 (issue #392).
   The tooltip names it "Mythic+ score". A spec's icon opens the leaderboard's players with that
   class and spec picked.
 - The season dropdown picks the season; there is no This week switch. The key level switch
-  (`KEY_LEVEL_FLOORS`: All keys, +5, +10, +15, +20) scores only the keys at or above it, as the
+  (`KEY_LEVEL_FLOORS`: All keys, +5, +10, +15) scores only the keys at or above it, as the
   spec chart's does. A level the switch doesn't offer reads as All keys (`parseKeyLevel`).
 - **Tests:** `mythic-plus-tier-list.spec.ts`, `mythic-plus-tier-list-page.component.spec.ts`.
 

@@ -20,21 +20,20 @@ function placed(lists: ReturnType<typeof mythicPlusTierLists>, title: string) {
 }
 
 describe('KEY_LEVEL_FLOORS', () => {
-  it('offers every key, then +5, +10, +15 and +20 and higher', () => {
+  it('offers every key, then +5, +10 and +15 and higher', () => {
     expect(KEY_LEVEL_FLOORS.map(floor => [floor.value, floor.label, floor.title])).toEqual([
       [0, 'All keys', 'Keys of every level'],
       [5, '+5', 'Keys +5 and higher'],
       [10, '+10', 'Keys +10 and higher'],
-      [15, '+15', 'Keys +15 and higher'],
-      [20, '+20', 'Keys +20 and higher']
+      [15, '+15', 'Keys +15 and higher']
     ]);
   });
 });
 
 describe('parseKeyLevel', () => {
   it('reads only the levels the switch offers, and every key otherwise', () => {
-    expect(['5', '10', '15', '20'].map(parseKeyLevel)).toEqual([5, 10, 15, 20]);
-    expect([null, '', '0', '7', '25', 'ten', '10.5'].map(parseKeyLevel)).toEqual([0, 0, 0, 0, 0, 0, 0]);
+    expect(['5', '10', '15'].map(parseKeyLevel)).toEqual([5, 10, 15]);
+    expect([null, '', '0', '7', '20', '25', 'ten', '10.5'].map(parseKeyLevel)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
   });
 });
 

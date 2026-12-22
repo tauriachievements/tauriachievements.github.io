@@ -236,7 +236,7 @@ The query parameters each page reads:
 | `/stats` | `realm` (`evermoon`, `tauri`, `wod`; all realms by default), `level` (`100`, `90`, `80`, `all`; 110 by default) |
 | `/hall-of-fame` | `season`: a sealed season's id (`legion-s1`); the newest season by default, which the season dropdown leaves out of the URL. An unknown id opens the newest |
 | `/mythic-plus/stats` | `season`, `period` |
-| `/mythic-plus/tier-list` | `season`, `level` (the minimum key level: `5`, `10`, `15` or `20`; every key by default, and any other value reads as every key; [scoring.md](scoring.md#mythic-spec-tier-list)) |
+| `/mythic-plus/tier-list` | `season`, `level` (the minimum key level: `5`, `10` or `15`; every key by default, and any other value reads as every key; [scoring.md](scoring.md#mythic-spec-tier-list)) |
 | `/mythic-plus/records` | `dungeon` (the server firsts' filter) |
 | `/<name>-<realm>/mythic-plus` | `spec` |
 | `/mythic-plus/guild/:realm/:guild` | `season`, `period`, `dungeon`, `class`, `spec`, `role`, `character` |
