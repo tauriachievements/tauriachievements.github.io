@@ -362,8 +362,8 @@ describe('RaidLogsLeaderboardPageComponent guild links', () => {
     const withDeeznuts: RaidBossFile = {
       ...nythendraFile,
       players: [
-        ['Alpha', 'Evermoon', 8, 10, 0, 'Miracle'],
-        ['Beta', 'Evermoon', 8, 10, 0, 'Miracle'],
+        ['Alpha', 'Evermoon', 8, 10, 0, 'Newcomers'],
+        ['Beta', 'Evermoon', 8, 10, 0, 'Newcomers'],
         ['Gamma', 'Evermoon', 8, 10, 0, 'deeznuts']
       ]
     };
@@ -376,8 +376,8 @@ describe('RaidLogsLeaderboardPageComponent guild links', () => {
         .map(node => node instanceof Element && node.localName.startsWith('app-') ? node.localName : node.textContent?.trim())
         .filter(Boolean)
     ])).toEqual([
-      ['Alpha', ['Miracle']],
-      ['Beta', ['Miracle']],
+      ['Alpha', ['Newcomers']],
+      ['Beta', ['Newcomers']],
       ['Gamma', ['deeznuts', 'app-guild-badge']]
     ]);
   });

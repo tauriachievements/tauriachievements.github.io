@@ -124,6 +124,22 @@ touching motion or layering.
   `<base href="/">`. Hovering it, or hovering or focusing a link around it, plays
   `mp-endless-turn` once: it turns and swells from its centre (`rotate` and `scale`), while
   `mp-endless-sweep` and `mp-endless-sweep-hold` run the glint across straight away.
+- **Miracle's demon head** is the guild's own green logo, `assets/guild-badges/miracle.webp`
+  (cropped to its edges, 114 × 120), shown at 26 × 27 px (34 × 36 beside a heading). It never
+  moves. Its eyes are holes in the logo, so `miracle-eyes.webp` (the eyes filled with pale fel
+  light, with a green halo around them) sits behind it and keeps them lit, and a second copy of
+  it in front flares every 4.4 s (`mp-miracle-eyes-flare`, `opacity`), spilling the glow onto the
+  face. Hovering it, or hovering or focusing a link around it, lights it up instead of moving it,
+  and only a little: `miracle-lit.webp`, the head a touch brighter with a faint green rim, fades
+  in over the logo (an `opacity` transition, 280 ms). The eyes turn dark red at once:
+  `miracle-red-eyes.webp` (the eyes filled dark red with a hot red centre, and a wide dark red
+  glow over the face around them) covers the green eyes, the green flare stops, and the red eyes
+  burn brighter and dimmer while the hover lasts (`mp-miracle-red-eyes-burn`, 1.6 s). The rim
+  reaches 14 units past the logo on every side, so that image sits at `x="-14" y="-14"` and
+  draws outside the badge's box. The lit look is drawn into an image rather than made with a
+  CSS `filter` on the badge, because Chrome runs a `filter` transition on the compositor and
+  gives the badge a layer of its own while it runs. Under reduced motion the eyes stay lit
+  without flaring, and a hover shows the lit-up head and the red eyes at once.
 - **Christmas snow** (`app-snowfall`) moves each flake with two animations and nothing else:
   `mp-snow-fall` slides the `translate` property from just above the screen to just below it, at
   the flake's own speed, and `mp-snow-sway` swings its `transform` from side to side by the flake's
