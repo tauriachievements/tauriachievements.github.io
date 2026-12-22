@@ -76,8 +76,8 @@ describe('classRows and raceRows', () => {
       ['Pandaren (H)', HORDE_COLOR],
       ['Pandaren (A)', ALLIANCE_COLOR]
     ]);
-    expect(rows[0].icons).toEqual(['assets/race-icons/10-1.gif']);
-    expect(rows[1].icons).toEqual(['assets/race-icons/4-0.gif']);
+    expect(rows[0].icons).toEqual(['assets/race-icons/10-1.webp']);
+    expect(rows[1].icons).toEqual(['assets/race-icons/4-0.webp']);
   });
 });
 
@@ -90,7 +90,7 @@ describe('comboRows', () => {
       [2, 'Night Elf', 'Druid', '20', 50],
       [3, 'Night Elf', 'Demon Hunter', '10', 25]
     ]);
-    expect(rows[0].icons).toEqual(['assets/race-icons/10-1.gif', 'assets/class-icons/12.gif']);
+    expect(rows[0].icons).toEqual(['assets/race-icons/10-1.webp', 'assets/class-icons/12.gif']);
   });
 
   it('ranks the rarest pairs, leaving out any already in the most played list', () => {
@@ -146,7 +146,7 @@ describe('classRaceMatrix', () => {
 
     expect(top?.key).toBe('10:12');
     expect(top && matrixReadout(top)).toEqual({
-      icons: ['assets/race-icons/10-1.gif', 'assets/class-icons/12.gif'],
+      icons: ['assets/race-icons/10-1.webp', 'assets/class-icons/12.gif'],
       race: 'Blood Elf',
       className: 'Demon Hunter',
       color: getClassColor(12),
