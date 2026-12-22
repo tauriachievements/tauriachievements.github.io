@@ -281,3 +281,15 @@ $gold: #f7b500;
   58% { rotate: 3deg; scale: 1.03; }
   80% { rotate: -1deg; scale: 1; }
 }
+
+@keyframes mp-miracle-eyes-flare {
+  0%, 64%, 100% { opacity: 0; }
+  74% { opacity: .9; }
+  80% { opacity: .55; }
+  86% { opacity: .85; }
+}
+
+@keyframes mp-miracle-red-eyes-burn {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .78; }
+}

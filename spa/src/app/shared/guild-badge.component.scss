@@ -8,6 +8,8 @@
 :host(.outlaw-badge.heading) { width: 36px; height: 36px; margin: -7px 0; }
 :host(.endless-badge) { width: 28px; height: 26px; margin: -3px 0; }
 :host(.endless-badge.heading) { width: 36px; height: 33px; margin: -5px 0; }
+:host(.miracle-badge) { width: 26px; height: 27px; margin: -4px 0; }
+:host(.miracle-badge.heading) { width: 34px; height: 36px; margin: -6px 0; }
 :host > svg { width: 100%; height: 100%; overflow: visible; }
 
 .cord { fill: none; stroke: #cbb38a; stroke-width: .9; stroke-linecap: round; }
@@ -65,6 +67,16 @@
 .endless .glint svg { overflow: hidden; }
 .endless .glint-logo { opacity: .9; }
 
+.miracle-lit,
+.miracle-glow,
+.miracle-red-eyes { opacity: 0; }
+:host(:hover) .miracle-lit,
+:host-context(a:hover) .miracle-lit,
+:host-context(a:focus-visible) .miracle-lit,
+:host(:hover) .miracle-red-eyes,
+:host-context(a:hover) .miracle-red-eyes,
+:host-context(a:focus-visible) .miracle-red-eyes { opacity: 1; }
+
 @include motion-safe {
   .nut-left { animation: mp-nut-swing 2.8s infinite; }
   .nut-right { animation: mp-nut-swing 2.8s -.3s infinite; }
@@ -107,4 +119,13 @@
   :host(:hover) .endless .glint-logo,
   :host-context(a:hover) .endless .glint-logo,
   :host-context(a:focus-visible) .endless .glint-logo { animation: mp-endless-sweep-hold 900ms var(--ease-in-out); }
+
+  .miracle-lit { transition: opacity 280ms var(--ease-out); }
+  .miracle-glow { animation: mp-miracle-eyes-flare 4.4s infinite; }
+  :host(:hover) .miracle-glow,
+  :host-context(a:hover) .miracle-glow,
+  :host-context(a:focus-visible) .miracle-glow { animation: none; }
+  :host(:hover) .miracle-red-eyes,
+  :host-context(a:hover) .miracle-red-eyes,
+  :host-context(a:focus-visible) .miracle-red-eyes { animation: mp-miracle-red-eyes-burn 1.6s var(--ease-in-out) infinite; }
 }
