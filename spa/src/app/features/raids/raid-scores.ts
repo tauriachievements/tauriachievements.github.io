@@ -3,6 +3,7 @@ import { matchesRoleFilter, raceFaction, realmSlug, Role, RoleFilter } from '../
 import { ClassAndSpec, LEGION_SPECS, classOptionsFor, fitClassAndSpecTo } from '../../game/wow-specs';
 import { FilterDropdownOption } from '../../shared/filter-dropdown.types';
 import { ScanChange, scanChanges } from '../../shared/scan-change';
+import { samePlaceBy, sharedPlaces } from '../../shared/places';
 import { RaidBoss, RaidSpec, RaidCharacter, RaidMember, RaidKillDetails } from './raid-logs.types';
 import { characterKey, logKey } from './raid-logs';
 
@@ -459,11 +460,13 @@ export interface ScoreFilter {
   realm?: string;
 }
 
+const sameScore = samePlaceBy((entry: CharacterScore) => entry.score);
+
 export function rankScores(scores: readonly CharacterScore[], filter: ScoreFilter = {}): RankedScore[] {
-  return scores
-    .filter(entry => (filter.classId === undefined || entry.character.classId === filter.classId)
-      && (filter.realm === undefined || realmSlug(entry.character.realm) === filter.realm))
-    .map((entry, index) => ({ ...entry, rank: index + 1 }));
+  const shown = scores.filter(entry => (filter.classId === undefined || entry.character.classId === filter.classId)
+    && (filter.realm === undefined || realmSlug(entry.character.realm) === filter.realm));
+  const places = sharedPlaces(shown, sameScore);
+  return shown.map((entry, index) => ({ ...entry, rank: places[index] }));
 }
 
 export function killsBefore(

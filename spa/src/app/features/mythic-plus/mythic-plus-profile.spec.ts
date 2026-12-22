@@ -174,19 +174,19 @@ describe('ranks', () => {
     expect(bloodRanking.find(player => player.key === key)?.score).toBe(75);
   });
 
-  it('shares a rank only on the same score and the same total time', () => {
+  it('shares a rank on the same score whatever the total time, and lists the faster total time first', () => {
     const [a, b, c, d, e] = ['A', 'B', 'C', 'D', 'E'].map(name => member(name));
     const tied = rankPlayers([
-      run('nl', 200, [a, b, c], at(9, 20), 1500),
       run('nl', 200, [d], at(9, 20), 1600),
+      run('nl', 200, [a, b, c], at(9, 20), 1500),
       run('nl', 150, [e])
     ]);
     expect(tied.map(player => player.member.name)).toEqual(['A', 'B', 'C', 'D', 'E']);
-    expect(playerRanks(tied)).toEqual([1, 1, 1, 4, 5]);
+    expect(playerRanks(tied)).toEqual([1, 1, 1, 1, 5]);
     expect(scopeRank(tied, characterKey(c))).toEqual({ rank: 1, position: 3, total: 5 });
-    expect(scopeRank(tied, characterKey(d))).toEqual({ rank: 4, position: 4, total: 5 });
+    expect(scopeRank(tied, characterKey(d))).toEqual({ rank: 1, position: 4, total: 5 });
     expect(scopeRank(tied, characterKey(e))).toEqual({ rank: 5, position: 5, total: 5 });
-    expect(scopeRank(tied, characterKey(d), player => player.member.name !== 'E')).toEqual({ rank: 4, position: 4, total: 4 });
+    expect(scopeRank(tied, characterKey(e), player => player.member.name !== 'A')).toEqual({ rank: 4, position: 4, total: 4 });
   });
 
   it('has no rank for a character outside the scope', () => {

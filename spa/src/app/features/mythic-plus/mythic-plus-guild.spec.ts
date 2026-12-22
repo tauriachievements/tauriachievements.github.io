@@ -206,7 +206,7 @@ describe('rankGuilds', () => {
     expect(guild.topKey?.keyLevel).toBe(16);
   });
 
-  it('ranks by score, then by the summed time of the keys that count, sharing a place only on both', () => {
+  it('ranks by score, lists the shorter summed time of the keys that count first, and shares a place on the same score', () => {
     const ranking = rankGuilds([
       guildRun(outlaws, 'nl', 15, 150, { clearTimeSeconds: 1400 }),
       guildRun(miracle, 'nl', 15, 150, { clearTimeSeconds: 1300 }),
@@ -215,7 +215,7 @@ describe('rankGuilds', () => {
     ], timers);
 
     expect(ranking.map(guild => guild.guild.name)).toEqual(['Apex', 'Miracle', 'Outlaws', 'Weak']);
-    expect(guildRanks(ranking, 'score')).toEqual([1, 1, 3, 4]);
+    expect(guildRanks(ranking, 'score')).toEqual([1, 1, 1, 4]);
   });
 
   it('puts the highest timed key first for Highest key, then the score', () => {
@@ -243,14 +243,20 @@ describe('rankGuilds', () => {
     ], timers, 'runs');
 
     expect(ranking.map(guild => [guild.guild.name, guild.runs])).toEqual([['Miracle', 2], ['Apex', 2], ['Outlaws', 1]]);
-    expect(guildRanks(ranking, 'runs')).toEqual([1, 2, 3]);
+    expect(guildRanks(ranking, 'runs')).toEqual([1, 1, 3]);
   });
 
-  it('shares a place under Highest key and Most runs only when the score and time match too', () => {
-    const runs = [guildRun(outlaws, 'nl', 18, 180), guildRun(miracle, 'nl', 18, 180), guildRun(apex, 'dht', 18, 175)];
+  it('shares a place under Highest key on the same key level and under Most runs on the same count, whatever the score', () => {
+    const runs = [
+      guildRun(outlaws, 'nl', 18, 180),
+      guildRun(miracle, 'nl', 18, 180),
+      guildRun(apex, 'dht', 18, 175),
+      guildRun({ name: 'Weak', realm: 'WoD' }, 'nl', 17, 170),
+      guildRun({ name: 'Weak', realm: 'WoD' }, 'dht', 17, 170)
+    ];
 
-    expect(guildRanks(rankGuilds(runs, timers, 'key'), 'key')).toEqual([1, 1, 3]);
-    expect(guildRanks(rankGuilds(runs, timers, 'runs'), 'runs')).toEqual([1, 1, 3]);
+    expect(guildRanks(rankGuilds(runs, timers, 'key'), 'key')).toEqual([1, 1, 1, 4]);
+    expect(guildRanks(rankGuilds(runs, timers, 'runs'), 'runs')).toEqual([1, 2, 2, 2]);
   });
 });
 

@@ -274,7 +274,7 @@
                       {{ player.name }}
                     </a>
                   </span>
-                  <span class="realm-inline"><span class="realm-name">{{ player.realm }}</span>@if (player.guild) {<span class="guild-inline">· {{ player.guild }}</span>}<ng-container *ngTemplateOutlet="rankMove; context: { $implicit: change(player) }" /></span>
+                  <span class="realm-inline"><span class="rank-inline">#{{ rank(index) }}</span><ng-container *ngTemplateOutlet="rankMove; context: { $implicit: change(player) }" /><span class="realm-name">{{ player.realm }}</span>@if (player.guild) {<span class="guild-inline">· {{ player.guild }}</span>}</span>
                 </td>
                 <td class="guild"><span class="guild-name" [attr.title]="player.guild || null">{{ player.guild }}</span></td>
                 <td class="realm">{{ player.realm }}</td>

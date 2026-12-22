@@ -52,12 +52,26 @@ function sortByRanking(playersInAchievementOrder, rankingName) {
     : [...playersInAchievementOrder].sort(compareByFields(fields));
 }
 
+function sharedPlaces(ordered, value) {
+  const places = [];
+  ordered.forEach((entry, index) => {
+    places.push(index > 0 && value(entry) === value(ordered[index - 1]) ? places[index - 1] : index + 1);
+  });
+  return places;
+}
+
+function rankPlaces(sortedPlayers, rankingName) {
+  const [field] = RANKINGS[rankingName];
+  return sharedPlaces(sortedPlayers, (player) => player[field]);
+}
+
 function buildRankMap(playersInAchievementOrder, rankingName) {
   const ranks = new Map();
   const sorted = sortByRanking(playersInAchievementOrder, rankingName);
+  const places = rankPlaces(sorted, rankingName);
 
   for (let index = 0; index < sorted.length; index++) {
-    ranks.set(getPlayerKey(sorted[index]), index + 1);
+    ranks.set(getPlayerKey(sorted[index]), places[index]);
   }
 
   return ranks;
@@ -68,6 +82,8 @@ module.exports = {
   buildRankMap,
   compareAchievementPoints,
   getPlayerKey,
+  rankPlaces,
+  sharedPlaces,
   sortByAchievementPoints,
   sortByRanking,
 };

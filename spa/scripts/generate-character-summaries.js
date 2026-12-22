@@ -3,7 +3,7 @@ const path = require("node:path");
 const { importAppModule } = require("./app-modules");
 const { fnv1a } = require("./generate-arena-characters");
 const { newest } = require("./generate-hall-of-fame");
-const { sortByAchievementPoints } = require("./player-ranking");
+const { rankPlaces, sortByAchievementPoints } = require("./player-ranking");
 const { readCountedBossKills } = require("./raid-log-files");
 
 const SRC_DIR = path.join(__dirname, "..", "src");
@@ -192,6 +192,7 @@ function addArena(characters, srcDir, { arena }) {
   return ARENA_BRACKETS.map((bracket) => {
     const ladder = readJson(srcDir, arena.getArenaLadderFile(bracket));
     const rows = arena.sortArenaRows(arena.toArenaRows(ladder.players, arena.DEFAULT_MIN_GAMES), "rating", "desc");
+    const ranks = arena.arenaRanks(rows, "rating");
     rows.forEach((row, position) => {
       const entry = characters.entry({
         name: row.name,
@@ -202,7 +203,7 @@ function addArena(characters, srcDir, { arena }) {
         guild: row.guild ?? "",
       });
       entry.arena = entry.arena ?? {};
-      entry.arena[bracket] = { rating: row.rating, rank: position + 1, ranked: rows.length, wins: row.wins, games: row.games };
+      entry.arena[bracket] = { rating: row.rating, rank: ranks[position], ranked: rows.length, wins: row.wins, games: row.games };
     });
     return ladder.generatedAt;
   });
@@ -210,6 +211,7 @@ function addArena(characters, srcDir, { arena }) {
 
 function addLadder(characters, ladderPlayers) {
   const ranked = sortByAchievementPoints(ladderPlayers);
+  const ranks = rankPlaces(ranked, "achievementPoints");
   ranked.forEach((player, position) => {
     const entry = characters.get(player.realm, player.name);
     if (!entry) {
@@ -221,7 +223,7 @@ function addLadder(characters, ladderPlayers) {
       race: player.race,
       gender: player.gender,
       guild: player.guild ?? "",
-      ladder: { points: player.achievementPoints, rank: position + 1, ranked: ranked.length },
+      ladder: { points: player.achievementPoints, rank: ranks[position], ranked: ranked.length },
     });
   });
 }

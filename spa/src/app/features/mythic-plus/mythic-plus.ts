@@ -3,6 +3,7 @@ import { LEGION_SPECS, LegionSpec, specFor } from '../../game/wow-specs';
 import { formatClock } from '../../shared/time-format';
 import { foldName } from '../../shared/search-suggestions';
 import { scoreColor, scoreTiers } from '../../shared/score-quality';
+import { sharedPlaces } from '../../shared/places';
 
 export interface MythicPlusSeason {
   id: string;
@@ -689,8 +690,8 @@ export function comparePlaces(a: Pick<PlayerScore, 'score' | 'totalTime'>, b: Pi
   return b.score - a.score || a.totalTime - b.totalTime;
 }
 
-export function samePlace(a: Pick<PlayerScore, 'score' | 'totalTime'>, b: Pick<PlayerScore, 'score' | 'totalTime'>): boolean {
-  return a.score === b.score && a.totalTime === b.totalTime;
+export function samePlace(a: Pick<PlayerScore, 'score'>, b: Pick<PlayerScore, 'score'>): boolean {
+  return a.score === b.score;
 }
 
 export interface ScopeRank {
@@ -726,12 +727,8 @@ export function scopeRank(
   return found === undefined ? undefined : { ...found, total };
 }
 
-export function playerRanks(ranking: readonly Pick<PlayerScore, 'score' | 'totalTime'>[]): number[] {
-  const ranks: number[] = [];
-  ranking.forEach((player, index) => {
-    ranks.push(index > 0 && samePlace(player, ranking[index - 1]) ? ranks[index - 1] : index + 1);
-  });
-  return ranks;
+export function playerRanks(ranking: readonly Pick<PlayerScore, 'score'>[]): number[] {
+  return sharedPlaces(ranking, samePlace);
 }
 
 export function isBetterRun(

@@ -4,21 +4,26 @@ export interface ScanChange {
   readonly isNew: boolean;
 }
 
+import { SamePlace, samePlaceBy, sharedPlaces } from './places';
+
 export const SINCE_LAST_SCAN = 'since the last scan';
 
 export function scanChanges<T>(
   current: readonly T[],
   previous: readonly T[],
   key: (entry: T) => string,
-  value: (entry: T) => number
+  value: (entry: T) => number,
+  same: SamePlace<T> = samePlaceBy(value)
 ): Map<string, ScanChange> {
-  const before = new Map(previous.map((entry, index) => [key(entry), { rank: index + 1, value: value(entry) }]));
+  const previousPlaces = sharedPlaces(previous, same);
+  const before = new Map(previous.map((entry, index) => [key(entry), { rank: previousPlaces[index], value: value(entry) }]));
+  const places = sharedPlaces(current, same);
   const changes = new Map<string, ScanChange>();
 
   current.forEach((entry, index) => {
     const entryKey = key(entry);
     const earlier = before.get(entryKey);
-    const rank = index + 1;
+    const rank = places[index];
     const now = value(entry);
     if (!earlier) {
       changes.set(entryKey, { rank: 0, value: 0, isNew: true });

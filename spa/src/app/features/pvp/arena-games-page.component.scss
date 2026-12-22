@@ -443,6 +443,7 @@ app-pager {
 }
 
 @media (min-width: $phone-breakpoint + 1) and (max-width: 1031px) {
+  .rank-inline,
   .realm-inline .rank-move,
   .realm-inline .rank-new { display: none; }
 }
@@ -476,6 +477,9 @@ app-pager {
     a { font-size: 0.84rem; }
 
     .rank { display: none; }
+    .rank-inline { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .realm-name { flex: 0 1 auto; min-width: 0; margin-left: 6px; @include truncate; }
+    .guild-inline { flex: 1 1 0; }
     .spec-icon { width: 16px; height: 16px; }
     tbody tr.title-group td { padding: 9px 10px 8px; }
     .label-short { display: inline; }

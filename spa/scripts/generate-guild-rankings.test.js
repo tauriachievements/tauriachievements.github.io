@@ -24,6 +24,23 @@ test("ranks guilds by members among the top N players", () => {
   assert.equal(top3.achievementGuilds[0].topMemberName, "A1");
 });
 
+test("guilds with the same number of members share a rank, the higher total listed first", () => {
+  const players = [
+    player("B1", "Bravo", 1000, 0),
+    player("A1", "Alpha", 900, 0),
+    player("A2", "Alpha", 850, 0),
+    player("B2", "Bravo", 800, 0),
+    player("C1", "Charlie", 700, 0),
+  ];
+
+  const guilds = buildGuildRankingsSnapshot(players, [10]).limits[10].achievementGuilds;
+
+  assert.deepEqual(
+    guilds.map((guild) => [guild.rank, guild.guild, guild.playerCount]),
+    [[1, "Bravo", 2], [1, "Alpha", 2], [3, "Charlie", 1]]
+  );
+});
+
 test("honorable-kill rankings use the honorable-kill leaderboard", () => {
   const players = [
     player("Rich", "Alpha", 5000, 1),

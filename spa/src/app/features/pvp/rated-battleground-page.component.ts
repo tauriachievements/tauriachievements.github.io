@@ -44,7 +44,8 @@ import {
   matchesBeforeScan,
   metricValue,
   rankRatedPlayers,
-  ratedPlayerChanges
+  ratedPlayerChanges,
+  ratedPlayerRanks
 } from './rated-battleground-stats';
 import { RatedBattlegroundsService } from './rated-battlegrounds.service';
 import { RatedBattlegroundPlayerHistoryComponent } from './rated-battleground-player-history.component';
@@ -127,6 +128,7 @@ export class RatedBattlegroundPageComponent implements OnInit {
   });
   readonly analytics = computed(() => buildRatedBattlegroundAnalytics(this.filteredMatches()));
   readonly rankedPlayers = computed(() => rankRatedPlayers(this.analytics().players, this.selectedMetric()));
+  private readonly playerRanks = computed(() => ratedPlayerRanks(this.rankedPlayers(), this.selectedMetric()));
   private readonly previousMatches = computed(() => matchesBeforeScan(this.filteredMatches(), this.newMatches()));
   private readonly changes = computed(() => {
     const previous = this.previousMatches();
@@ -249,7 +251,7 @@ export class RatedBattlegroundPageComponent implements OnInit {
   }
 
   playerRank(index: number): number {
-    return (this.currentLeaderboardPage() - 1) * LEADERBOARD_PAGE_SIZE + index + 1;
+    return this.playerRanks()[(this.currentLeaderboardPage() - 1) * LEADERBOARD_PAGE_SIZE + index];
   }
 
   selectMatch(matchId: number): void {

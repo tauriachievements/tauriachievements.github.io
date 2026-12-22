@@ -2,6 +2,7 @@ import { getClassColor as getSharedClassColor } from '../../game/class-colors';
 import { CLASS_NAMES, Role } from '../../game/wow';
 import { specById } from '../../game/wow-specs';
 import { ScanChange, scanChanges, signedChange } from '../../shared/scan-change';
+import { SamePlace, samePlaceBy, sharedPlaces } from '../../shared/places';
 import { BattlegroundCollectorState } from './battlegrounds.service';
 
 export interface RatedBattlegroundCharacter {
@@ -341,6 +342,16 @@ export function rankRatedPlayers(
     || left.name.localeCompare(right.name));
 }
 
+export function ratedPlayerRanks(ranked: readonly RatedPlayerSummary[], metric: RatedLeaderboardMetric): number[] {
+  return sharedPlaces(ranked, sameRatedPlace(metric));
+}
+
+function sameRatedPlace(metric: RatedLeaderboardMetric): SamePlace<RatedPlayerSummary> {
+  return metric === 'damage' || metric === 'healing'
+    ? samePlaceBy(player => metricValue(player, metric))
+    : samePlaceBy(player => Math.round(metricValue(player, metric)));
+}
+
 export interface RatedNewMatches {
   readonly since: string;
   readonly matchIds: ReadonlySet<number>;
@@ -375,7 +386,8 @@ export function ratedPlayerChanges(
     ranked,
     rankRatedPlayers(buildRatedBattlegroundAnalytics(previousMatches).players, metric),
     player => player.key,
-    player => metricValue(player, metric)
+    player => metricValue(player, metric),
+    sameRatedPlace(metric)
   );
 }
 

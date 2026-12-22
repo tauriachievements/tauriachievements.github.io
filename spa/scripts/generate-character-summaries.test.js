@@ -8,7 +8,11 @@ const {
   generateCharacterSummaries,
 } = require("./generate-character-summaries");
 const { fnv1a } = require("./generate-arena-characters");
-const { sourceDir, tempDir } = require("./source-data.fixture");
+const { arenaPlayer, sourceDir, tempDir, writeJson } = require("./source-data.fixture");
+
+function arenaField(count) {
+  return Array.from({ length: count }, (_, index) => ({ ...arenaPlayer(`Field${index}`, 1500 + index), guid: 10 + index }));
+}
 
 const LADDER = [
   { name: "Sósa", realm: "Evermoon", race: 10, gender: 0, playerClass: 8, guild: "Skill Issue", achievementPoints: 20000, honorableKills: 5 },
@@ -56,6 +60,22 @@ test("buildCharacterSummaries sums up each character's raid, Mythic+ and arena s
     "2v2": { rating: 1500, rank: 10, ranked: 10, wins: 60, games: 70 },
     "3v3": { rating: 1500, rank: 10, ranked: 10, wins: 60, games: 70 },
   });
+});
+
+test("buildCharacterSummaries shares a ladder rank on the same points and an arena rank on the same rating", async () => {
+  const srcDir = sourceDir();
+  writeJson(srcDir, "arena-ladder-2v2.json", {
+    version: 2, bracket: "2v2", seasonStart: "2026-09-16", generatedAt: "2026-12-10T22:17:05Z",
+    players: [arenaPlayer("Glad", 2800), { ...arenaPlayer("Twin", 2800), guid: 2 }, ...arenaField(8)],
+  });
+  const ladder = [LADDER[0], { ...LADDER[1], achievementPoints: 20000, honorableKills: 50 }];
+
+  const { characters } = await buildCharacterSummaries(srcDir, ladder);
+
+  assert.deepEqual(find(characters, "Evermoon", "Sósa").ladder, { points: 20000, rank: 1, ranked: 2 });
+  assert.equal(find(characters, "Evermoon", "Glad").arena["2v2"].rank, 1);
+  assert.equal(find(characters, "Evermoon", "Twin").arena["2v2"].rank, 1);
+  assert.equal(find(characters, "Evermoon", "Field7").arena["2v2"].rank, 3);
 });
 
 test("buildCharacterSummaries leaves out invalid kills and runs, and characters with nothing but a ladder row", async () => {

@@ -9,6 +9,7 @@ import {
   DEFAULT_MIN_GAMES,
   TitleCutoff,
   arenaPlayerKey,
+  arenaRanks,
   arenaRatingChanges,
   getTitle,
   getTitleCutoffs,
@@ -163,7 +164,7 @@ export function arenaStanding(ladder: ArenaLadderFile, realm: string, name: stri
   const cutoffs = getTitleCutoffs(rows, ARENA_TITLES[ladder.bracket]);
   return {
     player,
-    rank: index + 1,
+    rank: arenaRanks(rows, 'rating')[index],
     activePlayers: rows.filter(row => row.isActive).length,
     title: player.isActive ? getTitle(player.rating, cutoffs) : undefined,
     change: arenaRatingChanges(ladder, DEFAULT_MIN_GAMES).get(arenaPlayerKey(player))

@@ -334,6 +334,20 @@ describe('scoreCharacters', () => {
     expect(rankScores(scores, { classId: 2 })).toEqual([]);
   });
 
+  it('shares a rank on the same score shown, and lists the higher unrounded score first', () => {
+    const tied = [
+      [kill(0, 1, [[character('Best'), fire, 1000], [character('Low'), fire, 500], [character('High'), fire, 500.05], [character('Next'), fire, 400]])],
+      [], [], []
+    ];
+    const ranked = rankScores(scoreCharacters(bosses, tied, 'dps'));
+    expect(ranked.map(entry => [entry.rank, entry.character.name, entry.score])).toEqual([
+      [1, 'Best', MAX_SCORE],
+      [2, 'High', 3484],
+      [2, 'Low', 3484],
+      [4, 'Next', Math.floor(MAX_SCORE * .4)]
+    ]);
+  });
+
   it('scores a spec on the kills played as it, against the best of any damage spec', () => {
     const fireOnly = scoreCharacters(bosses, bossKills, 'dps', fire.id);
     expect(fireOnly.map(entry => [entry.character.name, entry.score, entry.killed])).toEqual([

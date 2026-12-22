@@ -7,6 +7,7 @@ import {
   TitleCutoff,
   arenaGroupHeadings,
   arenaGroupKey,
+  arenaRanks,
   countArenaGroups,
   filterArenaRows,
   formatGroupCount,
@@ -206,6 +207,35 @@ describe('sortArenaRows', () => {
   });
 });
 
+describe('arenaRanks', () => {
+  const ranked = (players: ArenaPlayer[], key: Parameters<typeof sortArenaRows>[1], direction: 'asc' | 'desc' = 'desc') => {
+    const sorted = sortArenaRows(toArenaRows(players, 50), key, direction);
+    const ranks = arenaRanks(sorted, key);
+    return sorted.map((row, index) => [ranks[index], row.name]);
+  };
+
+  it('numbers the rows in the order shown, and the same rating shares a place', () => {
+    const players = [player('Bravo', 30, 40, 2100), player('Alpha', 40, 20, 2100), player('Delta', 60, 40, 1700), player('Charlie', 31, 29, 1900)];
+
+    expect(ranked(players, 'rating')).toEqual([[1, 'Bravo'], [1, 'Alpha'], [3, 'Charlie'], [4, 'Delta']]);
+    expect(ranked(players, 'rating', 'asc')).toEqual([[1, 'Delta'], [2, 'Charlie'], [3, 'Bravo'], [3, 'Alpha']]);
+  });
+
+  it('starts a new place where the players under the minimum games begin, even on the same rating', () => {
+    const players = [player('Active', 30, 30, 1500), player('Waiting', 10, 10, 1500), player('Also', 5, 5, 1500)];
+
+    expect(ranked(players, 'rating')).toEqual([[1, 'Active'], [2, 'Waiting'], [2, 'Also']]);
+  });
+
+  it('shares a place on the same value of the column sorted by, the win rate as the table shows it', () => {
+    const players = [player('Even', 111, 89, 1600), player('Close', 1000, 802, 1500), player('Lower', 110, 90, 2000)];
+
+    expect(ranked(players, 'winRate')).toEqual([[1, 'Even'], [1, 'Close'], [3, 'Lower']]);
+    expect(ranked([player('A', 40, 20, 1600), player('B', 20, 40, 1500), player('C', 50, 20, 1400)], 'games'))
+      .toEqual([[1, 'C'], [2, 'A'], [2, 'B']]);
+  });
+});
+
 describe('getTitleCutoffs', () => {
   const field = (ratings: number[]) =>
     toArenaRows(ratings.map((rating, index) => player(`P${index}`, 30, 30, rating)), 50);
@@ -353,15 +383,36 @@ describe('arenaRatingChanges', () => {
     ]);
   });
 
-  it('orders the previous ladder like the table: rating, then more games', () => {
+  it('ranks the previous ladder like the table: the same rating shares a place, whatever the games', () => {
     const players = [
       scanned(player('Alpha', 30, 30, 2000), 1, 1800, 60),
       scanned(player('Bravo', 30, 40, 1990), 2, 1800, 70)
     ];
 
     expect(changes(players)).toEqual([
-      ['Evermoon::1', { rank: 1, value: 200, isNew: false }],
+      ['Evermoon::1', { rank: 0, value: 200, isNew: false }],
       ['Evermoon::2', { rank: -1, value: 190, isNew: false }]
+    ]);
+  });
+
+  it('starts a new place where the players under the minimum begin, even on the same rating', () => {
+    const players = [
+      scanned(player('Active', 30, 30, 1500), 1, 1500, 60),
+      scanned(player('Waiting', 10, 10, 1500), 2, 1490, 18)
+    ];
+
+    expect(changes(players)).toEqual([['Evermoon::2', { rank: 0, value: 10, isNew: false }]]);
+  });
+
+  it('gives no rank change to players who share a rating in both scans', () => {
+    const players = [
+      scanned(player('Alpha', 30, 30, 2000), 1, 1900, 55),
+      scanned(player('Bravo', 30, 40, 2000), 2, 1900, 65)
+    ];
+
+    expect(changes(players)).toEqual([
+      ['Evermoon::2', { rank: 0, value: 100, isNew: false }],
+      ['Evermoon::1', { rank: 0, value: 100, isNew: false }]
     ]);
   });
 

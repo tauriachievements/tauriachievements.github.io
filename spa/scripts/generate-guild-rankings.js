@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { sortByAchievementPoints, sortByRanking } = require("./player-ranking");
+const { sharedPlaces, sortByAchievementPoints, sortByRanking } = require("./player-ranking");
 
 const outputDir = path.join(__dirname, "..", "src", "assets", "data");
 const outputPath = path.join(outputDir, "guilds.snapshot.json");
@@ -67,10 +67,12 @@ function buildGuildRanking(players, metric) {
     }
   }
 
-  return Array.from(guilds.values())
-    .sort(compareGuilds)
+  const sorted = Array.from(guilds.values()).sort(compareGuilds);
+  const ranks = sharedPlaces(sorted, (guild) => guild.playerCount);
+
+  return sorted
     .map((guild, index) => ({
-      rank: index + 1,
+      rank: ranks[index],
       key: guild.key,
       guild: guild.guild,
       realm: guild.realm,

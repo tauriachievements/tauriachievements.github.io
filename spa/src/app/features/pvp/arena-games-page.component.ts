@@ -24,6 +24,7 @@ import {
   arenaGroupHeadings,
   arenaGroupKey,
   arenaPlayerKey,
+  arenaRanks,
   arenaRatingChanges,
   arenaUrlParams,
   countArenaGroups,
@@ -122,6 +123,7 @@ export class ArenaGamesPageComponent implements OnInit {
     filterArenaRows(this.rows(), { classId: this.classFilter(), spec: this.specFilter() })
   );
   readonly players = computed(() => sortArenaRows(this.shownRows(), this.sortKey(), this.sortDirection()));
+  private readonly ranks = computed(() => arenaRanks(this.players(), this.sortKey()));
   readonly pages = computed(() => pageCount(this.players().length, ARENA_PAGE_SIZE));
   readonly currentPage = computed(() => Math.min(this.page(), this.pages()));
   readonly pageRows = computed(() => pageSlice(this.players(), this.currentPage(), ARENA_PAGE_SIZE));
@@ -255,7 +257,7 @@ export class ArenaGamesPageComponent implements OnInit {
   }
 
   rank(index: number): number {
-    return (this.currentPage() - 1) * ARENA_PAGE_SIZE + index + 1;
+    return this.ranks()[(this.currentPage() - 1) * ARENA_PAGE_SIZE + index];
   }
 
   ariaSort(key: ArenaSortKey): string | null {
