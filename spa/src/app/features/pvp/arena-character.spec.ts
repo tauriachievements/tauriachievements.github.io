@@ -127,4 +127,12 @@ describe('arenaStanding', () => {
   it('finds nobody who is not on the ladder', () => {
     expect(arenaStanding(ladder, 'Tauri', 'Diaara')).toBeUndefined();
   });
+
+  it('shares the rank of a player above on the same rating', () => {
+    const tied = { ...ladder, players: [...ladder.players, ladderPlayer('Twin', 2561, 400, { guid: 99999 })] };
+
+    expect(arenaStanding(tied, 'Evermoon', 'Twin')?.rank).toBe(2);
+    expect(arenaStanding(tied, 'Evermoon', 'Diaara')?.rank).toBe(2);
+    expect(arenaStanding(tied, 'Evermoon', 'Filler0')?.rank).toBe(4);
+  });
 });

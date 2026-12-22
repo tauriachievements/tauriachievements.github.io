@@ -1,8 +1,12 @@
 import { realmSlug } from '../../game/wow';
 import { foldName } from '../../shared/search-suggestions';
+import { samePlaceBy, sharedPlaces } from '../../shared/places';
+import { playedMinutes } from './played-time';
 
 export const PLAYED_SINCE_LEGION_FILE = 'assets/data/played-since-legion.snapshot.json';
 export const PLAYED_SINCE_LEGION_PAGE_SIZE = 50;
+
+const samePlayedMinute = samePlaceBy((player: PlayedSinceLegionEntry) => playedMinutes(player.played));
 
 export interface PlayedSinceLegionEntry {
   readonly name: string;
@@ -64,9 +68,11 @@ export function playedSinceLegionRows(
   const days = daysSinceLaunch(file);
   const needle = foldName(search?.trim() ?? '');
 
-  return file.players
-    .filter(player => (!realm || realmSlug(player.realm) === realm) && (classId === undefined || player.class === classId))
-    .map((player, index) => ({ ...player, rank: index + 1, perDay: days > 0 ? player.played / days : 0 }))
+  const shown = file.players
+    .filter(player => (!realm || realmSlug(player.realm) === realm) && (classId === undefined || player.class === classId));
+  const places = sharedPlaces(shown, samePlayedMinute);
+  return shown
+    .map((player, index) => ({ ...player, rank: places[index], perDay: days > 0 ? player.played / days : 0 }))
     .filter(row => !needle || foldName(row.name).includes(needle) || foldName(row.guild).includes(needle));
 }
 

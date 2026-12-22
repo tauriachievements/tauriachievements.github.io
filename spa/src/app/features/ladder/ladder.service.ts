@@ -3,6 +3,7 @@ import { Observable, map } from 'rxjs';
 import { Player, PlayerRankingField, PlayerRankings } from '../../players/character.model';
 import { LadderRow, LadderSort } from './ladder.types';
 import { DataSyncService, PlayerDataset } from '../../players/data-sync.service';
+import { samePlaceBy, sharedPlaces } from '../../shared/places';
 
 export interface LadderQuery {
   realm?: string;
@@ -58,6 +59,7 @@ export class LadderService {
   private indexedSource?: Player[];
   private indexedPlayers: IndexedLadderPlayer[] = [];
   private readonly sortedIndexes = new Map<LadderSort, IndexedLadderPlayer[]>();
+  private readonly sortedPlaces = new Map<LadderSort, number[]>();
 
   getLadder(sort: LadderSort, query: LadderQuery): Observable<LadderRow[]> {
     return this.dataSyncService.getDataset().pipe(
@@ -66,7 +68,7 @@ export class LadderService {
 
         return this.hasCohortFilter(query)
           ? this.collectFilteredPage(sortedPlayers, sort, dataset.rankings, query)
-          : this.collectPage(sortedPlayers, query);
+          : this.collectPage(sortedPlayers, this.getPlaces(dataset, sort), query);
       })
     );
   }
@@ -77,31 +79,48 @@ export class LadderService {
 
     return this.dataSyncService.getDataset().pipe(
       map((dataset) => {
-        const achievementRank = this.findRank(this.getSortedIndex(dataset, 'achievementPoints'), nameLower, realmLower);
-        const honorableKillRank = this.findRank(this.getSortedIndex(dataset, 'honorableKills'), nameLower, realmLower);
+        const byPoints = this.findRank(dataset, 'achievementPoints', nameLower, realmLower);
+        const byKills = this.findRank(dataset, 'honorableKills', nameLower, realmLower);
 
-        if (!achievementRank || !honorableKillRank) {
+        if (!byPoints || !byKills) {
           return undefined;
         }
 
         return {
-          ...this.getSortedIndex(dataset, 'achievementPoints')[achievementRank - 1].player,
-          achievementRank,
-          honorableKillRank
+          ...byPoints.player,
+          achievementRank: byPoints.rank,
+          honorableKillRank: byKills.rank
         };
       })
     );
   }
 
-  private findRank(players: IndexedLadderPlayer[], nameLower: string, realmLower: string): number {
+  private findRank(
+    dataset: PlayerDataset,
+    sort: LadderSort,
+    nameLower: string,
+    realmLower: string
+  ): { player: Player; rank: number } | undefined {
+    const players = this.getSortedIndex(dataset, sort);
     for (let index = 0; index < players.length; index++) {
       const player = players[index];
       if (player.nameLower === nameLower && player.player.realm.toLowerCase() === realmLower) {
-        return index + 1;
+        return { player: player.player, rank: this.getPlaces(dataset, sort)[index] };
       }
     }
 
-    return 0;
+    return undefined;
+  }
+
+  private getPlaces(dataset: PlayerDataset, sort: LadderSort): number[] {
+    const sorted = this.getSortedIndex(dataset, sort);
+    let places = this.sortedPlaces.get(sort);
+    if (!places) {
+      places = ladderPlaces(sorted, sort);
+      this.sortedPlaces.set(sort, places);
+    }
+
+    return places;
   }
 
   private getSortedIndex(dataset: PlayerDataset, sort: LadderSort): IndexedLadderPlayer[] {
@@ -113,6 +132,7 @@ export class LadderService {
         guildLower: player.guild.toLowerCase()
       }));
       this.sortedIndexes.clear();
+      this.sortedPlaces.clear();
     }
 
     let sorted = this.sortedIndexes.get(sort);
@@ -134,13 +154,14 @@ export class LadderService {
     query: LadderQuery
   ): LadderRow[] {
     const cohort = sortedPlayers.filter((player) => this.matchesFilters(player, query, undefined));
+    const places = ladderPlaces(cohort, sort);
     const rankDeltaField = RANK_DELTA_FIELD[sort];
     const rankDeltaByKey = rankDeltaField
-      ? this.buildCohortRankDeltas(cohort, rankings?.[sort] ?? [sort])
+      ? this.buildCohortRankDeltas(cohort, places, rankings?.[sort] ?? [sort])
       : new Map<string, number>();
     const normalizedSearch = query.search?.trim().toLowerCase();
 
-    const visible = this.collectRanked(cohort, query.limit, (player) => this.matchesSearch(player, normalizedSearch));
+    const visible = this.collectRanked(cohort, places, query.limit, (player) => this.matchesSearch(player, normalizedSearch));
 
     return rankDeltaField
       ? visible.map(({ player, rank }) => ({
@@ -152,11 +173,12 @@ export class LadderService {
 
   private buildCohortRankDeltas(
     cohort: IndexedLadderPlayer[],
+    places: readonly number[],
     fields: readonly PlayerRankingField[]
   ): Map<string, number> {
     const currentRank = new Map<string, number>();
     cohort.forEach((player, index) => {
-      currentRank.set(this.getPlayerKey(player.player), index + 1);
+      currentRank.set(this.getPlayerKey(player.player), places[index]);
     });
 
     const previousOrder = cohort
@@ -164,10 +186,11 @@ export class LadderService {
       .sort((left, right) =>
         compareByFields(left.player, right.player, fields, previousValue)
         || this.getPlayerKey(left.player).localeCompare(this.getPlayerKey(right.player)));
+    const previousPlaces = ladderPlaces(previousOrder, fields[0], previousValue);
 
     const previousRank = new Map<string, number>();
     previousOrder.forEach((player, index) => {
-      previousRank.set(this.getPlayerKey(player.player), index + 1);
+      previousRank.set(this.getPlayerKey(player.player), previousPlaces[index]);
     });
 
     const rankDeltaByKey = new Map<string, number>();
@@ -189,14 +212,15 @@ export class LadderService {
     return realmActive || factionActive || classActive;
   }
 
-  private collectPage(players: IndexedLadderPlayer[], query: LadderQuery): LadderRow[] {
+  private collectPage(players: IndexedLadderPlayer[], places: readonly number[], query: LadderQuery): LadderRow[] {
     const normalizedSearch = query.search?.trim().toLowerCase();
 
-    return this.collectRanked(players, query.limit, (player) => this.matchesFilters(player, query, normalizedSearch));
+    return this.collectRanked(players, places, query.limit, (player) => this.matchesFilters(player, query, normalizedSearch));
   }
 
   private collectRanked(
     ladder: IndexedLadderPlayer[],
+    places: readonly number[],
     limit: number,
     matches: (player: IndexedLadderPlayer) => boolean
   ): LadderRow[] {
@@ -205,7 +229,7 @@ export class LadderService {
 
     for (let index = 0; index < ladder.length && rows.length < safeLimit; index++) {
       if (matches(ladder[index])) {
-        rows.push({ player: ladder[index].player, rank: index + 1 });
+        rows.push({ player: ladder[index].player, rank: places[index] });
       }
     }
 
@@ -252,6 +276,14 @@ function currentValue(player: Player, field: PlayerRankingField): number {
 function previousValue(player: Player, field: PlayerRankingField): number {
   const deltaField = DELTA_FIELD[field];
   return deltaField ? player[field] - player[deltaField] : player[field];
+}
+
+function ladderPlaces(
+  ladder: readonly IndexedLadderPlayer[],
+  field: PlayerRankingField,
+  valueOf: (player: Player, field: PlayerRankingField) => number = currentValue
+): number[] {
+  return sharedPlaces(ladder, samePlaceBy((entry) => valueOf(entry.player, field)));
 }
 
 function compareByFields(

@@ -3,6 +3,7 @@ import { RACE_NAMES } from '../../game/wow';
 import { specById } from '../../game/wow-specs';
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
 import { ScanChange, scanChanges } from '../../shared/scan-change';
+import { SamePlace, sharedPlaces } from '../../shared/places';
 
 export type ArenaBracket = '2v2' | '3v3';
 export const ARENA_BRACKETS: readonly ArenaBracket[] = ['2v2', '3v3'];
@@ -291,6 +292,18 @@ export function sortArenaRows<
   );
 }
 
+export function arenaRanks<K extends ArenaSortKey, T extends Pick<ArenaPlayerRow, K | 'isActive'>>(
+  sorted: readonly T[],
+  key: K
+): number[] {
+  return sharedPlaces(sorted, sameArenaPlace(key));
+}
+
+function sameArenaPlace<K extends ArenaSortKey, T extends Pick<ArenaPlayerRow, K | 'isActive'>>(key: K): SamePlace<T> {
+  const shown = (row: T) => key === 'winRate' ? Math.round(row[key] * 1000) : row[key];
+  return (a, b) => a.isActive === b.isActive && shown(a) === shown(b);
+}
+
 export function arenaPlayerKey(player: Pick<ArenaPlayer, 'realm' | 'guid'>): string {
   return `${player.realm}::${player.guid}`;
 }
@@ -305,7 +318,7 @@ export function arenaRatingChanges(
 
   const current = sortArenaRows(toArenaRows(players, minGames), 'rating', 'desc');
   const previous = sortArenaRows(previousLadder(players, minGames), 'rating', 'desc');
-  const changes = scanChanges(current, previous, arenaPlayerKey, player => player.rating);
+  const changes = scanChanges(current, previous, arenaPlayerKey, player => player.rating, sameArenaPlace('rating'));
   const wasInactive = new Set(previous.filter(player => !player.isActive).map(arenaPlayerKey));
 
   for (const player of current) {

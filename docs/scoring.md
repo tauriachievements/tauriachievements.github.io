@@ -5,6 +5,42 @@ another site's numbers, and players compare them. **Changing any rule here is an
 decision: ask first.** When a rule does change, change its tests first and see them fail
 ([testing.md](testing.md)), then its code and the page that explains it, in the same PR.
 
+## Shared places
+
+The owner's rule of 22 December 2026 (issue #390): **on every player and guild leaderboard,
+everyone who shows the same number has the same rank, and the places they take are skipped**
+(1, 1, 3), as in sports.
+
+- **Code:** `sharedPlaces` and `samePlaceBy` in `spa/src/app/shared/places.ts`; for the build's
+  ladder files, `sharedPlaces` and `rankPlaces` in `spa/scripts/player-ranking.js`.
+- **The number** is the one the leaderboard ranks by, as its row shows it:
+  - the achievement ladder: the ranking's own value (points, honorable kills, achievements,
+    played time to the minute, appearances, item level or mounts);
+  - Played Since Legion: the time played to the minute;
+  - Guild Rankings: the members counted;
+  - the raid leaderboard: the score, which the row shows rounded down;
+  - Arena: the column sorted by (the rating by default; the win rate to the tenth of a percent
+    the row shows), and only inside one group: an active player never shares a place with one
+    under the minimum games;
+  - rated battlegrounds: the picked metric, damage and healing in full (the row shortens them
+    to "1.2M"), the others to the whole number shown;
+  - Mythic+ players: the score; Mythic+ guilds: the order's number (the score, the highest
+    key's level or the runs).
+- **The rows keep their order.** What used to break a tie (honorable kills, a raid score's
+  hidden decimals, the Mythic+ total time, more games) still decides who is listed first among
+  the players who share a place, but no longer their rank.
+- **Everywhere the rank shows again** uses the same places: the changes since the last scan
+  (both rankings are numbered this way, so two players who share a place in both scans don't
+  move), the character overview, the Mythic+ profile's rank tiles, the raid character page's
+  score tile, the arena character page and the ladder's Compare page.
+- **Not shared:** lists of kills and runs keep their own tie rule (the boss rankings, fastest
+  kills and clears, Mythic+ runs and dungeon ranks: the earlier or faster first), and so does
+  guild raid progression (who got there first). The Rare Achievements count lists ("Most Rank 1
+  Gladiator Titles", "Most Gladiator Mounts") and the Mythic+ records' Most runs number their
+  rows by position.
+- **Tests:** `places.spec.ts`, `scan-change.spec.ts`, `scripts/player-ranking.test.js`, and the
+  tie cases in the specs of each leaderboard below.
+
 ## Achievement ladder
 
 - **Code:** `spa/scripts/player-ranking.js` (`RANKINGS`). It is the one definition. The build
@@ -23,7 +59,9 @@ decision: ask first.** When a rule does change, change its tests first and see t
   class filter when one is on. That's the same group the movement arrows measure
   (`buildCohortRankDeltas`).
   **A search only hides rows. It never renumbers them**, so a character looked up keeps their
-  real place, as on the Mythic+ leaderboard. The order has no ties, so no two rows share a place.
+  real place, as on the Mythic+ leaderboard. Characters with the same value of the ranking share
+  a place ([Shared places](#shared-places)), the tie-breakers above only ordering them; the
+  movement arrows and the build's rank changes (`buildRankMap`) compare those places.
 - **Tests:** `scripts/player-ranking.test.js`, `ladder.service.spec.ts`.
 
 ## Ladder changes and new characters
@@ -67,8 +105,8 @@ decision: ask first.** When a rule does change, change its tests first and see t
   would put it at the top.
 - A character is left out when its time since launch is 0 or less (the name changed hands) or
   more than the time between the two scans.
-- Most time first, then the player key (`realm::name`), so no two rows share a place. The file
-  keeps the top 1,000.
+- Most time first, then the player key (`realm::name`). The same time to the minute, as the page
+  shows it, shares a place ([Shared places](#shared-places)). The file keeps the top 1,000.
 - A realm or class filter numbers the characters again inside it; a name or guild search only
   hides rows (case and accents ignored), as on the ladder.
 - Per day is the played time over the days from the launch to the current scan, fractions of a
@@ -168,6 +206,8 @@ decision: ask first.** When a rule does change, change its tests first and see t
 - **Code:** `spa/scripts/generate-guild-rankings.js`. For each limit N, it counts which guilds
   have the most members among the top N players by achievement points, and among the top N by
   honorable kills.
+- Most members first, then the higher total of the metric, then the best member's. Guilds with
+  the same number of members share a place ([Shared places](#shared-places)).
 - The limits must match `GUILD_SOURCE_LIMIT_OPTIONS` in `guild-presence-options.ts`.
 
 ## Role filters
@@ -237,9 +277,10 @@ decision: ask first.** When a rule does change, change its tests first and see t
     best Fortified and best Tyrannical key with the points each adds, and the dungeon's points.
     The leaderboard's dungeon columns still show one key, the dungeon's best of either week
     (`bestOfWeeks`); its tooltip lists both.
-- **Ties** (`playerRanks`): two players share a place only with the same score and the same
-  total time, the summed clear time of the keys that count (up to two per dungeon). Places use
-  competition ranking (1, 1, 1, 4).
+- **Ties** (`playerRanks`, `samePlace`): players with the same score share a place, in
+  competition ranking (1, 1, 1, 4) ([Shared places](#shared-places)). Among them, the lower total
+  time, the summed clear time of the keys that count (up to two per dungeon), is listed first
+  (`comparePlaces`).
 - **Colours:**
   - Player scores (`scoreTiers` and `scoreColor` in `shared/score-quality.ts`, which the raid
     leaderboard uses too): Raider.IO-style stops at the score that the top 60%, 25%, 10%, 1%
@@ -371,8 +412,9 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   guild timed, the better run at the same level (`isBetterRun`), with guilds that never timed one
   last; **Most runs** (`runs`), every guild run, timed or not. Equal values fall back to the
   score, then the shorter total time.
-- **Ties:** two guilds share a place only when the order's value, the score and the total time
-  all match, in competition ranking (1, 1, 3).
+- **Ties:** two guilds share a place when the order's number matches: the score, the highest
+  key's level or the runs, in competition ranking (1, 1, 3) ([Shared places](#shared-places)).
+  The fallbacks above still order them.
 - **Scope:** a dungeon tile scores the guilds on that dungeon's runs and "This week" on this
   week's. The realm filter keeps the guilds of that realm and counts the ranks again. The search
   hides rows and never renumbers them.
@@ -525,6 +567,9 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   boss is still the best anyone on the list did there.
 - Filters (class, faction, realm) only hide rows and re-rank the rest. Each score is still
   measured against the whole list.
+- **Ties** (`rankScores`): characters with the same score shown share a place
+  ([Shared places](#shared-places)). The higher unrounded share, then more bosses killed, then
+  the name list first.
 - A class or spec the tab doesn't rank (a Mage on Healer) is cleared rather than leaving an
   empty list. A class with one spec the tab ranks gets that spec picked: on Tank, every tank
   class; on Healer, Paladins, Monks, Druids and Shamans (Priests have two healers); on DPS,
@@ -890,6 +935,11 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   (`DEFAULT_MIN_GAMES`), come first in every order (`sortArenaRows`) and are the only ones
   titles count; the rest follow under an "Under 50 games" heading, and the `#` column runs on
   through them. A season reward needs 50 wins (`REWARD_MIN_WINS`).
+- **The `#` column** (`arenaRanks`) numbers the order shown, in every sort. Phones show the
+  number at the start of the realm line instead, so a four-digit rank costs the table no width.
+  Players with the same value of the sorted column share a place, the win rate as the row
+  shows it, but only inside the active players or inside the rest
+  ([Shared places](#shared-places)).
 - **A lower bar, to compare:** the games dropdown (`MIN_GAMES_OPTIONS`: 50, 45, 40, 35, 30;
   `?games=`) lowers the minimum. Who counts as active, the title cutoffs, the holders and the
   changes since the last scan all follow it. The 50 wins a reward needs stay as they are.
@@ -920,9 +970,10 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   exporter ([data-pipeline.md](data-pipeline.md#arena-ladder-files)).
 - The previous ranking is the table's own ranking worked out on each player's previous rating
   and games: the players who had the page's minimum games (50 unless lowered) or more then,
-  followed by the rest, each part by rating, then more games, then the name. A player's rank
-  change is their place then minus their place now (▲ climbed, ▼ fell), the same places the
-  `#` column shows; the rating change is the rating now minus the rating then.
+  followed by the rest, each part by rating, then more games, then the name, the same rating
+  sharing a place inside a part. A player's rank change is their place then minus their place
+  now (▲ climbed, ▼ fell), the same places the `#` column shows; the rating change is the rating
+  now minus the rating then.
 - **New** is an active player who was under the minimum then, or any player who wasn't on the
   ladder at all (also a character the ladder moved to a new GUID). New players show "new"
   and no rating change.
@@ -1010,7 +1061,8 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 - **Identity:** the achievement ladder's row (Players.csv) when there is one, else the first
   section that has the character: raids, then Mythic+, then arena.
 - **Ladder:** achievement points and the rank in the ladder's default order
-  (`sortByAchievementPoints`), out of every ladder row.
+  (`sortByAchievementPoints`, `rankPlaces`: the same points share a rank), out of every ladder
+  row.
 - **Raids:** per difficulty, the bosses the character has a counted kill of. The score and rank
   are on the hardest difficulty with a kill, on the list of the role the character played most
   there (`scoresInPlayedRole`), ranked as the [raid leaderboard](#raid-leaderboard) ranks that
@@ -1022,8 +1074,8 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   shows their highest key, marked over time.
 - **PvP:** each bracket's rating, wins and games from the arena ladder file. The rank is the
   character's place on the Arena table with the default 50-game minimum (active players first,
-  then rating: `sortArenaRows`), out of every row, as on the [arena character
-  page](#arena-character-page). A bracket the character has no ladder row in is left out.
+  then rating: `sortArenaRows`; the same rating shares a rank, `arenaRanks`), out of every row,
+  as on the [arena character page](#arena-character-page). A bracket the character has no ladder row in is left out.
 - **Tests:** `generate-character-summaries.test.js`, `character-summary.spec.ts`,
   `character-overview-page.component.spec.ts`.
 
@@ -1034,6 +1086,8 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 - Players rank by the picked metric over the games in view (all battlegrounds, or one), most
   first, then more wins, then the name. "Net rating change" adds up every game's
   `personal_rating_change`.
+- **Ties** (`ratedPlayerRanks`): the same value of the metric shares a place, damage and healing
+  in full, the others to the whole number shown ([Shared places](#shared-places)).
 - **Changes:** the same ranking (metric and battleground) worked out again without the games
   the latest scan that found rated games added (`newRatedMatchIds`,
   [data-pipeline.md](data-pipeline.md#rated-battleground-changes)), compared with today's. The
@@ -1252,7 +1306,7 @@ spec, its arena Gladiators, and the fastest guilds in its raid.
 - **Mythic+:** each spec's first place on the leaderboard with that class and spec picked: the
   [player score](#mythic) over the runs played as that spec (`rankPlayersBySpec`), for the whole
   season and every realm. Invalid runs count nowhere. Everyone who shares the first place, with
-  the same score and the same total time, is named.
+  the same score, is named.
 - **Raid:** each spec's highest score on the [raid leaderboard](#raid-leaderboard) on Mythic with
   that spec picked (`scoresBySpec`): the kills played as that spec, each boss measured against
   the best of the spec's role list. Former characters and invalid logs are left out, as on the

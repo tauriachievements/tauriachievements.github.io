@@ -32,6 +32,27 @@ describe('scanChanges', () => {
   it('leaves out an entry that kept its rank and value', () => {
     expect(changes([{ name: 'A', points: 1 }], [{ name: 'A', points: 1 }]).size).toBe(0);
   });
+
+  it('measures rank changes between shared places, so the same value is the same rank on both sides', () => {
+    const previous = [{ name: 'A', points: 2000 }, { name: 'B', points: 1900 }, { name: 'C', points: 1900 }];
+    const current = [{ name: 'B', points: 2000 }, { name: 'A', points: 2000 }, { name: 'C', points: 1900 }];
+
+    expect([...changes(current, previous)]).toEqual([
+      ['B', { rank: 1, value: 100, isNew: false }],
+      ['C', { rank: -1, value: 0, isNew: false }]
+    ]);
+  });
+
+  it('takes a rule for the same place when the value alone does not decide it', () => {
+    const tagged = [{ name: 'A', points: 1500, group: 1 }, { name: 'B', points: 1500, group: 2 }];
+    const result = scanChanges(tagged, [...tagged].reverse(), entry => entry.name, entry => entry.points,
+      (a, b) => a.group === b.group && a.points === b.points);
+
+    expect([...result]).toEqual([
+      ['A', { rank: 1, value: 0, isNew: false }],
+      ['B', { rank: -1, value: 0, isNew: false }]
+    ]);
+  });
 });
 
 describe('change labels', () => {

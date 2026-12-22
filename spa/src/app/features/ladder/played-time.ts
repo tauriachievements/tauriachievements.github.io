@@ -19,6 +19,10 @@ export function formatPlayedTime(playedTimeSeconds: number | null | undefined): 
   return `${minutes}m`;
 }
 
+export function playedMinutes(playedTimeSeconds: number | null | undefined): number {
+  return Math.floor(normalizeSeconds(playedTimeSeconds) / SECONDS_PER_MINUTE);
+}
+
 export function formatSignedPlayedTime(deltaSeconds: number): string {
   if (!Number.isFinite(deltaSeconds) || deltaSeconds === 0) {
     return '0m';

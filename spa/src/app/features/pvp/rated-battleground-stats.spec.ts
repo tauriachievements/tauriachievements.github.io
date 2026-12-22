@@ -8,6 +8,7 @@ import {
   normalizeRatedBattlegrounds,
   rankRatedPlayers,
   ratedPlayerChanges,
+  ratedPlayerRanks,
   readNewMatches
 } from './rated-battleground-stats';
 import { match, member } from './rated-battleground-stats.fixture';
@@ -98,10 +99,21 @@ describe('changes since the latest rated games', () => {
     ]);
   });
 
-  it("measures the picked metric's change", () => {
+  it("measures the picked metric's change, the same value sharing one place in both rankings", () => {
+    const ranked = rankRatedPlayers(buildRatedBattlegroundAnalytics([earlier, latest]).players, 'games');
+    const changes = ratedPlayerChanges(ranked, [earlier], 'games');
+
+    expect(changes.get('9:2')).toEqual({ rank: 0, value: 1, isNew: false });
+    expect(changes.get('9:1')).toEqual({ rank: -1, value: 0, isNew: false });
+  });
+
+  it('numbers the ranking from 1, the same value of the metric sharing a place', () => {
     const ranked = rankRatedPlayers(buildRatedBattlegroundAnalytics([earlier, latest]).players, 'games');
 
-    expect(ratedPlayerChanges(ranked, [earlier], 'games').get('9:2')).toEqual({ rank: 1, value: 1, isNew: false });
+    expect(ranked.map(player => [player.name, player.games])).toEqual([['Bravo', 2], ['Alpha', 1], ['Charlie', 1]]);
+    expect(ratedPlayerRanks(ranked, 'games')).toEqual([1, 2, 2]);
+    const byRating = rankRatedPlayers(buildRatedBattlegroundAnalytics([earlier, latest]).players, 'rating');
+    expect(ratedPlayerRanks(byRating, 'rating')).toEqual([1, 2, 3]);
   });
 
   it('signs a metric change', () => {

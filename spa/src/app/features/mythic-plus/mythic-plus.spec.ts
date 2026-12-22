@@ -213,7 +213,7 @@ describe('hasScanChanges', () => {
 describe('standingChanges', () => {
   const key = (name: string) => `${name}|Evermoon`;
 
-  it('ranks both scans by score, then total time, sharing a place only on both', () => {
+  it('ranks both scans by score, sharing a place on the same score whatever the total time', () => {
     const changes = standingChanges(scanIndex([
       ['Alpha', [300, 5000000, 50, 1000]],
       ['Beta', [280, 5000000, 0, 0]],
@@ -224,13 +224,13 @@ describe('standingChanges', () => {
     expect(changes.get(key('Alpha'))).toEqual({ score: 50, rank: 3, previousRank: 4 });
     expect(changes.get(key('Beta'))).toEqual({ score: 0, rank: -1, previousRank: 1 });
     expect(changes.get(key('Gamma'))).toEqual({ score: 0, rank: -1, previousRank: 1 });
-    expect(changes.get(key('Delta'))).toEqual({ score: 0, rank: -1, previousRank: 3 });
+    expect(changes.get(key('Delta'))).toEqual({ score: 0, rank: -1, previousRank: 1 });
   });
 
   it('counts the players who left since the previous scan in its places', () => {
     const changes = standingChanges(scanIndex(
       [['Alpha', [300, 5000000, 0, 0]], ['Beta', []], ['Gamma', []]],
-      [[1, 400, 5000000], [2, 300, 4900000]]
+      [[1, 400, 5000000], [2, 350, 4900000]]
     ));
 
     expect(changes.get(key('Alpha'))).toEqual({ score: 0, rank: 2, previousRank: 3 });
@@ -644,14 +644,15 @@ describe('specChampions', () => {
     ]);
   });
 
-  it('names everyone who shares the first place: the same score and the same total time', () => {
+  it('names everyone who shares the first place: the same score, whatever the total time', () => {
     const runs = [
       run('a', 'hov', 180, [member('Bea', 12, 'Vengeance', 'tank')]),
       run('b', 'hov', 180, [member('Ace', 12, 'Vengeance', 'tank')]),
-      run('c', 'hov', 180, [member('Slow', 12, 'Vengeance', 'tank')], 1600)
+      run('c', 'hov', 180, [member('Slow', 12, 'Vengeance', 'tank')], 1600),
+      run('d', 'hov', 179.8, [member('Next', 12, 'Vengeance', 'tank')])
     ];
 
-    expect(specChampions(runs)[0].champions.map(player => player.member.name)).toEqual(['Ace', 'Bea']);
+    expect(specChampions(runs)[0].champions.map(player => player.member.name)).toEqual(['Ace', 'Bea', 'Slow']);
   });
 
   it('names no spec nobody played', () => {

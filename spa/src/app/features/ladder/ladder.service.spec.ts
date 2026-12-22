@@ -55,6 +55,20 @@ function rankDeltaByName(rows: Player[]): Record<string, number> {
   return Object.fromEntries(rows.map((row) => [row.name, row.achievementRankDelta]));
 }
 
+describe('LadderService rank movement with shared places', () => {
+  it('measures the movement inside a filter between shared places, now and before', () => {
+    const players = [
+      makePlayer({ name: 'Steady', class: 2, achievementPoints: 1000, achievementPointsDelta: 0 }),
+      makePlayer({ name: 'Climber', class: 2, achievementPoints: 1000, achievementPointsDelta: 100 }),
+      makePlayer({ name: 'Passed', class: 2, achievementPoints: 950, achievementPointsDelta: 0 }),
+      makePlayer({ name: 'Other', class: 8, achievementPoints: 990, achievementPointsDelta: 0 })
+    ];
+
+    expect(rankDeltaByName(collect(serviceWith(players), 'achievementPoints', { playerClass: 2 })))
+      .toEqual({ Steady: 0, Climber: 2, Passed: -1 });
+  });
+});
+
 describe('LadderService rank movement', () => {
   it('recomputes the rank delta within a class filter', () => {
     const rows = collect(serviceWith(cohortFixture()), 'achievementPoints', { playerClass: 2 });
@@ -150,9 +164,9 @@ describe('LadderService ranks', () => {
 
   it('ranks a match found through its guild name at its ladder place', () => {
     const players = [
-      makePlayer({ name: 'Morron', guild: 'Echo' }),
-      makePlayer({ name: 'Kegor', guild: 'Echo' }),
-      makePlayer({ name: 'Nudal', guild: 'Forlorn' })
+      makePlayer({ name: 'Morron', guild: 'Echo', achievementPoints: 300 }),
+      makePlayer({ name: 'Kegor', guild: 'Echo', achievementPoints: 200 }),
+      makePlayer({ name: 'Nudal', guild: 'Forlorn', achievementPoints: 100 })
     ];
 
     expect(rankByName(collectRows(serviceWith(players), 'achievementPoints', { search: 'or' })))
@@ -181,6 +195,29 @@ describe('LadderService ranks', () => {
     const rows = collectRows(serviceWith(cohortFixture()), 'achievementPoints', { search: 'm', limit: 1 });
 
     expect(rankByName(rows)).toEqual({ M: 2 });
+  });
+
+  function tiedFixture(): Player[] {
+    return [
+      makePlayer({ name: 'Fiendstorm', class: 2, achievementPoints: 20205, honorableKills: 50176, ilvl: 886 }),
+      makePlayer({ name: 'Quro', class: 2, achievementPoints: 20205, honorableKills: 37374, ilvl: 883 }),
+      makePlayer({ name: 'Farbiosa', class: 8, achievementPoints: 20185, honorableKills: 36717, ilvl: 886 }),
+      makePlayer({ name: 'Rem', class: 2, achievementPoints: 20070, honorableKills: 10, ilvl: 880 })
+    ];
+  }
+
+  it('gives players with the same value of the ranking the same rank, and skips the places they take', () => {
+    expect(rankByName(collectRows(serviceWith(tiedFixture()), 'achievementPoints')))
+      .toEqual({ Fiendstorm: 1, Quro: 1, Farbiosa: 3, Rem: 4 });
+    expect(rankByName(collectRows(serviceWith(tiedFixture()), 'ilvl')))
+      .toEqual({ Fiendstorm: 1, Farbiosa: 1, Quro: 3, Rem: 4 });
+  });
+
+  it('keeps a shared rank for a search match and inside a filter', () => {
+    expect(rankByName(collectRows(serviceWith(tiedFixture()), 'achievementPoints', { search: 'quro' }))).toEqual({ Quro: 1 });
+    expect(rankByName(collectRows(serviceWith(tiedFixture()), 'ilvl', { playerClass: 2 })))
+      .toEqual({ Fiendstorm: 1, Quro: 2, Rem: 3 });
+    expect(rankByName(collectRows(serviceWith(tiedFixture()), 'achievementPoints', { playerClass: 2, search: 'rem' }))).toEqual({ Rem: 3 });
   });
 });
 
@@ -255,5 +292,19 @@ describe('LadderService.getRankedPlayer', () => {
 
   it('returns undefined when the character is not on the ladder', () => {
     expect(resolve(serviceWith(rankedFixture()), 'Ghost', 'Tauri')).toBeUndefined();
+  });
+
+  it('shares the rank of a player above on the same points, and returns the player asked for', () => {
+    const players = [
+      makePlayer({ name: 'Top', realm: 'Tauri', achievementPoints: 1000, honorableKills: 10 }),
+      makePlayer({ name: 'Twin', realm: 'Tauri', achievementPoints: 1000, honorableKills: 5 }),
+      makePlayer({ name: 'Low', realm: 'Tauri', achievementPoints: 800, honorableKills: 5 })
+    ];
+    const twin = resolve(serviceWith(players), 'Twin', 'Tauri');
+
+    expect(twin?.name).toBe('Twin');
+    expect(twin?.achievementRank).toBe(1);
+    expect(twin?.honorableKillRank).toBe(2);
+    expect(resolve(serviceWith(players), 'Low', 'Tauri')?.honorableKillRank).toBe(2);
   });
 });

@@ -123,6 +123,30 @@ describe('ArenaGamesPageComponent', () => {
     expect(element.querySelector('#arena-info #arenaMinGamesTrigger')).not.toBeNull();
   });
 
+  it('gives players on the same rating the same # and skips the places they take', async () => {
+    const fixture = await renderPage([
+      player(0, { name: 'Alpha', rating: 2100 }),
+      player(1, { name: 'Bravo', rating: 2100 }),
+      player(2, { name: 'Charlie', rating: 1900 })
+    ]);
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(playerRows(element).map(row => [row.querySelector('td.rank')?.textContent?.trim(), row.querySelector('a')?.textContent?.trim()]))
+      .toEqual([['1', 'Alpha'], ['1', 'Bravo'], ['3', 'Charlie']]);
+  });
+
+  it('repeats the # on the realm line, where phones show it', async () => {
+    const fixture = await renderPage([
+      player(0, { name: 'Alpha', rating: 2100 }),
+      player(1, { name: 'Bravo', rating: 2100 }),
+      player(2, { name: 'Charlie', rating: 1900 })
+    ]);
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(playerRows(element).map(row => row.querySelector('.realm-inline .rank-inline')?.textContent?.trim()))
+      .toEqual(['#1', '#1', '#3']);
+  });
+
   it('filters by class and spec and numbers the players left from 1', async () => {
     const fixture = await renderPage([
       player(0, { name: 'Warrior' }),

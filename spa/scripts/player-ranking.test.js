@@ -5,6 +5,7 @@ const {
   buildRankMap,
   compareAchievementPoints,
   getPlayerKey,
+  rankPlaces,
   sortByAchievementPoints,
   sortByRanking,
 } = require("./player-ranking");
@@ -26,6 +27,34 @@ test("buildRankMap assigns 1-based ranks in ranking order", () => {
   assert.equal(ranks.get(getPlayerKey(ranked("High", 1000, 0))), 1);
   assert.equal(ranks.get(getPlayerKey(ranked("Mid", 900, 0))), 2);
   assert.equal(ranks.get(getPlayerKey(ranked("Low", 800, 0))), 3);
+});
+
+test("buildRankMap shares a rank on the same value of the ranking, whatever breaks the tie in the order", () => {
+  const players = sortByAchievementPoints([
+    ranked("FewKills", 1000, 10),
+    ranked("ManyKills", 1000, 50),
+    ranked("Next", 900, 99),
+  ]);
+  const ranks = buildRankMap(players, "achievementPoints");
+
+  assert.deepEqual(names(players), ["ManyKills", "FewKills", "Next"]);
+  assert.equal(ranks.get(getPlayerKey(ranked("ManyKills", 1000, 50))), 1);
+  assert.equal(ranks.get(getPlayerKey(ranked("FewKills", 1000, 10))), 1);
+  assert.equal(ranks.get(getPlayerKey(ranked("Next", 900, 99))), 3);
+});
+
+test("rankPlaces numbers a ranking's order, the same value of its first field sharing a place", () => {
+  const players = sortByAchievementPoints([
+    ranked("Geared", 500, 0, { ilvl: 886 }),
+    ranked("Rich", 2000, 0, { ilvl: 886 }),
+    ranked("Fresh", 100, 0, { ilvl: 880 }),
+    ranked("Top", 10, 0, { ilvl: 890 }),
+  ]);
+  const byItemLevel = sortByRanking(players, "ilvl");
+
+  assert.deepEqual(names(byItemLevel), ["Top", "Rich", "Geared", "Fresh"]);
+  assert.deepEqual(rankPlaces(byItemLevel, "ilvl"), [1, 2, 2, 4]);
+  assert.deepEqual(rankPlaces(players, "achievementPoints"), [1, 2, 3, 4]);
 });
 
 test("compareAchievementPoints breaks ties on honorable kills, then on key", () => {

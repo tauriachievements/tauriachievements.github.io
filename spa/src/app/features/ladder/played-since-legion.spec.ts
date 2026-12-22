@@ -34,6 +34,16 @@ describe('playedSinceLegionRows', () => {
     ]);
   });
 
+  it('shares a place on the same played time to the minute, as the page shows it', () => {
+    const players = [entry('Longer', 10, { played: 10 * HOUR + 45 }), entry('Shorter', 10, { played: 10 * HOUR + 5 }), entry('Less', 9)];
+
+    expect(playedSinceLegionRows(file(players), {}).map(row => [row.rank, row.name])).toEqual([
+      [1, 'Longer'],
+      [1, 'Shorter'],
+      [3, 'Less']
+    ]);
+  });
+
   it('numbers again inside a realm or class filter', () => {
     const players = [
       entry('Hunter', 100, { class: 3 }),

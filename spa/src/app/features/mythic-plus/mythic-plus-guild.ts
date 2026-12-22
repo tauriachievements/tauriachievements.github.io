@@ -9,11 +9,11 @@ import {
   comparePlaces,
   isBetterRun,
   playerRanks,
-  samePlace,
   weekBestTotals
 } from './mythic-plus';
 import { DungeonTimers, isTimed } from './mythic-plus-activity';
 import { realmSlug } from '../../game/wow';
+import { samePlaceBy, sharedPlaces } from '../../shared/places';
 
 export type GuildOrder = 'score' | 'key' | 'runs';
 
@@ -29,7 +29,7 @@ export interface GuildScore {
 }
 
 const ORDER_VALUES: Readonly<Record<GuildOrder, (guild: GuildScore) => number>> = {
-  score: () => 0,
+  score: guild => guild.score,
   key: guild => guild.topKey?.keyLevel ?? 0,
   runs: guild => guild.runs
 };
@@ -72,13 +72,7 @@ function isHigherKey(candidate: MythicPlusRun, current: MythicPlusRun): boolean 
 }
 
 export function guildRanks(ranking: readonly GuildScore[], order: GuildOrder): number[] {
-  const value = ORDER_VALUES[order];
-  const ranks: number[] = [];
-  ranking.forEach((guild, index) => {
-    const previous = ranking[index - 1];
-    ranks.push(previous && value(guild) === value(previous) && samePlace(guild, previous) ? ranks[index - 1] : index + 1);
-  });
-  return ranks;
+  return sharedPlaces(ranking, samePlaceBy(ORDER_VALUES[order]));
 }
 
 export function guildsWithMembers(players: readonly MythicPlusPlayerEntry[]): Set<string> {
