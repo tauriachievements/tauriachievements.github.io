@@ -308,7 +308,7 @@ describe('MythicPlusPlayersListComponent', () => {
       const icons: HTMLElement = render(cards).nativeElement.querySelector('.player-icons');
       expect([...icons.children].map(icon => icon.className)).toEqual(['class-icon', 'spec-icon', 'race-icon']);
       const race = icons.querySelector('.race-icon');
-      expect(race?.getAttribute('src')).toBe('assets/race-icons/1-0.gif');
+      expect(race?.getAttribute('src')).toBe('assets/race-icons/1-0.webp');
       expect(race?.getAttribute('alt')).toBe('Human');
     }
   });

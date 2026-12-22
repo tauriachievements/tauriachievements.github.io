@@ -381,6 +381,28 @@ describe('RaidLogsLeaderboardPageComponent guild links', () => {
       ['Gamma', ['deeznuts', 'app-guild-badge']]
     ]);
   });
+
+  it('shows a cross-faction guild in one colour, not in its players\' faction colours', async () => {
+    const crossFaction: RaidBossFile = {
+      ...nythendraFile,
+      players: [
+        ['Alpha', 'Evermoon', 8, 10, 0, 'Newcomers'],
+        ['Beta', 'Evermoon', 8, 10, 0, 'Newcomers'],
+        ['Gamma', 'Evermoon', 8, 1, 0, 'Newcomers']
+      ]
+    };
+    const { element } = await openPage(indexFile, { 'raid-log-data/nythendra-mythic.json': crossFaction });
+
+    expect([...element.querySelectorAll('tbody tr')].map(row => [
+      row.querySelector('.character-name')?.textContent,
+      row.querySelector('td.guild')?.textContent?.trim(),
+      [...row.querySelector('td.guild')?.classList ?? []].filter(name => name.startsWith('faction'))
+    ])).toEqual([
+      ['Alpha', 'Newcomers', []],
+      ['Beta', 'Newcomers', []],
+      ['Gamma', 'Newcomers', []]
+    ]);
+  });
 });
 
 describe('RaidLogsLeaderboardPageComponent score explanation', () => {

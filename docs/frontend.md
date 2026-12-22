@@ -71,6 +71,14 @@ shade, the visual check finds no difference between quality 85 and a lossless co
 transparent PNG, trimmed to the mount and resized to 160 × 149 (sharp on high-density screens at
 the 64 px it shows at), saved as WebP at quality 85 with its transparency (11 kB).
 
+`race-icons/<race>-<gender>.webp` (built by `getRaceIconPath`) are the race portraits, 72 × 72
+(sharp on high-density screens at the 16 to 20 px they show at). They are the site's old
+18 × 18 GIFs upscaled 4× with UpscalerJS's ESRGAN Thick model (`@upscalerjs/esrgan-thick`),
+which kept the faces sharper than bicubic or xBR scaling did, then given the GIFs' rounded
+corners back (their transparency, scaled up smoothly) and saved as WebP at quality 90 (2 to
+2.6 kB each). No larger copy of these portraits was at hand: the game's icon servers refuse
+requests from outside a browser. Real higher-resolution portraits would look better still.
+
 `trial-of-valor-the-race-to.webp` is the Race to Trial of Valor banner: 1920 × 552, saved as
 WebP at quality 85 (69 kB; the Emerald Nightmare banner is still a 1.2 MB PNG). The race pages'
 boss icons are the game's 36 px icons from `https://legion-static.tauri.hu/images/icons/medium/`

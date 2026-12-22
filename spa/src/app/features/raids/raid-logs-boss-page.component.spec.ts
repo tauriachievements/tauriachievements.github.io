@@ -84,7 +84,7 @@ describe('RaidLogsBossPageComponent', () => {
     const character = element.querySelector('tbody .character');
 
     expect([...character?.querySelectorAll('img') ?? []].map(image => image.getAttribute('src')))
-      .toEqual([specFor(8, 'Frost')?.icon, 'assets/race-icons/10-1.gif']);
+      .toEqual([specFor(8, 'Frost')?.icon, 'assets/race-icons/10-1.webp']);
     expect([...character?.querySelector('.character-line')?.children ?? []].map(part => part.textContent?.trim())).toEqual(['Alpha', 'Evermoon']);
     expect([...character?.children ?? []].map(part => part.className)).toEqual(['', 'race-icon', 'character-line']);
   });

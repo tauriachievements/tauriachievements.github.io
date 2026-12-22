@@ -294,7 +294,7 @@ describe('MythicPlusProfilePageComponent', () => {
       .toEqual(['/progtrix-evermoon/mythic-plus', '/healer-tauri/mythic-plus']);
     expect(mates.map(mate => mate.querySelector('img.teammate-race')?.getAttribute('alt'))).toEqual(['Blood Elf', 'Human']);
     expect(mates.map(mate => mate.querySelector('img.teammate-race')?.getAttribute('src')))
-      .toEqual(['assets/race-icons/10-1.gif', 'assets/race-icons/1-0.gif']);
+      .toEqual(['assets/race-icons/10-1.webp', 'assets/race-icons/1-0.webp']);
     expect(mates.map(mate => mate.querySelector('a.teammate-guild')?.textContent?.trim())).toEqual(['<The Echoes>', undefined]);
     expect(mates[0].querySelector('a.teammate-guild')?.getAttribute('href')).toBe('/mythic-plus/guild/evermoon/The%20Echoes');
   });

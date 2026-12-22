@@ -122,7 +122,7 @@ describe('getArenaRace', () => {
   it('names the race with the icon for its gender', () => {
     expect(getArenaRace({ race: 10, gender: 1 })).toEqual({
       name: 'Blood Elf',
-      icon: 'assets/race-icons/10-1.gif'
+      icon: 'assets/race-icons/10-1.webp'
     });
     expect(getArenaRace({ race: 26, gender: 0 })?.name).toBe('Pandaren');
   });
