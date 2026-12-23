@@ -246,7 +246,7 @@ The query parameters each page reads:
 | `/mythic-plus/stats` | `season`, `period` |
 | `/mythic-plus/tier-list` | `season`, `level` (the minimum key level: `5`, `10` or `15`; every key by default, and any other value reads as every key; [scoring.md](scoring.md#mythic-spec-tier-list)) |
 | `/mythic-plus/records` | `dungeon` (the server firsts' filter) |
-| `/<name>-<realm>/mythic-plus` | `spec` |
+| `/<name>-<realm>/mythic-plus` | `spec`, `dungeon` (a dungeon id: the Runs dropdown's dungeon, which only filters the run history; an unknown id is dropped), `page` (the run history) |
 | `/mythic-plus/guild/:realm/:guild` | `season`, `period`, `dungeon`, `class`, `spec`, `role`, `character` |
 | a guild page (unlisted) | `role` |
 | every `/raid-logs` page | `difficulty`, plus: Guilds `faction`, `realm`, `period` (`week`: the Weekly view, last raid week beside this one), `groups` (`all`: pickup groups too; both in [scoring.md](scoring.md#raid-guild-progression-and-kill-speed)), `page`; Fastest Clears `faction`, `realm`, `groups` (`all`: pickup clears too; [scoring.md](scoring.md#raid-fastest-full-clears)), `page`; Statistics `view`, `role`; Talents `boss`, `role`, `class`, `spec`; Trinkets `boss`, `class`, `spec` (a spec id); Traits `role` (`tank`, `healer`; DPS by default), `spec` (a spec id of that role), and a `difficulty` that defaults to every difficulty rather than the last one picked; Rankings `metric`, `class`, `spec`, `realm`, `q`, `page`; a guild `page` (its kill history); a boss `tab` (`hps`, `fastest`, `latest`; Damage is the default, and the old `ranged` and `melee` open Damage with that role), `role` (on Damage: `tank`, `dps`, `melee`, `ranged`), `class`, `spec`, `realm`, `q`, `page` |
