@@ -1,7 +1,7 @@
-{"version":4,"generatedAt":"2026-12-23T22:04:48Z","previousGeneratedAt":"2026-12-23T21:02:08Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
+{"version":4,"generatedAt":"2026-12-23T23:02:24Z","previousGeneratedAt":"2026-12-23T22:04:48Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
 {"id":17,"slug":"lfr","name":"Looking For Raid","shortName":"LFR","kills":0},
-{"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":7396},
-{"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":10090},
+{"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":7401},
+{"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":10094},
 {"id":16,"slug":"mythic","name":"Mythic","shortName":"M","kills":1886}],"bosses":[
 {"id":1853,"slug":"nythendra","name":"Nythendra"},
 {"id":1873,"slug":"ilgynoth","name":"Il'gynoth, The Heart of Corruption"},
@@ -179,7 +179,8 @@
 ["Luna Polaris","Evermoon",1,8997],
 ["Indestructible","Tauri",1,35447],
 ["Ordem Brasileira","Evermoon",1,9180],
-["Crows of Conquest","Evermoon",1,6682]],"formerCharacters":[
+["Crows of Conquest","Evermoon",1,6682],
+["Medve","Evermoon",1,9113]],"formerCharacters":[
 ["Catmus","Evermoon",10,[11]],
 ["Chalz","Evermoon",5,[8]],
 ["Cheeptricks","Evermoon",4,[12]],
@@ -19582,17 +19583,25 @@
 ["Tauri",2199604,1,15,1798061605,196832,32,1,0,0,21],
 ["Tauri",2199666,0,14,1798061897,204215,-1,1,0,7,30],
 ["Tauri",2199791,5,15,1798062473,351597,32,1,0,14,21],
-["Tauri",2199833,3,14,1798062698,123927,-1,1,0,2,30]],"newLogs":[
-["Tauri",2199178],
-["Tauri",2199209],
-["Tauri",2199281],
-["Tauri",2199356],
-["Tauri",2199494],
-["Tauri",2199509],
-["Tauri",2199604],
-["Tauri",2199666],
-["Tauri",2199791],
-["Tauri",2199833]],"invalidLogs":[
+["Tauri",2199833,3,14,1798062698,123927,-1,1,0,2,30],
+["Tauri",2199915,4,14,1798063132,162206,-1,1,0,1,30],
+["Tauri",2199975,6,15,1798063414,371114,32,1,0,12,21],
+["Tauri",2200002,2,14,1798063534,176497,-1,1,0,8,29],
+["Tauri",2200054,0,15,1798063782,338189,134,1,0,10,12],
+["Tauri",2200105,1,14,1798064040,247377,-1,1,0,0,30],
+["Tauri",2200179,5,14,1798064485,209183,-1,1,0,8,30],
+["Tauri",2200207,3,15,1798064756,200763,134,1,0,6,13],
+["Tauri",2200245,6,14,1798065032,265200,-1,1,0,0,30],
+["Tauri",2200378,4,15,1798065819,223207,134,1,1,2,13]],"newLogs":[
+["Tauri",2199915],
+["Tauri",2199975],
+["Tauri",2200002],
+["Tauri",2200054],
+["Tauri",2200105],
+["Tauri",2200179],
+["Tauri",2200207],
+["Tauri",2200245],
+["Tauri",2200378]],"invalidLogs":[
 ["Tauri",1565371,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684227,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684463,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
@@ -21933,7 +21942,9 @@
 ["Tauri",15,"Evermoon",[2197451,196,108,125,103,156,183]],
 ["Tauri",15,"Tauri",[2197784,125,95,112,70,128,167]],
 ["Tauri",16,"Evermoon",[2197391,189,162,91,382,358,371]],
-["Tauri",16,"Evermoon",[2198068,125,103,123,162,231,147]]],"top":[
+["Tauri",16,"Evermoon",[2198068,125,103,123,162,231,147]],
+["Tauri",15,"Evermoon",[2198975,234,147,138,110,187,184]],
+["Tauri",14,"Evermoon",[2199666,167,82,87,103,74,66]]],"top":[
 {"boss":"nythendra","difficulty":"normal","dps":["Daoist","Evermoon",10,269,675963,"Tauri",2174626],"hps":["Larahh","Tauri",11,105,356564,"Tauri",1333561]},
 {"boss":"nythendra","difficulty":"heroic","dps":["Exceptionrjw","Evermoon",10,269,769440,"Tauri",2145800],"hps":["Sunjaytzu","Evermoon",10,270,581470,"Tauri",1505655]},
 {"boss":"nythendra","difficulty":"mythic","dps":["Sinisteriya","Evermoon",4,259,783704,"Tauri",2146029],"hps":["Matkafan","Evermoon",5,256,776686,"Tauri",2048035]},
