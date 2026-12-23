@@ -122,7 +122,7 @@ describe('MythicPlusSpecChartComponent', () => {
     const fireBar = [...element.querySelectorAll<HTMLButtonElement>('.bar-slot')]
       .find(bar => bar.getAttribute('aria-label')?.startsWith('Show Fire Mage players'));
     expect(fireBar?.getAttribute('aria-label')).toBe('Show Fire Mage players: score 160. Average of all 2 characters');
-    expect(fireBar?.textContent).toContain('Best: Spark, 200.0');
+    expect(fireBar?.textContent).toMatch(/Best: Spark, 200(?![.\d])/);
 
     chart.minLevel.set(10);
     expect(chart.plot().groups[0].specs[0]).toMatchObject({ spec: 'Fire', valueLabel: '200', count: 1 });

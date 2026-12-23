@@ -118,7 +118,7 @@ export interface WeekKey extends PreviousBest {
 }
 
 export function keyLabel({ keyLevel, timed, points }: PreviousBest): string {
-  return `+${keyLevel}${timed ? '' : ' over time'} (${points.toFixed(1)} points)`;
+  return `+${keyLevel}${timed ? '' : ' over time'} (${points.toLocaleString('en-GB', { maximumFractionDigits: 1 })} points)`;
 }
 
 export function bestRunTitle(best: BestRunCell | undefined): string {

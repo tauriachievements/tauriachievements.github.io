@@ -258,6 +258,6 @@ a.card-guild {
   &.raised-score b { color: #7ef0a1; text-shadow: 0 0 8px rgba(97, 216, 135, .8); }
 }
 
-.card-score { position: relative; color: #fff; font-size: .95rem; text-align: right; font-variant-numeric: tabular-nums; }
+.card-score { position: relative; min-width: 6ch; color: #fff; font-size: .95rem; text-align: center; font-variant-numeric: tabular-nums; }
 
 .empty-cards { @include empty-cards; }

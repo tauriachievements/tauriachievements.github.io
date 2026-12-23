@@ -76,7 +76,7 @@ export function characterSuggestion({ key, member, score }: CharacterLink, local
     icon: member.classIcon,
     iconLabel: member.className,
     detail: member.realm,
-    value: formatNumber(score, locale, '1.1-1')
+    value: formatNumber(score, locale, '1.0-1')
   };
 }
 
@@ -288,14 +288,14 @@ export function rankChangeLabel(change: number): string {
 
 export function scoreChangeLabel(change: number): string {
   return change > 0
-    ? `+${change.toFixed(1)} score since the last scan`
+    ? `+${formatScore(change)} score since the last scan`
     : change < 0
-      ? `−${Math.abs(change).toFixed(1)} score since the last scan`
-      : '0.0 score since the last scan';
+      ? `−${formatScore(Math.abs(change))} score since the last scan`
+      : '0 score since the last scan';
 }
 
 const percentOf = (part: number, whole: number) => whole > 0 ? (part / whole) * 100 : 0;
-const formatScore = (score: number) => score.toLocaleString('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const formatScore = (score: number) => score.toLocaleString('en-GB', { maximumFractionDigits: 1 });
 
 export interface ProfileStat {
   label: string;

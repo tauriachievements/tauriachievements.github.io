@@ -236,7 +236,7 @@
 
 .card-member { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.card-score { color: #fff; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.card-score { min-width: 4.5ch; color: #fff; font-size: .95rem; text-align: center; font-variant-numeric: tabular-nums; }
 
 .run-card-summary .caret { color: #9a9a9a; }
 

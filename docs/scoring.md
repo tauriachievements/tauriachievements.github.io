@@ -263,6 +263,8 @@ everyone who shows the same number has the same rank, and the places they take a
     the leaderboard's Runs tab, "This week" included, and the profile's run history) shows each
     run's points too (`points` on `toRunView`), with the run score on hover. The run score still
     ranks and colours runs. The invalid runs page shows "Invalid" in place of either.
+  - **Shown** with one decimal only when it has one (94, not 94.0; `'1.0-1'`), centred in its
+    column. That goes for every Mythic+ score and points value, score changes included.
   - **A key's week** (`run.week`, set by `createRunDecoder`; `MythicPlusWeeks` in the exporter):
     the key's own Fortified (10) or Tyrannical (9) affix, else the week it was played in, found
     from the runs of its own dungeon by the **Weeks** rule below. It never depends on

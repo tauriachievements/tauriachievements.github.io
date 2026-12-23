@@ -75,6 +75,6 @@ a.guild-name {
 .best-label { color: #9a9a9a; font-size: .78rem; }
 .best-chip { @include best-chip; }
 
-.card-score { color: #fff; font-size: .95rem; text-align: right; font-variant-numeric: tabular-nums; }
+.card-score { min-width: 6ch; color: #fff; font-size: .95rem; text-align: center; font-variant-numeric: tabular-nums; }
 
 .empty-cards { @include empty-cards; }

@@ -19,6 +19,7 @@ $muted: #8a8a8a;
   tbody th { max-width: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; }
   td { width: 1%; }
   .num { text-align: right; }
+  .score { text-align: center; }
   .week-start, .week-heading, .total { padding-left: 18px; border-left: 1px solid $rule; }
   .total { padding-right: 14px; }
 }
@@ -67,14 +68,14 @@ $muted: #8a8a8a;
   }
 
   .level { font-size: .85rem; }
-  .week-points { text-align: right; }
+  .week-points { text-align: center; }
 }
 
 .best-card-icon { width: 28px; height: 28px; border-radius: 3px; }
 .best-card-body { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
 .best-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .best-card-name { overflow: hidden; font-size: .85rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.best-card-head .dungeon-points { font-size: .9rem; }
+.best-card-head .dungeon-points { min-width: 4.5ch; font-size: .9rem; text-align: center; }
 
 .best-card-week {
   display: grid;

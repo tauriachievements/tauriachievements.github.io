@@ -2,6 +2,7 @@ import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MythicPlusDungeon, WEEK_LABELS, WEEK_TYPES, WeekType, upgradeStars } from './mythic-plus';
+import { scoreChangeLabel } from './mythic-plus-profile';
 import { BestRunCell, PlayerRow, WeekKey, bestRunTitle, raisedScoreLabel } from './mythic-plus-views';
 
 @Component({
@@ -26,6 +27,7 @@ export class MythicPlusPlayersListComponent {
   readonly upgradeStars = upgradeStars;
   readonly bestTitle = bestRunTitle;
   readonly raisedLabel = raisedScoreLabel;
+  readonly scoreChangeLabel = scoreChangeLabel;
   readonly weekTypes = WEEK_TYPES;
   readonly weekLabels = WEEK_LABELS;
 
@@ -35,14 +37,6 @@ export class MythicPlusPlayersListComponent {
       : change < 0
         ? `Fell ${Math.abs(change)} ${change === -1 ? 'rank' : 'ranks'} since the last scan`
         : 'Rank unchanged since the last scan';
-  }
-
-  scoreChangeLabel(change: number): string {
-    return change > 0
-      ? `+${change.toFixed(1)} score since the last scan`
-      : change < 0
-        ? `−${Math.abs(change).toFixed(1)} score since the last scan`
-        : '0.0 score since the last scan';
   }
 
   private scrolledTo?: string;

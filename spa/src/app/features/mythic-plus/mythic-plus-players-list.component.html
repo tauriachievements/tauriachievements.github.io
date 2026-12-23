@@ -85,7 +85,7 @@
               class="card-score"
               [class.has-score-change]="!!row.change?.score"
               [class.score-gained]="(row.change?.score ?? 0) > 0">
-              <span><span class="visually-hidden">Score </span>{{ row.score | number:'1.1-1' }}</span>
+              <span><span class="visually-hidden">Score </span>{{ row.score | number:'1.0-1' }}</span>
               @if (row.change?.score; as scoreChange) {
                 <span class="score-tooltip" aria-hidden="true">{{ scoreChangeLabel(scoreChange) }}</span>
                 <span class="visually-hidden">. {{ scoreChangeLabel(scoreChange) }}</span>
@@ -225,7 +225,7 @@
                 [class.has-score-change]="!!row.change?.score"
                 [class.score-gained]="(row.change?.score ?? 0) > 0"
                 [attr.tabindex]="row.change?.score ? 0 : null">
-                <span class="metric-value">{{ row.score | number:'1.1-1' }}</span>
+                <span class="metric-value">{{ row.score | number:'1.0-1' }}</span>
                 @if (row.change?.score; as scoreChange) {
                   <span class="score-tooltip" aria-hidden="true">{{ scoreChangeLabel(scoreChange) }}</span>
                   <span class="visually-hidden">. {{ scoreChangeLabel(scoreChange) }}</span>

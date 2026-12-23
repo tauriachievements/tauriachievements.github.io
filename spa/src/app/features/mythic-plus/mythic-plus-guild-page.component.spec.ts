@@ -125,7 +125,7 @@ describe('MythicPlusGuildPageComponent', () => {
 
     expect(page.summary().map(tile => [tile.label, tile.value, tile.note])).toEqual([
       ['Characters', '3', 'with a run this season'],
-      ['Best score', '145.0', 'Polán'],
+      ['Best score', '145', 'Polán'],
       ['Top 100', '3', 'members overall']
     ]);
     expect(element.querySelector('a.summary-note')?.getAttribute('href')).toBe('/pol%C3%A1n-evermoon/mythic-plus');
