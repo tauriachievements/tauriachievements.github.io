@@ -27,6 +27,11 @@ describe('guildBadge', () => {
     expect(guildBadge({ name: 'MIRACLE', realm: 'evermoon' })).toBe('miracle');
   });
 
+  it('puts the brushed E logo on The Echoes of Evermoon, in any case', () => {
+    expect(guildBadge({ name: 'The Echoes', realm: 'Evermoon' })).toBe('echoes');
+    expect(guildBadge({ name: 'the echoes', realm: 'evermoon' })).toBe('echoes');
+  });
+
   it('gives a namesake on another realm, a near namesake, every other guild and no guild no badge', () => {
     expect(guildBadge({ name: 'deeznuts', realm: 'Tauri' })).toBeNull();
     expect(guildBadge({ name: 'Punishers', realm: 'Tauri' })).toBeNull();
@@ -37,6 +42,8 @@ describe('guildBadge', () => {
     expect(guildBadge({ name: 'Tpunisher', realm: 'Evermoon' })).toBeNull();
     expect(guildBadge({ name: 'Miracle', realm: 'Tauri' })).toBeNull();
     expect(guildBadge({ name: 'Miracles', realm: 'Evermoon' })).toBeNull();
+    expect(guildBadge({ name: 'The Echoes', realm: 'Tauri' })).toBeNull();
+    expect(guildBadge({ name: 'Echoes', realm: 'Evermoon' })).toBeNull();
     expect(guildBadge({ name: 'Newcomers', realm: 'Evermoon' })).toBeNull();
     expect(guildBadge({ name: '', realm: 'Evermoon' })).toBeNull();
   });
