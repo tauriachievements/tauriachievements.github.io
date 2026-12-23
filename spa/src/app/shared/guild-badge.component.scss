@@ -10,6 +10,8 @@
 :host(.endless-badge.heading) { width: 36px; height: 33px; margin: -5px 0; }
 :host(.miracle-badge) { width: 26px; height: 27px; margin: -4px 0; }
 :host(.miracle-badge.heading) { width: 34px; height: 36px; margin: -6px 0; }
+:host(.echoes-badge) { width: 26px; height: 24px; margin: -2px 0; }
+:host(.echoes-badge.heading) { width: 34px; height: 32px; margin: -5px 0; }
 :host > svg { width: 100%; height: 100%; overflow: visible; }
 
 .cord { fill: none; stroke: #cbb38a; stroke-width: .9; stroke-linecap: round; }
@@ -77,6 +79,8 @@
 :host-context(a:hover) .miracle-red-eyes,
 :host-context(a:focus-visible) .miracle-red-eyes { opacity: 1; }
 
+.echo { opacity: 0; transform-origin: 22px 30px; }
+
 @include motion-safe {
   .nut-left { animation: mp-nut-swing 2.8s infinite; }
   .nut-right { animation: mp-nut-swing 2.8s -.3s infinite; }
@@ -128,4 +132,16 @@
   :host(:hover) .miracle-red-eyes,
   :host-context(a:hover) .miracle-red-eyes,
   :host-context(a:focus-visible) .miracle-red-eyes { animation: mp-miracle-red-eyes-burn 1.6s var(--ease-in-out) infinite; }
+
+  .echo-near { animation: mp-echoes-pulse 4.6s infinite; }
+  .echo-middle { animation: mp-echoes-pulse 4.6s 260ms infinite; }
+  :host(:hover) .echo,
+  :host-context(a:hover) .echo,
+  :host-context(a:focus-visible) .echo { animation: mp-echoes-burst 1s var(--ease-out); }
+  :host(:hover) .echo-middle,
+  :host-context(a:hover) .echo-middle,
+  :host-context(a:focus-visible) .echo-middle { animation-delay: 150ms; }
+  :host(:hover) .echo-far,
+  :host-context(a:hover) .echo-far,
+  :host-context(a:focus-visible) .echo-far { animation-delay: 300ms; }
 }

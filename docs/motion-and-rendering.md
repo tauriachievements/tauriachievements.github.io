@@ -140,6 +140,13 @@ touching motion or layering.
   CSS `filter` on the badge, because Chrome runs a `filter` transition on the compositor and
   gives the badge a layer of its own while it runs. Under reduced motion the eyes stay lit
   without flaring, and a hover shows the lit-up head and the red eyes at once.
+- **The Echoes' E** is the guild's own white brush-stroke logo, `assets/guild-badges/echoes.png`
+  (64 × 60, the original file), shown at 26 × 24 px (34 × 32 beside a heading). The E itself never
+  moves or changes. Three hidden copies of it sit behind it, and an echo is one of them growing
+  out of the E's stem while it fades (`scale` and `opacity`). Every 4.6 s two faint echoes leave
+  it, 260 ms apart (`mp-echoes-pulse`). Hovering it, or hovering or focusing a link around it,
+  plays `mp-echoes-burst` once: three stronger, wider echoes, 150 ms apart. The echoes draw
+  outside the badge's box. Under reduced motion there are none.
 - **Christmas snow** (`app-snowfall`) moves each flake with two animations and nothing else:
   `mp-snow-fall` slides the `translate` property from just above the screen to just below it, at
   the flake's own speed, and `mp-snow-sway` swings its `transform` from side to side by the flake's
