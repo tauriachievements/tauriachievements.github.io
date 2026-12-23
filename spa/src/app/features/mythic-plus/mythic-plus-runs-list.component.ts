@@ -21,7 +21,6 @@ export class MythicPlusRunsListComponent {
   readonly caption = input('Mythic+ runs ranked by score');
 
   readonly completed = input(false);
-  readonly points = input(false);
   readonly runOrder = input<'best' | 'latest'>();
   readonly runOrderChange = output<'best' | 'latest'>();
 

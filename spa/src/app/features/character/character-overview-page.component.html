@@ -52,7 +52,7 @@
           <h2>Mythic+</h2>
           @if (mythicPlus(); as mythicPlus) {
             <p class="context">{{ mythicPlus.season }}</p>
-            <p class="score">{{ mythicPlus.score | number: '1.1-1' }}</p>
+            <p class="score">{{ mythicPlus.score | number: '1.0-1' }}</p>
             <p class="rank">#{{ mythicPlus.rank | number }} of {{ mythicPlus.ranked | number }} · #{{ mythicPlus.realmRank | number }} on {{ mythicPlus.realm }}</p>
             @if (mythicPlus.key; as key) {
               <p class="key">Best key {{ key.label }}@if (!key.timed) {<span class="over-time"> (over time)</span>}</p>

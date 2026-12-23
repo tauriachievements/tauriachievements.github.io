@@ -187,7 +187,7 @@ describe('bestRunTitle', () => {
     );
 
     expect(bestRunTitle(nl)).toBe(
-      'nl · Fortified +21 (60.5 points) · Tyrannical +18 over time (59.0 points), '
+      'nl · Fortified +21 (60.5 points) · Tyrannical +18 over time (59 points), '
       + 'raised the score since the last scan, first Tyrannical key in this dungeon'
     );
     expect(bestRunTitle(dht)).toBe('');
@@ -197,7 +197,7 @@ describe('bestRunTitle', () => {
 describe('keyLabel', () => {
   it('names the key level, whether it was over time, and the points it adds', () => {
     expect(keyLabel({ keyLevel: 21, timed: true, points: 60.5 })).toBe('+21 (60.5 points)');
-    expect(keyLabel({ keyLevel: 18, timed: false, points: 59 })).toBe('+18 over time (59.0 points)');
+    expect(keyLabel({ keyLevel: 18, timed: false, points: 59 })).toBe('+18 over time (59 points)');
   });
 });
 

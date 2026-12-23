@@ -74,7 +74,7 @@
               class="profile-score-value"
               [style.color]="color()"
               [class.score-gained]="(headerScanChange()?.score ?? 0) > 0"
-              [appCountUp]="(shownScore()?.score | number:'1.1-1') ?? ''"
+              [appCountUp]="(shownScore()?.score | number:'1.0-1') ?? ''"
               [countUpDelay]="150"></span>
             @if (headerScanChange()?.score; as scoreChange) {
               <span class="scan-score-tooltip" aria-hidden="true">{{ scoreChangeLabel(scoreChange) }}</span>
@@ -252,7 +252,6 @@
         [expandedRunId]="expandedRunId()"
         [cards]="cards()"
         [completed]="true"
-        [points]="true"
         [runOrder]="historyOrder()"
         (runOrderChange)="setHistoryOrder($event)"
         (toggleRun)="toggleRun($event)" />
@@ -311,7 +310,7 @@
           <img [src]="character.member.classIcon" [alt]="character.member.className" />
           <span class="result-name" [style.color]="character.member.color">{{ character.member.name }}</span>
           <span class="result-realm">{{ character.member.realm }}</span>
-          <span class="result-score">{{ character.score | number:'1.1-1' }}</span>
+          <span class="result-score">{{ character.score | number:'1.0-1' }}</span>
         </a>
       </li>
     }

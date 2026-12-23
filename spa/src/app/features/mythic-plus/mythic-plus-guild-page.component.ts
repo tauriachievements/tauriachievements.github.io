@@ -339,7 +339,7 @@ export class MythicPlusGuildPageComponent implements OnInit {
       },
       {
         label: 'Best score',
-        value: best ? best.player.score.toLocaleString('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '-',
+        value: best ? best.player.score.toLocaleString('en-GB', { maximumFractionDigits: 1 }) : '-',
         note: best ? best.player.member.name : '',
         color: best && scoreColor(best.player.score, this.scoreColors().tiers),
         link: best && mythicPlusProfileLink(best.player.member)

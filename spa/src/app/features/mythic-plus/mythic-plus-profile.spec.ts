@@ -143,7 +143,7 @@ describe('characterSuggestion', () => {
   it('writes the score with one decimal', () => {
     const [found] = searchCharacters(rankPlayers([run('nl', 72, [member('Xyhopwarlock', { class: 9 })])]), 'xyhop', { limit: 8 });
 
-    expect(characterSuggestion({ ...found, score: 72 }, 'en-US').value).toBe('72.0');
+    expect(characterSuggestion({ ...found, score: 72 }, 'en-US').value).toBe('72');
   });
 });
 
@@ -406,8 +406,8 @@ describe('change labels', () => {
     expect(rankChangeLabel(-3)).toBe('Fell 3 ranks since the last scan');
     expect(rankChangeLabel(0)).toBe('Rank unchanged since the last scan');
     expect(scoreChangeLabel(4.5)).toBe('+4.5 score since the last scan');
-    expect(scoreChangeLabel(-2)).toBe('−2.0 score since the last scan');
-    expect(scoreChangeLabel(0)).toBe('0.0 score since the last scan');
+    expect(scoreChangeLabel(-2)).toBe('−2 score since the last scan');
+    expect(scoreChangeLabel(0)).toBe('0 score since the last scan');
   });
 });
 
@@ -479,7 +479,7 @@ describe('scoreChart', () => {
   });
 
   it('describes the season for screen readers', () => {
-    expect(scoreChart(days, 6)?.ariaLabel).toBe('Score over the season, from 100.0 on 20 September to 250.5 on 23 September');
-    expect(scoreChart([days[0]], 6)?.ariaLabel).toBe('Score over the season: 100.0 on 20 September');
+    expect(scoreChart(days, 6)?.ariaLabel).toBe('Score over the season, from 100 on 20 September to 250.5 on 23 September');
+    expect(scoreChart([days[0]], 6)?.ariaLabel).toBe('Score over the season: 100 on 20 September');
   });
 });

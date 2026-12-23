@@ -22,7 +22,7 @@
             </span>
           </th>
         }
-        <th scope="col" class="num total">Points</th>
+        <th scope="col" class="score total">Points</th>
       </tr>
     </thead>
     <tbody>
@@ -47,14 +47,14 @@
                     <span class="visually-hidden">{{ entry.label }} rank </span><span class="dungeon-rank" [title]="entry.rankLabel">#{{ rank.rank | number }}</span>
                   }
                 </td>
-                <td class="num">
-                  <span class="visually-hidden">{{ entry.label }} points </span><span class="week-points" [style.color]="run.color">{{ entry.points | number:'1.1-1' }}</span>
+                <td class="score">
+                  <span class="visually-hidden">{{ entry.label }} points </span><span class="week-points" [style.color]="run.color">{{ entry.points | number:'1.0-1' }}</span>
                 </td>
               } @else {
                 <td class="week-start week-empty" colspan="4">No {{ entry.label }} key yet</td>
               }
             }
-            <td class="num total dungeon-points" [style.color]="best.color">{{ best.points | number:'1.1-1' }}</td>
+            <td class="score total dungeon-points" [style.color]="best.color">{{ best.points | number:'1.0-1' }}</td>
           } @else {
             <td class="not-played-cell" colspan="9">{{ notPlayedLabel() }}</td>
           }
@@ -71,7 +71,7 @@
           <span class="best-card-head">
             <span class="best-card-name">{{ best.dungeon.name }}</span>
             @if (best.played) {
-              <span class="dungeon-points" [style.color]="best.color"><span class="visually-hidden">Points </span>{{ best.points | number:'1.1-1' }}</span>
+              <span class="dungeon-points" [style.color]="best.color"><span class="visually-hidden">Points </span>{{ best.points | number:'1.0-1' }}</span>
             }
           </span>
           @if (best.played) {
@@ -80,7 +80,7 @@
                 <span class="best-card-week-label">{{ entry.label }}</span>
                 @if (entry.run; as run) {
                   <ng-container *ngTemplateOutlet="keyLevel; context: { $implicit: run }" />
-                  <span class="visually-hidden">{{ entry.label }} points </span><span class="week-points" [style.color]="run.color">{{ entry.points | number:'1.1-1' }}</span>
+                  <span class="visually-hidden">{{ entry.label }} points </span><span class="week-points" [style.color]="run.color">{{ entry.points | number:'1.0-1' }}</span>
                   @if (entry.rank; as rank) {
                     <span class="visually-hidden">, rank </span><span class="dungeon-rank" [title]="entry.rankLabel">#{{ rank.rank | number }}</span>
                   }

@@ -88,15 +88,11 @@ describe('MythicPlusRunsListComponent', () => {
     expect(list.style.getPropertyValue('--rank-digits')).toBe('5');
   });
 
-  it('shows the points each run adds instead of its run score when asked, with the run score on hover', () => {
+  it('shows the points each run adds instead of its run score, with the run score on hover', () => {
     for (const cards of [true, false]) {
       const fixture = render(cards);
-      const score = () => fixture.nativeElement.querySelector(cards ? '.card-score' : 'td.col-score') as HTMLElement;
-      expect([score().textContent?.trim(), score().getAttribute('title')]).toEqual([cards ? 'Score 150.0' : '150.0', null]);
-
-      fixture.componentRef.setInput('points', true);
-      fixture.detectChanges();
-      expect([score().textContent?.trim(), score().getAttribute('title')]).toEqual([cards ? 'Score 75.0' : '75.0', 'Run score 150.0']);
+      const score: HTMLElement = fixture.nativeElement.querySelector(cards ? '.card-score' : 'td.col-score');
+      expect([score.textContent?.trim(), score.getAttribute('title')]).toEqual([cards ? 'Score 75' : '75', 'Run score 150']);
     }
   });
 
@@ -468,9 +464,9 @@ describe('MythicPlusPlayersListComponent', () => {
         expect(raised[0].querySelector('.visually-hidden')?.textContent).toBe(`, ${labels[0]}`);
       } else {
         expect(raised.map(node => node.closest('td')?.getAttribute('title'))).toEqual([
-          `Black Rook Hold · Fortified +21 (75.0 points), ${labels[0]} · Tyrannical +14 over time (62.5 points)`,
-          `Court of Stars · Fortified +18 (75.0 points), ${labels[1]}`,
-          `Neltharion's Lair · Tyrannical +17 (75.0 points), ${labels[2]}`
+          `Black Rook Hold · Fortified +21 (75 points), ${labels[0]} · Tyrannical +14 over time (62.5 points)`,
+          `Court of Stars · Fortified +18 (75 points), ${labels[1]}`,
+          `Neltharion's Lair · Tyrannical +17 (75 points), ${labels[2]}`
         ]);
         expect(raised.map(node => node.classList.contains('week-key'))).toEqual([true, true, true]);
         expect(raised[0].querySelector('.visually-hidden:last-child')?.textContent).toBe(`, ${labels[0]}`);
@@ -488,7 +484,7 @@ describe('MythicPlusPlayersListComponent', () => {
 
     expect(fixture.nativeElement.querySelector('.rank-change')).toBeNull();
     expect(fixture.nativeElement.querySelector('.score-metric').classList).toContain('score-gained');
-    expect(fixture.nativeElement.querySelector('.score-tooltip')?.textContent?.trim()).toBe('+8.0 score since the last scan');
+    expect(fixture.nativeElement.querySelector('.score-tooltip')?.textContent?.trim()).toBe('+8 score since the last scan');
   });
 
   it('does not show a rank indicator when the rank is unchanged', () => {
@@ -564,7 +560,7 @@ describe('MythicPlusGuildsListComponent', () => {
     const element = render(false);
 
     expect(texts(element, 'thead th')).toEqual(['Rank', 'Guild', 'BRH', 'COS', 'Highest key', 'Runs', 'Score']);
-    expect(texts(element, '.guild-row:first-child td')).toEqual(['1', 'OutlawsEvermoon', '+15', '–', '+17★ timed +1 in BRH', '12', '150.0']);
+    expect(texts(element, '.guild-row:first-child td')).toEqual(['1', 'OutlawsEvermoon', '+15', '–', '+17★ timed +1 in BRH', '12', '150']);
     expect(element.querySelector('.guild-row .col-runs')?.getAttribute('title')).toBe('9 of 12 guild runs in time');
   });
 

@@ -44,7 +44,7 @@
                 </span>
               }
             </span>
-            <span class="card-score"><span class="visually-hidden">Score </span>{{ row.score | number:'1.1-1' }}</span>
+            <span class="card-score"><span class="visually-hidden">Score </span>{{ row.score | number:'1.0-1' }}</span>
           </div>
         </li>
       }
@@ -123,7 +123,7 @@
               <td class="col-top" title="No key timed as a guild">–</td>
             }
             <td class="col-runs" [title]="runsTitle(row)">{{ row.runs | number }}</td>
-            <td class="col-score">{{ row.score | number:'1.1-1' }}</td>
+            <td class="col-score">{{ row.score | number:'1.0-1' }}</td>
           </tr>
         }
 
