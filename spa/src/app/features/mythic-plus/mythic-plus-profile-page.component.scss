@@ -501,9 +501,10 @@ button.spec-pill {
   gap: 2px 12px;
 
   h2 { color: #fff; font-size: 1.2rem; }
-  p { color: #9a9a9a; font-size: .8rem; }
+  p { flex: 1 1 320px; color: #9a9a9a; font-size: .8rem; }
 }
 
+.history-filter { width: 220px; flex: none; }
 
 .not-found {
   display: flex;

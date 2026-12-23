@@ -231,11 +231,23 @@
   <section class="history" aria-labelledby="history-title" #historySection>
     <header class="history-header">
       <h2 id="history-title">Runs</h2>
-      <p>{{ specRuns().length | number }}@if (selectedSpec(); as spec) { as {{ spec }}} this season, {{ historyOrder() === 'best' ? 'best rank first' : 'newest first' }}. Rank is the run's place among every run of the season.</p>
+      <p>{{ dungeonRuns().length | number }}@if (selectedDungeon(); as dungeon) { in {{ dungeon.name }}}@if (selectedSpec(); as spec) { as {{ spec }}} this season, {{ historyOrder() === 'best' ? 'best rank first' : 'newest first' }}. Rank is the run's place among every run of the season.</p>
+      <div class="history-filter">
+        <app-filter-dropdown
+          dropdownId="profileRunsDungeon"
+          triggerId="profileRunsDungeonTrigger"
+          ariaLabel="Show the runs of one dungeon"
+          [options]="dungeonOptions()"
+          [selectedValue]="selectedDungeonId()"
+          [showIcons]="true"
+          [compact]="true"
+          [highlightWhenSelected]="true"
+          (selectionChange)="setDungeon($event)" />
+      </div>
       </header>
       <app-mythic-plus-runs-list
         [caption]="historyOrder() === 'best' ? 'Mythic+ runs, best rank first' : 'Mythic+ runs, newest first'"
-        emptyMessage="No runs this season."
+        [emptyMessage]="noRunsLabel()"
         [rows]="historyRows()"
         [expandedRunId]="expandedRunId()"
         [cards]="cards()"

@@ -627,6 +627,84 @@ describe('MythicPlusProfilePageComponent', () => {
     });
   });
 
+  describe('dungeon filter', () => {
+    const shownRuns = (page: MythicPlusProfilePageComponent) => page.historyRows().map(row => [row.dungeon.id, row.keyLevel]);
+    const everyRun = [['dht', 14], ['nl', 12], ['nl', 15]];
+    const triggerLabel = (element: HTMLElement) =>
+      element.querySelector('.history-filter .dropdown-trigger .option-label')?.textContent?.trim();
+    const historyLine = (element: HTMLElement) =>
+      element.querySelector('.history-header p')?.textContent?.replace(/\s+/g, ' ').trim();
+    const pick = (harness: RouterTestingHarness, element: HTMLElement, label: string) => {
+      [...element.querySelectorAll<HTMLButtonElement>('.history-filter .dropdown-option')]
+        .find(option => option.textContent?.trim() === label)?.click();
+      harness.detectChanges();
+    };
+
+    it('lists only the runs of the dungeon picked above them, then every dungeon again', async () => {
+      const { harness, page, element } = await open('/progtrix-evermoon/mythic-plus');
+      const location = TestBed.inject(Location);
+      expect(shownRuns(page)).toEqual(everyRun);
+      expect(triggerLabel(element)).toBe('All dungeons');
+      expect([...element.querySelectorAll('.history-filter .dropdown-option')].map(option => option.textContent?.trim()))
+        .toEqual(['All dungeons', "Neltharion's Lair", 'Darkheart Thicket', 'Court of Stars']);
+
+      pick(harness, element, "Neltharion's Lair");
+      expect(shownRuns(page)).toEqual([['nl', 12], ['nl', 15]]);
+      expect(triggerLabel(element)).toBe("Neltharion's Lair");
+      expect(historyLine(element)).toMatch(/^2 in Neltharion's Lair this season, newest first\./);
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus?dungeon=nl');
+
+      pick(harness, element, 'All dungeons');
+      expect(shownRuns(page)).toEqual(everyRun);
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus');
+    });
+
+    it('opens on the dungeon in the URL', async () => {
+      const { page, element } = await open('/progtrix-evermoon/mythic-plus?dungeon=dht');
+
+      expect(shownRuns(page)).toEqual([['dht', 14]]);
+      expect(triggerLabel(element)).toBe('Darkheart Thicket');
+    });
+
+    it('ignores a dungeon the season does not have', async () => {
+      const { page, element } = await open('/progtrix-evermoon/mythic-plus?dungeon=nope');
+
+      expect(shownRuns(page)).toEqual(everyRun);
+      expect(triggerLabel(element)).toBe('All dungeons');
+    });
+
+    it('keeps the dungeon in another spec and says when that spec has no run in it', async () => {
+      const { harness, page, element } = await open('/progtrix-evermoon/mythic-plus?dungeon=dht');
+
+      page.selectSpec('Mistweaver');
+      harness.detectChanges();
+
+      expect(TestBed.inject(Location).path()).toBe('/progtrix-evermoon/mythic-plus?spec=Mistweaver&dungeon=dht');
+      expect(shownRuns(page)).toEqual([]);
+      expect(element.querySelector('.history')?.textContent).toContain('No Darkheart Thicket runs as Mistweaver this season.');
+    });
+
+    it('goes back to the first page and closes the open run', async () => {
+      const { harness, page, element } = await open('/progtrix-evermoon/mythic-plus?page=2',
+        new FakeDataFiles(undefined, false, index, thirtyRuns));
+      page.toggleRun(page.historyRows()[0].id);
+
+      pick(harness, element, "Neltharion's Lair");
+
+      expect(page.runsPage()).toBe(1);
+      expect(page.expandedRunId()).toBeUndefined();
+      expect(TestBed.inject(Location).path()).toBe('/progtrix-evermoon/mythic-plus?dungeon=nl');
+    });
+
+    it('opens another character with every dungeon', async () => {
+      const { harness, page } = await open('/progtrix-evermoon/mythic-plus?dungeon=dht');
+
+      await harness.navigateByUrl('/tank-evermoon/mythic-plus', MythicPlusProfilePageComponent);
+
+      expect(shownRuns(page)).toEqual([['dht', 14], ['nl', 15]]);
+    });
+  });
+
   it('loads everything again once when the dungeon files come from a newer export', async () => {
     const dataFiles = new FakeDataFiles('bbbbbbbbbbbb');
     const { page } = await open('/progtrix-evermoon/mythic-plus', dataFiles);

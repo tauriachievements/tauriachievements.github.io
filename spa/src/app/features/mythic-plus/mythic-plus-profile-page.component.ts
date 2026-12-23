@@ -81,6 +81,9 @@ import { SpotlightDirective } from '../../shared/motion/spotlight.directive';
 import { CLASS_NAMES, Role, realmSlug } from '../../game/wow';
 import { specIconFor, specRoleFor } from '../../game/wow-specs';
 import { injectReplaceUrl, parsePage } from '../../core/url-state';
+import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
+import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
+import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
 import { LoadStateComponent } from '../../shared/load-state.component';
 import { PagerComponent } from '../../shared/pager.component';
 import { pageCount, pageSlice } from '../../shared/pager';
@@ -127,9 +130,11 @@ interface TeammateView {
     SpotlightDirective,
     DecimalPipe,
     NgTemplateOutlet,
+    FilterDropdownComponent,
     LoadStateComponent,
     PagerComponent
   ],
+  providers: [FilterDropdownCoordinatorService],
   templateUrl: './mythic-plus-profile-page.component.html',
   styleUrls: ['./mythic-plus-profile-page.component.scss', './mythic-plus-profile-page.component.phone.scss', './mythic-plus-profile-page.motion.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -228,10 +233,27 @@ export class MythicPlusProfilePageComponent implements OnInit {
     return specs.length > 1 && specs.some(played => played.spec === spec) ? spec : undefined;
   });
 
+  private readonly pickedDungeon = linkedSignal<{ key?: string; dungeon?: string }, string | undefined>({
+    source: () => ({ key: this.key(), dungeon: this.queryParams().get('dungeon') ?? undefined }),
+    computation: ({ dungeon }) => dungeon
+  });
+  readonly selectedDungeon = computed(() => this.dungeonsById().get(this.pickedDungeon() ?? ''));
+  readonly selectedDungeonId = computed(() => this.selectedDungeon()?.id);
+  readonly dungeonOptions = computed<FilterDropdownOption[]>(() => [
+    { value: undefined, label: 'All dungeons' },
+    ...this.dungeons().map(dungeon => ({ value: dungeon.id, label: dungeon.name, icon: dungeon.icon }))
+  ]);
+
   readonly specRuns = computed(() => this.inSelectedSpec(this.runs()));
+  readonly dungeonRuns = computed(() => this.inSelectedDungeon(this.specRuns()));
   private readonly listedRuns = computed(() => {
-    const invalid = this.inSelectedSpec(this.invalidRuns());
-    return invalid.length ? [...this.specRuns(), ...invalid].sort(latestFirst) : this.specRuns();
+    const invalid = this.inSelectedDungeon(this.inSelectedSpec(this.invalidRuns()));
+    return invalid.length ? [...this.dungeonRuns(), ...invalid].sort(latestFirst) : this.dungeonRuns();
+  });
+  readonly noRunsLabel = computed(() => {
+    const dungeon = this.selectedDungeon();
+    const spec = this.selectedSpec();
+    return `No ${dungeon ? `${dungeon.name} ` : ''}runs${spec ? ` as ${spec}` : ''} this season.`;
   });
 
   private readonly specRanking = computed(() => {
@@ -438,7 +460,11 @@ export class MythicPlusProfilePageComponent implements OnInit {
     const member = this.player()?.member;
     if (member) {
       const page = this.runsPage();
-      this.replaceUrl({ spec: this.selectedSpec() ?? null, page: page > 1 ? page : null }, { path: mythicPlusProfileLink(member) });
+      this.replaceUrl({
+        spec: this.selectedSpec() ?? null,
+        dungeon: this.selectedDungeonId() ?? null,
+        page: page > 1 ? page : null
+      }, { path: mythicPlusProfileLink(member) });
     }
   }
 
@@ -454,6 +480,13 @@ export class MythicPlusProfilePageComponent implements OnInit {
     }
 
     this.pickedSpec.set(next);
+    this.pickedRunsPage.set(1);
+    this.expandedRunId.set(undefined);
+    this.writeUrl();
+  }
+
+  setDungeon(value: FilterDropdownValue): void {
+    this.pickedDungeon.set(typeof value === 'string' ? value : undefined);
     this.pickedRunsPage.set(1);
     this.expandedRunId.set(undefined);
     this.writeUrl();
@@ -486,6 +519,11 @@ export class MythicPlusProfilePageComponent implements OnInit {
   private characterRuns(runs: readonly MythicPlusRun[]): MythicPlusRun[] {
     const key = this.key();
     return key ? runs.filter(run => runIncludesCharacter(run, key)).sort(latestFirst) : [];
+  }
+
+  private inSelectedDungeon(runs: MythicPlusRun[]): MythicPlusRun[] {
+    const dungeon = this.selectedDungeon();
+    return dungeon ? runs.filter(run => run.dungeon === dungeon.id) : runs;
   }
 
   private inSelectedSpec(runs: MythicPlusRun[]): MythicPlusRun[] {
