@@ -44,7 +44,7 @@
             @if (row.invalid; as reason) {
               <span class="card-score"><span class="invalid-tag" [title]="reason">Invalid</span></span>
             } @else {
-              <span class="card-score" [attr.title]="points() ? 'Run score ' + (row.score | number:'1.1-1') : null"><span class="visually-hidden">Score </span>{{ (points() ? row.points : row.score) | number:'1.1-1' }}</span>
+              <span class="card-score" [title]="'Run score ' + (row.score | number:'1.1-1')"><span class="visually-hidden">Score </span>{{ row.points | number:'1.1-1' }}</span>
             }
             <span class="caret" aria-hidden="true"></span>
           </button>
@@ -176,7 +176,7 @@
             @if (row.invalid; as reason) {
               <td class="col-score"><span class="invalid-tag" [title]="reason">Invalid</span></td>
             } @else {
-              <td class="col-score" [attr.title]="points() ? 'Run score ' + (row.score | number:'1.1-1') : null">{{ (points() ? row.points : row.score) | number:'1.1-1' }}</td>
+              <td class="col-score" [title]="'Run score ' + (row.score | number:'1.1-1')">{{ row.points | number:'1.1-1' }}</td>
             }
             @if (completed()) {
               <td class="col-completed" [title]="row.completedAt | date:'EEE, d MMM y · HH:mm'">
