@@ -852,6 +852,24 @@ The rules both tier lists share, the raid one ([below](#raid-spec-tier-list)) an
   spec picked, and its tooltip names the score after that tab (DPS, Tank or Healer score).
 - **Tests:** `raid-tier-list.spec.ts`.
 
+## Raid damage and healing by spec
+
+- **Code:** `specOutputCharts` in `spa/src/app/features/raids/raid-spec-output.ts`; the page is
+  Damage & Healing, `/raid-logs/damage-healing`, and follows the picked difficulty.
+- Three charts: DPS (the damage specs), Healing (the healer specs, on HPS: healing plus absorbs)
+  and Tank DPS (the tank specs, on DPS). Each bar is measured against the best spec of its chart,
+  and the specs are numbered with [shared places](#shared-places) on a tie.
+- The figures are real DPS and HPS, not the leaderboard's score. On each boss a spec's figure is
+  the average of its `SPEC_TOP_SCORES` (10) best characters there, each counted once with their
+  best kill, or of all of them when it has fewer. The spec's figure is the average of those bosses.
+- A boss the spec has no kill on is left out of its average instead of counting as 0, and the
+  tooltip then says how many bosses count ("4 of 6 bosses"). The order can therefore differ a
+  little from the tier list's, where a missing boss counts as 0 and every boss weighs the same.
+- Elerethe Renferal (`UNSCORED_BOSSES`), invalid logs and former characters are left out, as in
+  the scores. A spec nobody played isn't listed, and one with fewer than `FEW_PLAYERS` (10)
+  characters shows its count on the icon.
+- **Tests:** `raid-spec-output.spec.ts`, `raid-logs-output-page.component.spec.ts`.
+
 ## Mythic+ spec tier list
 
 The owner's choices of 22 December 2026 (issue #392).
