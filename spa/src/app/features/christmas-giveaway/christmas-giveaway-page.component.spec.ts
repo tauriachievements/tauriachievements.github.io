@@ -2,9 +2,9 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { Observable, of, throwError } from 'rxjs';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { DataFileService } from '../../core/data-file.service';
-import { CHRISTMAS_GIVEAWAY_FILE, ChristmasGiveawayFile } from './christmas-giveaway';
+import { CHRISTMAS_GIVEAWAY_FILE, ChristmasGiveawayFile, GiveawayCharacter } from './christmas-giveaway';
 import { ChristmasGiveawayPageComponent } from './christmas-giveaway-page.component';
 
 const FILE: ChristmasGiveawayFile = {
@@ -61,9 +61,9 @@ describe('ChristmasGiveawayPageComponent', () => {
   it('lists the characters by achievement points, with the five stats', async () => {
     const { element } = await open();
 
-    expect(texts(element, 'thead th')).toEqual(['Character', 'Ach', 'HK', 'M+', 'Raid', '2v2']);
+    expect(texts(element, 'thead th')).toEqual(['Pick', 'Character', 'Ach', 'HK', 'M+', 'Raid', '2v2']);
     expect(texts(element, 'tbody .character-name')).toEqual(['Larahh', 'Xyhop', 'Nap', 'Ghost']);
-    expect(texts(element, 'tbody .character-realm')).toEqual(['Tauri', 'Evermoon', 'Evermoon', 'Evermoon']);
+    expect(texts(element, 'tbody .character-cell')).toEqual(['Larahh', 'Xyhop', 'Nap', 'Ghost']);
     expect(texts(element, 'tbody tr:first-child td.number')).toEqual(['21,035', '337,930', '1,700.5', '4,121', '1,999']);
     expect(element.querySelector('th[aria-sort="descending"]')?.textContent).toContain('Ach');
   });
@@ -94,7 +94,7 @@ describe('ChristmasGiveawayPageComponent', () => {
 
     const ghost = element.querySelector<HTMLElement>('tbody tr:last-child')!;
 
-    expect(texts(ghost, '.character-name, .character-realm, .missing-note')).toEqual(['Ghost', 'Evermoon', 'Not found on the armory']);
+    expect(texts(ghost, '.character-name, .missing-note')).toEqual(['Ghost', 'Not found on the armory']);
     expect(ghost.querySelectorAll('td.number')).toHaveLength(0);
   });
 
@@ -117,5 +117,115 @@ describe('ChristmasGiveawayPageComponent', () => {
     const { element } = await open(new FakeDataFiles(null));
 
     expect(element.textContent).toContain('The giveaway could not be loaded.');
+  });
+});
+
+describe('ChristmasGiveawayPageComponent ranking', () => {
+  const dialogMethods = ['showModal', 'close'] as const;
+  const nativeDialogMethods = dialogMethods.map(name => Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, name));
+
+  const extra = (name: string): GiveawayCharacter => ({ name, realm: 'Tauri', achievementPoints: 10, honorableKills: 10 });
+  const crowd = new FakeDataFiles({ ...FILE, characters: [...FILE.characters, extra('Aaa'), extra('Bbb'), extra('Ccc')] });
+
+  beforeEach(() => {
+    HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
+      this.open = true;
+    };
+    HTMLDialogElement.prototype.close = function (this: HTMLDialogElement) {
+      this.open = false;
+      this.dispatchEvent(new Event('close'));
+    };
+  });
+
+  afterEach(() => {
+    dialogMethods.forEach((name, index) => {
+      const native = nativeDialogMethods[index];
+      if (native) {
+        Object.defineProperty(HTMLDialogElement.prototype, name, native);
+      } else {
+        delete (HTMLDialogElement.prototype as Partial<HTMLDialogElement>)[name];
+      }
+    });
+  });
+
+  const box = (element: HTMLElement, name: string) =>
+    element.querySelector<HTMLInputElement>(`input[aria-label="Pick ${name}"]`)!;
+  const button = (element: HTMLElement, selector: string) => element.querySelector<HTMLButtonElement>(selector)!;
+
+  async function pick(page: Awaited<ReturnType<typeof open>>, ...names: string[]) {
+    for (const name of names) {
+      box(page.element, name).click();
+      await page.harness.fixture.whenStable();
+    }
+  }
+
+  it('ranks once two characters are picked', async () => {
+    const page = await open();
+    expect(button(page.element, '.rank-button').disabled).toBe(true);
+
+    await pick(page, 'Xyhop');
+    expect(button(page.element, '.rank-button').disabled).toBe(true);
+
+    await pick(page, 'Nap');
+    expect(button(page.element, '.rank-button').disabled).toBe(false);
+    expect(texts(page.element, '.pick-count')).toEqual(['2 of 5 picked']);
+  });
+
+  it('stops at five picks until one is taken back', async () => {
+    const page = await open(crowd);
+    await pick(page, 'Xyhop', 'Larahh', 'Nap', 'Aaa', 'Bbb');
+
+    expect(box(page.element, 'Ccc').disabled).toBe(true);
+    expect(box(page.element, 'Aaa').disabled).toBe(false);
+
+    await pick(page, 'Aaa');
+    expect(box(page.element, 'Ccc').disabled).toBe(false);
+  });
+
+  it('cannot pick a character the armory does not know', async () => {
+    const { element } = await open();
+
+    expect(box(element, 'Ghost').disabled).toBe(true);
+  });
+
+  it('clears the picks', async () => {
+    const page = await open();
+    await pick(page, 'Xyhop', 'Nap');
+
+    button(page.element, '.clear-button').click();
+    await page.harness.fixture.whenStable();
+
+    expect(page.element.querySelectorAll('input:checked')).toHaveLength(0);
+    expect(button(page.element, '.rank-button').disabled).toBe(true);
+  });
+
+  it('shows the winner, the stats and the points in a popup, and keeps the picks when it closes', async () => {
+    const page = await open();
+    await pick(page, 'Xyhop', 'Nap', 'Larahh');
+
+    button(page.element, '.rank-button').click();
+    await page.harness.fixture.whenStable();
+
+    const dialog = page.element.querySelector('dialog')!;
+    expect(dialog.open).toBe(true);
+    expect(texts(dialog, '.winner')).toEqual(['Larahh wins with 14 points']);
+    expect(texts(dialog, '.stats tbody tr:first-child > *')).toEqual(['Larahh', '21,035', '337,930', '1,700.5', '4,121', '1,999']);
+    expect(texts(dialog, '.points thead th')).toEqual(['Character', 'Ach', 'HK', 'M+', 'Raid', '2v2', 'Total']);
+    expect(texts(dialog, '.points tbody tr:first-child > *')).toEqual(['Larahh', '3', '3', '3', '2', '3', '14']);
+
+    button(dialog, '.close-button').click();
+    await page.harness.fixture.whenStable();
+    expect(page.element.querySelector('dialog')).toBeNull();
+    expect(page.element.querySelectorAll('input:checked')).toHaveLength(3);
+  });
+
+  it('names everyone who shares first place', async () => {
+    const page = await open(crowd);
+    await pick(page, 'Aaa', 'Bbb');
+
+    button(page.element, '.rank-button').click();
+    await page.harness.fixture.whenStable();
+
+    expect(texts(page.element, 'dialog .winner')).toEqual(['Aaa and Bbb tie with 10 points']);
   });
 });

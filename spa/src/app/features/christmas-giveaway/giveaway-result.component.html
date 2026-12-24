@@ -1,0 +1,68 @@
+<dialog #dialog aria-labelledby="giveaway-winner" (close)="closed.emit()" (click)="onDialogClick($event)">
+  <div class="result">
+    <header>
+      <img src="assets/giveaway-mount.webp" alt="" width="64" height="60" />
+      <div>
+        <p class="eyebrow">Giveaway result</p>
+        <h2 id="giveaway-winner" class="winner">{{ winnerText() }}</h2>
+      </div>
+      <button type="button" class="close-button" aria-label="Close the giveaway result" (click)="close()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </header>
+
+    <h3 id="giveaway-stats">Stats</h3>
+    <table class="stats" aria-labelledby="giveaway-stats">
+      <thead>
+        <tr>
+          <th scope="col">Character</th>
+          @for (column of columns; track column.key) {
+            <th scope="col" class="number">{{ column.label }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (result of results(); track result.character.realm + '/' + result.character.name) {
+          <tr>
+            <th scope="row" [style.color]="classColor(result.character)">{{ result.character.name }}</th>
+            @for (column of columns; track column.key) {
+              <td class="number">
+                @if (result.character[column.key]; as value) {
+                  {{ value | number: column.digits }}
+                } @else {
+                  <span class="no-value">—</span>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h3 id="giveaway-points">Points</h3>
+    <table class="points" aria-labelledby="giveaway-points">
+      <thead>
+        <tr>
+          <th scope="col">Character</th>
+          @for (column of columns; track column.key) {
+            <th scope="col" class="number">{{ column.label }}</th>
+          }
+          <th scope="col" class="number">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (result of results(); track result.character.realm + '/' + result.character.name) {
+          <tr [class.is-winner]="result.place === 1">
+            <th scope="row" [style.color]="classColor(result.character)">{{ result.character.name }}</th>
+            @for (column of columns; track column.key) {
+              <td class="number">{{ result.points[column.key] }}</td>
+            }
+            <td class="number total">{{ result.total }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <p class="rule">The best in each stat gets {{ results().length }} points, the next one point less, down to 1. A tie on a stat gives the same points. The most points in total wins.</p>
+  </div>
+</dialog>

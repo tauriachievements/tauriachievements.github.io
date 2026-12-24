@@ -19,10 +19,16 @@
     <section class="giveaway-card" aria-labelledby="giveaway-ladder-title">
       <h2 id="giveaway-ladder-title" class="visually-hidden">Characters in the draw</h2>
       @if (characters().length) {
+        <div class="pick-bar">
+          <p class="pick-count" aria-live="polite">{{ picked().length }} of {{ maxPicks }} picked</p>
+          <button type="button" class="clear-button" [disabled]="!picked().length" (click)="clearPicks()">Clear</button>
+          <button type="button" class="rank-button" [disabled]="!canRank()" (click)="rank()">Rank</button>
+        </div>
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
+                <th scope="col" class="pick-cell"><span class="visually-hidden">Pick</span></th>
                 <th scope="col" class="character-cell">Character</th>
                 @for (column of columns; track column.key) {
                   <th scope="col" class="number" [attr.aria-sort]="ariaSort(column.key)">
@@ -39,10 +45,19 @@
             </thead>
             <tbody>
               @for (character of characters(); track character.realm + '/' + character.name) {
-                <tr [class.not-found]="character.notFound">
+                <tr [class.is-picked]="picked().includes(character)">
+                  <td class="pick-cell">
+                    <label class="pick">
+                      <input
+                        type="checkbox"
+                        [attr.aria-label]="'Pick ' + character.name"
+                        [checked]="picked().includes(character)"
+                        [disabled]="character.notFound || (picksFull() && !picked().includes(character))"
+                        (change)="togglePick(character)" />
+                    </label>
+                  </td>
                   <td class="character-cell">
                     <a class="character-name" [href]="armoryUrl(character)" target="_blank" rel="noopener noreferrer" [style.color]="classColor(character)">{{ character.name }}</a>
-                    <span class="character-realm">{{ character.realm }}</span>
                   </td>
                   @if (character.notFound) {
                     <td class="missing-note" [attr.colspan]="columns.length">Not found on the armory</td>
@@ -72,5 +87,9 @@
         <p class="empty">Nobody is on the list yet.</p>
       }
     </section>
+  }
+
+  @if (results(); as ranked) {
+    <app-giveaway-result [results]="ranked" (closed)="closeResults()" />
   }
 </main>

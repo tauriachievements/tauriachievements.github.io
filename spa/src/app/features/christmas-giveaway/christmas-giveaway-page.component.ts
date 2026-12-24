@@ -10,39 +10,42 @@ import { LoadStateComponent } from '../../shared/load-state.component';
 import {
   CHRISTMAS_GIVEAWAY_FILE,
   ChristmasGiveawayFile,
+  GIVEAWAY_COLUMNS,
   GiveawayCharacter,
+  GiveawayResult,
   GiveawaySortDirection,
   GiveawaySortKey,
+  MAX_GIVEAWAY_PICKS,
+  MIN_GIVEAWAY_PICKS,
+  rankGiveaway,
   sortGiveaway
 } from './christmas-giveaway';
-
-const COLUMNS: ReadonlyArray<{ key: GiveawaySortKey; label: string; name: string; digits: string }> = [
-  { key: 'achievementPoints', label: 'Ach', name: 'achievement points', digits: '1.0-0' },
-  { key: 'honorableKills', label: 'HK', name: 'honorable kills', digits: '1.0-0' },
-  { key: 'mythicPlusScore', label: 'M+', name: 'Mythic+ score', digits: '1.0-1' },
-  { key: 'raidScore', label: 'Raid', name: 'raid score', digits: '1.0-0' },
-  { key: 'rating2v2', label: '2v2', name: '2v2 rating', digits: '1.0-0' }
-];
+import { GiveawayResultComponent } from './giveaway-result.component';
 
 @Component({
   selector: 'app-christmas-giveaway-page',
   templateUrl: './christmas-giveaway-page.component.html',
   styleUrls: ['./christmas-giveaway-page.component.scss'],
-  imports: [DecimalPipe, LoadStateComponent],
+  imports: [DecimalPipe, GiveawayResultComponent, LoadStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ChristmasGiveawayPageComponent {
   private readonly dataFiles = inject(DataFileService);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly columns = COLUMNS;
+  readonly columns = GIVEAWAY_COLUMNS;
+  readonly maxPicks = MAX_GIVEAWAY_PICKS;
   readonly file = signal<ChristmasGiveawayFile | undefined>(undefined);
   readonly isLoading = signal(true);
   readonly loadError = signal<string | undefined>(undefined);
   readonly sortKey = signal<GiveawaySortKey>('achievementPoints');
   readonly sortDirection = signal<GiveawaySortDirection>('desc');
+  readonly picked = signal<readonly GiveawayCharacter[]>([]);
+  readonly results = signal<readonly GiveawayResult[] | undefined>(undefined);
 
   readonly characters = computed(() => sortGiveaway(this.file()?.characters ?? [], this.sortKey(), this.sortDirection()));
+  readonly picksFull = computed(() => this.picked().length >= MAX_GIVEAWAY_PICKS);
+  readonly canRank = computed(() => this.picked().length >= MIN_GIVEAWAY_PICKS);
   readonly raid = computed(() => this.file()?.raid);
   readonly lastEdited = computed(() => {
     const generatedAt = this.file()?.generatedAt;
@@ -73,6 +76,24 @@ export class ChristmasGiveawayPageComponent {
   sortLabel(column: { key: GiveawaySortKey; label: string }): string {
     const nextIsLowest = this.sortKey() === column.key && this.sortDirection() === 'desc';
     return `Sort by ${column.label}, ${nextIsLowest ? 'lowest' : 'highest'} first`;
+  }
+
+  togglePick(character: GiveawayCharacter): void {
+    this.picked.update(picked => picked.includes(character)
+      ? picked.filter(other => other !== character)
+      : [...picked, character]);
+  }
+
+  clearPicks(): void {
+    this.picked.set([]);
+  }
+
+  rank(): void {
+    this.results.set(rankGiveaway(this.picked()));
+  }
+
+  closeResults(): void {
+    this.results.set(undefined);
   }
 
   armoryUrl(character: GiveawayCharacter): string {
