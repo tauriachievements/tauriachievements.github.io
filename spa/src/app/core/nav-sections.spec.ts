@@ -67,7 +67,7 @@ describe('findNavLocation', () => {
     const paths = NAV_SECTIONS.flatMap((section) => section.pages.map((page) => page.path));
 
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths).toHaveLength(32);
+    expect(paths).toHaveLength(33);
   });
 
   it('files the Christmas Giveaway under its own section, short as Giveaway in the bar', () => {
@@ -104,7 +104,7 @@ describe('NAV_SECTIONS groups', () => {
 
     expect(groups).toEqual([
       ['Logs & Rankings', ['Raid Logs', 'Guild Progression', 'Fastest Clears', 'Character Rankings']],
-      ['Analytics', ['Raid Statistics', 'Tier List', 'Talent Analytics', 'Trinket Analytics', 'Trait Analytics']],
+      ['Analytics', ['Raid Statistics', 'Tier List', 'Damage & Healing', 'Talent Analytics', 'Trinket Analytics', 'Trait Analytics']],
       ['Realm First Race', ['Race to Trial of Valor', 'Race to Emerald Nightmare', 'Realm First History']]
     ]);
   });

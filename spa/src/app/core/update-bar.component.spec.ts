@@ -84,7 +84,7 @@ describe('UpdateBarComponent section groups', () => {
     analytics.click();
     fixture.detectChanges();
     expect(analytics.getAttribute('aria-expanded')).toBe('true');
-    expect(openFlyouts(raids)).toEqual([['Raid Statistics', 'Tier List', 'Talent Analytics', 'Trinket Analytics', 'Trait Analytics']]);
+    expect(openFlyouts(raids)).toEqual([['Raid Statistics', 'Tier List', 'Damage & Healing', 'Talent Analytics', 'Trinket Analytics', 'Trait Analytics']]);
 
     analytics.click();
     fixture.detectChanges();
@@ -152,7 +152,7 @@ describe('UpdateBarComponent section groups', () => {
     const subheadings = Array.from(raids.querySelectorAll('.site-drawer-subheading')).map((heading) => heading.textContent!.trim());
 
     expect(subheadings).toEqual(['Logs & Rankings', 'Analytics', 'Realm First Race']);
-    expect(raids.querySelectorAll('.site-drawer-page')).toHaveLength(12);
+    expect(raids.querySelectorAll('.site-drawer-page')).toHaveLength(13);
     expect(fixture.nativeElement.querySelectorAll('.site-drawer-subheading')).toHaveLength(3);
   });
 });
@@ -228,7 +228,7 @@ describe('UpdateBarComponent drawer', () => {
 
     expect(drawer.open).toBe(true);
     expect(query(fixture, '.site-menu-toggle').getAttribute('aria-expanded')).toBe('true');
-    expect(drawer.querySelectorAll('.site-drawer-page')).toHaveLength(32);
+    expect(drawer.querySelectorAll('.site-drawer-page')).toHaveLength(33);
     expect(current).toHaveLength(1);
     expect(current[0].textContent).toContain('Statistics');
   });

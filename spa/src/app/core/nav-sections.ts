@@ -108,6 +108,12 @@ export const NAV_SECTIONS: readonly NavSection[] = [
           },
           { label: 'Tier List', path: '/raid-logs/tier-list', queryParams: { difficulty: 'mythic' } },
           {
+            label: 'Damage & Healing',
+            tab: 'DPS & HPS',
+            path: '/raid-logs/damage-healing',
+            queryParams: { difficulty: 'mythic' }
+          },
+          {
             label: 'Talent Analytics',
             tab: 'Talents',
             path: '/raid-logs/talents',

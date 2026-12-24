@@ -29,6 +29,11 @@ export const RAIDS_ROUTES: Routes = [
       .then(module => module.RaidLogsTierListPageComponent)
   },
   {
+    path: 'raid-logs/damage-healing',
+    loadComponent: () => import('./raid-logs-output-page.component')
+      .then(module => module.RaidLogsOutputPageComponent)
+  },
+  {
     path: 'raid-logs/talents',
     loadComponent: () => import('./raid-logs-talents-page.component')
       .then(module => module.RaidLogsTalentsPageComponent)

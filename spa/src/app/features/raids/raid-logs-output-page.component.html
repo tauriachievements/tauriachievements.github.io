@@ -1,0 +1,37 @@
+<main class="raid-page">
+  <h1 class="visually-hidden">Damage and healing by spec, {{ raid.index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
+
+  <app-load-state [loading]="raid.isLoading()" [error]="raid.loadError()" [skeleton]="['switch:3', 'rows:12', 'rows:6']" loadingText="Reading the logs..." (retry)="raid.load()" />
+
+  @if (!raid.isLoading() && !raid.loadError() && raid.index(); as loaded) {
+    <div class="controls">
+      <h2 class="meta-title">Damage &amp; Healing · {{ loaded.raid.name }}</h2>
+      <app-raid-difficulty-switch
+        [difficulties]="loaded.difficulties"
+        [selected]="raid.difficulty()?.slug"
+        label="Raid difficulty"
+        (selectedChange)="raid.setDifficulty($event)" />
+    </div>
+
+    <app-load-state
+      [loading]="raid.killsLoading()"
+      [skeleton]="['rows:12', 'rows:6']"
+      [error]="raid.killsError()"
+      [loadingText]="'Reading ' + (raid.difficulty()?.name ?? '') + ' raid rosters...'"
+      (retry)="raid.retryKills()" />
+
+    @if (raid.killsReady()) {
+      <div class="charts">
+        @for (chart of charts(); track chart.role) {
+          <app-raid-spec-output-chart [chart]="chart" [scope]="'on ' + (raid.difficulty()?.name ?? '')" />
+        }
+      </div>
+    }
+
+    <p class="method-note">
+      Each spec's top {{ topPlayers }} players on every boss, averaged, then averaged over the bosses the spec has killed.
+      HPS counts healing and absorbs. Elerethe Renferal is left out.
+      A number on an icon means fewer than {{ fewPlayers }} characters played it.
+    </p>
+  }
+</main>

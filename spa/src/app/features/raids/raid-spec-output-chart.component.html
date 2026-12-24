@@ -1,0 +1,40 @@
+<section class="output-chart" [attr.aria-labelledby]="'spec-output-' + chart().role">
+  <h3 [id]="'spec-output-' + chart().role">{{ chart().title }}</h3>
+
+  @if (chart().rows.length) {
+    <app-icon-tips>
+      <ol appReveal>
+        @for (row of chart().rows; track row.id; let index = $index) {
+          <li [style.--i]="index">
+            <a
+              routerLink="/raid-logs/leaderboard"
+              [queryParams]="row.rankingsQuery"
+              [class.light-text]="row.lightText"
+              [style.--bar]="row.barPercent + '%'"
+              [style.--spec-color]="row.color"
+              [attr.aria-label]="row.label"
+              [attr.data-tip]="row.name"
+              [attr.data-tip-color]="row.color"
+              [attr.data-tip-note]="row.note">
+              <span class="rank">{{ row.rank }}</span>
+              <span class="icon">
+                <img [src]="row.art" alt="" width="20" height="20" loading="lazy" />
+                @if (row.fewPlayers) {
+                  <span class="few-players">{{ row.count }}</span>
+                }
+              </span>
+              <span class="track">
+                <span class="bar">
+                  <span class="name">{{ row.name }}</span>
+                  <span class="value">{{ row.value | number }} {{ chart().unit }}</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        }
+      </ol>
+    </app-icon-tips>
+  } @else {
+    <p class="empty-note">No {{ chart().title }} was logged {{ scope() }}.</p>
+  }
+</section>
