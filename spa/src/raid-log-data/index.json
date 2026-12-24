@@ -1,7 +1,7 @@
-{"version":4,"generatedAt":"2026-12-24T19:06:58Z","previousGeneratedAt":"2026-12-24T18:01:40Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
+{"version":4,"generatedAt":"2026-12-24T20:01:47Z","previousGeneratedAt":"2026-12-24T19:06:58Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
 {"id":17,"slug":"lfr","name":"Looking For Raid","shortName":"LFR","kills":0},
-{"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":7410},
-{"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":10155},
+{"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":7413},
+{"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":10157},
 {"id":16,"slug":"mythic","name":"Mythic","shortName":"M","kills":1893}],"bosses":[
 {"id":1853,"slug":"nythendra","name":"Nythendra"},
 {"id":1873,"slug":"ilgynoth","name":"Il'gynoth, The Heart of Corruption"},
@@ -19670,14 +19670,17 @@
 ["Tauri",2206622,0,14,1798136043,282712,-1,1,0,5,13],
 ["Tauri",2206653,2,15,1798136309,232523,1,1,0,15,29],
 ["Tauri",2206736,3,14,1798136982,152931,-1,1,0,0,15],
-["Tauri",2206740,1,15,1798137012,171311,1,1,1,0,30]],"newLogs":[
-["Tauri",2206380],
-["Tauri",2206517],
-["Tauri",2206596],
-["Tauri",2206622],
-["Tauri",2206653],
-["Tauri",2206736],
-["Tauri",2206740]],"invalidLogs":[
+["Tauri",2206740,1,15,1798137012,171311,1,1,1,0,30],
+["Tauri",2206819,4,14,1798137784,286430,-1,0,0,2,20],
+["Tauri",2206833,5,15,1798137949,271364,1,1,0,18,30],
+["Tauri",2206880,2,14,1798138371,308355,-1,0,0,6,22],
+["Tauri",2206921,6,15,1798138678,293447,1,1,0,1,30],
+["Tauri",2207014,1,14,1798139349,322074,-1,0,1,1,20]],"newLogs":[
+["Tauri",2206819],
+["Tauri",2206833],
+["Tauri",2206880],
+["Tauri",2206921],
+["Tauri",2207014]],"invalidLogs":[
 ["Tauri",1565371,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684227,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684463,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
@@ -22027,7 +22030,8 @@
 ["Tauri",15,"Evermoon",[2202092,71,45,80,46,73,61]],
 ["Tauri",15,"Evermoon",[2202242,98,63,54,51,46,73]],
 ["Tauri",15,"Evermoon",[2204974,75,36,50,66,72,72]],
-["Tauri",14,"Evermoon",[2205779,72,84,102,45,82,61]]],"top":[
+["Tauri",14,"Evermoon",[2205779,72,84,102,45,82,61]],
+["Tauri",15,"Evermoon",[2206380,137,79,57,87,93,88]]],"top":[
 {"boss":"nythendra","difficulty":"normal","dps":["Daoist","Evermoon",10,269,675963,"Tauri",2174626],"hps":["Larahh","Tauri",11,105,356564,"Tauri",1333561]},
 {"boss":"nythendra","difficulty":"heroic","dps":["Exceptionrjw","Evermoon",10,269,769440,"Tauri",2145800],"hps":["Sunjaytzu","Evermoon",10,270,581470,"Tauri",1505655]},
 {"boss":"nythendra","difficulty":"mythic","dps":["Sinisteriya","Evermoon",4,259,783704,"Tauri",2146029],"hps":["Matkafan","Evermoon",5,256,776686,"Tauri",2048035]},
