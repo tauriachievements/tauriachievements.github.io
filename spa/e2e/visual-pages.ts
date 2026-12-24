@@ -100,6 +100,12 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'hall-of-fame', path: '/hall-of-fame', wide: true },
   { name: 'state-hall-of-fame-season-menu', path: '/hall-of-fame', clicks: ['#hallOfFameSeasonTrigger'] },
   { name: 'christmas-giveaway', path: '/christmas-giveaway', wide: true },
+  {
+    name: 'state-christmas-giveaway-result',
+    path: '/christmas-giveaway',
+    wide: true,
+    clicks: [...[1, 2, 3, 4, 5].map(row => `.giveaway-card tbody tr:nth-child(${row}) .pick input`), '.rank-button']
+  },
   { name: 'support', path: '/support' },
   { name: 'rare-items', path: '/k7m2q9v4x8p3n6z' },
   { name: 'rare-item-findings', path: '/k7m2q9v4x8p3n6z/new-findings', wide: true },

@@ -1,0 +1,110 @@
+@use '../../shared/mythic-plus-shared' as *;
+
+$line: #292929;
+$muted: #999;
+$holly: #c8102e;
+
+dialog {
+  width: min(620px, calc(100% - 20px));
+  max-width: none;
+  max-height: calc(100dvh - 20px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #303030;
+  border-top: 3px solid $holly;
+  border-radius: 12px;
+  background: #191919;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, .65);
+  color: #eee;
+
+  &::backdrop { background: rgba(4, 4, 6, .75); }
+}
+
+.result { padding: 18px; }
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  img { flex: none; width: 64px; height: auto; filter: drop-shadow(0 0 14px rgba($gold, .35)); }
+  div { flex: 1; min-width: 0; }
+}
+
+.eyebrow { margin: 0; color: $gold; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+
+.winner { margin: 4px 0 0; color: #fff; font-size: 1.4rem; line-height: 1.2; overflow-wrap: anywhere; }
+
+.close-button {
+  display: grid;
+  flex: none;
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: none;
+  color: #aaa;
+  cursor: pointer;
+
+  svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
+}
+
+@media (hover: hover) {
+  .close-button:hover { border-color: #555; color: #fff; }
+}
+
+h3 { margin: 20px 0 4px; color: $gold; font-size: .82rem; }
+
+table { width: 100%; border-collapse: collapse; }
+
+th,
+td {
+  padding: 8px;
+  border-bottom: 1px solid $line;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th:first-child { @include fluid-cell; }
+
+thead th { color: #888; font-size: .7rem; text-transform: uppercase; }
+
+tbody th { font-size: .9rem; }
+
+.number { text-align: right; }
+
+td.number { color: #d8d8d8; font-size: .86rem; font-variant-numeric: tabular-nums; }
+
+.points .number { min-width: 42px; }
+
+td.total { color: #fff; font-weight: 700; }
+
+.is-winner {
+  > * { background: rgba($gold, .1); }
+  .total { color: $gold; }
+}
+
+.no-value { color: #666; }
+
+.rule { margin: 14px 0 0; color: $muted; font-size: .76rem; line-height: 1.45; }
+
+@media (max-width: $phone-breakpoint) {
+  .result { padding: 12px 10px; }
+  header { gap: 10px; }
+  header img { width: 48px; }
+  .winner { font-size: 1.1rem; }
+
+  th,
+  td { padding: 8px 3px; }
+
+  thead th { font-size: .62rem; }
+  tbody th { font-size: .8rem; }
+  td.number { font-size: .74rem; }
+  .points .number { min-width: 30px; }
+}

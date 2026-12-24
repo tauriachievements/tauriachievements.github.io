@@ -1373,7 +1373,7 @@ The Christmas Giveaway page, `/christmas-giveaway`: the characters on the hand l
 ([data-pipeline.md](data-pipeline.md#christmas-giveaway)), side by side on the five stats the
 giveaway compares.
 
-- **Code:** `sortGiveaway` in `christmas-giveaway.ts`, `scoresInPlayedRole` and `playedRole`
+- **Code:** `sortGiveaway` and `rankGiveaway` in `christmas-giveaway.ts`, `scoresInPlayedRole` and `playedRole`
   in `raid-scores.ts`, and `scripts/generate-christmas-giveaway.js`.
 - **Ach** and **HK** are the armory's achievement points and honorable kills, as on the ladder.
 - **M+** is the character's [player score](#mythic) on the Mythic+ leaderboard, for the season
@@ -1388,7 +1388,15 @@ giveaway compares.
 - The table opens sorted by Ach, highest first. Picking a column sorts by it, highest first;
   picking it again turns it round. A tie goes by name, A–Z, either way. A character the armory
   doesn't know stays at the end. The sort isn't kept in the URL.
-- The page shows the stats only. It doesn't add up the giveaway's points or name a winner.
+- **Picking the winner** (`rankGiveaway`): the checkboxes pick 2 to 5 characters, and Rank opens a
+  popup with their stats, their points and the winner.
+  - On each stat the best of the picked characters gets as many points as there are characters (5
+    of 5), the next one point less, down to 1. The most points in total wins.
+  - Characters tied on a stat share the higher [place](#shared-places) and its points, so three of
+    five without a 2v2 rating get 3 points each.
+  - When totals tie for first, the popup names everyone who shares first place. Rows with the same
+    total go by achievement points, then name.
+  - A character the armory doesn't know can't be picked. The picks aren't kept in the URL.
 - **Tests:** `christmas-giveaway.spec.ts`, `christmas-giveaway-page.component.spec.ts`,
   `raid-scores.spec.ts` (`scoresInPlayedRole`, `playedRole`),
   `scripts/generate-christmas-giveaway.test.js`,
