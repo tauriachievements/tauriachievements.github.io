@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23 02:55:18 CET",
+  "timestamp": "2026-12-24 02:54:21 CET",
   "guild": {
     "name": "Vistustan",
     "realm": "Evermoon",
@@ -310,7 +310,7 @@
       "guildRank": 3,
       "guildRankName": "Janczar",
       "specialization": "Beast Mastery",
-      "playedTime": 9728077,
+      "playedTime": 9760901,
       "achievementPoints": 9630,
       "artifactWeapon": "Titanstrike",
       "artifactRelics": 3,
@@ -324,7 +324,7 @@
         {
           "specialization": "Marksmanship",
           "name": "Thas\u0027dorah, Legacy of the Windrunners",
-          "traits": 39
+          "traits": 41
         },
         {
           "specialization": "Survival",
@@ -333,19 +333,19 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 886.38,
+      "itemLevel": 885.75,
       "legendaries": [
+        {
+          "id": 132444,
+          "name": "Prydaz, Xavaric\u0027s Magnum Opus",
+          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_misc_necklace15.png",
+          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003EPrydaz, Xavaric\u0027s Magnum Opus\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003ENeck\u003C/td\u003E\u003Cth\u003E\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2010 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s2\u0022\u003E\u002B1784 Mastery\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,49,1784)\u0022\u003E2.97%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1784 Critical Strike\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,32,1784)\u0022\u003E2.97%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s4\u0022\u003E\u002B1784 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,1784)\u0022\u003E4.2%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=207428\u0022 class=\u0022q2\u0022\u003EEvery 0 sec1 sec, gain an absorb shield for 0% of your maximum health for 30 sec.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003E\u003C!--sockets--\u003E\u003Cspan class=\u0022sc socket-prismatic q0\u0022\u003EPrismatic Socket\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022Bearers of this amulet whistle a haunting tune, and those nearby attest to a distant cry of anguish between the notes.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E40\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E59\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E90\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
+        },
         {
           "id": 137080,
           "name": "Roar of the Seven Lions",
           "icon": "https://legion-static.tauri.hu/images/icons/large/inv_belt_plate_pvpdeathknight_c_02.png",
           "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003ERoar of the Seven Lions\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EWaist\u003C/td\u003E\u003Cth\u003EMail\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022ia\u0022\u003E281 Armor\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2680 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s2\u0022\u003E\u002B1786 [Agility or Intellect]\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1359 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,1359)\u0022\u003E3.2%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s4\u0022\u003E\u002B1019 Mastery\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,49,1019)\u0022\u003E1.7%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=207280\u0022 class=\u0022q2\u0022\u003EBestial Wrath reduces the Focus cost of all your abilities by 0%.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003C!--sockets--\u003EDurability 70 / 70\u003Cbr /\u003EClasses: \u003Cspan class=\u0022c3\u0022\u003EHunter\u003C/span\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022Woven from the manes of the fabled Seven Lions, this belt was crafted by the night elf sentinel Tyven.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E44\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E75\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E53\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
-        },
-        {
-          "id": 132452,
-          "name": "Sephuz\u0027s Secret",
-          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_jewelry_ring_149.png",
-          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003ESephuz\u0027s Secret\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EFinger\u003C/td\u003E\u003Cth\u003E\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2010 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s2\u0022\u003E\u002B1274 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,1274)\u0022\u003E3%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B3185 Critical Strike\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,32,3185)\u0022\u003E5.31%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=208051\u0022 class=\u0022q2\u0022\u003EGain 10% increased movement speed and 2% Haste. Successfully applying a loss of control effect to an enemy, interrupting an enemy, or dispelling any target increases this effect to 10% increased movement speed and 12% Haste for 10 sec. This increase may occur once every 30 sec.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003E\u003C!--sockets--\u003E\u003Cspan class=\u0022sc socket-prismatic q0\u0022\u003EPrismatic Socket\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022Intangibility is a curious concept. The word suggests some magical ability, but in the physical world, it simply means the power to be here or there, now or later.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E55\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E47\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E82\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
         }
       ]
     },
@@ -393,7 +393,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Holy",
-      "playedTime": 391634,
+      "playedTime": 391787,
       "achievementPoints": 1215,
       "artifactWeapon": "T\u0027uure, Beacon of the Naaru",
       "artifactRelics": 3,
@@ -487,7 +487,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Unholy",
-      "playedTime": 1415914,
+      "playedTime": 1416009,
       "achievementPoints": 3830,
       "artifactWeapon": "Apocalypse",
       "artifactRelics": 3,
@@ -510,7 +510,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 872.44,
+      "itemLevel": 872.56,
       "legendaries": [
         {
           "id": 132444,
@@ -581,7 +581,7 @@
       "guildRank": 3,
       "guildRankName": "Janczar",
       "specialization": "Blood",
-      "playedTime": 440894,
+      "playedTime": 440953,
       "achievementPoints": 1925,
       "artifactWeapon": "Maw of the Damned",
       "artifactRelics": 3,
@@ -603,8 +603,8 @@
           "traits": 0
         }
       ],
-      "artifactKnowledge": 17,
-      "itemLevel": 873.06,
+      "artifactKnowledge": 19,
+      "itemLevel": 874,
       "legendaries": [
         {
           "id": 132453,
@@ -962,8 +962,8 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Discipline",
-      "playedTime": 1537678,
-      "achievementPoints": 2280,
+      "playedTime": 1566771,
+      "achievementPoints": 2305,
       "artifactWeapon": "Light\u0027s Wrath",
       "artifactRelics": 2,
       "artifactTraits": 21,
@@ -972,10 +972,15 @@
           "specialization": "Discipline",
           "name": "Light\u0027s Wrath",
           "traits": 21
+        },
+        {
+          "specialization": "Holy",
+          "name": "T\u0027uure, Beacon of the Naaru",
+          "traits": 18
         }
       ],
       "artifactKnowledge": 15,
-      "itemLevel": 838.4,
+      "itemLevel": 838.07,
       "legendaries": [
         {
           "id": 132436,
@@ -993,7 +998,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Retribution",
-      "playedTime": 802148,
+      "playedTime": 812990,
       "achievementPoints": 2190,
       "artifactWeapon": "Ashbringer",
       "artifactRelics": 3,
@@ -1005,8 +1010,8 @@
           "traits": 22
         }
       ],
-      "artifactKnowledge": 13,
-      "itemLevel": 849.06,
+      "artifactKnowledge": 14,
+      "itemLevel": 849.69,
       "legendaries": [
         {
           "id": 132443,
@@ -1024,7 +1029,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Protection",
-      "playedTime": 2674999,
+      "playedTime": 2676710,
       "achievementPoints": 3585,
       "artifactWeapon": "Truthguard",
       "artifactRelics": 3,
@@ -1112,7 +1117,7 @@
       "guildRank": 7,
       "guildRankName": "Swiezak",
       "specialization": "Frost",
-      "playedTime": 370642,
+      "playedTime": 372002,
       "achievementPoints": 1020,
       "artifactWeapon": "Blades of the Fallen Prince",
       "artifactRelics": 3,
@@ -1134,7 +1139,7 @@
           "traits": 0
         }
       ],
-      "artifactKnowledge": 21,
+      "artifactKnowledge": 23,
       "itemLevel": 850.75,
       "legendaries": [
         {
@@ -1182,8 +1187,8 @@
       "guildRank": 7,
       "guildRankName": "Swiezak",
       "specialization": "Retribution",
-      "playedTime": 667704,
-      "achievementPoints": 1355,
+      "playedTime": 678803,
+      "achievementPoints": 1385,
       "artifactWeapon": "Ashbringer",
       "artifactRelics": 3,
       "artifactTraits": 22,
@@ -1405,7 +1410,7 @@
       "guildRank": 0,
       "guildRankName": "Sultan",
       "specialization": "Destruction",
-      "playedTime": 957068,
+      "playedTime": 957139,
       "achievementPoints": 2290,
       "artifactWeapon": "Scepter of Sargeras",
       "artifactRelics": 3,
@@ -1452,16 +1457,16 @@
       "guildRank": 1,
       "guildRankName": "Wezyr",
       "specialization": "Shadow",
-      "playedTime": 2730674,
+      "playedTime": 2734997,
       "achievementPoints": 3695,
       "artifactWeapon": "Xal\u0027atath, Blade of the Black Empire",
       "artifactRelics": 3,
-      "artifactTraits": 27,
+      "artifactTraits": 30,
       "artifacts": [
         {
           "specialization": "Shadow",
           "name": "Xal\u0027atath, Blade of the Black Empire",
-          "traits": 27
+          "traits": 30
         },
         {
           "specialization": "Discipline",
@@ -1475,7 +1480,7 @@
         }
       ],
       "artifactKnowledge": 24,
-      "itemLevel": 848.4,
+      "itemLevel": 849.4,
       "legendaries": [
         {
           "id": 132409,
@@ -1493,7 +1498,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Enhancement",
-      "playedTime": 2449956,
+      "playedTime": 2452481,
       "achievementPoints": 7830,
       "artifactWeapon": "Doomhammer",
       "artifactRelics": 3,
@@ -1516,7 +1521,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 874.13,
+      "itemLevel": 875.06,
       "legendaries": [
         {
           "id": 137084,
@@ -1633,7 +1638,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Elemental",
-      "playedTime": 826028,
+      "playedTime": 829699,
       "achievementPoints": 3305,
       "artifactWeapon": "The Fist of Ra-den",
       "artifactRelics": 3,
@@ -1680,7 +1685,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Shadow",
-      "playedTime": 326326,
+      "playedTime": 327017,
       "achievementPoints": 1400,
       "artifactWeapon": "Xal\u0027atath, Blade of the Black Empire",
       "artifactRelics": 1,
@@ -1709,7 +1714,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Havoc",
-      "playedTime": 49154,
+      "playedTime": 50058,
       "achievementPoints": 510,
       "artifactWeapon": "Twinblades of the Deceiver",
       "artifactRelics": 1,
@@ -1738,7 +1743,7 @@
       "guildRank": 3,
       "guildRankName": "Janczar",
       "specialization": "Discipline",
-      "playedTime": 1268314,
+      "playedTime": 1268356,
       "achievementPoints": 1945,
       "artifactWeapon": "Light\u0027s Wrath",
       "artifactRelics": 3,
@@ -1785,7 +1790,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Vengeance",
-      "playedTime": 120937,
+      "playedTime": 120998,
       "achievementPoints": 1115,
       "artifactWeapon": "Aldrachi Warblades",
       "artifactRelics": 2,
@@ -1802,7 +1807,7 @@
           "traits": 11
         }
       ],
-      "artifactKnowledge": 5,
+      "artifactKnowledge": 7,
       "itemLevel": 847.44,
       "legendaries": [
         {
@@ -1892,7 +1897,7 @@
       "guildRank": 7,
       "guildRankName": "Swiezak",
       "specialization": "Assassination",
-      "playedTime": 3577729,
+      "playedTime": 3579976,
       "achievementPoints": 4720,
       "artifactWeapon": "The Kingslayers",
       "artifactRelics": 3,
@@ -1929,7 +1934,7 @@
       "guildRank": 4,
       "guildRankName": "Gladiator",
       "specialization": "Arms",
-      "playedTime": 5462692,
+      "playedTime": 5467583,
       "achievementPoints": 12940,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 3,
@@ -1976,7 +1981,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Retribution",
-      "playedTime": 6268345,
+      "playedTime": 6269955,
       "achievementPoints": 7975,
       "artifactWeapon": "Ashbringer",
       "artifactRelics": 3,
@@ -2167,7 +2172,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Beast Mastery",
-      "playedTime": 9150269,
+      "playedTime": 9156390,
       "achievementPoints": 7745,
       "artifactWeapon": "Titanstrike",
       "artifactRelics": 3,
@@ -2244,7 +2249,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Protection",
-      "playedTime": 1017314,
+      "playedTime": 1017491,
       "achievementPoints": 2345,
       "artifactWeapon": "Scale of the Earth-Warder",
       "artifactRelics": 3,
@@ -2266,7 +2271,7 @@
           "traits": 0
         }
       ],
-      "artifactKnowledge": 22,
+      "artifactKnowledge": 23,
       "itemLevel": 860.31,
       "legendaries": [
         {
@@ -2362,7 +2367,7 @@
       "guildRank": 3,
       "guildRankName": "Janczar",
       "specialization": "Shadow",
-      "playedTime": 4923481,
+      "playedTime": 4924518,
       "achievementPoints": 8905,
       "artifactWeapon": "Xal\u0027atath, Blade of the Black Empire",
       "artifactRelics": 3,
@@ -2409,7 +2414,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Protection",
-      "playedTime": 5273851,
+      "playedTime": 5277874,
       "achievementPoints": 6380,
       "artifactWeapon": "Truthguard",
       "artifactRelics": 3,
@@ -2432,7 +2437,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 862.94,
+      "itemLevel": 864.5,
       "legendaries": [
         {
           "id": 132444,
@@ -2699,16 +2704,16 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Assassination",
-      "playedTime": 827085,
-      "achievementPoints": 1815,
+      "playedTime": 844860,
+      "achievementPoints": 1865,
       "artifactWeapon": "The Kingslayers",
       "artifactRelics": 3,
-      "artifactTraits": 29,
+      "artifactTraits": 31,
       "artifacts": [
         {
           "specialization": "Assassination",
           "name": "The Kingslayers",
-          "traits": 29
+          "traits": 31
         },
         {
           "specialization": "Outlaw",
@@ -2722,7 +2727,7 @@
         }
       ],
       "artifactKnowledge": 20,
-      "itemLevel": 859.33,
+      "itemLevel": 861.67,
       "legendaries": [
         {
           "id": 137098,
@@ -2781,7 +2786,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Assassination",
-      "playedTime": 812750,
+      "playedTime": 814715,
       "achievementPoints": 910,
       "artifactWeapon": "The Kingslayers",
       "artifactRelics": 3,
@@ -2818,8 +2823,8 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Fury",
-      "playedTime": 191032,
-      "achievementPoints": 830,
+      "playedTime": 196417,
+      "achievementPoints": 950,
       "artifactWeapon": "Warswords of the Valarjar",
       "artifactRelics": 2,
       "artifactTraits": 30,
@@ -2841,7 +2846,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 836.88,
+      "itemLevel": 837.47,
       "legendaries": [
         {
           "id": 132444,
@@ -2934,16 +2939,16 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Windwalker",
-      "playedTime": 299945,
-      "achievementPoints": 1265,
+      "playedTime": 329181,
+      "achievementPoints": 1655,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 2,
-      "artifactTraits": 20,
+      "artifactTraits": 21,
       "artifacts": [
         {
           "specialization": "Windwalker",
           "name": "Fists of the Heavens",
-          "traits": 20
+          "traits": 21
         },
         {
           "specialization": "Brewmaster",
@@ -2956,8 +2961,8 @@
           "traits": 0
         }
       ],
-      "artifactKnowledge": 8,
-      "itemLevel": 836.94,
+      "artifactKnowledge": 9,
+      "itemLevel": 837.56,
       "legendaries": [
         {
           "id": 137057,
@@ -2975,7 +2980,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Frost",
-      "playedTime": 411188,
+      "playedTime": 411271,
       "achievementPoints": 1825,
       "artifactWeapon": "Blades of the Fallen Prince",
       "artifactRelics": 2,
@@ -3289,7 +3294,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Arms",
-      "playedTime": 277393,
+      "playedTime": 279237,
       "achievementPoints": 1085,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 3,
@@ -3302,7 +3307,7 @@
         }
       ],
       "artifactKnowledge": 24,
-      "itemLevel": 861.75,
+      "itemLevel": 864.56,
       "legendaries": [
         {
           "id": 137060,
@@ -3367,7 +3372,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Havoc",
-      "playedTime": 1098623,
+      "playedTime": 1102291,
       "achievementPoints": 2155,
       "artifactWeapon": "Twinblades of the Deceiver",
       "artifactRelics": 3,
@@ -3519,7 +3524,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Frost",
-      "playedTime": 968360,
+      "playedTime": 968379,
       "achievementPoints": 2980,
       "artifactWeapon": "Ebonchill",
       "artifactRelics": 3,
@@ -3850,8 +3855,8 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Holy",
-      "playedTime": 765236,
-      "achievementPoints": 2260,
+      "playedTime": 772105,
+      "achievementPoints": 2320,
       "artifactWeapon": "The Silver Hand",
       "artifactRelics": 3,
       "artifactTraits": 30,
@@ -3873,7 +3878,7 @@
         }
       ],
       "artifactKnowledge": 22,
-      "itemLevel": 853.81,
+      "itemLevel": 856.69,
       "legendaries": [
         {
           "id": 132443,
@@ -3969,7 +3974,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Restoration",
-      "playedTime": 331291,
+      "playedTime": 332945,
       "achievementPoints": 1090,
       "artifactWeapon": "G\u0027Hanir, the Mother Tree",
       "artifactRelics": 3,
@@ -4219,16 +4224,16 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Balance",
-      "playedTime": 727248,
-      "achievementPoints": 1975,
+      "playedTime": 745707,
+      "achievementPoints": 1990,
       "artifactWeapon": "Scythe of Elune",
       "artifactRelics": 3,
-      "artifactTraits": 23,
+      "artifactTraits": 24,
       "artifacts": [
         {
           "specialization": "Balance",
           "name": "Scythe of Elune",
-          "traits": 23
+          "traits": 24
         },
         {
           "specialization": "Guardian",
@@ -4246,8 +4251,8 @@
           "traits": 0
         }
       ],
-      "artifactKnowledge": 15,
-      "itemLevel": 844.19,
+      "artifactKnowledge": 16,
+      "itemLevel": 845.56,
       "legendaries": [
         {
           "id": 137023,
@@ -4451,7 +4456,7 @@
       "guildRank": 3,
       "guildRankName": "Janczar",
       "specialization": "Fury",
-      "playedTime": 530986,
+      "playedTime": 531064,
       "achievementPoints": 1545,
       "artifactWeapon": "Warswords of the Valarjar",
       "artifactRelics": 3,
@@ -4473,7 +4478,7 @@
           "traits": 0
         }
       ],
-      "artifactKnowledge": 21,
+      "artifactKnowledge": 22,
       "itemLevel": 866.71,
       "legendaries": [
         {
@@ -4597,8 +4602,8 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Fury",
-      "playedTime": 1936893,
-      "achievementPoints": 5745,
+      "playedTime": 1947220,
+      "achievementPoints": 5760,
       "artifactWeapon": "Warswords of the Valarjar",
       "artifactRelics": 3,
       "artifactTraits": 32,
@@ -4620,7 +4625,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 863.65,
+      "itemLevel": 866.29,
       "legendaries": [
         {
           "id": 137088,
@@ -5196,7 +5201,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Restoration",
-      "playedTime": 669113,
+      "playedTime": 684919,
       "achievementPoints": 1055,
       "artifactWeapon": "G\u0027Hanir, the Mother Tree",
       "artifactRelics": 3,
@@ -5377,7 +5382,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Survival",
-      "playedTime": 1720478,
+      "playedTime": 1721540,
       "achievementPoints": 5330,
       "artifactWeapon": "Talonclaw",
       "artifactRelics": 3,
@@ -5544,8 +5549,8 @@
       "guildRank": 7,
       "guildRankName": "Swiezak",
       "specialization": "Windwalker",
-      "playedTime": 60302,
-      "achievementPoints": 320,
+      "playedTime": 67607,
+      "achievementPoints": 325,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 2,
       "artifactTraits": 14,
@@ -5556,8 +5561,8 @@
           "traits": 14
         }
       ],
-      "artifactKnowledge": 6,
-      "itemLevel": 778.63,
+      "artifactKnowledge": 7,
+      "itemLevel": 800.56,
       "legendaries": []
     },
     {
@@ -5679,6 +5684,30 @@
       ]
     },
     {
+      "name": "Myszyns",
+      "race": 10,
+      "gender": 0,
+      "class": 2,
+      "guildRank": 7,
+      "guildRankName": "Swiezak",
+      "specialization": "Retribution",
+      "playedTime": 267088,
+      "achievementPoints": 665,
+      "artifactWeapon": "Ashbringer",
+      "artifactRelics": 2,
+      "artifactTraits": 13,
+      "artifacts": [
+        {
+          "specialization": "Retribution",
+          "name": "Ashbringer",
+          "traits": 13
+        }
+      ],
+      "artifactKnowledge": 1,
+      "itemLevel": 796,
+      "legendaries": []
+    },
+    {
       "name": "Naimi",
       "race": 8,
       "gender": 0,
@@ -5686,7 +5715,7 @@
       "guildRank": 3,
       "guildRankName": "Janczar",
       "specialization": "Feral",
-      "playedTime": 1783582,
+      "playedTime": 1783608,
       "achievementPoints": 4210,
       "artifactWeapon": "Fangs of Ashamane",
       "artifactRelics": 3,
@@ -5733,7 +5762,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Brewmaster",
-      "playedTime": 2082916,
+      "playedTime": 2086514,
       "achievementPoints": 5625,
       "artifactWeapon": "Fu Zan, the Wanderer\u0027s Companion",
       "artifactRelics": 3,
@@ -5756,19 +5785,19 @@
         }
       ],
       "artifactKnowledge": 23,
-      "itemLevel": 878.31,
+      "itemLevel": 877.13,
       "legendaries": [
         {
-          "id": 137016,
-          "name": "Sal\u0027salabim\u0027s Lost Tunic",
-          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_chest_leather_raidrogue_j_01.png",
-          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003ESal\u0027salabim\u0027s Lost Tunic\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EChest\u003C/td\u003E\u003Cth\u003ELeather\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022ia\u0022\u003E402 Armor\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B3573 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s2\u0022\u003E\u002B2382 [Agility or Intellect]\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1812 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,1812)\u0022\u003E4.26%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s4\u0022\u003E\u002B1359 Mastery\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,49,1359)\u0022\u003E2.27%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=212935\u0022 class=\u0022q2\u0022\u003EWhen you use Keg Smash, the remaining cooldown on Breath of Fire is reset.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003C!--sockets--\u003EDurability 195 / 195\u003Cbr /\u003EClasses: \u003Cspan class=\u0022c10\u0022\u003EMonk\u003C/span\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022Sal\u0027salabim might have lost this when he blacked out for 6 hours...\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E94\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E42\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E91\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
+          "id": 138879,
+          "name": "Ovyd\u0027s Winter Wrap",
+          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_belt_leather_raiddruid_i_01.png",
+          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003EOvyd\u0027s Winter Wrap\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EWaist\u003C/td\u003E\u003Cth\u003ELeather\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022ia\u0022\u003E226 Armor\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2680 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s2\u0022\u003E\u002B1786 [Agility or Intellect]\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1019 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,1019)\u0022\u003E2.4%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s4\u0022\u003E\u002B1359 Mastery\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,49,1359)\u0022\u003E2.27%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=217634\u0022 class=\u0022q2\u0022\u003EEach time Enveloping Mist heals, its healing bonus has a 50% chance to spread to an injured ally within 30 yds.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003C!--sockets--\u003EDurability 70 / 70\u003Cbr /\u003EClasses: \u003Cspan class=\u0022c10\u0022\u003EMonk\u003C/span\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022The philosopher Ovyd is recounted in history as one of the few Vrykul that spurned the sword, opting instead to use the spoken word.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E47\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E83\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E87\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
         },
         {
-          "id": 137044,
-          "name": "Jewel of the Lost Abbey",
-          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_jewelry_ring_138.png",
-          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003EJewel of the Lost Abbey\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EFinger\u003C/td\u003E\u003Cth\u003E\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2010 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s2\u0022\u003E\u002B2548 Critical Strike\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,32,2548)\u0022\u003E4.25%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1911 Mastery\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,49,1911)\u0022\u003E3.19%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=208881\u0022 class=\u0022q2\u0022\u003EIncreases the duration of Stagger by 3.1 sec.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003E\u003C!--sockets--\u003E\u003Cspan class=\u0022sc socket-prismatic q0\u0022\u003EPrismatic Socket\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003EClasses: \u003Cspan class=\u0022c10\u0022\u003EMonk\u003C/span\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022Originally a gift from the mage, Veri\u0027thas, this trinket was allegedly stolen from the Lost Abbey after a conflict between the monks and the elves.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E56\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E80\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E13\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
+          "id": 132452,
+          "name": "Sephuz\u0027s Secret",
+          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_jewelry_ring_149.png",
+          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003ESephuz\u0027s Secret\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EFinger\u003C/td\u003E\u003Cth\u003E\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2010 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s2\u0022\u003E\u002B1274 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,1274)\u0022\u003E3%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B3185 Critical Strike\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,32,3185)\u0022\u003E5.31%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=208051\u0022 class=\u0022q2\u0022\u003EGain 10% increased movement speed and 2% Haste. Successfully applying a loss of control effect to an enemy, interrupting an enemy, or dispelling any target increases this effect to 10% increased movement speed and 12% Haste for 10 sec. This increase may occur once every 30 sec.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003E\u003C!--sockets--\u003E\u003Cspan class=\u0022sc socket-prismatic q0\u0022\u003EPrismatic Socket\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022Intangibility is a curious concept. The word suggests some magical ability, but in the physical world, it simply means the power to be here or there, now or later.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E55\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E47\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E82\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
         }
       ]
     },
@@ -5780,7 +5809,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Holy",
-      "playedTime": 452187,
+      "playedTime": 462382,
       "achievementPoints": 1790,
       "artifactWeapon": "T\u0027uure, Beacon of the Naaru",
       "artifactRelics": 3,
@@ -5799,11 +5828,11 @@
         {
           "specialization": "Discipline",
           "name": "Light\u0027s Wrath",
-          "traits": 0
+          "traits": 27
         }
       ],
       "artifactKnowledge": 24,
-      "itemLevel": 867.73,
+      "itemLevel": 870.73,
       "legendaries": [
         {
           "id": 133971,
@@ -5862,7 +5891,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Arms",
-      "playedTime": 14208859,
+      "playedTime": 14225183,
       "achievementPoints": 17615,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 3,
@@ -5881,7 +5910,7 @@
         {
           "specialization": "Protection",
           "name": "Scale of the Earth-Warder",
-          "traits": 31
+          "traits": 34
         }
       ],
       "artifactKnowledge": 25,
@@ -6239,7 +6268,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Fire",
-      "playedTime": 2179980,
+      "playedTime": 2181191,
       "achievementPoints": 3215,
       "artifactWeapon": "Felo\u0027melorn",
       "artifactRelics": 3,
@@ -6323,7 +6352,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Vengeance",
-      "playedTime": 221964,
+      "playedTime": 222628,
       "achievementPoints": 1260,
       "artifactWeapon": "Aldrachi Warblades",
       "artifactRelics": 3,
@@ -6442,8 +6471,8 @@
       "guildRank": 3,
       "guildRankName": "Janczar",
       "specialization": "Marksmanship",
-      "playedTime": 13935318,
-      "achievementPoints": 17165,
+      "playedTime": 13954492,
+      "achievementPoints": 17210,
       "artifactWeapon": "Thas\u0027dorah, Legacy of the Windrunners",
       "artifactRelics": 3,
       "artifactTraits": 47,
@@ -6465,19 +6494,13 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 880.53,
+      "itemLevel": 837.2,
       "legendaries": [
         {
           "id": 132444,
           "name": "Prydaz, Xavaric\u0027s Magnum Opus",
           "icon": "https://legion-static.tauri.hu/images/icons/large/inv_misc_necklace15.png",
           "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003EPrydaz, Xavaric\u0027s Magnum Opus\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003ENeck\u003C/td\u003E\u003Cth\u003E\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2010 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s2\u0022\u003E\u002B1784 Mastery\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,49,1784)\u0022\u003E2.97%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1784 Critical Strike\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,32,1784)\u0022\u003E2.97%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s4\u0022\u003E\u002B1784 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,1784)\u0022\u003E4.2%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=207428\u0022 class=\u0022q2\u0022\u003EEvery 0 sec1 sec, gain an absorb shield for 0% of your maximum health for 30 sec.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003E\u003C!--sockets--\u003E\u003Cspan class=\u0022sc socket-prismatic q0\u0022\u003EPrismatic Socket\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022Bearers of this amulet whistle a haunting tune, and those nearby attest to a distant cry of anguish between the notes.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E40\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E59\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E90\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
-        },
-        {
-          "id": 137033,
-          "name": "Ullr\u0027s Feather Snowshoes",
-          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_boots_mail_08.png",
-          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003EUllr\u0027s Feather Snowshoes\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EFeet\u003C/td\u003E\u003Cth\u003EMail\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022ia\u0022\u003E343 Armor\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2680 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s2\u0022\u003E\u002B1786 [Agility or Intellect]\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1359 Critical Strike\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,32,1359)\u0022\u003E2.27%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s4\u0022\u003E\u002B1019 Mastery\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,49,1019)\u0022\u003E1.7%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=206889\u0022 class=\u0022q2\u0022\u003EThe remaining cooldown on Trueshot is reduced by 0.8.1 sec each time you cast a damaging Shot.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003C!--sockets--\u003EDurability 95 / 95\u003Cbr /\u003EClasses: \u003Cspan class=\u0022c3\u0022\u003EHunter\u003C/span\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022They provided the huntress with a feeling of weightlessness- a calm and serenity amid the storm.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E69\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E91\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E96\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
         }
       ]
     },
@@ -6613,8 +6636,8 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Frost",
-      "playedTime": 4615639,
-      "achievementPoints": 13505,
+      "playedTime": 4619934,
+      "achievementPoints": 13525,
       "artifactWeapon": "Blades of the Fallen Prince",
       "artifactRelics": 3,
       "artifactTraits": 35,
@@ -6636,7 +6659,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 864.81,
+      "itemLevel": 867,
       "legendaries": [
         {
           "id": 132458,
@@ -6660,7 +6683,7 @@
       "guildRank": 3,
       "guildRankName": "Janczar",
       "specialization": "Assassination",
-      "playedTime": 1392196,
+      "playedTime": 1392386,
       "achievementPoints": 2240,
       "artifactWeapon": "The Kingslayers",
       "artifactRelics": 3,
@@ -6789,7 +6812,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Beast Mastery",
-      "playedTime": 439398,
+      "playedTime": 450679,
       "achievementPoints": 775,
       "artifactWeapon": "Titanstrike",
       "artifactRelics": 0,
@@ -6917,7 +6940,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Fire",
-      "playedTime": 1242769,
+      "playedTime": 1244517,
       "achievementPoints": 4140,
       "artifactWeapon": "Felo\u0027melorn",
       "artifactRelics": 3,
@@ -6958,20 +6981,20 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Frost",
-      "playedTime": 846455,
+      "playedTime": 859282,
       "achievementPoints": 1295,
       "artifactWeapon": "Ebonchill",
       "artifactRelics": 3,
-      "artifactTraits": 30,
+      "artifactTraits": 31,
       "artifacts": [
         {
           "specialization": "Frost",
           "name": "Ebonchill",
-          "traits": 30
+          "traits": 31
         }
       ],
-      "artifactKnowledge": 20,
-      "itemLevel": 862.38,
+      "artifactKnowledge": 21,
+      "itemLevel": 865.5,
       "legendaries": [
         {
           "id": 132452,
@@ -7250,8 +7273,8 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Restoration",
-      "playedTime": 269329,
-      "achievementPoints": 935,
+      "playedTime": 294079,
+      "achievementPoints": 1020,
       "artifactWeapon": "G\u0027Hanir, the Mother Tree",
       "artifactRelics": 2,
       "artifactTraits": 15,
@@ -7267,8 +7290,8 @@
           "traits": 8
         }
       ],
-      "artifactKnowledge": 1,
-      "itemLevel": 827,
+      "artifactKnowledge": 3,
+      "itemLevel": 835.75,
       "legendaries": []
     },
     {
@@ -7454,7 +7477,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Frost",
-      "playedTime": 7974135,
+      "playedTime": 7974210,
       "achievementPoints": 6595,
       "artifactWeapon": "Blades of the Fallen Prince",
       "artifactRelics": 3,
@@ -7471,7 +7494,7 @@
           "traits": 13
         }
       ],
-      "artifactKnowledge": 23,
+      "artifactKnowledge": 24,
       "itemLevel": 864.19,
       "legendaries": [
         {
@@ -7525,7 +7548,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Havoc",
-      "playedTime": 3169357,
+      "playedTime": 3169431,
       "achievementPoints": 3900,
       "artifactWeapon": "Twinblades of the Deceiver",
       "artifactRelics": 3,
@@ -7567,19 +7590,19 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Fury",
-      "playedTime": 133052,
+      "playedTime": 134508,
       "achievementPoints": 305,
       "artifactWeapon": "Warswords of the Valarjar",
       "artifactRelics": 2,
-      "artifactTraits": 5,
+      "artifactTraits": 6,
       "artifacts": [
         {
           "specialization": "Fury",
           "name": "Warswords of the Valarjar",
-          "traits": 5
+          "traits": 6
         }
       ],
-      "artifactKnowledge": 1,
+      "artifactKnowledge": 2,
       "itemLevel": 779.59,
       "legendaries": []
     },
@@ -7851,7 +7874,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Restoration",
-      "playedTime": 604803,
+      "playedTime": 607775,
       "achievementPoints": 2075,
       "artifactWeapon": "G\u0027Hanir, the Mother Tree",
       "artifactRelics": 3,
@@ -7897,8 +7920,8 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Frost",
-      "playedTime": 1625996,
-      "achievementPoints": 4285,
+      "playedTime": 1633604,
+      "achievementPoints": 4300,
       "artifactWeapon": "Ebonchill",
       "artifactRelics": 3,
       "artifactTraits": 32,
@@ -7920,7 +7943,7 @@
         }
       ],
       "artifactKnowledge": 23,
-      "itemLevel": 866.67,
+      "itemLevel": 867.07,
       "legendaries": [
         {
           "id": 133977,
@@ -8025,20 +8048,20 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Destruction",
-      "playedTime": 968785,
+      "playedTime": 972842,
       "achievementPoints": 3490,
       "artifactWeapon": "Scepter of Sargeras",
       "artifactRelics": 3,
-      "artifactTraits": 20,
+      "artifactTraits": 21,
       "artifacts": [
         {
           "specialization": "Destruction",
           "name": "Scepter of Sargeras",
-          "traits": 20
+          "traits": 21
         }
       ],
       "artifactKnowledge": 14,
-      "itemLevel": 859.33,
+      "itemLevel": 863.33,
       "legendaries": [
         {
           "id": 132452,
@@ -8215,8 +8238,8 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Enhancement",
-      "playedTime": 394487,
-      "achievementPoints": 880,
+      "playedTime": 397075,
+      "achievementPoints": 890,
       "artifactWeapon": "Doomhammer",
       "artifactRelics": 3,
       "artifactTraits": 22,
@@ -8238,7 +8261,7 @@
         }
       ],
       "artifactKnowledge": 17,
-      "itemLevel": 840.63,
+      "itemLevel": 843.44,
       "legendaries": [
         {
           "id": 132444,
@@ -8831,7 +8854,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Protection",
-      "playedTime": 2647515,
+      "playedTime": 2647841,
       "achievementPoints": 2905,
       "artifactWeapon": "Scale of the Earth-Warder",
       "artifactRelics": 2,
@@ -8872,7 +8895,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Restoration",
-      "playedTime": 1334689,
+      "playedTime": 1353758,
       "achievementPoints": 2380,
       "artifactWeapon": "G\u0027Hanir, the Mother Tree",
       "artifactRelics": 3,
@@ -8890,7 +8913,7 @@
         }
       ],
       "artifactKnowledge": 22,
-      "itemLevel": 877.75,
+      "itemLevel": 879,
       "legendaries": [
         {
           "id": 132444,
@@ -8908,7 +8931,7 @@
       "guildRank": 3,
       "guildRankName": "Janczar",
       "specialization": "Fury",
-      "playedTime": 1323960,
+      "playedTime": 1324035,
       "achievementPoints": 2860,
       "artifactWeapon": "Warswords of the Valarjar",
       "artifactRelics": 2,
@@ -8939,7 +8962,7 @@
       "guildRank": 3,
       "guildRankName": "Janczar",
       "specialization": "Restoration",
-      "playedTime": 7765592,
+      "playedTime": 7773004,
       "achievementPoints": 15230,
       "artifactWeapon": "Sharas\u0027dal, Scepter of Tides",
       "artifactRelics": 3,
@@ -8962,7 +8985,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 877.94,
+      "itemLevel": 880.13,
       "legendaries": [
         {
           "id": 137058,
@@ -8986,16 +9009,16 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Assassination",
-      "playedTime": 701479,
+      "playedTime": 703265,
       "achievementPoints": 1960,
       "artifactWeapon": "The Kingslayers",
       "artifactRelics": 3,
-      "artifactTraits": 30,
+      "artifactTraits": 32,
       "artifacts": [
         {
           "specialization": "Assassination",
           "name": "The Kingslayers",
-          "traits": 30
+          "traits": 32
         },
         {
           "specialization": "Outlaw",
@@ -9027,7 +9050,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Destruction",
-      "playedTime": 772684,
+      "playedTime": 772713,
       "achievementPoints": 2910,
       "artifactWeapon": "Scepter of Sargeras",
       "artifactRelics": 3,
@@ -9176,7 +9199,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Windwalker",
-      "playedTime": 637073,
+      "playedTime": 637096,
       "achievementPoints": 1670,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 2,
@@ -9251,7 +9274,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Marksmanship",
-      "playedTime": 4053716,
+      "playedTime": 4056338,
       "achievementPoints": 5020,
       "artifactWeapon": "Thas\u0027dorah, Legacy of the Windrunners",
       "artifactRelics": 3,
@@ -9269,7 +9292,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 859.87,
+      "itemLevel": 860.81,
       "legendaries": [
         {
           "id": 132444,
@@ -9293,20 +9316,20 @@
       "guildRank": 7,
       "guildRankName": "Swiezak",
       "specialization": "Fire",
-      "playedTime": 2092784,
+      "playedTime": 2111344,
       "achievementPoints": 2815,
       "artifactWeapon": "Felo\u0027melorn",
       "artifactRelics": 2,
-      "artifactTraits": 26,
+      "artifactTraits": 27,
       "artifacts": [
         {
           "specialization": "Fire",
           "name": "Felo\u0027melorn",
-          "traits": 26
+          "traits": 27
         }
       ],
       "artifactKnowledge": 20,
-      "itemLevel": 843,
+      "itemLevel": 843.33,
       "legendaries": [
         {
           "id": 132863,
@@ -9360,7 +9383,7 @@
       "guildRank": 7,
       "guildRankName": "Swiezak",
       "specialization": "Marksmanship",
-      "playedTime": 897946,
+      "playedTime": 906152,
       "achievementPoints": 1545,
       "artifactWeapon": "Thas\u0027dorah, Legacy of the Windrunners",
       "artifactRelics": 3,
@@ -9383,7 +9406,7 @@
         }
       ],
       "artifactKnowledge": 6,
-      "itemLevel": 843.33,
+      "itemLevel": 845.67,
       "legendaries": [
         {
           "id": 137064,
@@ -9552,7 +9575,7 @@
       "guildRank": 7,
       "guildRankName": "Swiezak",
       "specialization": "Protection",
-      "playedTime": 299562,
+      "playedTime": 303529,
       "achievementPoints": 965,
       "artifactWeapon": "Truthguard",
       "artifactRelics": 3,
@@ -9564,18 +9587,18 @@
           "traits": 22
         },
         {
+          "specialization": "Holy",
+          "name": "The Silver Hand",
+          "traits": 15
+        },
+        {
           "specialization": "Retribution",
           "name": "Ashbringer",
           "traits": 13
-        },
-        {
-          "specialization": "Holy",
-          "name": "The Silver Hand",
-          "traits": 0
         }
       ],
-      "artifactKnowledge": 17,
-      "itemLevel": 849,
+      "artifactKnowledge": 18,
+      "itemLevel": 862.06,
       "legendaries": [
         {
           "id": 140846,
@@ -9593,7 +9616,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Marksmanship",
-      "playedTime": 1440313,
+      "playedTime": 1450391,
       "achievementPoints": 1475,
       "artifactWeapon": "Thas\u0027dorah, Legacy of the Windrunners",
       "artifactRelics": 3,
@@ -9615,8 +9638,8 @@
           "traits": 0
         }
       ],
-      "artifactKnowledge": 17,
-      "itemLevel": 850.33,
+      "artifactKnowledge": 19,
+      "itemLevel": 852,
       "legendaries": [
         {
           "id": 132444,
@@ -9675,7 +9698,7 @@
       "guildRank": 7,
       "guildRankName": "Swiezak",
       "specialization": "Havoc",
-      "playedTime": 136807,
+      "playedTime": 137817,
       "achievementPoints": 555,
       "artifactWeapon": "Twinblades of the Deceiver",
       "artifactRelics": 2,
@@ -9704,16 +9727,16 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Affliction",
-      "playedTime": 772023,
+      "playedTime": 810842,
       "achievementPoints": 935,
       "artifactWeapon": "Ulthalesh, the Deadwind Harvester",
       "artifactRelics": 3,
-      "artifactTraits": 30,
+      "artifactTraits": 31,
       "artifacts": [
         {
           "specialization": "Affliction",
           "name": "Ulthalesh, the Deadwind Harvester",
-          "traits": 30
+          "traits": 31
         },
         {
           "specialization": "Destruction",
@@ -9721,7 +9744,7 @@
           "traits": 25
         }
       ],
-      "artifactKnowledge": 22,
+      "artifactKnowledge": 23,
       "itemLevel": 849.4,
       "legendaries": [
         {
@@ -9740,7 +9763,7 @@
       "guildRank": 5,
       "guildRankName": "Kerut",
       "specialization": "Beast Mastery",
-      "playedTime": 1475353,
+      "playedTime": 1475613,
       "achievementPoints": 3685,
       "artifactWeapon": "Titanstrike",
       "artifactRelics": 3,
@@ -9787,7 +9810,7 @@
       "guildRank": 6,
       "guildRankName": "Bej",
       "specialization": "Windwalker",
-      "playedTime": 698773,
+      "playedTime": 699280,
       "achievementPoints": 1725,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 3,
@@ -10079,7 +10102,7 @@
       "guildRank": 3,
       "guildRankName": "Janczar",
       "specialization": "Destruction",
-      "playedTime": 3331534,
+      "playedTime": 3332088,
       "achievementPoints": 11490,
       "artifactWeapon": "Scepter of Sargeras",
       "artifactRelics": 3,
