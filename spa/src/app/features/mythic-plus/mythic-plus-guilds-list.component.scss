@@ -13,6 +13,12 @@
   @include leaderboard-table;
 
   .col-guild { padding-left: 24px; text-align: left; }
+  .col-best { padding: 0 4px; }
+
+  @media (max-width: 1200px) {
+    .col-guild { padding-left: 8px; }
+    .col-top, .col-runs { padding-inline: 4px; }
+  }
 }
 
 .guild-row {
@@ -25,8 +31,9 @@
 .col-level, .col-top { color: #fff; font-size: 1rem; font-weight: 600; }
 .col-time, .col-runs, .col-score { font-variant-numeric: tabular-nums; }
 .col-runs, .col-score { color: #fff; font-size: .95rem; }
-.col-best { width: 52px; color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums; }
 td.over-time { color: #8a8a8a; }
+
+@include week-keys;
 
 .top-dungeon { margin-left: 2px; color: #9a9a9a; font-size: .75rem; font-weight: 700; }
 

@@ -425,7 +425,10 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 - **Guild page link:** a row opens `/mythic-plus/guild/:realm/:name` only while a character on
   the leaderboard is in that guild on that realm (`guildsWithMembers`). That page lists a
   guild's members by their guild today, so a guild without any would open empty.
-- No rank or score changes since the last scan.
+- **Dungeon columns:** like the players table, each dungeon shows the guild's best Fortified key,
+  then its best Tyrannical key, the two keys its score counts. A card on a phone has room for one
+  chip per dungeon, the better key of the two.
+- No rank or score changes since the last scan, so no key is marked as having raised the score.
 - **Tests:** `mythic-plus-guild.spec.ts`, `mythic-plus-views.spec.ts` (`toGuildRow`),
   `mythic-plus-leaderboard.spec.ts`, `mythic-plus-lists.spec.ts` (`MythicPlusGuildsListComponent`),
   `mythic-plus-page.component.spec.ts` (guilds), and `MythicPlusExportServiceTests`

@@ -1,9 +1,9 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { MythicPlusDungeon, WEEK_LABELS, WEEK_TYPES, WeekType, upgradeStars } from './mythic-plus';
+import { MythicPlusDungeon, WEEK_LABELS, WEEK_TYPES, upgradeStars } from './mythic-plus';
 import { scoreChangeLabel } from './mythic-plus-profile';
-import { BestRunCell, PlayerRow, WeekKey, bestRunTitle, raisedScoreLabel } from './mythic-plus-views';
+import { BestRunCell, PlayerRow, bestRunTitle, raisedScoreLabel, weekKey } from './mythic-plus-views';
 
 @Component({
   selector: 'app-mythic-plus-players-list',
@@ -30,6 +30,7 @@ export class MythicPlusPlayersListComponent {
   readonly scoreChangeLabel = scoreChangeLabel;
   readonly weekTypes = WEEK_TYPES;
   readonly weekLabels = WEEK_LABELS;
+  readonly weekKey = weekKey;
 
   rankChangeLabel(change: number): string {
     return change > 0
@@ -55,10 +56,6 @@ export class MythicPlusPlayersListComponent {
 
   openProfile(row: PlayerRow): void {
     this.router.navigate(row.member.profileLink);
-  }
-
-  weekKey(best: BestRunCell | undefined, week: WeekType): WeekKey | undefined {
-    return best?.weeks.find(key => key.week === week);
   }
 
   playedBests(row: PlayerRow): BestRunCell[] {
