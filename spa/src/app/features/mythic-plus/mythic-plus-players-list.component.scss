@@ -112,24 +112,9 @@
 
 .col-overall { width: 120px; color: #9a9a9a; font-size: .85rem; font-variant-numeric: tabular-nums; }
 .players-table .col-best { padding: 0 4px; }
-td.col-best { color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums; }
-
-.week-pair {
-  display: inline-grid;
-  grid-template-columns: repeat(2, 29px);
-  justify-items: center;
-}
+@include week-keys;
 
 .week-key {
-  padding: 2px 0;
-  font-weight: 700;
-
-  &.over-time, &.missing { font-weight: 400; }
-  &.fortified { color: #73d3de; }
-  &.tyrannical { color: #c9a787; }
-  &.fortified.over-time:not(.raised-score) { color: #63969c; }
-  &.tyrannical.over-time:not(.raised-score) { color: #998572; }
-  &.missing { color: #555; }
   &.raised-score {
     padding: 2px 3px;
     border-radius: 4px;

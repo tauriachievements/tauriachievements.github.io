@@ -106,7 +106,17 @@
               }
             } @else {
               @for (best of row.bests; track best) {
-                <td class="col-best" [class.over-time]="!best?.timed" [title]="bestTitle(best)">{{ best ? '+' + best.keyLevel : '–' }}</td>
+                <td class="col-best" [title]="bestTitle(best)">
+                  <span class="week-pair">
+                    @for (week of weekTypes; track week) {
+                      @if (weekKey(best, week); as key) {
+                        <span class="week-key" [class]="week" [class.over-time]="!key.timed"><span class="visually-hidden">{{ weekLabels[week] }} </span>+{{ key.keyLevel }}@if (!key.timed) {<span class="visually-hidden"> over time</span>}</span>
+                      } @else {
+                        <span class="week-key missing" [class]="week"><span class="visually-hidden">No {{ weekLabels[week] }} key</span><span aria-hidden="true">–</span></span>
+                      }
+                    }
+                  </span>
+                </td>
               }
             }
             @if (row.topKey; as top) {

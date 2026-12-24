@@ -1,9 +1,9 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { MythicPlusDungeon, upgradeStars } from './mythic-plus';
+import { MythicPlusDungeon, WEEK_LABELS, WEEK_TYPES, upgradeStars } from './mythic-plus';
 import { GuildOrder } from './mythic-plus-guild';
-import { BestRunCell, GuildRow, TopKeyCell, bestRunTitle } from './mythic-plus-views';
+import { BestRunCell, GuildRow, TopKeyCell, bestRunTitle, weekKey } from './mythic-plus-views';
 import { GuildBadgeComponent } from '../../shared/guild-badge.component';
 import { guildBadge } from '../../shared/guild-badge';
 
@@ -34,6 +34,9 @@ export class MythicPlusGuildsListComponent {
   readonly caption = computed(() => CAPTIONS[this.order()]);
   readonly upgradeStars = upgradeStars;
   readonly bestTitle = bestRunTitle;
+  readonly weekTypes = WEEK_TYPES;
+  readonly weekLabels = WEEK_LABELS;
+  readonly weekKey = weekKey;
 
   openGuild(row: GuildRow): void {
     if (row.link) {

@@ -560,8 +560,28 @@ describe('MythicPlusGuildsListComponent', () => {
     const element = render(false);
 
     expect(texts(element, 'thead th')).toEqual(['Rank', 'Guild', 'BRH', 'COS', 'Highest key', 'Runs', 'Score']);
-    expect(texts(element, '.guild-row:first-child td')).toEqual(['1', 'OutlawsEvermoon', '+15', '–', '+17★ timed +1 in BRH', '12', '150']);
+    expect(texts(element, '.guild-row:first-child td')).toEqual([
+      '1', 'OutlawsEvermoon', 'Fortified +15No Tyrannical key–', 'No Fortified key–No Tyrannical key–', '+17★ timed +1 in BRH', '12', '150'
+    ]);
     expect(element.querySelector('.guild-row .col-runs')?.getAttribute('title')).toBe('9 of 12 guild runs in time');
+  });
+
+  it('shows the best Fortified key, then the best Tyrannical key of each dungeon', () => {
+    const bothWeeks = {
+      ...best,
+      weeks: [...best.weeks, { week: 'tyrannical' as const, keyLevel: 13, timed: false, points: 60, raisedScore: false }]
+    };
+    const element = render(false, [{ ...outlaws, bests: [bothWeeks, undefined] }]);
+    const marked = (name: string) => texts(element, `td.col-best .week-key.${name}`);
+
+    expect(texts(element, 'td.col-best .week-key'))
+      .toEqual(['Fortified +15', 'Tyrannical +13 over time', 'No Fortified key–', 'No Tyrannical key–']);
+    expect(marked('fortified')).toEqual(['Fortified +15', 'No Fortified key–']);
+    expect(marked('tyrannical')).toEqual(['Tyrannical +13 over time', 'No Tyrannical key–']);
+    expect(marked('over-time')).toEqual(['Tyrannical +13 over time']);
+    expect(marked('missing')).toEqual(['No Fortified key–', 'No Tyrannical key–']);
+    expect(element.querySelector('td.col-best')?.getAttribute('title'))
+      .toBe('Black Rook Hold · Fortified +15 (75 points) · Tyrannical +13 over time (60 points)');
   });
 
   it('shows the best key and its time when one dungeon is picked', () => {
