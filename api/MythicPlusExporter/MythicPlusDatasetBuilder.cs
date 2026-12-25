@@ -59,6 +59,9 @@ public static class MythicPlusDatasetBuilder
         var unique = new List<(ChallengeMap Map, DungeonInfo Info, List<ChallengeRun> Runs)>();
         var duplicateRunCount = 0;
         var transfers = MythicPlusTransfers.From(runsByChallengeId.Values.SelectMany(runs => runs));
+        var restored = MythicPlusRestoredRuns.From(
+            runsByChallengeId.Values.SelectMany(runs => runs)
+        );
 
         foreach (var map in index.Maps)
         {
@@ -73,6 +76,7 @@ public static class MythicPlusDatasetBuilder
             foreach (
                 var run in runs.Select(transfers.Apply)
                     .Select(MythicPlusRenames.Apply)
+                    .Select(run => restored.Apply(info.Slug, run))
                     .Select(run => MythicPlusSpecCorrections.Apply(info.Slug, run))
             )
             {

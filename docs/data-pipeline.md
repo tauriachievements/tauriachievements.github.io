@@ -338,6 +338,29 @@ the new realm and the character's name there.
   - M#27485672 (Tauri) → Olcsojatek (Evermoon). The runs moved between the 11 December 2026
     13:07 UTC and 17:04 UTC exports.
 
+## Restored Mythic+ runs
+
+After a race change the leaderboards can leave a character out of its older runs: the slot comes
+back empty, with no name to tie it to anyone
+([tauri-api.md](tauri-api.md#mythic-challenge-index-challenge-leaderboard)), so neither a rename
+nor a transfer entry can match it. `MythicPlusRestoredRuns` in MythicPlusExporter names the
+character and lists the runs to put it back into: the dungeon's slug, the spec played, and when
+each run finished (the run's `completedAtUnix`).
+
+- On every export, after [transfers](#transferred-mythic-characters) and
+  [renames](#renamed-mythic-characters) and before [spec corrections](#corrected-mythic-specs),
+  the exporter adds the character to each listed run, with the guild, race and gender of the
+  character's newest run. The runs then count for its score, rank and statistics as before.
+- It adds the character only to a run with fewer than five players that doesn't name it already,
+  so the list does nothing once the leaderboards name it again.
+- While no run on the leaderboards names the character (deleted, or renamed since), nothing is
+  restored. After a rename, the list needs the new name.
+- The runs are found by comparing the last export before the change with the first one after it:
+  the same runs, one player short. Git history of `mythic-plus-data/` has both.
+- As with renames, a change needs no format bump: it shows after the next export.
+- The list: Hookers (WoD), Blood Elf → Tauren, 83 runs from 16 September to 1 December 2026. They
+  lost him between the 22 December 2026 06:02 UTC and 13:02 UTC exports.
+
 ## Corrected Mythic+ specs
 
 A run's players come with the spec the leaderboards give them. When that spec is wrong,
@@ -347,10 +370,10 @@ the run finished (UTC, to the second: the run's `completedAtUnix`), and the spec
 id and role.
 
 - Every export reads every run from the leaderboards again, so the exporter applies the list on
-  every export, after [transfers](#transferred-mythic-characters) and
-  [renames](#renamed-mythic-characters) and before it scores or checks
-  anything. The listed spec wins over the leaderboards' every time, and the run counts under it
-  everywhere: the spec table, the spec filters and statistics, and the
+  every export, after [transfers](#transferred-mythic-characters),
+  [renames](#renamed-mythic-characters) and [restored runs](#restored-mythic-runs) and before it
+  scores or checks anything. The listed spec wins over the leaderboards' every time, and the run
+  counts under it everywhere: the spec table, the spec filters and statistics, and the
   [invalid-run rules](#invalid-mythic-runs).
 - A correction changes one character in one run: that dungeon, that character, that second.
   The character's other runs keep the leaderboards' spec.

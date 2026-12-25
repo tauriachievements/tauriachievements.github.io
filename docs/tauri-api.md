@@ -80,7 +80,9 @@ response first.
 ## Mythic+ (`challenge-index`, `challenge-leaderboard`)
 
 - Evermoon's leaderboard also holds every Tauri run, so asking Tauri only returns it a second
-  time. WoD has its own. The exporter asks Evermoon and WoD. Code:
+  time. WoD has its own for its runs up to the night of 1 December 2026: read on 2026-12-25, the
+  newest run on any of its nine finished 2 December 00:48 UTC, and Hookers' later runs, with
+  other WoD players' in Court of Stars, were on Evermoon's. The exporter asks Evermoon and WoD. Code:
   `MythicPlusExporterOptions`.
 - Empty affix slots come back as id `0`. Affix slots unlock at +4, +7 and +10, in that order.
   Characters the API no longer knows come back with `playerinfo: {}`. Both are dropped. Code:
@@ -102,6 +104,13 @@ response first.
   M#27485672 (Tauri). `MythicPlusTransfers` gives them to the character on its new realm
   ([data-pipeline.md](data-pipeline.md#transferred-mythic-characters)). On 2026-12-11 the
   players table held 133 `M#<number>` rows; which of them are transfers wasn't checked.
+- After a race change, a character can vanish from its older runs: its slot in `players` comes
+  back as `{}`, without a name, a spec or an id. Observed 2026-12-22 with Hookers (WoD), Blood
+  Elf → Tauren: between the 06:02 and 13:02 UTC reads, 83 of his 124 runs lost him, all from
+  before 2 December 2026, and the 41 later ones kept him. All 83 are on WoD's own leaderboards.
+  That the race change broke his link to those is an inference. `MythicPlusRestoredRuns` puts
+  him back
+  ([data-pipeline.md](data-pipeline.md#restored-mythic-runs)).
 - The guild on a run is the character's guild now, too. Between the 13:07 and 16:51 UTC reads
   on 2026-12-11, 10 characters' guilds changed on their old runs, Vandire's included, whose
   newest run was from 23 November. Players.csv, from the previous night's scan, still had the

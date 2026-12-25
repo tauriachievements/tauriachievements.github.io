@@ -724,6 +724,45 @@ public sealed class MythicPlusExportServiceTests
     }
 
     [Fact]
+    public async Task ExportAsync_ScoresARestoredCharactersOldRunsWithTheNewOnes()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            const long restoredHallsRun = 1_789_572_076;
+            await ExportHallsAsync(
+                outputDirectory,
+                new DateTimeOffset(2026, 12, 25, 9, 30, 0, TimeSpan.Zero),
+                Run(
+                    15,
+                    2_000_000,
+                    restoredHallsRun,
+                    [],
+                    Member("Arrchangel", "WoD", 6, "Blood", 0, "Mythic")
+                ),
+                Run(
+                    10,
+                    2_100_000,
+                    1_798_000_000,
+                    [],
+                    Member("Hookers", "WoD", 1, "Fury", 2, "Mythic")
+                )
+            );
+
+            var index = ReadJson(outputDirectory, "index.json");
+            Assert.Equal(["Arrchangel", "Hookers"], PlayerNames(index).Order());
+            Assert.Equal(
+                [Points(HallsScore(15, 2_000_000)), 2_000_000],
+                Values(ScoresOf(index, "Hookers"))
+            );
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task ExportAsync_WritesACorrectedSpecOverTheOneTheLeaderboardsGive()
     {
         var outputDirectory = CreateTempDirectory();
