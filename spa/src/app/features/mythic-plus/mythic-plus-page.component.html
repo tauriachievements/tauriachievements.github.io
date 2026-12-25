@@ -1,5 +1,5 @@
 <main class="mplus-page">
-  <h1 class="visually-hidden">Mythic+ Leaderboard</h1>
+  <h1 class="page-name">Mythic+ leaderboard</h1>
 
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="skeleton()" loadingText="Charging the keystones..." (retry)="retryLoad()" />
 
@@ -183,7 +183,6 @@
                   ariaLabel="Filter players by realm"
                   [options]="realmOptions()"
                   [selectedValue]="realmFilter()"
-                  [compact]="true"
                   [highlightWhenSelected]="true"
                   (selectionChange)="setRealmFilter($event)" />
               </div>
@@ -195,7 +194,6 @@
                   [options]="classOptions()"
                   [selectedValue]="classFilter()"
                   [showIcons]="true"
-                  [compact]="true"
                   [highlightWhenSelected]="true"
                   (selectionChange)="setClassFilter($event)" />
               </div>
@@ -207,7 +205,6 @@
                   [options]="specOptions()"
                   [selectedValue]="specFilter()"
                   [showIcons]="true"
-                  [compact]="true"
                   [highlightWhenSelected]="true"
                   [disabled]="classFilter() === undefined"
                   (selectionChange)="setSpecFilter($event)" />
@@ -221,7 +218,6 @@
                   ariaLabel="Filter guilds by realm"
                   [options]="realmOptions()"
                   [selectedValue]="realmFilter()"
-                  [compact]="true"
                   [highlightWhenSelected]="true"
                   (selectionChange)="setRealmFilter($event)" />
               </div>

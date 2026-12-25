@@ -102,30 +102,12 @@ $difficulty-colors: (
   }
 }
 
-@mixin raid-table {
-  .table-scroll {
-    @include table-scroll;
-    border: 1px solid $raid-line;
-    border-radius: 6px;
-    background: $raid-card;
-  }
+@mixin raid-table($row-height: $table-row-height-dense) {
+  .table-scroll { @include table-frame; }
 
-  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  table { @include data-table($row-height); }
 
-  th {
-    padding: 9px 10px;
-    border-bottom: 1px solid $raid-line;
-    color: $raid-muted;
-    font-size: .72rem;
-    font-weight: 600;
-    letter-spacing: .03em;
-    text-align: left;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  td { padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, .04); white-space: nowrap; }
-  tbody tr:last-child td { border-bottom: 0; }
+  th, td { padding-inline: 10px; text-align: left; white-space: nowrap; }
   tbody tr:hover td { background: rgba(255, 255, 255, .025); }
 
   .num { font-variant-numeric: tabular-nums; text-align: right; }
@@ -141,8 +123,7 @@ $difficulty-colors: (
   @include phone-columns;
 
   @media (max-width: $phone-breakpoint) {
-    th, td { padding: 8px 6px; }
-    th { font-size: .66rem; }
+    th, td { padding-inline: 6px; }
     .phone-fluid { @include fluid-identity; }
   }
 }
@@ -187,43 +168,6 @@ $difficulty-colors: (
   a.icon:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 
   .none { color: $raid-muted; }
-}
-
-@mixin segmented-switch {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid $raid-line;
-  border-radius: 7px;
-  background: #111;
-
-  @include glide-pill;
-
-  button {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 13px;
-    border: 0;
-    border-radius: 4px;
-    background: transparent;
-    color: #bdbdbd;
-    font: inherit;
-    font-size: .85rem;
-    font-weight: 600;
-    cursor: pointer;
-
-    &.active { background: #2e2716; color: #fff; }
-    &:hover:not(:disabled) { color: #fff; }
-    &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
-    &:disabled { opacity: .4; cursor: not-allowed; }
-  }
-
-  @media (max-width: 640px) {
-    gap: 2px;
-    button { gap: 5px; padding: 6px 8px; font-size: .8rem; }
-  }
 }
 
 @mixin difficulty-switch {
@@ -329,51 +273,11 @@ $difficulty-colors: (
 
 @mixin ranking-toolbar {
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
-
-  .view-switch {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 4px;
-    border: 1px solid $raid-line;
-    border-radius: 7px;
-    background: #111;
-
-    @include glide-pill;
-
-    button {
-      padding: 7px 13px;
-      border: 0;
-      border-radius: 4px;
-      background: transparent;
-      color: #bdbdbd;
-      font: inherit;
-      font-size: .85rem;
-      font-weight: 600;
-      cursor: pointer;
-
-      &.active { background: #2e2716; color: #fff; }
-      &:hover { color: #fff; }
-      &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
-    }
-  }
+  .view-switch { @include segmented-switch; }
 
   .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .filter-slot { width: 160px; }
-
-  .search input {
-    width: 190px;
-    padding: 8px 11px;
-    border: 1px solid #333;
-    border-radius: 6px;
-    background: #111;
-    color: #fff;
-    font: inherit;
-    font-size: 16px;
-
-    &::placeholder { color: #777; }
-    &:focus { border-color: rgba(247, 181, 0, .6); outline: none; }
-  }
+  .search input { @include filter-input; width: 190px; }
 
   @media (max-width: 640px) {
     .filters, .search, .search input { width: 100%; }
@@ -393,15 +297,11 @@ $raid-down: #ff6b6b;
     gap: 10px 16px;
   }
 
-  .meta-title { display: grid; margin: 0; color: #fff; font-size: 1.15rem; }
-  .meta-title > span { grid-area: 1 / 1; }
-  .title-sizer { visibility: hidden; }
   .filters { display: flex; flex: 1 1 auto; align-items: center; justify-content: flex-end; gap: 8px; }
 }
 
 @mixin analytics-controls-phone {
   .filters { width: 100%; }
-  .meta-title { font-size: 1.05rem; }
 }
 
 @mixin method-note {
@@ -621,6 +521,8 @@ $raid-down: #ff6b6b;
   .heatmap {
     th, td { white-space: nowrap; }
     td { padding: 0; }
+    .heat-boss { padding-block: $space-8; }
+    tbody .heat-name, tbody .heat-cell { height: $table-row-height-dense; padding-block: 0; }
   }
 
   .heat-boss {
@@ -628,26 +530,23 @@ $raid-down: #ff6b6b;
     text-align: center;
 
     img { display: block; width: 26px; height: 26px; margin: 0 auto 4px; border-radius: 5px; object-fit: cover; }
-    span { display: block; overflow: hidden; max-width: 84px; margin: 0 auto; font-size: .66rem; text-overflow: ellipsis; text-transform: none; letter-spacing: 0; }
+    span { display: block; overflow: hidden; max-width: 84px; margin: 0 auto; font-size: .66rem; text-overflow: ellipsis; }
 
     &.selected { color: $gold; }
     &.thin { opacity: .5; }
   }
 
   .heat-name {
-    padding: 5px 10px;
+    padding-inline: 10px;
     color: #e0e0e0;
     font-size: .8rem;
     font-weight: 600;
-    letter-spacing: 0;
-    text-transform: none;
 
     > span { display: inline-flex; align-items: center; gap: 7px; }
     img { width: 20px; height: 20px; border: 1px solid #000; border-radius: 3px; }
   }
 
   .heat-cell {
-    height: 30px;
     color: #fff;
     font-size: .8rem;
     font-variant-numeric: tabular-nums;

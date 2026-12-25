@@ -1,12 +1,13 @@
 <div class="guild-presence-container">
+  <h1 class="page-name">Guild rankings</h1>
   <section class="guild-presence-filters" aria-label="Guild ranking filters">
     <div class="guild-presence-controls">
       <div class="filter-group reset-group">
-        <button type="button" class="reset-button" (click)="resetFilters()">Reset</button>
+        <button type="button" class="filter-reset" (click)="resetFilters()">Reset</button>
       </div>
 
       <div class="filter-group">
-        <label class="filter-label" for="guildSourceLimitTrigger">Sample Size</label>
+        <label class="filter-label" for="guildSourceLimitTrigger">Sample size</label>
         <app-filter-dropdown
           dropdownId="guildSourceLimit"
           triggerId="guildSourceLimitTrigger"
@@ -18,7 +19,7 @@
       </div>
 
       <div class="filter-group">
-        <label class="filter-label" for="guildDisplayLimitTrigger">Guilds Shown</label>
+        <label class="filter-label" for="guildDisplayLimitTrigger">Guilds shown</label>
         <app-filter-dropdown
           dropdownId="guildDisplayLimit"
           triggerId="guildDisplayLimitTrigger"

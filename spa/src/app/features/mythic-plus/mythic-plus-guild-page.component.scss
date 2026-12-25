@@ -48,8 +48,6 @@
   flex-direction: column;
   gap: 4px;
   grid-area: heading;
-
-  h1 { color: #fff; font-size: 2rem; line-height: 1.15; overflow-wrap: anywhere; }
 }
 
 .eyebrow { color: #9a9a9a; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
@@ -174,30 +172,7 @@ a.summary-note {
   span { color: #9a9a9a; font-size: .85rem; font-variant-numeric: tabular-nums; }
 }
 
-.view-switch {
-  display: inline-flex;
-  padding: 2px;
-  border: 1px solid #333;
-  border-radius: 6px;
-  background: #111;
-  @include glide-pill;
-
-  button {
-    padding: 5px 14px;
-    border: 0;
-    border-radius: 4px;
-    background: transparent;
-    color: #bdbdbd;
-    font: inherit;
-    font-size: .8rem;
-    font-weight: 600;
-    cursor: pointer;
-
-    &:hover { color: #fff; }
-    &.active { background: #2e2716; color: $gold; }
-    &:focus-visible { outline: 2px solid $gold; outline-offset: 1px; }
-  }
-}
+.view-switch { @include segmented-switch; }
 
 .ladder-filters {
   display: flex;
@@ -208,39 +183,13 @@ a.summary-note {
 
 .filter-slot { width: 170px; }
 
-.filter-reset {
-  display: inline-flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 12px;
-  border: 1px solid #3a3a3a;
-  border-radius: 7px;
-  background: #111;
-  color: #bdbdbd;
-  font: inherit;
-  font-size: .82rem;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:hover:not(:disabled) { border-color: $gold; color: #fff; }
-  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
-  &:disabled { opacity: .45; cursor: default; }
-}
+@include filter-reset;
 
 .player-search { margin-left: auto; }
 
 .player-search input {
+  @include filter-input;
   width: min(240px, 100%);
-  height: 40px;
-  padding: 7px 10px;
-  border: 1px solid #3a3a3a;
-  border-radius: 4px;
-  background: #111;
-  color: #e0e0e0;
-  font: inherit;
-  font-size: .85rem;
-
-  &:focus { border-color: $gold; outline: none; }
 }
 
 .more-rows {
@@ -272,7 +221,6 @@ a.summary-note {
   background: #1b1b1b;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
 
-  h1 { color: #fff; font-size: 1.4rem; line-height: 1.25; overflow-wrap: anywhere; }
   p { color: #bdbdbd; line-height: 1.55; overflow-wrap: anywhere; }
   strong { color: #fff; }
 }
@@ -292,7 +240,6 @@ a.summary-note {
 
 @media (pointer: coarse) {
   .back-link, .more-rows, .back-button { min-height: 40px; }
-  .view-switch button { min-height: 40px; }
 }
 
 @media (max-width: $cards-breakpoint) {
@@ -311,7 +258,6 @@ a.summary-note {
 
   .guild-header { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 14px; }
   .crest { width: 56px; height: 56px; font-size: 1.7rem; }
-  .guild-heading h1 { font-size: 1.5rem; }
 
   .summary { gap: 6px; }
   .summary div { min-width: 0; padding: 8px 10px; }

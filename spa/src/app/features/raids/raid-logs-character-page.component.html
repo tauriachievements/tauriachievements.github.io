@@ -34,7 +34,7 @@
       <span class="crest"><img [src]="classCrest(current.classId)" alt="" /></span>
       <div class="character-heading">
         <p class="eyebrow">{{ mainSpec()?.name }} {{ className(current.classId) }} · {{ current.realm }}</p>
-        <h1 [style.color]="classColor(current.classId)">{{ current.name }}</h1>
+        <h1 class="page-title" [style.color]="classColor(current.classId)">{{ current.name }}</h1>
         <p class="character-meta">
           @if (current.guild) {
             <span>&lt;{{ current.guild }}&gt;</span>
@@ -80,7 +80,6 @@
                 [selectedValue]="comparisonValue()"
                 [widthLabels]="comparisonWidthLabels()"
                 [showIcons]="true"
-                [compact]="true"
                 [highlightWhenSelected]="true"
                 (selectionChange)="setComparison($event)" />
             </div>

@@ -1,3 +1,6 @@
+@use '../../shared/tables' as *;
+@use '../../shared/tokens' as *;
+
 :host {
   display: block;
 }
@@ -25,11 +28,9 @@
   background: linear-gradient(180deg, rgba(17, 20, 29, 0.82), rgba(11, 13, 18, 0.92));
 
   h3 {
-    color: #f4f4f7;
-    font-size: 0.78rem;
+    color: $text-primary;
+    font-size: $size-md;
     margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
   }
 }
 
@@ -67,29 +68,9 @@
 }
 
 .history-table {
-  width: 100%;
-  min-width: 0;
-  border-collapse: collapse;
+  @include data-table;
 
-  th,
-  td {
-    padding: 8px 5px;
-    text-align: left;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    vertical-align: top;
-  }
-
-  th {
-    color: #aab0bc;
-    font-size: 0.69rem;
-    font-weight: 800;
-    letter-spacing: 0.65px;
-    text-transform: uppercase;
-  }
-
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
+  td { padding-inline: $space-4; }
 }
 
 .history-player-link {

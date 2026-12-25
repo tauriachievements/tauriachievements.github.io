@@ -1,4 +1,6 @@
 <main class="battleground-shell">
+  <h1 class="page-name">Battlegrounds</h1>
+
   @if (showLoading()) {
     <app-skeleton [blocks]="['toolbar:2', 'tiles:4', 'chart', 'rows:8']" label="Loading battleground data..." />
   }
@@ -53,7 +55,6 @@
               ariaLabel="Battleground timeline"
               [options]="eraOptions"
               [selectedValue]="selectedEra()"
-              [compact]="true"
               (selectionChange)="setSelectedEra($event)" />
           </label>
           <label class="date-field">

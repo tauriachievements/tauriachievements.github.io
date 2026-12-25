@@ -1,4 +1,6 @@
 <main class="realm-firsts-page">
+  <h1 class="page-name">Realm first history</h1>
+
   @if (isLoading()) {
     <app-skeleton [blocks]="['rows:12']" label="Loading raid history..." />
   }
@@ -32,14 +34,14 @@
             </tr>
           </thead>
           <tbody>
-            @for (row of rows(); track row.name; let rowIndex = $index) {
+            @for (row of rows(); track row.name) {
               @if (row.startsExpansionGroup) {
                 <tr class="expansion-separator-row" aria-hidden="true">
                   <td [attr.colspan]="realms().length + 2"></td>
                 </tr>
               }
 
-              <tr [class.is-even-achievement-row]="rowIndex % 2 === 1">
+              <tr>
                 @if (row.showsExpansionLogo && row.expansion) {
                   <td
                     class="expansion-logo-cell"

@@ -1,6 +1,6 @@
 @use 'motion';
 @use '../app/shared/skeleton' as *;
-@use '../app/shared/tokens' as *;
+@use '../app/shared/mythic-plus-shared' as *;
 
 :root {
   --update-bar-height: 44px;
@@ -49,6 +49,16 @@ body {
   position: absolute;
   inset: -9px -4px;
 }
+
+.page-title {
+  color: $text-primary;
+  font-size: $size-2xl;
+  font-weight: $weight-bold;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.page-name { @include hidden-visually; }
 
 :where(app-root img:not([data-loaded])) {
   @include skeleton-bone;

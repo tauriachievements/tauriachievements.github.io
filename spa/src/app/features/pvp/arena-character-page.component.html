@@ -15,7 +15,7 @@
       <span class="crest"><img [src]="crest(person.classId)" [alt]="className(person)" width="256" height="256" /></span>
       <div class="identity">
         <p class="eyebrow">Rated arena profile</p>
-        <h1 [style.color]="classColor()">{{ person.name }}</h1>
+        <h1 class="page-title" [style.color]="classColor()">{{ person.name }}</h1>
         <p class="meta">
           @if (raceIcon(person); as race) {
             <img class="race" [src]="race.src" [alt]="race.title" [attr.title]="race.title" width="18" height="18" />

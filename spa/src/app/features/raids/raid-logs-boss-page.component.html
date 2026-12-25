@@ -21,7 +21,7 @@
       <img class="boss-portrait" [src]="current.portrait" alt="" />
       <div class="boss-heading">
         <p class="eyebrow">Boss {{ bossNumber() }} · {{ index()?.raid?.name }}</p>
-        <h1>{{ current.name }}</h1>
+        <h1 class="page-title">{{ current.name }}</h1>
       </div>
       @if (index(); as loaded) {
         <app-raid-difficulty-switch
@@ -73,7 +73,6 @@
                 ariaLabel="Filter by realm"
                 [options]="realmOptions"
                 [selectedValue]="realmFilter()"
-                [compact]="true"
                 [highlightWhenSelected]="true"
                 (selectionChange)="setRealmFilter($event)" />
             </div>
@@ -85,7 +84,6 @@
                 [options]="classOptions()"
                 [selectedValue]="classFilter()"
                 [showIcons]="true"
-                [compact]="true"
                 [highlightWhenSelected]="true"
                 (selectionChange)="setClassFilter($event)" />
             </div>
@@ -97,7 +95,6 @@
                 [options]="specOptions()"
                 [selectedValue]="specFilter()"
                 [showIcons]="true"
-                [compact]="true"
                 [highlightWhenSelected]="true"
                 [disabled]="classFilter() === undefined"
                 (selectionChange)="setSpecFilter($event)" />

@@ -1,16 +1,8 @@
-<main
-  class="endless-page"
-  [class.guild-faction--alliance]="factionName === 'Alliance'"
-  [class.guild-faction--horde]="factionName === 'Horde'">
+<main class="endless-page">
   <div class="page-content">
     <header class="guild-page-hero">
-      <p>{{ realmName }} Realm</p>
-      <div class="guild-title-row">
-        <span aria-hidden="true"></span>
-        <h1>{{ guildName }}</h1>
-        <span aria-hidden="true"></span>
-      </div>
-      <strong>Guild Statistics</strong>
+      <h1 class="page-title">{{ guildName }}</h1>
+      <p>{{ realmName }} · Guild statistics</p>
     </header>
 
     @if (loadFailed) {
@@ -36,7 +28,6 @@
           ariaLabel="Filter by guild rank"
           [options]="guildRankFilterOptions"
           [selectedValue]="selectedGuildRank() || undefined"
-          [compact]="true"
           (selectionChange)="selectGuildRank($event)" />
       </div>
 
@@ -49,7 +40,6 @@
           [selectedValue]="selectedClassId() ?? undefined"
           [showIcons]="true"
           [highlightWhenSelected]="true"
-          [compact]="true"
           (selectionChange)="selectClass($event)" />
       </div>
 
@@ -57,7 +47,7 @@
         <app-role-filter dropdownId="guildRole" [selected]="selectedRole()" (selectedChange)="selectRole($event)" />
       </div>
 
-      <button class="reset-filters collapsible-filter" type="button" (click)="resetFilters()">
+      <button class="filter-reset collapsible-filter" type="button" (click)="resetFilters()">
         Reset
       </button>
     </section>

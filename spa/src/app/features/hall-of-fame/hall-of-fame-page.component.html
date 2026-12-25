@@ -17,7 +17,6 @@
           [options]="seasonOptions()"
           [selectedValue]="season.id"
           [widthLabels]="seasonLabels()"
-          [compact]="true"
           (selectionChange)="pickSeason($event)" />
         @if (season.sealedAt) {
           <span class="season-status sealed">Final standings, sealed on {{ season.sealedAt | date: 'd MMM y' }}</span>

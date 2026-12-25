@@ -2,6 +2,8 @@
 
 :host { display: block; }
 
+@include filter-reset;
+
 .chart-card {
   padding: $space-12 $space-16 $space-8;
   border-radius: $radius-card;
@@ -29,7 +31,7 @@
 
 .chart-subtitle { color: $text-muted; font-size: $size-xs; line-height: 1.4; }
 
-.chart-filters { display: flex; flex-wrap: wrap; align-items: stretch; gap: $space-8; }
+.chart-filters { display: flex; flex-wrap: wrap; align-items: center; gap: $space-8; }
 
 .chart-filters.view-at-end {
   flex: 1 1 auto;
@@ -39,48 +41,7 @@
 
 .role-slot { flex: none; min-width: 200px; }
 
-.filter-reset {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 $space-12;
-  border: 1px solid $hairline;
-  border-radius: $radius-control;
-  background: $surface-card;
-  color: $text-secondary;
-  font: inherit;
-  font-size: $size-sm;
-  font-weight: $weight-bold;
-  cursor: pointer;
-
-  &:hover:not(:disabled) { border-color: $gold; color: $text-primary; }
-  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
-  &:disabled { opacity: .45; cursor: default; }
-}
-
-.segmented {
-  display: inline-flex;
-  padding: $space-4;
-  border: 1px solid $hairline;
-  border-radius: $radius-card;
-  background: $surface-card;
-  @include glide-pill;
-
-  button {
-    padding: $space-8 $space-12;
-    border: 0;
-    border-radius: $radius-control;
-    background: transparent;
-    color: $text-secondary;
-    font: inherit;
-    font-size: $size-sm;
-    font-weight: $weight-bold;
-    cursor: pointer;
-
-    &:hover { color: $text-primary; }
-    &.active { background: $gold-surface; color: $gold; }
-    &:focus-visible { outline: 2px solid $gold; outline-offset: 1px; }
-  }
-}
+.segmented { @include segmented-switch; }
 
 .tooltip { @include chart-tooltip; }
 
@@ -106,17 +67,13 @@
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
-@media (pointer: coarse) {
-  .segmented button { min-height: 40px; }
-}
-
 @media (max-width: 900px) {
   .chart-heading { flex: 1 1 0; }
   .chart-filters { flex: 1 1 100%; }
   .segmented { flex: 1 1 100%; }
-  .segmented button { flex: 1 1 0; padding: $space-8 $space-4; }
+  .segmented button { flex: 1 1 0; padding-inline: $space-4; }
   .role-slot { flex: 1 1 100%; }
-  .filter-reset { order: 1; min-height: 40px; }
+  .filter-reset { order: 1; }
   .filter-reset:disabled { display: none; }
   .view-at-end .view-filter { order: -1; }
 }

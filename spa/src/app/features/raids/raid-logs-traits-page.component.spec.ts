@@ -72,7 +72,7 @@ describe('RaidLogsTraitsPageComponent', () => {
   it('opens on DPS over every difficulty with the exchange rate the kills give', async () => {
     const { element } = await open('/raid-logs/traits');
 
-    expect(text(element.querySelector('.meta-title'))).toBe('DPS on every difficulty');
+    expect(text(element.querySelector('.controls .page-name'))).toBe('DPS on every difficulty');
     expect(text(element.querySelector('.rate-headline'))).toBe('1 trait ≈ 2 item levels');
     expect(text(element.querySelector('.rate-lead'))).toContain('10 more traits meant +20% DPS');
     expect(text(element.querySelector('#traitSpecTrigger .trigger-current'))).toBe('All specs');
@@ -81,19 +81,19 @@ describe('RaidLogsTraitsPageComponent', () => {
   it('reads difficulty and role from the URL, leaving out a spec of another role', async () => {
     const { element } = await open('/raid-logs/traits?difficulty=heroic&role=healer&spec=63');
 
-    expect(text(element.querySelector('.meta-title'))).toBe('Healers on Heroic');
+    expect(text(element.querySelector('.controls .page-name'))).toBe('Healers on Heroic');
     expect(text(element.querySelector('.rate-headline'))).toBe('Not enough kills with traits yet');
     expect(text(element.querySelector('#traitSpecTrigger .trigger-current'))).toBe('All specs');
   });
 
   it('writes the role to the URL without navigating, and Reset clears it', async () => {
     const { harness, element, location } = await open('/raid-logs/traits?spec=63');
-    expect(text(element.querySelector('.meta-title'))).toBe('Fire Mage on every difficulty');
+    expect(text(element.querySelector('.controls .page-name'))).toBe('Fire Mage on every difficulty');
 
     [...element.querySelectorAll<HTMLButtonElement>('.role-switch button')].find(button => text(button) === 'Tanks')!.click();
     harness.detectChanges();
     expect(location.path()).toBe('/raid-logs/traits?role=tank');
-    expect(text(element.querySelector('.meta-title'))).toBe('Tanks on every difficulty');
+    expect(text(element.querySelector('.controls .page-name'))).toBe('Tanks on every difficulty');
 
     element.querySelector<HTMLButtonElement>('.filter-reset')!.click();
     harness.detectChanges();

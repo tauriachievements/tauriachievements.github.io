@@ -1,8 +1,10 @@
 <div class="ladder-container rare-achievements-container">
+  <h1 class="page-name">Rare achievements</h1>
+
   <section class="ladder-header rare-achievements-header" aria-label="Rare achievement filters">
     <div class="rare-achievements-filter-row rare-achievements-filter-row--primary">
       <div class="filter-group reset-group">
-        <button type="button" class="reset-button" (click)="resetFilter()">Reset</button>
+        <button type="button" class="filter-reset" (click)="resetFilter()">Reset</button>
       </div>
 
       @for (dropdown of achievementDropdowns(); track dropdown.key) {
@@ -51,7 +53,7 @@
         <input
           id="rareAchievementNameGuildSearch"
           type="search"
-          class="filter-select search-input"
+          class="search-input"
           [value]="searchQuery()"
           placeholder="Name or guild"
           aria-label="Search rare achievement characters by name or guild"
@@ -93,7 +95,7 @@
           <tr>
             <th>#</th>
             <th>Name</th>
-            <th>Race / Class</th>
+            <th>Race / class</th>
             <th>Realm</th>
             <th>Guild</th>
             <th>{{ metricColumnLabel() }}</th>

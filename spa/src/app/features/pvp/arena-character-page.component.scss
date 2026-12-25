@@ -124,10 +124,7 @@
   min-width: 0;
 
   h1 {
-    margin: 0;
     overflow: hidden;
-    font-size: 2rem;
-    line-height: 1.1;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -170,39 +167,9 @@
 }
 
 .bracket-switch {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 7px;
-  background: #111;
+  @include segmented-switch;
 
-  @include glide-pill;
-
-  button {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 6px 14px;
-    border: 0;
-    border-radius: 4px;
-    background: transparent;
-    color: #bdbdbd;
-    font: inherit;
-    font-size: 0.88rem;
-    font-weight: 700;
-    cursor: pointer;
-
-    &.active { background: #2e2716; color: #fff; }
-    &:hover { color: #fff; }
-    &:focus-visible { outline: 2px solid #f7b500; outline-offset: 2px; }
-  }
-
-  .count {
-    color: #8f8a7d;
-    font-size: 0.72rem;
-    font-variant-numeric: tabular-nums;
-  }
+  .count { color: $text-muted; font-size: $size-xs; }
 }
 
 .tiles {

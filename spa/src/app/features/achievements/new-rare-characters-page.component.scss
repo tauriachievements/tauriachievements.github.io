@@ -1,3 +1,6 @@
+@use '../../shared/tables' as *;
+@use '../../shared/tokens' as *;
+
 :host {
   display: block;
 }
@@ -25,16 +28,6 @@
 .new-rare-summary {
   margin-bottom: 12px;
   padding: 16px;
-
-  h1 {
-    margin: 0;
-    color: #1eff00;
-    font-size: 1.2rem;
-    font-weight: 800;
-    text-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.68),
-      0 0 10px rgba(30, 255, 0, 0.46);
-  }
 
   p {
     margin: 5px 0 0;
@@ -83,18 +76,8 @@
       radial-gradient(circle at 50% 22%, rgba(30, 255, 0, 0.08), transparent 34%),
       linear-gradient(135deg, rgba(30, 30, 35, 0.88), rgba(15, 15, 20, 0.96));
 
-    h1 {
-      margin: 14px 0 0;
-      color: #1eff00;
-      font-size: 1.35rem;
-      font-weight: 800;
-      text-shadow:
-        0 1px 2px rgba(0, 0, 0, 0.68),
-        0 0 12px rgba(30, 255, 0, 0.38);
-    }
-
     h2 {
-      margin: 10px 0 0;
+      margin: 14px 0 0;
       font-size: 1.05rem;
     }
 
@@ -165,19 +148,17 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  border-radius: 12px;
+  border: 1px solid $hairline;
+  border-radius: $radius-card;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   position: relative;
   z-index: 1;
 
   thead {
-    background: linear-gradient(135deg, rgba(40, 40, 50, 0.95), rgba(25, 25, 35, 0.98));
-    border-bottom: 2px solid rgba(30, 255, 0, 0.26);
+    background: $surface-card;
     position: sticky;
     top: 0;
     z-index: 9;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55);
   }
 
   tr.Alliance {
@@ -201,12 +182,8 @@
   }
 
   th {
-    color: #bbb;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    padding: 16px;
+    @include table-head;
+    padding-inline: $space-16;
     text-align: left;
     position: sticky;
     top: 0;
@@ -227,9 +204,10 @@
   }
 
   td {
-    padding: 14px 16px;
+    height: $table-row-height;
+    padding: $space-4 $space-16;
     vertical-align: middle;
-    font-size: 0.9rem;
+    font-size: $size-md;
 
     &:nth-child(7) {
       text-align: center;
@@ -370,9 +348,6 @@
   .new-rare-summary {
     padding: 14px;
 
-    h1 {
-      font-size: 1rem;
-    }
   }
 
   .feedback-action {
@@ -383,9 +358,6 @@
     min-height: 290px;
     padding: 36px 18px;
 
-    h1 {
-      font-size: 1.15rem;
-    }
   }
 
   .wow-table {
@@ -394,7 +366,7 @@
 
   .wow-table th,
   .wow-table td {
-    padding: 10px 12px;
+    padding-inline: 12px;
     font-size: 0.78rem;
   }
 

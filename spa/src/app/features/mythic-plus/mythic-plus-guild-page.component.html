@@ -11,7 +11,7 @@
         <span class="crest" aria-hidden="true">{{ current.name.charAt(0) }}</span>
         <div class="guild-heading">
           <p class="eyebrow">Mythic+ guild ladder@if (season(); as picked) { · {{ picked.name }}}</p>
-          <h1>{{ current.name }}</h1>
+          <h1 class="page-title">{{ current.name }}</h1>
           <p class="guild-meta">
             <span>{{ current.realm }}</span>
             @if (armoryUrl(); as url) {
@@ -139,7 +139,6 @@
                 [options]="classOptions"
                 [selectedValue]="classFilter()"
                 [showIcons]="true"
-                [compact]="true"
                 [highlightWhenSelected]="true"
                 (selectionChange)="setClassFilter($event)" />
             </div>
@@ -151,7 +150,6 @@
                 [options]="specOptions()"
                 [selectedValue]="specFilter()"
                 [showIcons]="true"
-                [compact]="true"
                 [highlightWhenSelected]="true"
                 [disabled]="classFilter() === undefined"
                 (selectionChange)="setSpecFilter($event)" />
@@ -192,7 +190,7 @@
       }
     } @else {
       <section class="not-found">
-        <h1>No Mythic+ runs for {{ urlGuild() }} this season</h1>
+        <h1 class="page-title">No Mythic+ runs for {{ urlGuild() }} this season</h1>
         <p>
           Nobody in <strong>{{ urlGuild() }}</strong> on {{ realmName() }} has finished a Mythic+ key this
           season. The guild may have another name, or be on another realm.

@@ -1,14 +1,13 @@
 <main class="invalid-page">
-  <h1 class="visually-hidden">Invalid Mythic+ runs</h1>
-
   <a class="back-link" routerLink="/mythic-plus"><span aria-hidden="true">‹</span> Back to Mythic+</a>
+
+  <h1 id="invalid-title" class="page-name">Invalid Mythic+ runs</h1>
 
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['rows:10']" loadingText="Charging the keystones..." (retry)="loadData()" />
 
   @if (!isLoading() && !loadError()) {
     <section class="section" aria-labelledby="invalid-title">
       <header class="section-header">
-        <h2 id="invalid-title">Invalid runs</h2>
         <p>These runs count toward no score, leaderboard, record or statistic. Latest first.</p>
       </header>
 

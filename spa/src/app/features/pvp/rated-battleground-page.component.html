@@ -18,7 +18,7 @@
           <span class="live-dot" aria-hidden="true"></span>
           Vindictive PvP Season
         </div>
-        <h1>Rated Battleground Intelligence</h1>
+        <h1 class="page-name">Rated Battleground Intelligence</h1>
         <p>
           Every recorded 10v10 clash, distilled into map trends, team performance,
           rating movement and player scoreboards.
@@ -43,7 +43,6 @@
           ariaLabel="Filter by battleground"
           [options]="mapOptions()"
           [selectedValue]="selectedMap()"
-          [compact]="true"
           (selectionChange)="setMap($event)" />
       </label>
       <div class="filter-context">
@@ -152,7 +151,6 @@
               ariaLabel="Choose leaderboard metric"
               [options]="metricOptions"
               [selectedValue]="selectedMetric()"
-              [compact]="true"
               (selectionChange)="setMetric($event)" />
           </div>
         </header>
@@ -171,7 +169,7 @@
               <tr>
                 <th scope="col">#</th>
                 <th scope="col">Player</th>
-                <th scope="col" class="phone-hidden">Games Played</th>
+                <th scope="col" class="phone-hidden">Games played</th>
                 <th scope="col" class="phone-hidden">Wins</th>
                 <th scope="col" class="phone-hidden">Losses</th>
                 <th scope="col" class="phone-hidden">Win rate</th>

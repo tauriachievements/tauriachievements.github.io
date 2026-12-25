@@ -2,8 +2,6 @@
 
 :host { display: block; width: 100%; }
 
-@include visually-hidden;
-
 .arena-stats-page {
   display: flex;
   width: min(1240px, 100%);

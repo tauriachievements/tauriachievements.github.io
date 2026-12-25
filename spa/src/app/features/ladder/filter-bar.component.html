@@ -1,6 +1,6 @@
 <div id="ladder-filters" class="ladder-header" [class.filters-collapsed]="!filtersOpen()">
   <div class="filter-group reset-group">
-    <button type="button" class="reset-button" (click)="resetFilters()">Reset</button>
+    <button type="button" class="filter-reset" (click)="resetFilters()">Reset</button>
   </div>
 
   <app-mobile-filter-toggle
@@ -28,7 +28,7 @@
     <input
       id="nameGuildSearch"
       type="search"
-      class="filter-select search-input"
+      class="search-input"
       [value]="searchTerm()"
       placeholder="Name or guild"
       aria-label="Search by character name or guild"
@@ -38,15 +38,17 @@
 
   <div class="filter-group filter-group--page-size collapsible-filter">
     <div class="page-size">
-      <button type="button" class="page-size-button page-size-reset-inline" (click)="resetFilters()">Reset</button>
-      @for (size of pageSizeOptions(); track size) {
-        <button
-          type="button"
-          class="page-size-button"
-          [class.active]="pageSize() === size"
-          [attr.aria-label]="'Show ' + size + ' entries'"
-          (click)="onPageSizeSelect(size)">{{ size }}</button>
-      }
+      <button type="button" class="filter-reset page-size-reset" (click)="resetFilters()">Reset</button>
+      <div class="segmented" role="group" aria-label="Characters shown">
+        @for (size of pageSizeOptions(); track size) {
+          <button
+            type="button"
+            [class.active]="pageSize() === size"
+            [attr.aria-pressed]="pageSize() === size"
+            [attr.aria-label]="'Show ' + size + ' entries'"
+            (click)="onPageSizeSelect(size)">{{ size }}</button>
+        }
+      </div>
     </div>
   </div>
 </div>

@@ -5,7 +5,7 @@
 @include visually-hidden;
 @include summary-tiles;
 @include sections;
-@include raid-table;
+@include raid-table($table-row-height);
 @include phone-detail-rows;
 @include character-cell;
 
@@ -49,7 +49,6 @@
 }
 
 .character-heading { min-width: 0; flex: 0 1 auto; }
-.character-heading h1 { margin: 0; font-size: 1.35rem; line-height: 1.2; overflow-wrap: anywhere; }
 .eyebrow { margin: 0; color: #bdbdbd; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 
 .character-meta {
@@ -64,11 +63,7 @@
   a:hover { text-decoration: underline; }
 }
 
-.view-switch {
-  @include segmented-switch;
-
-  button { white-space: nowrap; }
-}
+.view-switch { @include segmented-switch; }
 
 .bosses-section { margin-top: 0; }
 .bosses-section .section-header { align-items: center; }
@@ -165,7 +160,6 @@ tbody tr.boss-detail:hover td { background: #121212; }
   .character-header { gap: 8px 12px; padding: 10px; }
   .character-header { @include summary-rows; }
   .crest { width: 44px; height: 44px; img { width: 36px; height: 36px; } }
-  .character-heading h1 { font-size: 1.2rem; }
   tr.boss-detail > td { padding: 2px 8px 14px; }
   .phone-detail-row .record-check { gap: 6px; }
 }

@@ -199,7 +199,7 @@ describe('AchievementLadderComponent search box', () => {
 
     type('Fin');
     await wait(SEARCH_DEBOUNCE_MS);
-    element.querySelector<HTMLButtonElement>('.reset-button')!.click();
+    element.querySelector<HTMLButtonElement>('.filter-reset')!.click();
     await wait(SEARCH_DEBOUNCE_MS);
 
     expect(box.value).toBe('');

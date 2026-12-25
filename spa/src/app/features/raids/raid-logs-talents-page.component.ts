@@ -153,13 +153,6 @@ export class RaidLogsTalentsPageComponent {
   readonly specs = computed(() => [...(this.index()?.specs.values() ?? [])]);
   readonly selectedClass = computed(() => this.spec()?.classId ?? this.classFilter());
   readonly title = computed(() => talentMetaTitle(this.difficulty()?.name ?? '', this.boss()?.shortName));
-  readonly titleOptions = computed(() => {
-    const index = this.index();
-    const bosses = [undefined, ...(index?.bosses ?? []).map(boss => boss.shortName)];
-    return (index?.difficulties ?? [])
-      .filter(difficulty => difficulty.kills > 0)
-      .flatMap(difficulty => bosses.map(boss => talentMetaTitle(difficulty.name, boss)));
-  });
   readonly classFilterName = computed(() => {
     const classId = this.classFilter();
     return classId === undefined ? undefined : CLASS_NAMES[classId];

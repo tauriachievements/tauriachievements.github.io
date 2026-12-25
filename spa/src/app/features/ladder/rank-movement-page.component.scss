@@ -1,3 +1,7 @@
+@use '../../shared/mythic-plus-shared' as *;
+
+@include filter-reset;
+
 :host {
   display: block;
 }
@@ -26,11 +30,6 @@
   z-index: 1000;
 }
 
-.movement-filter-bar ::ng-deep .dropdown-menu {
-  background: linear-gradient(135deg, #1f1f27, #14141a);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72);
-}
-
 .movement-filter-group {
   min-width: 0;
 }
@@ -51,30 +50,6 @@
   font-weight: 700;
   letter-spacing: 0.2px;
   white-space: nowrap;
-}
-
-.movement-reset-button {
-  width: 100%;
-  padding: 10px 16px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: linear-gradient(135deg, rgba(40, 40, 50, 0.9), rgba(25, 25, 32, 0.95));
-  color: #e0e0e0;
-  font-weight: 700;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-
-  &:hover {
-    border-color: rgba(247, 181, 0, 0.35);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-  }
-
-  &:active {
-    transform: translateY(1px);
-  }
 }
 
 .movement-feedback {
@@ -111,6 +86,8 @@
   .movement-filter-group {
     grid-column: 1 / -1;
   }
+
+  .filter-reset { width: 100%; }
 
   .movement-comparison-group {
     order: -2;

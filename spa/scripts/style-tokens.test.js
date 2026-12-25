@@ -93,3 +93,87 @@ test("a colour in the shared stylesheets is a token or has a name", () => {
   );
   assert.deepEqual(unnamed, []);
 });
+
+const OWN_TITLE_LOOK = [
+  "app/features/christmas-giveaway/christmas-giveaway-page.component.html",
+  "app/features/hall-of-fame/ap-chest-looters-page.component.html",
+  "app/features/hall-of-fame/hall-of-fame-page.component.html",
+  "app/features/mythic-plus/legion-key-history-page.component.html",
+  "app/features/support/support-page.component.html",
+];
+const OWN_TABLE_LOOK = ["app/features/christmas-giveaway/"];
+
+function filesUnder(folder, extension) {
+  return fs
+    .readdirSync(path.join(src, folder), { recursive: true })
+    .map((file) => `${folder}/${file.replaceAll("\\", "/")}`)
+    .filter((file) => file.endsWith(extension));
+}
+
+function rules(scss) {
+  const found = [];
+  const open = [];
+  let start = 0;
+  for (let index = 0; index < scss.length; index++) {
+    if (scss.startsWith("#{", index)) {
+      index = scss.indexOf("}", index);
+    } else if (scss[index] === ";") {
+      start = index + 1;
+    } else if (scss[index] === "{") {
+      open.push({ selector: scss.slice(start, index).trim().replace(/\s+/g, " "), bodyStart: index + 1 });
+      start = index + 1;
+    } else if (scss[index] === "}") {
+      const { selector, bodyStart } = open.pop();
+      const body = scss.slice(bodyStart, index);
+      found.push({ selector, own: body.replace(/[^;{}]*\{[^{}]*\}/g, "") });
+      start = index + 1;
+    }
+  }
+  return found;
+}
+
+test("every page heading is a visible title or a hidden page name", () => {
+  const plain = filesUnder("app/features", ".html")
+    .filter((file) => !OWN_TITLE_LOOK.includes(file))
+    .flatMap((file) =>
+      [...read(file).matchAll(/<h1\b[^>]*>/g)]
+        .filter(([tag]) => !/class="page-(title|name)"/.test(tag))
+        .map(([tag]) => `${file}: ${tag}`)
+    );
+  assert.deepEqual(plain, []);
+});
+
+test("a visible title names a character, guild, boss or log, never the page", () => {
+  const pageNames = filesUnder("app/features", ".html")
+    .filter((file) => !OWN_TITLE_LOOK.includes(file))
+    .flatMap((file) =>
+      [...read(file).matchAll(/<h1\b[^>]*class="page-title[^>]*>([\s\S]*?)<\/h1>/g)]
+        .filter(([, text]) => !/^\s*(\{\{|<|No Mythic\+ runs|Which )/.test(text))
+        .map(([, text]) => `${file}: ${text.trim()}`)
+    );
+  assert.deepEqual(pageNames, []);
+});
+
+test("table headers are in sentence case", () => {
+  const uppercase = filesUnder("app", ".scss")
+    .filter((file) => !OWN_TABLE_LOOK.some((folder) => file.startsWith(folder)))
+    .flatMap((file) =>
+      rules(read(file))
+        .filter(({ selector, own }) => /(^|[\s,>])(th|thead|\.table-head)\b/.test(selector) && /text-transform:\s*uppercase/.test(own))
+        .map(({ selector }) => `${file}: ${selector}`)
+    );
+  assert.deepEqual(uppercase, []);
+});
+
+test("no page restyles the Reset button, the segmented switches or the dropdown", () => {
+  const restyled = filesUnder("app/features", ".scss").flatMap((file) =>
+    rules(read(file))
+      .filter(({ selector, own }) =>
+        /(reset-button|filter-reset|reset-filters|filter-select|segmented|view-switch|bracket-switch|content-switcher)(\s+button)?$/.test(selector)
+        && /(?:^|[\s;])(?:background|border|border-radius|font-size|font-weight|height):/.test(own))
+      .map(({ selector }) => `${file}: ${selector}`)
+  );
+  assert.deepEqual(restyled, []);
+  const compact = filesUnder("app", ".html").filter((file) => /<app-filter-dropdown\b[^>]*\[compact\]/.test(read(file)));
+  assert.deepEqual(compact, []);
+});

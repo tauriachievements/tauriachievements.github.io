@@ -100,13 +100,6 @@ export class RaidLogsTrinketsPageComponent {
   readonly specs = computed(() => [...(this.index()?.specs.values() ?? [])]);
   readonly selectedClass = computed(() => this.spec()?.classId ?? this.classFilter());
   readonly title = computed(() => trinketMetaTitle(this.difficulty()?.name ?? '', this.boss()?.shortName));
-  readonly titleOptions = computed(() => {
-    const index = this.index();
-    const bosses = [undefined, ...(index?.bosses ?? []).map(boss => boss.shortName)];
-    return (index?.difficulties ?? [])
-      .filter(difficulty => difficulty.kills > 0)
-      .flatMap(difficulty => bosses.map(boss => trinketMetaTitle(difficulty.name, boss)));
-  });
 
   readonly bossOptions = computed<FilterDropdownOption[]>(() => [
     { value: undefined, label: 'All bosses' },

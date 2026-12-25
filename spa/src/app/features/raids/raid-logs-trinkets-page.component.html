@@ -6,18 +6,13 @@
 </ng-template>
 
 <main class="raid-page">
-  <h1 class="visually-hidden">Trinket analytics, {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
+  <h1 class="page-name">Trinket analytics · {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
 
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['switch:4', 'toolbar:3', 'cards:6']" loadingText="Reading the logs..." (retry)="loadData()" />
 
   @if (!isLoading() && !loadError() && index(); as loaded) {
     <div class="controls">
-      <h2 class="meta-title">
-        <span>{{ title() }}</span>
-        @for (option of titleOptions(); track option) {
-          <span class="title-sizer" aria-hidden="true">{{ option }}</span>
-        }
-      </h2>
+      <h2 class="page-name">{{ title() }}</h2>
       <app-raid-difficulty-switch
         [difficulties]="loaded.difficulties"
         [selected]="difficulty()?.slug"
@@ -41,7 +36,6 @@
             [selectedValue]="selectedBoss()"
             [widthLabels]="bossWidthLabels()"
             [showIcons]="true"
-            [compact]="true"
             [highlightWhenSelected]="true"
             (selectionChange)="setBoss($event)" />
         </div>
@@ -54,7 +48,6 @@
             [selectedValue]="selectedClass()"
             [widthLabels]="classWidthLabels"
             [showIcons]="true"
-            [compact]="true"
             [highlightWhenSelected]="true"
             (selectionChange)="setClass($event)" />
         </div>
@@ -67,7 +60,6 @@
             [selectedValue]="selectedSpec()"
             [widthLabels]="specWidthLabels()"
             [showIcons]="true"
-            [compact]="true"
             [highlightWhenSelected]="true"
             [disabled]="selectedClass() === undefined"
             (selectionChange)="setSpec($event)" />

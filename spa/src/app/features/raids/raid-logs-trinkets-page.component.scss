@@ -6,7 +6,7 @@
 @include back-link;
 @include summary-tiles;
 @include sections;
-@include raid-table;
+@include raid-table($table-row-height);
 @include filter-reset;
 
 .raid-page { @include raid-page; }

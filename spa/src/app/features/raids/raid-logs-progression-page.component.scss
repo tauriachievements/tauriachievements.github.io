@@ -14,13 +14,10 @@
 .filters { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 10px; }
 
 .filter-group { display: inline-grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 10px; }
-.filter-reset { justify-content: center; }
 
 .groups-switch,
 .period-switch {
   @include segmented-switch;
-
-  button { justify-content: center; white-space: nowrap; }
 }
 
 .guild-search { --search-suggestions-width: 360px; flex: 1 1 160px; }

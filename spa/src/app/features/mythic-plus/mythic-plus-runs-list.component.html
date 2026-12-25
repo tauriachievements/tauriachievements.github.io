@@ -121,10 +121,9 @@
         </tr>
       </thead>
       <tbody>
-        @for (row of rows(); track row.id; let odd = $odd) {
+        @for (row of rows(); track row.id) {
           <tr
             class="run-row"
-            [class.alt]="odd"
             [class.expanded]="isExpanded(row.id)"
             [class.depleted]="row.upgrades === 0"
             (click)="toggleRun.emit(row.id)">

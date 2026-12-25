@@ -1,7 +1,8 @@
 <main class="arena-games-page">
+  <h1 class="page-name">Rated {{ bracket() }} arena</h1>
+
   <section class="arena-header">
     <div class="header-top">
-      <h1 class="eyebrow">Rated {{ bracket() }} arena</h1>
       <div class="header-controls">
         <button
           type="button"
@@ -30,7 +31,6 @@
             [options]="classOptions"
             [selectedValue]="classFilter()"
             [showIcons]="true"
-            [compact]="true"
             [highlightWhenSelected]="true"
             (selectionChange)="setClassFilter($event)" />
         </div>
@@ -42,7 +42,6 @@
             [options]="specOptions()"
             [selectedValue]="specFilter()"
             [showIcons]="true"
-            [compact]="true"
             [highlightWhenSelected]="true"
             [disabled]="classFilter() === undefined"
             (selectionChange)="setSpecFilter($event)" />
@@ -73,7 +72,6 @@
               [options]="minGamesOptions"
               [selectedValue]="minGames()"
               [widthLabels]="minGamesWidthLabels"
-              [compact]="true"
               (selectionChange)="setMinGames($event)" />
           </div>
           @if (dataset(); as data) {

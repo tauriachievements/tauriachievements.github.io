@@ -1,5 +1,5 @@
 <main class="raid-page">
-  <h1 class="visually-hidden">Raid statistics, {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
+  <h1 class="page-name">Raid statistics · {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
 
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['switch:3', 'chart', 'cards:3']" loadingText="Reading the logs..." (retry)="loadData()" />
 
