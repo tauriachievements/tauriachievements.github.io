@@ -1,5 +1,8 @@
 @use '../../shared/mythic-plus-shared' as *;
 
+$timed-start: #2f9e44;
+$depleted-start: #a61e1e;
+
 :host { display: block; background: $surface-card; cursor: default; }
 
 .run-details {
@@ -20,24 +23,22 @@
   display: flex;
   align-items: center;
   gap: 14px;
-
-  h2 { color: #fff; font-size: 1.15rem; }
 }
 
-.details-dungeon-icon { width: 56px; height: 56px; flex: none; border: 2px solid $gold; border-radius: 6px; }
+.details-dungeon-icon { width: 56px; height: 56px; flex: none; border: 2px solid $gold; border-radius: $radius-control; }
 .details-level { color: $gold; }
-.details-result { color: #7fdc8f; font-size: .85rem; font-weight: 700; }
-.details-result.depleted { color: #e06666; }
-.details-date { color: #9a9a9a; font-size: .8rem; }
+.details-result { color: $good; font-size: $size-md; font-weight: $weight-bold; }
+.details-result.depleted { color: $bad; }
+.details-date { color: $text-muted; font-size: $size-sm; }
 
 .details-video {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-top: 6px;
-  color: #e6e6e6;
-  font-size: .85rem;
-  font-weight: 700;
+  color: $text-primary;
+  font-size: $size-md;
+  font-weight: $weight-bold;
   text-decoration: none;
 
   svg { width: 18px; height: 18px; flex: none; fill: currentColor; }
@@ -48,7 +49,7 @@
     &:hover { color: $gold; text-decoration: underline; }
   }
 }
-.run-invalid { margin-top: 6px; color: #ff9a9a; font-size: .8rem; }
+.run-invalid { margin-top: 6px; color: $bad; font-size: $size-sm; }
 .invalid-tag { @include invalid-tag; margin-right: 4px; }
 
 .timer-values {
@@ -59,16 +60,16 @@
   margin-bottom: 8px;
   font-variant-numeric: tabular-nums;
 
-  strong { color: #fff; font-size: 1.1rem; }
+  strong { color: $text-primary; font-size: $size-lg; }
 }
 
-.timer-of { color: #9a9a9a; }
-.timer-delta { color: #7fdc8f; font-weight: 700; }
-.timer-delta.over { color: #e06666; }
+.timer-of { color: $text-muted; }
+.timer-delta { color: $good; font-weight: $weight-bold; }
+.timer-delta.over { color: $bad; }
 
-.timer-bar { position: relative; height: 10px; overflow: hidden; border-radius: 5px; background: #333; }
-.timer-fill { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #2f9e44, #7fdc8f); }
-.timer-fill.over { background: linear-gradient(90deg, #a61e1e, #e06666); }
+.timer-bar { position: relative; height: 10px; overflow: hidden; border-radius: $radius-control; background: $surface-hover; }
+.timer-fill { display: block; height: 100%; border-radius: $radius-control; background: linear-gradient(90deg, $timed-start, $good); }
+.timer-fill.over { background: linear-gradient(90deg, $depleted-start, $bad); }
 .timer-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(0, 0, 0, .75); }
 
 .timer-cutoffs {
@@ -76,8 +77,8 @@
   flex-wrap: wrap;
   gap: 4px 14px;
   margin-top: 6px;
-  color: #9a9a9a;
-  font-size: .75rem;
+  color: $text-muted;
+  font-size: $size-xs;
   font-variant-numeric: tabular-nums;
 }
 
@@ -88,11 +89,11 @@
   grid-template-columns: 28px minmax(0, 1fr);
   align-items: start;
   gap: 10px;
-  color: #bdbdbd;
-  font-size: .8rem;
+  color: $text-secondary;
+  font-size: $size-sm;
 
-  img { width: 28px; height: 28px; border-radius: 4px; }
-  strong { display: block; color: #fff; font-size: .85rem; }
+  img { width: 28px; height: 28px; border-radius: $radius-control; }
+  strong { display: block; color: $text-primary; font-size: $size-md; }
 }
 
 .roster-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -104,14 +105,14 @@
   flex-direction: column;
   gap: 3px;
   padding: 10px 12px;
-  border-top: 2px solid #e5484d;
-  font-size: .85rem;
+  border-top: 2px solid $role-dps;
+  font-size: $size-md;
 
-  &[data-role='tank'] { border-top-color: #6ea8ff; }
-  &[data-role='healer'] { border-top-color: #3ecf5e; }
+  &[data-role='tank'] { border-top-color: $role-tank; }
+  &[data-role='healer'] { border-top-color: $role-healer; }
 }
 
-.roster-role { color: #9a9a9a; font-size: .75rem; font-weight: 700; }
+.roster-role { color: $text-muted; font-size: $size-xs; font-weight: $weight-bold; }
 
 .roster-identity {
   display: flex;
@@ -119,11 +120,11 @@
   gap: 5px;
   min-width: 0;
 
-  img { width: 18px; height: 18px; flex: none; border-radius: 3px; }
+  img { width: 18px; height: 18px; flex: none; border-radius: $radius-control; }
 
   a {
     overflow: hidden;
-    font-weight: 700;
+    font-weight: $weight-bold;
     text-decoration: none;
     text-overflow: ellipsis;
 
@@ -131,14 +132,14 @@
   }
 }
 
-.roster-meta { overflow: hidden; color: #9a9a9a; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+.roster-meta { overflow: hidden; color: $text-muted; font-size: $size-xs; text-overflow: ellipsis; white-space: nowrap; }
 
 .roster-guild {
   max-width: 100%;
   align-self: flex-start;
   text-decoration: none;
 
-  &:hover { color: #fff; text-decoration: underline; }
+  &:hover { color: $text-primary; text-decoration: underline; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; border-radius: 2px; }
 }
 

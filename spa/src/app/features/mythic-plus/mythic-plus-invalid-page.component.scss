@@ -11,13 +11,13 @@
   gap: 16px;
   margin: 0 auto;
   padding: 48px 16px;
-  color: #e0e0e0;
+  color: $text-primary;
 }
 
 .section { display: flex; min-width: 0; flex-direction: column; gap: 12px; }
 
 .section-header {
-  p { margin: 0; color: #9a9a9a; font-size: .85rem; line-height: 1.5; }
+  p { margin: 0; color: $text-muted; font-size: $size-md; line-height: 1.5; }
 }
 
 .reason-list {
@@ -28,12 +28,12 @@
   padding: 0;
   list-style: none;
 
-  li { color: #ff9a9a; font-size: .85rem; line-height: 1.4; }
+  li { color: $bad; font-size: $size-md; line-height: 1.4; }
 }
 
-.reason-count { margin-right: 6px; color: #fff; font-variant-numeric: tabular-nums; font-weight: 700; }
+.reason-count { margin-right: 6px; color: $text-primary; font-variant-numeric: tabular-nums; font-weight: $weight-bold; }
 
-.empty-note { @include card; margin: 0; padding: 18px; color: #9a9a9a; text-align: center; }
+.empty-note { @include card; margin: 0; padding: 18px; color: $text-muted; text-align: center; }
 
 @media (max-width: 640px) {
   .invalid-page { padding-top: 32px; }

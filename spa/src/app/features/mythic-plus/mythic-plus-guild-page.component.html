@@ -92,7 +92,7 @@
 
         <div class="toolbar">
           <div class="toolbar-title">
-            <h2>{{ selectedDungeon()?.name ?? 'All dungeons' }}</h2>
+            <h2 class="section-title">{{ selectedDungeon()?.name ?? 'All dungeons' }}</h2>
             <span>{{ filteredLadder().length | number }} {{ resultUnit() }}@if (period() === 'week') { this week}</span>
           </div>
           <div class="view-switch" role="group" aria-label="Rank every member, or by role" appGlide>

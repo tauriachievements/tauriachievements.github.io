@@ -78,7 +78,7 @@
 
         <div class="toolbar" #leaderboard>
           <div class="toolbar-title">
-            <h2>{{ selectedDungeon()?.name ?? 'All dungeons' }}</h2>
+            <h2 class="section-title">{{ selectedDungeon()?.name ?? 'All dungeons' }}</h2>
             <span>Page {{ currentPage() | number }} of {{ totalPages() | number }} · {{ resultCount() | number }} {{ resultUnit() }}</span>
           </div>
           <div class="toolbar-actions">

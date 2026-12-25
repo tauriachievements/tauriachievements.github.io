@@ -1,25 +1,15 @@
-@use '../../shared/tokens' as *;
+@use '../../shared/mythic-plus-shared' as *;
 
-$base: #6f6f6f;
+$base: $text-muted;
 $time: #3fbf5f;
-$penalty: #e06666;
+$penalty: $bad;
+
+@include back-link;
 
 .back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   margin-bottom: 16px;
-  color: #bdbdbd;
-  font-size: .85rem;
-  font-weight: 600;
-  text-decoration: none;
-
-  span { color: $gold; font-size: 1.1rem; }
 
   @media (pointer: coarse) { min-height: 40px; }
-
-  &:hover { color: #fff; }
-  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
 .formula {
@@ -33,21 +23,21 @@ $penalty: #e06666;
   border-radius: $radius-control;
   background: $surface-raised;
   font-family: Consolas, 'Courier New', monospace;
-  font-size: .9rem;
+  font-size: $size-md;
 }
 
 .term {
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: $radius-control;
   white-space: nowrap;
 
-  &.base { background: rgba($base, .25); color: #d6d6d6; }
+  &.base { background: rgba($base, .25); color: $text-primary; }
   &.level { background: rgba($gold, .14); color: $gold; }
-  &.time { background: rgba($time, .16); color: #7ee29a; }
-  &.penalty { background: rgba($penalty, .16); color: #f29a9a; }
+  &.time { background: rgba($time, .16); color: $good; }
+  &.penalty { background: rgba($penalty, .16); color: $bad; }
 }
 
-.op { color: #8a8a8a; }
+.op { color: $text-muted; }
 
 .facts .swatch {
   &.base { background: $base; }
@@ -61,35 +51,33 @@ $penalty: #e06666;
   height: 26px;
   margin-bottom: 10px;
   overflow: hidden;
-  border-radius: 4px;
-  font-size: .75rem;
-  font-weight: 700;
+  border-radius: $radius-control;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
 
   .seg {
     display: grid;
     place-items: center;
     min-width: 40px;
-    color: #111;
+    color: $surface-card;
     white-space: nowrap;
 
-    &.base { background: $base; color: #fff; }
+    &.base { background: $base; }
     &.level { background: $gold; }
     &.time { background: $time; }
   }
 }
 
-.star { color: $gold; font-size: .7rem; }
-.depleted { color: #8a8a8a; }
-td.muted { color: #777; }
+.star { color: $gold; font-size: $size-xs; }
+.depleted { color: $text-muted; }
+td.muted { color: $text-muted; }
 
-.q-artifact { color: #e6cc80; font-weight: 700; }
-.q-legendary { color: #ff8000; font-weight: 700; }
-.q-epic { color: #b048f8; font-weight: 700; }
-.q-rare { color: #1a8cff; font-weight: 700; }
-.q-uncommon { color: #1eff00; font-weight: 700; }
+@include quality-colors;
+
+.q-artifact, .q-legendary, .q-epic, .q-rare, .q-uncommon { font-weight: $weight-bold; }
 
 @media (max-width: 640px) {
-  .formula { font-size: .82rem; }
+  .formula { font-size: $size-sm; }
 
   .example-table {
     th, td { padding: 6px 4px; }

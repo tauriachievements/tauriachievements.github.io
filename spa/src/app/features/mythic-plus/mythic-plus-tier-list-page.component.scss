@@ -1,4 +1,4 @@
-@use '../../shared/mythic-plus-shared' as shared;
+@use '../../shared/mythic-plus-shared' as *;
 
 :host { display: block; width: 100%; }
 
@@ -9,7 +9,7 @@
   gap: 16px;
   margin: 0 auto;
   padding: 48px 16px;
-  color: #e0e0e0;
+  color: $text-primary;
 }
 
 .controls {
@@ -19,10 +19,10 @@
   gap: 10px 16px;
 }
 
-.segmented { @include shared.segmented-switch; }
+.segmented { @include segmented-switch; }
 
-.method-note { margin: 8px 0 0; color: #9a9a9a; font-size: .78rem; line-height: 1.5; }
-.method-note a { color: shared.$gold; }
+.method-note { margin: 8px 0 0; color: $text-muted; font-size: $size-xs; line-height: 1.5; }
+.method-note a { color: $gold; }
 
 @media (max-width: 640px) {
   .tier-list-page { padding-top: 32px; }

@@ -1,7 +1,7 @@
 <section class="chart-card race-card" [attr.aria-labelledby]="'race-spec-title-' + role()">
   <header class="chart-header">
     <div class="chart-heading">
-      <h2 [id]="'race-spec-title-' + role()">{{ title() }}</h2>
+      <h2 class="section-title" [id]="'race-spec-title-' + role()">{{ title() }}</h2>
       @if (!loading()) {
         <p class="chart-subtitle">{{ subtitle() }}</p>
       }

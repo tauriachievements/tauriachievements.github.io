@@ -3,7 +3,7 @@
     <section class="details-summary">
       <img class="details-dungeon-icon" [src]="row.dungeon.icon" alt="" />
       <div>
-        <h2>{{ row.dungeon.name }} <span class="details-level">+{{ row.keyLevel }}</span></h2>
+        <h2 class="section-title">{{ row.dungeon.name }} <span class="details-level">+{{ row.keyLevel }}</span></h2>
         <p class="details-result" [class.depleted]="row.upgrades === 0">
           {{ row.upgrades > 0 ? 'Timed, keystone upgraded +' + row.upgrades : 'Depleted, finished over time' }}
         </p>

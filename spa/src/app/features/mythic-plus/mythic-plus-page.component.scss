@@ -8,7 +8,7 @@
   width: min(1240px, 100%);
   margin: 0 auto;
   padding: 48px 16px;
-  color: #e0e0e0;
+  color: $text-primary;
 }
 
 .period-bar {
@@ -25,13 +25,13 @@
   @include help-link;
   margin-left: auto;
 
-  &:focus-visible { border-radius: 4px; }
+  &:focus-visible { border-radius: $radius-control; }
 }
 
 .invalid-link {
   min-height: 28px;
 
-  &:hover { border-color: rgba(255, 154, 154, .34); }
+  &:hover { border-color: rgba($bad, .34); }
   + .scores-link { margin-left: 0; }
 }
 
@@ -54,19 +54,19 @@
   align-items: center;
   gap: 4px;
   padding: 6px 2px;
-  color: #cfcfcf;
+  color: $text-secondary;
   font: inherit;
-  font-size: .75rem;
-  font-weight: 700;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
   letter-spacing: .04em;
   cursor: pointer;
   transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease, color var(--dur-fast) ease;
 
-  img { width: 40px; height: 40px; border-radius: 4px; }
-  .dungeon-tile-all { width: 36px; height: 36px; border-radius: 4px; }
+  img { width: 40px; height: 40px; border-radius: $radius-control; }
+  .dungeon-tile-all { width: 36px; height: 36px; border-radius: $radius-control; }
 
-  &:hover { border-color: rgba(247, 181, 0, .45); color: #fff; }
-  &.active { border-color: $gold; background: $gold-surface; color: $gold; box-shadow: 0 0 12px rgba(247, 181, 0, .2); }
+  &:hover { border-color: rgba($gold, .45); color: $text-primary; }
+  &.active { border-color: $gold; background: $gold-surface; color: $gold; box-shadow: 0 0 12px rgba($gold, .2); }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 
   @include motion-safe {
@@ -81,7 +81,7 @@
 .dungeon-tile-all {
   display: grid;
   place-items: center;
-  background: #262626;
+  background: $surface-hover;
 
   svg { width: 22px; height: 22px; fill: $gold; }
 }
@@ -104,8 +104,7 @@
   align-items: baseline;
   gap: 4px 12px;
 
-  h2 { color: #fff; font-size: 1.2rem; }
-  span { color: #9a9a9a; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  span { color: $text-muted; font-size: $size-md; font-variant-numeric: tabular-nums; }
 }
 
 .toolbar-actions {
@@ -122,7 +121,7 @@
 .week-switch {
   img {
     flex: none;
-    border-radius: 3px;
+    border-radius: $radius-control;
     opacity: .7;
     transition: opacity var(--dur-fast) ease;
   }
@@ -142,16 +141,16 @@
 
 .character-summary {
   margin: 0 0 12px;
-  font-size: 1rem;
+  font-size: $size-lg;
 
   .character-summary-count {
     color: $gold;
-    font-weight: 700;
+    font-weight: $weight-bold;
     font-variant-numeric: tabular-nums;
   }
 
-  .character-summary-label { color: #bdbdbd; }
-  .character-summary-realm { color: #8a8a8a; }
+  .character-summary-label { color: $text-secondary; }
+  .character-summary-realm { color: $text-muted; }
 }
 
 .leaderboard-filters {
@@ -177,24 +176,24 @@
   border: 1px solid $gold;
   border-radius: $radius-control;
   background: $surface-card;
-  font-size: .82rem;
-  font-weight: 700;
+  font-size: $size-sm;
+  font-weight: $weight-bold;
 
   .character-chip-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .character-chip-realm { color: #8a8a8a; font-weight: 400; white-space: nowrap; }
+  .character-chip-realm { color: $text-muted; font-weight: $weight-regular; white-space: nowrap; }
 }
 
 .character-chip-profile {
   margin-left: auto;
   padding: 5px 9px;
-  border-radius: 4px;
-  background: #2e2716;
+  border-radius: $radius-control;
+  background: $gold-surface;
   color: $gold;
-  font-size: .75rem;
+  font-size: $size-xs;
   text-decoration: none;
   white-space: nowrap;
 
-  &:hover { color: #fff; }
+  &:hover { color: $text-primary; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 1px; }
 }
 
@@ -205,14 +204,14 @@
   width: 32px;
   height: 32px;
   border: 0;
-  border-radius: 4px;
+  border-radius: $radius-control;
   background: none;
   color: $gold;
   font: inherit;
-  font-size: .75rem;
+  font-size: $size-xs;
   cursor: pointer;
 
-  &:hover { background: #1c1c1c; color: #fff; }
+  &:hover { background: $surface-raised; color: $text-primary; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: -2px; }
 }
 
@@ -224,8 +223,8 @@
 .bottom-pager { margin-top: 12px; }
 
 .pager-timer {
-  color: #9a9a9a;
-  font-size: .8rem;
+  color: $text-muted;
+  font-size: $size-sm;
   font-variant-numeric: tabular-nums;
 }
 
@@ -237,12 +236,11 @@
   .period-bar { column-gap: 10px; }
   .scores-link { width: 40px; height: 40px; justify-content: center; padding: 0; }
   .invalid-link { min-height: 40px; }
-  .scores-link-icon { width: 20px; height: 20px; font-size: .8rem; }
+  .scores-link-icon { width: 20px; height: 20px; font-size: $size-sm; }
   .scores-link-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   .dungeon-tile {
     padding: 5px 2px;
-    font-size: $size-xs;
 
     img { width: 32px; height: 32px; }
     .dungeon-tile-all { width: 30px; height: 30px; }

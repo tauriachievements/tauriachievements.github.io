@@ -23,8 +23,6 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px $space-12;
-
-  h2 { color: $text-primary; font-size: $size-lg; line-height: 1.3; }
 }
 
 .chart-subtitle { color: $text-muted; font-size: $size-xs; line-height: 1.4; }

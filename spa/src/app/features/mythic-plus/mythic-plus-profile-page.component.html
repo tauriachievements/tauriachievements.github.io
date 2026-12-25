@@ -149,7 +149,7 @@
 
     <section class="card" aria-labelledby="bests-title">
       <header class="card-header">
-        <h2 id="bests-title">Best run per dungeon</h2>
+        <h2 class="section-title" id="bests-title">Best run per dungeon</h2>
         <p class="card-subtitle">Each week type's best key adds half its score; their score is the sum of these points</p>
       </header>
 
@@ -163,7 +163,7 @@
     <div class="pair">
       <section class="card" aria-labelledby="teammates-title">
         <header class="card-header">
-          <h2 id="teammates-title">Frequent teammates</h2>
+          <h2 class="section-title" id="teammates-title">Frequent teammates</h2>
           <p class="card-subtitle">Most runs together, and their best key together</p>
         </header>
         @if (teammates().length) {
@@ -198,7 +198,7 @@
       @if (chart(); as chart) {
         <section class="card chart-card" aria-labelledby="timeline-title">
           <header class="card-header">
-            <h2 id="timeline-title">Score over the season</h2>
+            <h2 class="section-title" id="timeline-title">Score over the season</h2>
             <p class="card-subtitle">At the end of each day, in your local time</p>
           </header>
           <div class="score-chart" role="img" [attr.aria-label]="chart.ariaLabel" [appReveal]="1400">
@@ -230,7 +230,7 @@
 
   <section class="history" aria-labelledby="history-title" #historySection>
     <header class="history-header">
-      <h2 id="history-title">Runs</h2>
+      <h2 class="section-title" id="history-title">Runs</h2>
       <p>{{ dungeonRuns().length | number }}@if (selectedDungeon(); as dungeon) { in {{ dungeon.name }}}@if (selectedSpec(); as spec) { as {{ spec }}} this season, {{ historyOrder() === 'best' ? 'best rank first' : 'newest first' }}. Rank is the run's place among every run of the season.</p>
       <div class="history-filter">
         <app-filter-dropdown
