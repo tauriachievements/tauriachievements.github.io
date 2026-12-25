@@ -55,7 +55,7 @@ $plot-height: 150px;
   bottom: calc(100% + 3px);
   left: 50%;
   color: #bdbdbd;
-  font-size: .66rem;
+  font-size: shared.$size-xs;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   transform: translateX(-50%);
@@ -65,7 +65,7 @@ $plot-height: 150px;
   grid-row: 2;
   margin-top: 5px;
   color: #8a8a8a;
-  font-size: .66rem;
+  font-size: shared.$size-xs;
   font-variant-numeric: tabular-nums;
   text-align: center;
   white-space: nowrap;
@@ -93,7 +93,7 @@ $plot-height: 150px;
   background: #0d0d0d;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .6);
   color: #bdbdbd;
-  font-size: .72rem;
+  font-size: shared.$size-xs;
   white-space: nowrap;
   opacity: 0;
   visibility: hidden;
@@ -105,7 +105,7 @@ $plot-height: 150px;
 }
 
 .flip .tooltip { right: calc(100% + 6px); left: auto; }
-.tooltip-meta { color: #8a8a8a; font-size: .69rem; }
+.tooltip-meta { color: #8a8a8a; font-size: shared.$size-xs; }
 .chart-empty { padding: 32px 0; color: #9a9a9a; text-align: center; }
 
 @include shared.motion-safe {
@@ -138,7 +138,6 @@ $plot-height: 150px;
     grid-row: 1;
     grid-column: 1;
     margin: 0;
-    font-size: .72rem;
     text-align: right;
   }
 
@@ -164,7 +163,6 @@ $plot-height: 150px;
     bottom: auto;
     left: calc(100% + 6px);
     color: #e0e0e0;
-    font-size: .72rem;
     transform: translateY(-50%);
   }
 

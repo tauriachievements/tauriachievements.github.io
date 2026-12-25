@@ -16,18 +16,18 @@
   .curve-card { padding: 14px 6px 10px; }
   .curve { gap: 2px; }
   .curve-col { grid-template-rows: 70px 70px auto auto; }
-  .curve-value { font-size: .68rem; }
-  .curve-label { font-size: .58rem; }
+  .curve-value { font-size: $size-xs; }
 
   .trait-grid {
-    .heat-cell { padding: 0; font-size: .6rem; letter-spacing: -.02em; }
+    .heat-cell { padding: 0; font-size: $size-xs; }
     small { display: none; }
-    th { padding: 6px 2px; }
+    th { padding: 6px 0; }
   }
 
-  .grid-corner { width: 40px; font-size: .55rem; }
+  .grid-corner { width: 40px; }
   .grid-corner span + span { display: none; }
-  .grid-row { font-size: .62rem; }
+  .grid-row { font-size: $size-xs; }
+  .grid-unit { flex-basis: 100%; }
 
   .twin { padding: 10px; }
   .twin-player { padding: 6px 8px; }

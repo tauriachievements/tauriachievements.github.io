@@ -60,7 +60,7 @@ li {
   border: 1px solid #333;
   border-radius: 999px;
   color: #9a9a9a;
-  font-size: .68rem;
+  font-size: shared.$size-xs;
 }
 
 .value {
@@ -71,7 +71,7 @@ li {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 
-  small { margin-left: 6px; color: #8a8a8a; font-size: .72rem; font-weight: 400; }
+  small { margin-left: 6px; color: #8a8a8a; font-size: shared.$size-xs; font-weight: 400; }
 }
 
 .track {

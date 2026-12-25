@@ -13,7 +13,7 @@
   position: absolute;
   left: 0;
   color: $text-muted;
-  font-size: 0.72rem;
+  font-size: $size-xs;
   font-variant-numeric: tabular-nums;
 
   &.high { top: 4px; }
@@ -70,7 +70,7 @@ polyline {
   border-radius: $radius-card;
   background: $surface-raised;
   color: #e0e0e0;
-  font-size: 0.72rem;
+  font-size: $size-xs;
   white-space: nowrap;
   transform: translateX(8px);
   pointer-events: none;
@@ -90,7 +90,7 @@ polyline {
   margin-top: 6px;
   padding-left: 44px;
   color: $text-muted;
-  font-size: 0.72rem;
+  font-size: $size-xs;
 }
 
 @media (max-width: 640px) {

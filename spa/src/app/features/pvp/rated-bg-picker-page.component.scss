@@ -92,7 +92,7 @@ $text: #e0e0e0;
   background: #111;
   color: #bdbdbd;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: $size-xs;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -310,7 +310,7 @@ $text: #e0e0e0;
   background: #111;
   color: $muted;
   font: inherit;
-  font-size: 0.68rem;
+  font-size: $size-xs;
   font-weight: 800;
   cursor: pointer;
 
@@ -555,7 +555,7 @@ $text: #e0e0e0;
     gap: 5px;
     margin-top: -4px;
     padding: 2px 8px;
-    font-size: 0.72rem;
+    font-size: $size-xs;
   }
 
   .info-link-icon { width: 14px; height: 14px; font-size: 0.62rem; }
@@ -646,7 +646,7 @@ $text: #e0e0e0;
   .pick-count { font-size: 0.82rem; }
 
   .shuffle-warning,
-  .bench-count { font-size: 0.72rem; }
+  .bench-count { font-size: $size-xs; }
 
   .bench-players .player-row {
     grid-template-columns: $narrow-icons-width minmax(0, 1fr) $phone-number-width $phone-number-width;

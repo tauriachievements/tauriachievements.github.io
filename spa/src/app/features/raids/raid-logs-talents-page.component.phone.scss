@@ -11,9 +11,9 @@
   .talent { gap: 6px; padding: 7px; }
   .talent-head { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 5px; }
   .talent-icon, .talent-head .icon-placeholder { width: 30px; height: 30px; }
-  .talent-name { font-size: .74rem; }
+  .talent-name { font-size: $size-xs; }
   .talent-share { font-size: 1.05rem; }
-  .talent-top { flex-wrap: wrap; font-size: .66rem; }
+  .talent-top { flex-wrap: wrap; }
   .edge { margin-left: 0; }
 
   .consensus-pick img { width: 26px; height: 26px; }

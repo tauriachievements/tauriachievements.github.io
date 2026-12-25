@@ -114,7 +114,7 @@
                   }
                 </span>
                 <span class="curve-value">{{ bar.adjusted === undefined ? '–' : formatGain(bar.adjusted - 1) }}</span>
-                <span class="curve-label">{{ bar.band.label }}</span>
+                <span class="curve-label"><span class="phone-hidden">{{ bar.band.label }}</span><span class="phone-only">{{ shortBandLabel(bar.band) }}</span></span>
                 @if (bar.count) {
                   <span class="curve-tip" aria-hidden="true">
                     <strong>{{ bar.band.label }} traits</strong>
@@ -157,7 +157,7 @@
                         [style.background]="relativeColor(cell.average)"
                         [attr.aria-label]="row.band.label + ' traits, ' + grid().itemLevels[$index].label + ' item level: ' + formatRelative(cell.average) + ' of the median over ' + (cell.count | number) + (cell.count === 1 ? ' kill' : ' kills')"
                         [title]="(cell.count | number) + (cell.count === 1 ? ' kill' : ' kills')">
-                        {{ formatRelative(cell.average) }}<small>{{ cell.count | number }}</small>
+                        {{ cell.average * 100 | number: '1.0-0' }}<span class="phone-hidden">%</span><small>{{ cell.count | number }}</small>
                       </td>
                     } @else {
                       <td class="heat-cell blank"></td>
@@ -169,9 +169,10 @@
           </table>
         </div>
         <p class="grid-legend" aria-hidden="true">
-          <span class="legend-swatch below"></span>Below the median
-          <span class="legend-swatch even"></span>About 100%
-          <span class="legend-swatch above"></span>Above the median
+          <span class="legend-item"><span class="legend-swatch below"></span>Below the median</span>
+          <span class="legend-item"><span class="legend-swatch even"></span>About 100%</span>
+          <span class="legend-item"><span class="legend-swatch above"></span>Above the median</span>
+          <span class="grid-unit phone-only">Numbers are % of the median</span>
         </p>
       </section>
 

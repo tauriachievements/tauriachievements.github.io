@@ -46,7 +46,7 @@
 .player-missing {
   grid-column: span 2;
   color: #9a9a9a;
-  font-size: 0.72rem;
+  font-size: $size-xs;
   font-style: italic;
   text-align: right;
   white-space: nowrap;

@@ -60,7 +60,7 @@
 .realm {
   overflow: hidden;
   color: $text-muted;
-  font-size: 0.72rem;
+  font-size: $size-xs;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -82,7 +82,7 @@
 
 .record {
   color: $text-muted;
-  font-size: 0.72rem;
+  font-size: $size-xs;
 
   .won { color: #7fd99a; }
   .lost { color: #ff8f86; }
@@ -90,7 +90,7 @@
 
 .rating {
   color: $text-muted;
-  font-size: 0.72rem;
+  font-size: $size-xs;
   font-weight: 700;
 
   &.up { color: #4cd964; }

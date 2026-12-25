@@ -22,9 +22,8 @@
   .summary { display: flex; flex: 1 1 560px; flex-wrap: wrap; gap: 6px; }
   @include summary-tiles-in-card;
   .summary > div { flex: 1 1 auto; padding: 5px 10px; }
-  .summary dt { font-size: .7rem; }
   .summary dd { margin: 0; font-size: 1.05rem; line-height: 1.25; }
-  .summary-note { font-size: .72rem; }
+  .summary-note { font-size: $size-xs; }
 }
 
 .crest {

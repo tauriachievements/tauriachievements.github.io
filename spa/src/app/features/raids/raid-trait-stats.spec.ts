@@ -16,6 +16,7 @@ import {
   traitLeaders,
   curveBars,
   formatRate,
+  shortBandLabel,
   rateBars,
   relativeColor,
   traitOverview,
@@ -262,6 +263,12 @@ describe('formatting', () => {
     expect(formatGain(.273)).toBe('+27%');
     expect(formatGain(-.05)).toBe('−5%');
     expect(formatGain(.001)).toBe('0%');
+  });
+
+  it('shortens a band to its lower end, and keeps the open ends', () => {
+    expect(shortBandLabel({ label: '<20', to: 20 })).toBe('<20');
+    expect(shortBandLabel({ label: '20–24', from: 20, to: 25 })).toBe('20');
+    expect(shortBandLabel({ label: '50+', from: 50 })).toBe('50+');
   });
 
   it('turns an exchange rate into the page\'s headline', () => {

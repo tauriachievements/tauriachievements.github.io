@@ -33,6 +33,7 @@ import {
   rateBars,
   rateHeadline,
   relativeColor,
+  shortBandLabel,
   specTraitRows,
   traitCurve,
   traitGrid,
@@ -169,6 +170,7 @@ export class RaidLogsTraitsPageComponent {
   readonly formatRelative = formatRelative;
   readonly formatPerSecond = formatPerSecond;
   readonly relativeColor = relativeColor;
+  readonly shortBandLabel = shortBandLabel;
 
   constructor() {
     setPageHeader(() => ({ lastEdited: this.lastEdited() }));

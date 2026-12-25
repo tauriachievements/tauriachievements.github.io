@@ -254,9 +254,9 @@ a.summary-note {
   .crest { width: 56px; height: 56px; font-size: 1.7rem; }
 
   .summary { gap: 6px; }
-  .summary div { min-width: 0; padding: 8px 10px; }
+  .summary div { min-width: 0; padding: 8px; }
   .summary-value { font-size: 1.2rem; }
-  .summary dt { font-size: .66rem; letter-spacing: .04em; }
+  .summary dt { font-size: $size-xs; letter-spacing: 0; }
   .summary-note { white-space: normal; }
 
   .dungeon-picker { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -268,7 +268,7 @@ a.summary-note {
 
   .dungeon-tile {
     padding: 5px 2px;
-    font-size: .7rem;
+    font-size: $size-xs;
 
     img { width: 32px; height: 32px; }
     .dungeon-tile-all { width: 30px; height: 30px; }

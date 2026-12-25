@@ -118,7 +118,7 @@ $below: #5b9cf5;
 .curve-half.down .curve-bar { border-radius: 0 0 4px 4px; background: $below; }
 
 .curve-value { margin-top: 6px; color: #fff; font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.curve-label { color: $raid-muted; font-size: .72rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.curve-label { color: $raid-muted; font-size: $size-xs; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .curve-tip {
   @include chart-tooltip;
@@ -139,7 +139,7 @@ $below: #5b9cf5;
   gap: 12px;
   margin: 8px 0 0;
   color: $raid-muted;
-  font-size: .7rem;
+  font-size: $size-xs;
 }
 
 .trait-grid {
@@ -149,12 +149,12 @@ $below: #5b9cf5;
   .heat-cell { font-weight: 600; }
   .heat-cell.blank { background: transparent; }
 
-  small { display: block; color: rgba(255, 255, 255, .6); font-size: .62rem; font-weight: 400; line-height: 1; }
+  small { display: block; color: rgba(255, 255, 255, .6); font-size: $size-xs; font-weight: 400; line-height: 1; }
 }
 
 .grid-corner {
   width: 86px;
-  font-size: .62rem;
+  font-size: $size-xs;
 
   span { display: block; }
   span + span { color: #6f6f6f; }
@@ -167,17 +167,18 @@ $below: #5b9cf5;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
+  gap: 6px 14px;
   margin: 0;
   color: $raid-muted;
-  font-size: .74rem;
+  font-size: $size-xs;
 }
+
+.legend-item { display: inline-flex; align-items: center; gap: 8px; }
 
 .legend-swatch {
   display: inline-block;
   width: 14px;
   height: 10px;
-  margin-left: 6px;
   border-radius: 2px;
 
   &.below { background: rgba(91, 156, 245, .54); }
@@ -223,7 +224,7 @@ $below: #5b9cf5;
   border-radius: 9px;
   background: rgba(247, 181, 0, .12);
   color: $gold;
-  font-size: .72rem;
+  font-size: $size-xs;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -256,7 +257,7 @@ $below: #5b9cf5;
 .twin-stats b { color: #e0e0e0; font-variant-numeric: tabular-nums; }
 
 .twin-kills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.twin-score { margin-right: 4px; color: $raid-muted; font-size: .74rem; }
+.twin-score { margin-right: 4px; color: $raid-muted; font-size: $size-xs; }
 
 .twin-kill {
   display: inline-flex;
@@ -266,7 +267,7 @@ $below: #5b9cf5;
   border: 1px solid rgba(91, 156, 245, .35);
   border-radius: 999px;
   color: #cfcfcf;
-  font-size: .72rem;
+  font-size: $size-xs;
   text-decoration: none;
 
   b { color: #fff; font-variant-numeric: tabular-nums; }

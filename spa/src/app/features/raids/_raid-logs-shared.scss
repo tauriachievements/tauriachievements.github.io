@@ -136,7 +136,7 @@ $difficulty-colors: (
   .character-name { font-weight: 700; text-decoration: none; }
   .character-name:hover { text-decoration: underline; }
   .character-name:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
-  .character-sub { overflow: hidden; color: $raid-muted; font-size: .74rem; text-overflow: ellipsis; }
+  .character-sub { overflow: hidden; color: $raid-muted; font-size: $size-xs; text-overflow: ellipsis; }
   .spec-icon { width: 18px; height: 18px; border-radius: 3px; vertical-align: middle; }
 
   @media (max-width: $phone-breakpoint) {
@@ -203,7 +203,7 @@ $difficulty-colors: (
     padding: 7px 4px;
     color: #bdbdbd;
     font: inherit;
-    font-size: .72rem;
+    font-size: $size-xs;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -262,7 +262,7 @@ $difficulty-colors: (
   border-radius: 999px;
   background: rgba(212, 216, 226, .08);
   color: #d4d8e2;
-  font-size: .72rem;
+  font-size: $size-xs;
   font-weight: 800;
   line-height: 1.2;
 
@@ -386,7 +386,7 @@ $raid-down: #ff6b6b;
     font-variant-numeric: tabular-nums;
     text-align: right;
 
-    span { display: block; color: $raid-muted; font-size: .68rem; font-weight: 400; }
+    span { display: block; color: $raid-muted; font-size: $size-xs; font-weight: 400; }
   }
 
   .nobody-note { color: $raid-muted; font-size: .8rem; }
@@ -484,7 +484,7 @@ $raid-down: #ff6b6b;
     margin-left: auto;
     padding: 1px 6px;
     border-radius: 9px;
-    font-size: .7rem;
+    font-size: $size-xs;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 
@@ -520,7 +520,7 @@ $raid-down: #ff6b6b;
     text-align: center;
 
     img { display: block; width: 26px; height: 26px; margin: 0 auto 4px; border-radius: 5px; object-fit: cover; }
-    span { display: block; overflow: hidden; max-width: 84px; margin: 0 auto; font-size: .66rem; text-overflow: ellipsis; }
+    span { display: block; overflow: hidden; max-width: 84px; margin: 0 auto; font-size: $size-xs; text-overflow: ellipsis; }
 
     &.selected { color: $gold; }
     &.thin { opacity: .5; }
@@ -550,11 +550,11 @@ $raid-down: #ff6b6b;
   .heatmap tbody tr:hover td.heat-cell { filter: brightness(1.15); }
 
   .notable-mark { margin-left: 3px; font-size: .62rem; }
-  .notable-key { color: #fff; font-size: .7rem; }
+  .notable-key { color: #fff; font-size: $size-xs; }
 
   .heatmap tfoot {
-    th { color: $raid-muted; font-size: .7rem; text-align: right; }
-    td { padding: 6px 4px; color: $raid-muted; font-size: .74rem; font-variant-numeric: tabular-nums; text-align: center; }
+    th { color: $raid-muted; font-size: $size-xs; text-align: right; }
+    td { padding: 6px 4px; color: $raid-muted; font-size: $size-xs; font-variant-numeric: tabular-nums; text-align: center; }
     td.selected { color: $gold; }
     th, td { border-top: 1px solid $hairline; border-bottom: 0; }
   }
@@ -566,7 +566,7 @@ $raid-down: #ff6b6b;
   .heat-boss span, .heat-name-text { @include hidden-visually; }
   .heat-name { padding: 4px; }
   .heat-name > span { gap: 0; }
-  .heat-cell { position: relative; padding: 0 2px; font-size: .7rem; }
+  .heat-cell { position: relative; padding: 0 2px; font-size: $size-xs; }
   .notable-mark { position: absolute; top: 1px; right: 2px; margin: 0; font-size: .5rem; line-height: 1; }
 }
 

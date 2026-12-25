@@ -76,7 +76,7 @@
           <div class="statistics-row" role="row">
             <div class="player" role="cell">
               <strong [style.color]="classColor(row.classId)">{{ row.name }}</strong>
-              <span>{{ row.realm }} · {{ className(row.classId) }}</span>
+              <span>{{ row.realm }}<span class="phone-hidden"> · {{ className(row.classId) }}</span></span>
             </div>
             <span class="number" role="cell">{{ row.games | number }}</span>
             <span class="number" role="cell">{{ row.wins | number }}</span>

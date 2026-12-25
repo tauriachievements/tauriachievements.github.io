@@ -20,6 +20,8 @@
 
   .row-toggle {
     display: inline-flex;
+    min-width: max-content;
+    font-size: $size-xs;
   }
 
   .player-details-row {
@@ -35,7 +37,7 @@
     width: 40px;
     min-width: 40px;
     text-align: center;
-    padding-left: 2px;
+    padding-left: 6px;
     padding-right: 2px;
   }
 
