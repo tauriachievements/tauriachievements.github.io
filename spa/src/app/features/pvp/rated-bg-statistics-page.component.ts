@@ -20,6 +20,7 @@ import {
   RatedBgStatisticsSortDirection,
   RatedBgStatisticsSortKey,
   buildRatedBgStatistics,
+  formatSessionRange,
   matchesInSession,
   matchesInSessions,
   readRatedBgSessions,
@@ -157,14 +158,4 @@ export class RatedBgStatisticsPageComponent {
   private writeUrl(): void {
     this.replaceUrl({ session: this.selectedSessionId() ?? null });
   }
-}
-
-function formatSessionRange(session: RatedBgSession): string {
-  const date = new Intl.DateTimeFormat(undefined, {
-    timeZone: 'Europe/Belgrade', month: 'short', day: 'numeric', year: 'numeric'
-  }).format(new Date(session.start));
-  const time = new Intl.DateTimeFormat(undefined, {
-    timeZone: 'Europe/Belgrade', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-  });
-  return `${date} · ${time.format(new Date(session.start))}–${time.format(new Date(session.end))}`;
 }

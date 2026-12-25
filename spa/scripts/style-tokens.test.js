@@ -263,6 +263,28 @@ test("every number is formatted for one locale, not the visitor's", () => {
   assert.deepEqual(visitorLocale, []);
 });
 
+const DATE_FORMAT = "app/shared/date-format.ts";
+const READS_THE_CLOCK = [
+  "app/core/time-zone-label.ts",
+  "app/features/pvp/arena-character-stats.ts",
+  "app/features/raids/raid-logs.ts",
+];
+
+test("every date is written by the shared date format", () => {
+  const inCode = filesUnder("app", ".ts")
+    .filter((file) => !file.endsWith(".spec.ts") && file !== DATE_FORMAT)
+    .flatMap((file) =>
+      [...read(file).matchAll(/toLocale(?:Date|Time)String\(|DateTimeFormat\(|\bDatePipe\b|\bformatDate\b/g)]
+        .filter(([call]) => call !== "DateTimeFormat(" || !READS_THE_CLOCK.includes(file))
+        .map(([call]) => `${file}: ${call}`)
+    );
+  assert.deepEqual(inCode, []);
+  const inTemplates = filesUnder("app", ".html").flatMap((file) =>
+    [...read(file).matchAll(/\|\s*date\b(?:\s*:\s*'[^']*')?/g)].map(([pipe]) => `${file}: ${pipe}`)
+  );
+  assert.deepEqual(inTemplates, []);
+});
+
 test("labels are in sentence case, apart from initials and the festive and joke pages", () => {
   const capitals = filesUnder("app", ".scss")
     .filter((file) => !FESTIVE_OR_JOKE_LOOK.some((path) => file.startsWith(path)))

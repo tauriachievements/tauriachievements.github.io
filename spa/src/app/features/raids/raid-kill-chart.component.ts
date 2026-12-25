@@ -1,7 +1,8 @@
-import { DatePipe, formatDate } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { injectCompactViewport } from '../../shared/compact-viewport';
+import { dateLabel } from '../../shared/date-format';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { ITEM_QUALITY_COLORS, formatFightTime, formatPerSecond } from './raid-display';
 import { raidLogLink } from '../../core/page-links';
 import { KillHistory, killChart, recordChange } from './raid-kill-history';
@@ -12,7 +13,7 @@ const WIDE_LABELS = 12;
 
 @Component({
   selector: 'app-raid-kill-chart',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DateLabelPipe],
   templateUrl: './raid-kill-chart.component.html',
   styleUrl: './raid-kill-chart.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,7 +45,7 @@ export class RaidKillChartComponent {
   readonly unit = computed(() => this.metric() === 'hps' ? 'HPS' : 'DPS');
 
   readonly labels = computed(() => (this.chart()?.points ?? []).map(point =>
-    `${formatDate(point.kill.kill.killedAt, 'd MMM', 'en-US')}: ${formatPerSecond(point.kill.value)} ${this.unit()}, ${
+    `${dateLabel(point.kill.kill.killedAt, 'day')}: ${formatPerSecond(point.kill.value)} ${this.unit()}, ${
       this.percent(point.relative)} of best. Opens the log.`));
 
   readonly qualityColors = ITEM_QUALITY_COLORS;

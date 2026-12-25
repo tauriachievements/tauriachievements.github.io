@@ -205,7 +205,7 @@
               <li>
                 <span class="highlight-label">{{ card.label }}</span>
                 <span class="highlight-value">{{ card.value }}</span>
-                <span class="highlight-detail">@if (card.map) {<span>{{ card.map }} · </span>}{{ date(card.start) | date: 'd MMM' }}</span>
+                <span class="highlight-detail">@if (card.map) {<span>{{ card.map }} · </span>}{{ date(card.start) | dateLabel:'day' }}</span>
               </li>
             }
           </ul>

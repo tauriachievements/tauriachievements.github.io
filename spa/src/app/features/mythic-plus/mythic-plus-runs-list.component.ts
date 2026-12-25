@@ -1,6 +1,7 @@
-import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
+import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { upgradeStars } from './mythic-plus';
 import { MythicPlusRunDetailsComponent } from './mythic-plus-run-details.component';
 import { VIDEO_ICON_PATH } from './mythic-plus-videos';
@@ -8,7 +9,7 @@ import { RunRow, rankWidth } from './mythic-plus-views';
 
 @Component({
   selector: 'app-mythic-plus-runs-list',
-  imports: [RouterLink, MythicPlusRunDetailsComponent, DatePipe, DecimalPipe, NgTemplateOutlet],
+  imports: [RouterLink, MythicPlusRunDetailsComponent, DateLabelPipe, DecimalPipe, NgTemplateOutlet],
   templateUrl: './mythic-plus-runs-list.component.html',
   styleUrl: './mythic-plus-runs-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

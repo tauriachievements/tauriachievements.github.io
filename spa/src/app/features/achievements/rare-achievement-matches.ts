@@ -14,6 +14,7 @@ import {
   RareAchievementOwnership,
   RareAchievementSummary
 } from '../../players/rare-achievements.types';
+import { dateLabel } from '../../shared/date-format';
 import {
   AchievementFilterValue,
   ALL_GLADIATOR_MOUNTS_FILTER_VALUE,
@@ -53,12 +54,6 @@ export interface MatchFilters {
   classId: number | undefined;
   search: string;
 }
-
-const obtainedAtFormatter = new Intl.DateTimeFormat(undefined, {
-  year: 'numeric',
-  month: 'short',
-  day: 'numeric'
-});
 
 export function toAchievementId(value: string | number | undefined): AchievementFilterValue | undefined {
   if (typeof value === 'number' && Number.isFinite(value)) {
@@ -300,7 +295,7 @@ function getCountRankingValue(
 
 function formatObtainedAt(value: string | null | undefined): string {
   const date = parseDate(value ?? undefined);
-  return date ? obtainedAtFormatter.format(date) : 'Unknown';
+  return date ? dateLabel(date, 'date') : 'Unknown';
 }
 
 function toTimestamp(value: string | null | undefined): number | undefined {

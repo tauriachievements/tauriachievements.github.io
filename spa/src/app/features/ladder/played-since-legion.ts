@@ -1,4 +1,6 @@
 import { realmSlug } from '../../game/wow';
+import { dateLabel } from '../../shared/date-format';
+import { SERVER_TIME_ZONE } from '../../shared/time-format';
 import { foldName } from '../../shared/search-suggestions';
 import { samePlaceBy, sharedPlaces } from '../../shared/places';
 import { playedMinutes } from './played-time';
@@ -51,16 +53,6 @@ export interface PlayedSinceLegionUrlParams {
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
-const SERVER_DATE_TIME = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/Budapest',
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23'
-});
-
 export function playedSinceLegionRows(
   file: PlayedSinceLegionFile,
   { realm, classId, search }: PlayedSinceLegionFilters
@@ -77,7 +69,7 @@ export function playedSinceLegionRows(
 }
 
 export function launchLabel(launch: string): string {
-  return SERVER_DATE_TIME.format(new Date(launch)).replace(' at ', ', ');
+  return dateLabel(launch, 'dateTime', SERVER_TIME_ZONE);
 }
 
 export function playedSinceLegionUrlParams({ realm, classId, search, page }: PlayedSinceLegionUrlState): PlayedSinceLegionUrlParams {

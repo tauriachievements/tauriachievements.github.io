@@ -75,7 +75,7 @@
           } @else {
             <p class="rate-lead">The exchange rate needs at least 60 kills to compare. Pick a wider filter, or check back after the next raid nights.</p>
           }
-          <span class="rate-foot">{{ overview().kills | number }} best kills of {{ overview().characters | number }} characters, traits read since {{ since() | date: 'd MMMM' }}</span>
+          <span class="rate-foot">{{ overview().kills | number }} best kills of {{ overview().characters | number }} characters, traits read since {{ since() | dateLabel:'day' }}</span>
         </div>
 
         <dl class="summary">

@@ -23,7 +23,7 @@
           </span>
         </span>
         <span class="details">
-          {{ game.map }} · {{ clock(game.lengthSeconds) }} · {{ date(game) | date: 'd MMM, HH:mm' }}
+          {{ game.map }} · {{ clock(game.lengthSeconds) }} · {{ date(game) | dateLabel:'dayTime' }}
           · {{ game.rating + game.ratingChange | number }} rating · {{ compact(game.damage) }} dmg · {{ compact(game.healing) }} heal
         </span>
       </span>

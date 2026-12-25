@@ -1,7 +1,8 @@
-import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
+import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { getClassColor } from '../../game/class-colors';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { PagerComponent } from '../../shared/pager.component';
 import { signedChange } from '../../shared/scan-change';
 import { formatClock } from '../../shared/time-format';
@@ -13,7 +14,7 @@ import { ArenaBracket } from './arena-games';
   selector: 'app-arena-character-matches',
   templateUrl: './arena-character-matches.component.html',
   styleUrls: ['./arena-character-matches.component.scss'],
-  imports: [DatePipe, DecimalPipe, NgTemplateOutlet, PagerComponent, RouterLink],
+  imports: [DateLabelPipe, DecimalPipe, NgTemplateOutlet, PagerComponent, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ArenaCharacterMatchesComponent {

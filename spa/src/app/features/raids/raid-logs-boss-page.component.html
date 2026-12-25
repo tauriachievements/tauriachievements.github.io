@@ -157,7 +157,7 @@
                       Pickup group
                     }
                   </td>
-                  <td class="center tablet-hidden muted">{{ entry.kill.killedAt | date:'d MMM' }}</td>
+                  <td class="center tablet-hidden muted">{{ entry.kill.killedAt | dateLabel:'day' }}</td>
                   <td class="center phone-hidden"><app-raid-talent-icons [talents]="entry.talents" /></td>
                   <td class="center phone-hidden"><app-raid-trinket-icons [trinkets]="entry.member.trinkets" /></td>
                 </tr>
@@ -219,7 +219,7 @@
                   <td class="num center phone-hidden" [class.muted]="row.traits === undefined">@if (row.traits !== undefined) {{{ row.traits | number:'1.1-1' }}} @else {–}</td>
                   <td class="num center phone-hidden">{{ row.kill.deaths }}</td>
                   <td class="num center phone-hidden">{{ row.kill.wipes }}</td>
-                  <td class="center muted"><time [attr.datetime]="row.kill.killedAt | date:'yyyy-MM-ddTHH:mm:ss'" [title]="row.kill.killedAt | date:'d MMM y, HH:mm'">{{ tab() === 'latest' ? ago(row.kill) : (row.kill.killedAt | date:'d MMM') }}</time></td>
+                  <td class="center muted"><time [attr.datetime]="row.kill.killedAt | dateLabel:'iso'" [title]="row.kill.killedAt | dateLabel:'dateTime'">{{ tab() === 'latest' ? ago(row.kill) : (row.kill.killedAt | dateLabel:'day') }}</time></td>
                   <td class="narrow-hidden"><a class="log-link" [routerLink]="logLink(row.kill)">View log <span aria-hidden="true">›</span></a></td>
                 </tr>
               }

@@ -97,7 +97,7 @@
                 </span>
               </span>
               <span class="kill-time">{{ formatFightTime(kill.fightMs) }}</span>
-              <time class="kill-ago" [attr.datetime]="kill.killedAt | date:'yyyy-MM-ddTHH:mm:ss'" [title]="kill.killedAt | date:'d MMM y, HH:mm'">{{ ago(kill) }}</time>
+              <time class="kill-ago" [attr.datetime]="kill.killedAt | dateLabel:'iso'" [title]="kill.killedAt | dateLabel:'dateTime'">{{ ago(kill) }}</time>
             </a>
           </li>
         }

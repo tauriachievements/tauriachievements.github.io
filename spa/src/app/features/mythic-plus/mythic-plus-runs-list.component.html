@@ -178,7 +178,7 @@
               <td class="col-score" [title]="'Run score ' + (row.score | number:'1.0-1')">{{ row.points | number:'1.0-1' }}</td>
             }
             @if (completed()) {
-              <td class="col-completed" [title]="row.completedAt | date:'EEE, d MMM y · HH:mm'">
+              <td class="col-completed" [title]="row.completedAt | dateLabel:'weekdayDateTime'">
                 <time [attr.datetime]="row.completedAt">{{ completedAgo(row.completedAt) }}</time>
               </td>
               <td class="col-video">

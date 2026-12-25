@@ -102,14 +102,14 @@
                     <a class="clear-time" [routerLink]="logLink(row.last)" [title]="'Open the ' + row.last.boss.shortName + ' kill that finished the clear'">{{ formatFightTime(row.clearMs) }}</a>
                   </td>
                   <td class="num phone-hidden">{{ row.wipes | number }}</td>
-                  <td class="phone-hidden muted">{{ row.endedAt | date:'d MMM, HH:mm' }}</td>
+                  <td class="phone-hidden muted">{{ row.endedAt | dateLabel:'dayTime' }}</td>
                 </tr>
                 <tr class="phone-detail-row">
                   <td class="rank"></td>
                   <td colspan="5">
                     <span class="phone-detail">
                       <ng-container *ngTemplateOutlet="route; context: { $implicit: row, links: false }" />
-                      <span class="muted">{{ row.endedAt | date:'d MMM' }} · {{ row.wipes | number }} {{ row.wipes === 1 ? 'wipe' : 'wipes' }}</span>
+                      <span class="muted">{{ row.endedAt | dateLabel:'day' }} · {{ row.wipes | number }} {{ row.wipes === 1 ? 'wipe' : 'wipes' }}</span>
                     </span>
                   </td>
                 </tr>

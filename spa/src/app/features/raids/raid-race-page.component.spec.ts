@@ -52,6 +52,14 @@ describe('RaidRacePageComponent', () => {
     expect(element.querySelector<HTMLInputElement>('.playback-slider')?.disabled).toBe(true);
   });
 
+  it('writes the day and time of a kill in the site format', async () => {
+    const { element } = await open(TRIAL_OF_VALOR_RACE, {
+      odyn: [{ guild: 'Endless', realm: 'Evermoon', date: '2026-11-18', time: '18:13' }]
+    });
+
+    expect(texts(element, '.boss-card time')).toEqual(['18 Nov 2026, 18:13']);
+  });
+
   it('wears the colours of its raid', async () => {
     const valor = await open(TRIAL_OF_VALOR_RACE, {});
     expect(valor.element.classList).toContain('theme-valor');

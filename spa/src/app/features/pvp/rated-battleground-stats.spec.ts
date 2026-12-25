@@ -3,6 +3,7 @@ import {
   buildRatedBattlegroundAnalytics,
   buildTeamSummary,
   formatMetricChange,
+  formatUnixDateTime,
   getObjectives,
   matchesBeforeScan,
   normalizeRatedBattlegrounds,
@@ -46,6 +47,15 @@ describe('buildRatedBattlegroundAnalytics', () => {
     expect(analytics.activity).toHaveLength(2);
     expect(analytics.averageDurationMs).toBe(750_000);
     expect(repeatPlayer).toMatchObject({ games: 2, wins: 1, losses: 1, damageDone: 400 });
+  });
+
+  it('writes the days and the date range day first', () => {
+    const at = (day: number) => new Date(2026, 8, day, 21, 41).getTime() / 1000;
+    const analytics = buildRatedBattlegroundAnalytics([match({ starttime: at(17) }), match({ matchid: 11, starttime: at(18) })]);
+
+    expect(analytics.activity.map(day => day.label)).toEqual(['17 Sep', '18 Sep']);
+    expect(analytics.dateRangeLabel).toBe('17 Sep 2026 – 18 Sep 2026');
+    expect(formatUnixDateTime(at(17))).toBe('17 Sep 2026, 21:41');
   });
 });
 

@@ -1,10 +1,11 @@
-import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
+import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { DataFileService } from '../../core/data-file.service';
 import { setPageHeader } from '../../core/page-header';
 import { injectQueryParamMap, injectReplaceUrl } from '../../core/url-state';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { FilterDropdownValue } from '../../shared/filter-dropdown.types';
@@ -24,7 +25,7 @@ import {
   selector: 'app-hall-of-fame-page',
   templateUrl: './hall-of-fame-page.component.html',
   styleUrls: ['./hall-of-fame-page.component.scss'],
-  imports: [DatePipe, DecimalPipe, FilterDropdownComponent, LoadStateComponent, NgTemplateOutlet, RouterLink],
+  imports: [DateLabelPipe, DecimalPipe, FilterDropdownComponent, LoadStateComponent, NgTemplateOutlet, RouterLink],
   providers: [FilterDropdownCoordinatorService],
   changeDetection: ChangeDetectionStrategy.OnPush
 })

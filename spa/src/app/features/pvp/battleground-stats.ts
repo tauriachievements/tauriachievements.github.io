@@ -1,3 +1,5 @@
+import { dateLabel } from '../../shared/date-format';
+
 export interface NormalizedBattleground {
   name: string;
   date: string;
@@ -151,12 +153,6 @@ const BATTLEGROUND_DAY_GROUPS = [
   BATTLEGROUND_DURATION_GROUPS[1],
   BATTLEGROUND_DURATION_GROUPS[2]
 ] as const;
-const DATE_LABEL_FORMATTER = new Intl.DateTimeFormat(undefined, {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'UTC'
-});
 
 export function decodeBattlegroundSnapshot(snapshot: BattlegroundSnapshot | null | undefined): NormalizedBattleground[] {
   const records: NormalizedBattleground[] = [];
@@ -342,7 +338,7 @@ export function formatDuration(durationMs: number | undefined): string {
 
 function formatDateLabel(date: string): string {
   const parsedDate = parseIsoDateAsUtc(date);
-  return parsedDate ? DATE_LABEL_FORMATTER.format(parsedDate) : date || 'No date';
+  return parsedDate ? dateLabel(parsedDate, 'date', 'UTC') : date || 'No date';
 }
 
 function formatDateRangeLabel(bounds: BattlegroundDateBounds | undefined): string {

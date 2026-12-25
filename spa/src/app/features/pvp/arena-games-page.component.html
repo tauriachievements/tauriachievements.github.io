@@ -77,7 +77,7 @@
           @if (dataset(); as data) {
             <p class="intro">
               Everyone on the server's rated {{ bracket() }} arena ladder since
-              {{ data.seasonStart | date: 'd MMM y' : '+0200' }}, on Tauri, Evermoon and WoD. The active
+              {{ data.seasonStart | dateLabel:'date':serverTimeZone }}, on Tauri, Evermoon and WoD. The active
               players, with {{ minGames() }}+ games, come first and hold the titles. Rating is each player's
               current personal rating.
             </p>
@@ -85,7 +85,7 @@
           @if (changesSince(); as since) {
             <p class="changes-note">
               Beside a rank, the places a player climbed (▲) or fell (▼) in rating order since the scan of
-              {{ since | date: 'd MMM, HH:mm' }}; beside a rating, the rating they gained or lost.
+              {{ since | dateLabel:'dayTime' }}; beside a rating, the rating they gained or lost.
               <span class="rank-new">New</span> marks a player who has reached {{ minGames() }} games, or
               joined the ladder, since then.
             </p>

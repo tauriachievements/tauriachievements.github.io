@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SPEC_TIERS, RoleTierList, TierSpec } from './tier-list';
-import { TierListImageInfo, formatImageDate, imageColumns, imageFooter, imageLayout, tierListImageName, wrapText } from './tier-list-image';
+import { TierListImageInfo, imageColumns, imageFooter, imageLayout, tierListImageName, wrapText } from './tier-list-image';
 
 function spec(id: number, count = 20): TierSpec {
   return {
@@ -55,7 +55,6 @@ describe('the tier list image', () => {
 
   it("is named after the page's file stem and the local day", () => {
     expect(tierListImageName(info, date)).toBe('emerald-nightmare-mythic-tier-list-2026-10-03.png');
-    expect(formatImageDate(date)).toBe('Oct 3, 2026');
   });
 
   it("explains the page's scores and the tiers in its footer, with the few-players and unplayed notes only when needed", () => {

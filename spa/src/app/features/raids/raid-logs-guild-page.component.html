@@ -71,7 +71,7 @@
                   </td>
                   <td>
                     @if (row.first; as first) {
-                      <a [routerLink]="logLink(first)">{{ first.killedAt | date:'d MMM, HH:mm' }}</a>
+                      <a [routerLink]="logLink(first)">{{ first.killedAt | dateLabel:'dayTime' }}</a>
                     } @else {
                       <span class="muted">Not killed yet</span>
                     }
@@ -111,7 +111,7 @@
                   </span>
                   <span class="history-time">{{ formatFightTime(kill.fightMs) }}</span>
                   <span class="history-players muted">{{ kill.memberCount }} players</span>
-                  <time class="muted" [attr.datetime]="kill.killedAt | date:'yyyy-MM-ddTHH:mm:ss'" [title]="kill.killedAt | date:'d MMM y, HH:mm'">{{ kill.killedAt | date:'d MMM, HH:mm' }}</time>
+                  <time class="muted" [attr.datetime]="kill.killedAt | dateLabel:'iso'" [title]="kill.killedAt | dateLabel:'dateTime'">{{ kill.killedAt | dateLabel:'dayTime' }}</time>
                 </a>
               </li>
             }

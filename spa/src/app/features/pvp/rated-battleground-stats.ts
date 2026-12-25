@@ -1,6 +1,7 @@
 import { getClassColor as getSharedClassColor } from '../../game/class-colors';
 import { CLASS_NAMES, Role } from '../../game/wow';
 import { specById } from '../../game/wow-specs';
+import { dateLabel } from '../../shared/date-format';
 import { ScanChange, scanChanges, signedChange } from '../../shared/scan-change';
 import { SamePlace, samePlaceBy, sharedPlaces } from '../../shared/places';
 import { BattlegroundCollectorState } from './battlegrounds.service';
@@ -231,7 +232,7 @@ export function buildRatedBattlegroundAnalytics(
     .sort(([left], [right]) => left.localeCompare(right))
     .map(([date, dayMatches]): RatedActivityDay => ({
       date,
-      label: formatDateFromKey(date, { month: 'short', day: 'numeric' }),
+      label: dateLabel(date, 'day'),
       matches: dayMatches.length,
       intensity: maxDailyMatches ? dayMatches.length / maxDailyMatches : 0
     }));
@@ -397,14 +398,11 @@ export function formatDuration(milliseconds: number): string {
 }
 
 function formatUnixDate(timestamp: number): string {
-  return new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
-    .format(new Date(timestamp * 1000));
+  return dateLabel(timestamp * 1000, 'date');
 }
 
 export function formatUnixDateTime(timestamp: number): string {
-  return new Intl.DateTimeFormat(undefined, {
-    month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'
-  }).format(new Date(timestamp * 1000));
+  return dateLabel(timestamp * 1000, 'dateTime');
 }
 
 export function formatCompact(value: number): string {
@@ -481,9 +479,4 @@ function sumAppearances(
 function toLocalDateKey(timestamp: number): string {
   const date = new Date(timestamp * 1000);
   return `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
-}
-
-function formatDateFromKey(date: string, options: Intl.DateTimeFormatOptions): string {
-  const [year, month, day] = date.split('-').map(Number);
-  return new Intl.DateTimeFormat(undefined, options).format(new Date(year, month - 1, day));
 }

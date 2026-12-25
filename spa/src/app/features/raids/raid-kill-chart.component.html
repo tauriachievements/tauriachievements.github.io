@@ -78,7 +78,7 @@
                   @if (point.best) {
                     <span class="tooltip-best">Best kill</span>
                   }
-                  <span>{{ point.kill.kill.killedAt | date:'EEE d MMM, HH:mm' }}</span>
+                  <span>{{ point.kill.kill.killedAt | dateLabel:'weekdayTime' }}</span>
                   <span>{{ point.kill.member.spec?.name }} · item level {{ point.kill.member.itemLevel }}@if (point.kill.member.traits !== undefined) { · {{ point.kill.member.traits }} traits}</span>
                   <span class="tooltip-meta">{{ point.kill.kill.guild?.name || 'Pickup group' }} · {{ formatFightTime(point.kill.kill.fightMs) }}</span>
                 </span>
@@ -104,7 +104,7 @@
         @for (point of chart.points; track $index) {
           <li [class.edge-start]="point.edge === 'start'" [class.edge-end]="point.edge === 'end'">
             @if (point.showLabel) {
-              <span class="tick">{{ point.kill.kill.killedAt | date:'d MMM' }}<small>{{ point.kill.member.itemLevel }} ilvl</small></span>
+              <span class="tick">{{ point.kill.kill.killedAt | dateLabel:'day' }}<small>{{ point.kill.member.itemLevel }} ilvl</small></span>
             }
           </li>
         }

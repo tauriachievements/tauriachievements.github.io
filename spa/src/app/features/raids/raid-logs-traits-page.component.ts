@@ -1,4 +1,4 @@
-import { DecimalPipe, DatePipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -8,6 +8,7 @@ import { CLASS_NAMES, Role } from '../../game/wow';
 import { injectQueryParamMap, injectReplaceUrl, parseInteger } from '../../core/url-state';
 import { setPageHeader } from '../../core/page-header';
 import { raidCharacterLink, raidLogLink } from '../../core/page-links';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
@@ -60,7 +61,7 @@ function parseRole(value: string | null): Role {
 
 @Component({
   selector: 'app-raid-logs-traits-page',
-  imports: [RouterLink, DecimalPipe, DatePipe, FilterDropdownComponent, LoadStateComponent, RaidDifficultySwitchComponent, TapTooltipDirective, GlideDirective],
+  imports: [RouterLink, DecimalPipe, DateLabelPipe, FilterDropdownComponent, LoadStateComponent, RaidDifficultySwitchComponent, TapTooltipDirective, GlideDirective],
   templateUrl: './raid-logs-traits-page.component.html',
   styleUrls: [
     './raid-logs-traits-page.component.scss',

@@ -91,7 +91,7 @@ describe('playedSinceLegionRows', () => {
 
 describe('launchLabel', () => {
   it('shows the launch in server time', () => {
-    expect(launchLabel('2026-07-15T07:00:00.000Z')).toBe('15 July 2026, 09:00');
+    expect(launchLabel('2026-07-15T07:00:00.000Z')).toBe('15 Jul 2026, 09:00');
   });
 });
 

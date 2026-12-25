@@ -67,11 +67,11 @@ describe('change labels', () => {
     expect(rankChangeLabel(3)).toBe('Climbed 3 ranks since the last scan');
     expect(rankChangeLabel(-1)).toBe('Fell 1 rank since the last scan');
     expect(rankChangeLabel(1240)).toBe('Climbed 1,240 ranks since the last scan');
-    expect(rankChangeLabel(2, 'since Oct 26')).toBe('Climbed 2 ranks since Oct 26');
+    expect(rankChangeLabel(2, 'since 26 Oct')).toBe('Climbed 2 ranks since 26 Oct');
   });
 
   it('says how much a value changed', () => {
     expect(valueChangeLabel(-12, 'rating')).toBe('−12 rating since the last scan');
-    expect(valueChangeLabel(3, 'games', 'since Oct 26')).toBe('+3 games since Oct 26');
+    expect(valueChangeLabel(3, 'games', 'since 26 Oct')).toBe('+3 games since 26 Oct');
   });
 });

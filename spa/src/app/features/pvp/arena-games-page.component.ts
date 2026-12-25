@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe, NgTemplateOutlet, PercentPipe } from '@angular/common';
+import { DecimalPipe, NgTemplateOutlet, PercentPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -39,6 +39,8 @@ import {
   sortArenaRows,
   toArenaRows
 } from './arena-games';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
+import { SERVER_TIME_ZONE } from '../../shared/time-format';
 import { GlideDirective } from '../../shared/motion/glide.directive';
 import { DataFileService } from '../../core/data-file.service';
 import { injectQueryParamMap, injectReplaceUrl, parsePage } from '../../core/url-state';
@@ -72,7 +74,7 @@ const SORT_COLUMNS: readonly SortColumn[] = [
   styleUrls: ['./arena-games-page.component.scss'],
   imports: [
     GlideDirective,
-    DatePipe,
+    DateLabelPipe,
     DecimalPipe,
     FilterDropdownComponent,
     NgTemplateOutlet,
@@ -146,6 +148,7 @@ export class ArenaGamesPageComponent implements OnInit {
     return dataset ? arenaRatingChanges(dataset, this.minGames()) : new Map<string, ScanChange>();
   });
   readonly hasChanges = computed(() => this.changes().size > 0);
+  readonly serverTimeZone = SERVER_TIME_ZONE;
   readonly changesSince = computed(() => this.hasChanges() ? this.dataset()?.previousGeneratedAt : undefined);
   readonly showRankChanges = computed(() =>
     this.hasChanges() && !this.filtered() && this.sortKey() === 'rating' && this.sortDirection() === 'desc'

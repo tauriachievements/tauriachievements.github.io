@@ -1,3 +1,5 @@
+import { dateLabel } from '../../shared/date-format';
+import { SERVER_TIME_ZONE } from '../../shared/time-format';
 import { ArenaPlayer } from './arena-games';
 import { RatedBattlegroundMatch, RatedBattlegroundMember, getWinningSide } from './rated-battleground-stats';
 import { RosterPlayer } from './rated-bg-picker';
@@ -47,6 +49,10 @@ export interface RatedBgStatistics {
 
 export type RatedBgStatisticsSortKey = 'games' | 'wins' | 'losses' | 'winRate' | 'currentMmr' | 'currentRating';
 export type RatedBgStatisticsSortDirection = 'asc' | 'desc';
+
+export function formatSessionRange(session: RatedBgSession): string {
+  return `${dateLabel(session.start, 'dateTime', SERVER_TIME_ZONE)}–${dateLabel(session.end, 'time', SERVER_TIME_ZONE)}`;
+}
 
 export function sortRatedBgStatisticsRows(
   rows: readonly RatedBgStatisticsRow[],

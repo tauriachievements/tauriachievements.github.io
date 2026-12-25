@@ -25,7 +25,7 @@
       <div class="results-heading">
         <div>
           <p class="eyebrow">{{ scan.isLatest ? 'Latest scan' : 'Scan' }}</p>
-          <h2><time [attr.datetime]="scan.key">{{ scan.scannedAt | date:'MMM d, y, HH:mm' }}</time> <span class="zone">{{ timeZoneLabel() }}</span></h2>
+          <h2><time [attr.datetime]="scan.key">{{ scan.scannedAt | dateLabel:'dateTime' }}</time> <span class="zone">{{ timeZoneLabel() }}</span></h2>
         </div>
         <strong>{{ scan.count }}</strong>
       </div>

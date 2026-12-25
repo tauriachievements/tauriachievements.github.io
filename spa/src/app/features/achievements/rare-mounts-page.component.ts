@@ -1,10 +1,11 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, Injector, OnInit, afterNextRender, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DataFileService } from '../../core/data-file.service';
 import { getLocalTimeZoneLabel } from '../../core/time-zone-label';
 import { getArmoryUrl } from '../../game/armory';
 import { getClassColor } from '../../game/class-colors';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { PagerComponent } from '../../shared/pager.component';
 import { pageCount, pageSlice } from '../../shared/pager';
 import { SkeletonComponent } from '../../shared/skeleton.component';
@@ -16,7 +17,7 @@ const OWNERS_PAGE_SIZE = 50;
   selector: 'app-rare-mounts-page',
   templateUrl: './rare-mounts-page.component.html',
   styleUrls: ['./rare-items-page.component.scss', './rare-mounts-page.component.scss'],
-  imports: [DecimalPipe, DatePipe, PagerComponent, SkeletonComponent],
+  imports: [DecimalPipe, DateLabelPipe, PagerComponent, SkeletonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RareMountsPageComponent implements OnInit {
