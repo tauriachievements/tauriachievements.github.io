@@ -4,8 +4,7 @@
       <path d="M4 34 L8 10 L22 22 L32 4 L42 22 L56 10 L60 34 Z" />
       <rect x="4" y="35" width="56" height="4" rx="1" />
     </svg>
-    <p class="eyebrow">Hall of Fame</p>
-    <h1>Season Champions</h1>
+    <h1><span class="visually-hidden">Hall of Fame: </span>Season Champions</h1>
 
     @if (season(); as season) {
       <div class="season-bar">
@@ -43,7 +42,7 @@
       <h2 id="gladiators-heading" class="section-heading">Gladiators</h2>
       <div class="title-cards">
         @for (card of arenaCards(); track card.bracket) {
-          <article class="title-card" [class]="'title-' + card.slug" appSpotlight>
+          <article class="title-card" [class]="'title-' + card.slug">
             <header class="title-head">
               <span class="bracket">{{ card.bracket }}</span>
               <h3>{{ card.title }}</h3>
@@ -76,7 +75,7 @@
         <h2 [id]="'role-' + group.role" class="section-heading">{{ group.label }}</h2>
         <div class="plaques">
           @for (plaque of group.plaques; track plaque.spec.id) {
-            <article class="plaque" [style.--class-color]="'var(--class-' + plaque.spec.classId + ')'" appSpotlight>
+            <article class="plaque" [style.--class-color]="'var(--class-' + plaque.spec.classId + ')'">
               <header class="plaque-head">
                 <img class="spec-art" [src]="plaque.art" alt="" width="44" height="44" loading="lazy" />
                 <div class="plaque-title">
@@ -102,18 +101,18 @@
 
     @if (records(); as records) {
       <section class="hall-section" aria-labelledby="records-heading">
-        <h2 id="records-heading" class="section-heading">Fastest Guilds</h2>
+        <h2 id="records-heading" class="section-heading">Fastest guilds</h2>
         <p class="section-note">{{ records.raid }} on {{ records.difficulty }}</p>
         <div class="records">
-          <article class="record clear-record" appSpotlight>
+          <article class="record clear-record">
             <header class="record-head">
               <svg class="record-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="14" r="8" />
                 <path d="M12 14V9.5M9 2.5h6M12 2.5v3.5M18.5 6.5l1.5-1.5" />
               </svg>
               <div class="record-title">
-                <p class="record-kicker">Fastest full clear</p>
-                <h3>{{ records.raid }}</h3>
+                <h3>Fastest full clear</h3>
+                <p class="record-raid">{{ records.raid }}</p>
               </div>
             </header>
             @if (records.clear; as clear) {
@@ -124,7 +123,7 @@
             }
           </article>
           @for (boss of records.bosses; track boss.name) {
-            <article class="record boss-record" appSpotlight>
+            <article class="record boss-record">
               <header class="record-head">
                 <img class="boss-portrait" [src]="boss.portrait" alt="" width="44" height="44" loading="lazy" />
                 <h3>{{ boss.name }}</h3>

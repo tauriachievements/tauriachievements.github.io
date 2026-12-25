@@ -156,16 +156,12 @@ export function quoteSpans(quotes: readonly string[]): number[] {
   return spans;
 }
 
-const CURRENCY_ICONS: Record<DonationCurrency, string> = {
-  eur: '💶',
-  usd: '💵',
-  credits: '💠',
-  gold: '🪙'
+export const CURRENCY_ICON_PATHS: Record<DonationCurrency, string> = {
+  eur: 'M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2',
+  usd: 'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+  credits: 'M6 3h12l4 6-10 13L2 9ZM11 3 8 9l4 13 4-13-3-6M2 9h20',
+  gold: 'M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0ZM18.1 10.4A6 6 0 1 1 10.3 18M7 6h1v4M16.7 13.9l.7.7-2.8 2.8'
 };
-
-export function donationIcon(currency: DonationCurrency): string {
-  return CURRENCY_ICONS[currency];
-}
 
 export function formatDonation({ amount, currency }: Donation): string {
   if (currency === 'eur' || currency === 'usd') {

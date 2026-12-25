@@ -1,38 +1,17 @@
-@use '../../shared/mythic-plus-shared' as shared;
+@use '../../shared/tokens' as *;
 
-$gold: #f7b500;
-$gold-soft: #ffd36b;
-$blurple: #5865f2;
-$text: #e6e6e6;
-$muted: #9aa0ab;
-$line: rgba(255, 255, 255, .07);
-$mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, monospace;
+$discord: #5865f2;
+$discord-hover: #4752c4;
+$discord-text: #ffffff;
 
 :host { display: block; width: 100%; }
 
 .support-page {
-  position: relative;
-  isolation: isolate;
   width: min(1200px, 100%);
   margin: 0 auto;
-  padding: 50px 16px 32px;
-  color: $text;
+  padding: ($space-48 + $space-16) $space-16 $space-32;
+  color: $text-primary;
   line-height: 1.5;
-}
-
-.support-page::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
-  height: 560px;
-  background:
-    radial-gradient(520px 240px at 22% 8%, rgba($gold, .12), rgba($gold, 0) 70%),
-    radial-gradient(480px 240px at 82% 18%, rgba($blurple, .14), rgba($blurple, 0) 70%),
-    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 28px 28px;
-  mask-image: radial-gradient(ellipse 75% 100% at 50% 0%, #000 35%, transparent 80%);
-  pointer-events: none;
 }
 
 .bento {
@@ -43,7 +22,7 @@ $mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, monospace;
     'hero perks'
     'words supporters'
     'words .';
-  gap: 12px;
+  gap: $space-16;
 }
 
 .hero { grid-area: hero; }
@@ -52,100 +31,55 @@ $mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, monospace;
 .supporters-panel { grid-area: supporters; align-self: start; }
 
 .panel {
-  position: relative;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background:
-    linear-gradient(180deg, rgba(24, 24, 30, .92), rgba(14, 14, 18, .94)) padding-box,
-    linear-gradient(140deg, rgba($gold, .38), $line 32%, $line 68%, rgba($blurple, .34)) border-box;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, .45);
+  padding: $space-16;
+  border: 1px solid $hairline;
+  border-radius: $radius-card;
+  background: $surface-card;
 }
 
 .hero {
-  padding: 20px 22px 22px;
-  background:
-    radial-gradient(420px 220px at 0% 0%, rgba($gold, .12), rgba($gold, 0) 70%) padding-box,
-    linear-gradient(180deg, rgba(24, 24, 30, .92), rgba(14, 14, 18, .94)) padding-box,
-    linear-gradient(140deg, rgba($gold, .38), $line 32%, $line 68%, rgba($blurple, .34)) border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: $space-24;
 
   h1 {
-    margin-bottom: 8px;
-    background: linear-gradient(90deg, #fff 35%, $gold-soft);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-size: 1.85rem;
-    letter-spacing: -.01em;
-    line-height: 1.15;
+    margin-bottom: $space-12;
+    color: $gold;
+    font-size: $size-3xl;
+    line-height: 1.2;
   }
 }
 
-.hero-edge {
-  position: absolute;
-  top: -1px;
-  right: -1px;
-  left: -1px;
-  height: 1px;
-  background: linear-gradient(90deg, rgba($gold, 0) 12%, $gold 50%, rgba($gold, 0) 88%);
-  pointer-events: none;
-}
-
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-  padding: 3px 10px 3px 8px;
-  border: 1px solid rgba($gold, .3);
-  border-radius: 999px;
-  background: rgba($gold, .08);
-  color: $gold-soft;
-  font-family: $mono;
-  font-size: .66rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.kicker-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: $gold;
-}
-
 .lead {
-  margin-bottom: 6px;
-  color: #c9ccd4;
-  font-size: .95rem;
-  text-wrap: balance;
+  max-width: 640px;
+  margin-bottom: $space-8;
+  color: $text-primary;
+  font-size: $size-lg;
 }
 
 .closing {
-  margin-bottom: 16px;
-  color: $muted;
-  font-size: .85rem;
+  margin-bottom: $space-20;
+  color: $text-muted;
+  font-size: $size-md;
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: $space-8;
   min-height: 40px;
-  padding: 0 16px;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #6b75ff, #4e59e8);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 6px 22px rgba($blurple, .38);
-  color: #fff;
-  font-size: .9rem;
-  font-weight: 700;
+  padding: 0 $space-16;
+  border-radius: $radius-control;
+  background: $discord;
+  color: $discord-text;
+  font-size: $size-md;
+  font-weight: $weight-bold;
   text-decoration: none;
-  transition: box-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) ease;
 
-  &:hover {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 8px 30px rgba($blurple, .55);
-    transform: translateY(-1px);
-  }
+  &:hover { background: $discord-hover; }
 
   &:focus-visible {
     outline: 2px solid $gold;
@@ -159,127 +93,83 @@ $mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, monospace;
   fill: currentColor;
 }
 
-.cta-arrow {
-  font-size: .85rem;
-  opacity: .8;
-  transition: transform var(--dur-fast) var(--ease-out);
-
-  .cta:hover & { transform: translate(2px, -2px); }
-}
-
 .perks {
   display: grid;
   grid-template-rows: auto 1fr;
-  gap: 12px;
+  gap: $space-16;
   list-style: none;
 }
 
 .perk {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 14px 16px;
-  color: #cfd2d9;
-  font-size: .88rem;
+  color: $text-secondary;
+  font-size: $size-md;
 
-  strong { color: $gold-soft; }
+  strong { color: $text-primary; }
 }
 
 .perk-label {
-  margin-bottom: 6px;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  line-height: 1.2;
+  margin-bottom: $space-8;
+  color: $text-primary;
+  font-size: $size-lg;
+  line-height: 1.25;
 }
 
-.perk .supporter-rank { color: #ff0000; }
-
-.character-name {
-  padding: 0 6px;
-  border: 1px solid rgba($gold, .25);
-  border-radius: 4px;
-  background: rgba($gold, .1);
-  white-space: nowrap;
-}
-
-.supporters-panel,
-.words-panel { padding: 14px 16px 16px; }
+.character-name { white-space: nowrap; }
 
 .panel-head {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: baseline;
+  gap: $space-12;
 
   h2 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #fff;
-    font-size: 1rem;
-    letter-spacing: .02em;
-
-    &::before {
-      content: '';
-      width: 3px;
-      height: 14px;
-      border-radius: 2px;
-      background: $gold;
-      box-shadow: 0 0 8px rgba($gold, .7);
-    }
+    color: $text-primary;
+    font-size: $size-lg;
+    line-height: 1.25;
   }
 }
 
 .panel-meta {
   margin-left: auto;
-  color: $muted;
-  font-family: $mono;
-  font-size: .68rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  color: $text-muted;
+  font-size: $size-xs;
 }
 
 .panel-sub {
-  color: $muted;
-  font-size: .8rem;
+  color: $text-muted;
+  font-size: $size-sm;
 }
 
 .supporters {
-  margin-top: 12px;
-  border-top: 1px solid $line;
+  margin-top: $space-12;
+  border-top: 1px solid $hairline;
   list-style: none;
 }
 
 .supporter {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
-  padding: 8px 4px;
-  border-bottom: 1px solid $line;
-}
-
-.supporter-icon,
-.supporter-slot-plus {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  line-height: 1;
+  gap: $space-12;
+  min-height: 48px;
+  padding-block: $space-8;
+  border-bottom: 1px solid $hairline;
 }
 
 .supporter-icon {
-  border: 1px solid $line;
-  background: rgba(255, 255, 255, .04);
-  font-size: .95rem;
+  width: 18px;
+  height: 18px;
+  justify-self: center;
+  fill: none;
+  stroke: $text-muted;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
 .supporter-name {
-  color: $gold;
-  font-size: .92rem;
-  font-weight: 700;
+  color: $text-primary;
+  font-size: $size-md;
+  font-weight: $weight-bold;
   overflow-wrap: anywhere;
 }
 
@@ -293,68 +183,61 @@ $mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, monospace;
 
 .name-sep {
   margin: 0 .35em;
-  color: $muted;
-  font-weight: 400;
+  color: $text-muted;
+  font-weight: $weight-regular;
 }
 
 .supporter-amount {
-  color: #fff;
-  font-family: $mono;
-  font-size: .82rem;
+  color: $text-primary;
+  font-size: $size-md;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .supporter-slot {
-  display: flex;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-  padding: 6px 4px;
-  border: 1px dashed rgba($gold, .28);
-  border-radius: 8px;
-  color: $muted;
-  font-size: .82rem;
+  gap: $space-12;
+  min-height: 48px;
+  color: $text-secondary;
+  font-size: $size-md;
   text-decoration: none;
-  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background var(--dur-fast) ease;
+  transition: color var(--dur-fast) ease;
 
-  &:hover {
-    border-color: rgba($gold, .6);
-    background: rgba($gold, .05);
-    color: #fff;
-  }
+  &:hover { color: $text-primary; }
 
   &:focus-visible {
+    border-radius: $radius-control;
     outline: 2px solid $gold;
-    outline-offset: 2px;
   }
 }
 
 .supporter-slot-plus {
-  border: 1px dashed rgba($gold, .4);
   color: $gold;
-  font-family: $mono;
+  font-size: $size-lg;
+  line-height: 1;
+  text-align: center;
 }
 
 .quotes {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  margin-top: 12px;
+  margin-top: $space-12;
   grid-auto-flow: row dense;
-  gap: 8px;
+  gap: $space-8;
 }
 
 .quote {
   grid-column: span var(--span, 3);
   margin: 0;
-  padding: 8px 12px 9px;
-  border: 1px solid $line;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, .025);
+  padding: $space-12 $space-16;
+  border-radius: $radius-control;
+  background: $surface-raised;
 
   p {
-    color: #dfe1e6;
-    font-size: .88rem;
+    color: $text-primary;
+    font-size: $size-md;
     line-height: 1.5;
 
     &::first-letter { text-transform: uppercase; }
@@ -362,20 +245,18 @@ $mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, monospace;
 
   figcaption {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid $line;
+    align-items: baseline;
+    gap: $space-8;
+    margin-bottom: $space-4;
   }
 
   cite {
     min-width: 0;
     overflow: hidden;
-    color: $gold;
-    font-size: .85rem;
+    color: $text-primary;
+    font-size: $size-md;
     font-style: normal;
-    font-weight: 700;
+    font-weight: $weight-bold;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -384,37 +265,13 @@ $mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, monospace;
 .quote-from {
   flex-shrink: 0;
   margin-left: auto;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: rgba($gold, .12);
-  color: $gold;
-  font-family: $mono;
-  font-size: .62rem;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-
-  &.is-discord {
-    background: rgba($blurple, .18);
-    color: #b4baff;
-  }
-
-  &.is-stoat {
-    background: rgba(255, 255, 255, .08);
-    color: #d6d9e0;
-  }
+  color: $text-muted;
+  font-size: $size-xs;
 }
-
-.hero,
-.supporters-panel,
-.words-panel { @include shared.spotlight-card($lift: false); }
-
-.perk,
-.quote { @include shared.spotlight-card; }
 
 @media (prefers-reduced-motion: reduce) {
   .cta,
-  .cta-arrow { transition: none; }
+  .supporter-slot { transition: none; }
 }
 
 @media (max-width: 960px) {
@@ -431,10 +288,16 @@ $mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, Menlo, monospace;
 }
 
 @media (max-width: 640px) {
-  .support-page { padding: 42px 10px 24px; }
-  .hero { padding: 16px 14px 18px; }
-  .hero h1 { font-size: 1.45rem; }
-  .perks { grid-template-columns: minmax(0, 1fr); }
+  .support-page { padding: $space-48 $space-12 $space-24; }
+  .bento { gap: $space-12; }
+  .hero { padding: $space-16; }
+  .hero h1 { font-size: $size-2xl; }
+
+  .perks {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-12;
+  }
+
   .quotes { grid-template-columns: minmax(0, 1fr); }
   .quote { grid-column: 1 / -1; }
 

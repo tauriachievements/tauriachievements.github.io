@@ -1,16 +1,14 @@
 <main class="addon-page" appScrollRise=".section-head, .feature, .feature-shot, .closing">
   <section class="hero" aria-labelledby="addon-title">
-    <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Free addon for Legion on Tauri</p>
     <h1 id="addon-title">Legion Key History</h1>
     <p class="lead">
-      Raider.IO-style Mythic+ scores and leaderboards for Evermoon, Tauri and Warriors of Darkness,
-      right inside your game. Plus a journal of every key you run.
+      A free Legion addon with Raider.IO-style Mythic+ scores and leaderboards for Evermoon, Tauri and
+      Warriors of Darkness, right inside your game. Plus a journal of every key you run.
     </p>
 
     <ng-container *ngTemplateOutlet="downloadButton" />
     <p class="download-note">
-      Windows, Mac and Linux <span aria-hidden="true">·</span>
-      <button type="button" class="setup-link" (click)="showSetup(setup)">One-time setup<span class="tap-area" aria-hidden="true"></span></button>, then it updates itself
+      Windows, Mac and Linux <span aria-hidden="true">· </span><button type="button" class="setup-link" (click)="showSetup(setup)">One-time setup<span class="tap-area" aria-hidden="true"></span></button>, then it updates itself
     </p>
   </section>
 
@@ -68,7 +66,7 @@
     <div class="features-body">
       <ul class="feature-list">
         @for (feature of features; track feature) {
-          <li class="feature" appSpotlight>
+          <li class="feature">
             <h3>{{ feature.title }}</h3>
             <p>{{ feature.text }}</p>
           </li>
@@ -89,7 +87,7 @@
   </section>
 
   <section class="setup" id="setup" #setup tabindex="-1" aria-labelledby="closing-title">
-    <div class="closing" appSpotlight>
+    <div class="closing">
       <h2 id="closing-title">Set it up once</h2>
 
       <ol class="setup-steps">

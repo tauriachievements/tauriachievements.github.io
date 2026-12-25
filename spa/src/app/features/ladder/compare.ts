@@ -39,10 +39,10 @@ export function getClassName(classId: number): string {
 
 export function buildPlayerComparison(a: RankedLadderPlayer, b: RankedLadderPlayer): ComparisonResult {
   const rows: ComparisonRow[] = [
-    metricRow('Achievement Points', a.achievementPoints, b.achievementPoints, 'higher'),
-    metricRow('Achievement Rank', a.achievementRank, b.achievementRank, 'lower'),
-    metricRow('Honorable Kills', a.honorableKills, b.honorableKills, 'higher'),
-    metricRow('Honorable Kill Rank', a.honorableKillRank, b.honorableKillRank, 'lower'),
+    metricRow('Achievement points', a.achievementPoints, b.achievementPoints, 'higher'),
+    metricRow('Achievement rank', a.achievementRank, b.achievementRank, 'lower'),
+    metricRow('Honorable kills', a.honorableKills, b.honorableKills, 'higher'),
+    metricRow('Honorable kill rank', a.honorableKillRank, b.honorableKillRank, 'lower'),
     metricRow('Appearances', a.appearanceCount, b.appearanceCount, 'higher'),
     infoRow(
       'Class',

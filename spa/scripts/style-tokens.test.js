@@ -177,3 +177,29 @@ test("no page restyles the Reset button, the segmented switches or the dropdown"
   const compact = filesUnder("app", ".html").filter((file) => /<app-filter-dropdown\b[^>]*\[compact\]/.test(read(file)));
   assert.deepEqual(compact, []);
 });
+
+const PLAIN_PAGES = [
+  "app/features/hall-of-fame/hall-of-fame-page.component.scss",
+  "app/features/ladder/compare-page.component.scss",
+  "app/features/mythic-plus/legion-key-history-page.component.scss",
+  "app/features/support/support-page.component.scss",
+  "app/features/support/support-page.motion.scss",
+];
+const DECORATION = /(?:gradient\(|background-clip:\s*text|text-shadow:|box-shadow:(?! 0 \d+px \d+px rgba\(0, 0, 0)|drop-shadow\(|text-transform:\s*uppercase|letter-spacing:|monospace)/;
+
+test("Hall of Fame, Compare, Support and the addon page have no gradients, glows or capitals", () => {
+  const decorated = PLAIN_PAGES.flatMap((file) =>
+    read(file)
+      .split(/\r?\n/)
+      .filter((line) => DECORATION.test(line) && !line.includes("::first-letter"))
+      .map((line) => `${file}: ${line.trim()}`)
+  );
+  assert.deepEqual(decorated, []);
+});
+
+test("no template holds an emoji", () => {
+  const emoji = filesUnder("app", ".html").flatMap((file) =>
+    [...read(file).matchAll(/\p{Emoji_Presentation}/gu)].map(([symbol]) => `${file}: ${symbol}`)
+  );
+  assert.deepEqual(emoji, []);
+});

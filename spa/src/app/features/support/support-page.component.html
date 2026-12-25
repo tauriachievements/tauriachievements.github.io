@@ -1,8 +1,6 @@
 <main class="support-page">
   <div class="bento" appScrollRise=".perk, .panel-head, .supporter, .supporter-slot, .quote">
-    <section class="panel hero" appSpotlight aria-labelledby="support-title">
-      <span class="hero-edge" aria-hidden="true"></span>
-      <p class="kicker" appDecode [decodeDelay]="150"><span class="kicker-dot" aria-hidden="true"></span>Community project</p>
+    <section class="panel hero" aria-labelledby="support-title">
       <h1 id="support-title" appDecode [decodeDelay]="200">Support Tauri Achievements</h1>
       <p class="lead" appDecode [decodeDelay]="300">
         If you enjoy the website and appreciate the work that goes into keeping it useful, accurate,
@@ -11,7 +9,7 @@
       </p>
       <p class="closing" appDecode [decodeDelay]="450">
         Every contribution is appreciated but highly optional. Thank you for being part of the
-        community! <span aria-hidden="true">💪</span>
+        community!
       </p>
       <a class="cta" [href]="discordUrl" target="_blank" rel="noopener noreferrer" appDecode [decodeDelay]="550">
         <svg class="cta-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -23,14 +21,14 @@
     </section>
 
     <ul class="perks">
-      <li class="panel perk" appSpotlight appDecode [decodeDelay]="300">
+      <li class="panel perk" appDecode [decodeDelay]="300">
         <h2 class="perk-label">Supporter rank</h2>
         <p>
           As a thank-you, everyone who contributes receives a special
-          <strong class="supporter-rank">supporter rank</strong> on our Discord server.
+          <strong>supporter rank</strong> on our Discord server.
         </p>
       </li>
-      <li class="panel perk" appSpotlight appDecode [decodeDelay]="400">
+      <li class="panel perk" appDecode [decodeDelay]="400">
         <h2 class="perk-label">How to support</h2>
         <p>
           You can support the project through <strong>PayPal</strong> or <strong>Tauri Credits</strong>.
@@ -39,7 +37,7 @@
       </li>
     </ul>
 
-    <section class="panel supporters-panel" appSpotlight aria-labelledby="supporters-title">
+    <section class="panel supporters-panel" aria-labelledby="supporters-title">
       <header class="panel-head" appDecode [decodeDelay]="400">
         <h2 id="supporters-title">Supporters</h2>
         <span class="panel-meta">{{ donations.length }} total</span>
@@ -52,7 +50,7 @@
             [style.--i]="i"
             appDecode
             [decodeDelay]="500 + i * 80">
-            <span class="supporter-icon" aria-hidden="true">{{ donation.icon }}</span>
+            <svg class="supporter-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path [attr.d]="donation.iconPath" /></svg>
             <span class="supporter-name">
               <ng-container *ngTemplateOutlet="nameList; context: { $implicit: donation.names }" />
             </span>
@@ -66,7 +64,7 @@
       </a>
     </section>
 
-    <section class="panel words-panel" appSpotlight aria-labelledby="kind-words-title">
+    <section class="panel words-panel" aria-labelledby="kind-words-title">
       <header class="panel-head" appDecode [decodeDelay]="350">
         <h2 id="kind-words-title">Kind words</h2>
         <p class="panel-sub">What players have said about the site.</p>
@@ -77,7 +75,7 @@
         @for (testimonial of testimonials; track testimonial; let i = $index) {
           <figure
             class="quote"
-            appSpotlight
+           
             [style.--span]="testimonial.span"
             [style.--i]="i"
             appDecode

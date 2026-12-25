@@ -1,9 +1,6 @@
 <div class="compare-container">
   @if (!loadError()) {
-    <section class="compare-header">
-      <h1 class="page-name">Player comparison</h1>
-      <p>Put two characters head to head</p>
-    </section>
+    <h1 class="page-name">Player comparison</h1>
   }
 
   @if (isLoading()) {
@@ -40,7 +37,7 @@
             <input
               type="text"
               class="slot-search-input"
-              placeholder="Search character A..."
+              placeholder="Search character A"
               aria-label="Search character A"
               [value]="searchA()"
               (input)="onSearch('a', $any($event.target).value)" />
@@ -59,7 +56,7 @@
       </div>
 
       <div class="compare-vs">
-        <span class="vs-label">VS</span>
+        <span class="vs-label">vs</span>
         @if (bothSelected()) {
           <button type="button" class="vs-swap" aria-label="Swap sides" (click)="swap()">⇄</button>
         }
@@ -85,7 +82,7 @@
             <input
               type="text"
               class="slot-search-input"
-              placeholder="Search character B..."
+              placeholder="Search character B"
               aria-label="Search character B"
               [value]="searchB()"
               (input)="onSearch('b', $any($event.target).value)" />

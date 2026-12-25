@@ -43,7 +43,7 @@ describe('buildPlayerComparison', () => {
       ranked({ achievementPoints: 18000 })
     );
 
-    expect(metric(result, 'Achievement Points').outcome).toBe('a');
+    expect(metric(result, 'Achievement points').outcome).toBe('a');
   });
 
   it('awards rank metrics to the lower (better) rank', () => {
@@ -52,7 +52,7 @@ describe('buildPlayerComparison', () => {
       ranked({ achievementRank: 2 })
     );
 
-    expect(metric(result, 'Achievement Rank').outcome).toBe('b');
+    expect(metric(result, 'Achievement rank').outcome).toBe('b');
   });
 
   it('treats equal metric values as a tie', () => {
@@ -61,7 +61,7 @@ describe('buildPlayerComparison', () => {
       ranked({ honorableKills: 1000 })
     );
 
-    expect(metric(result, 'Honorable Kills').outcome).toBe('tie');
+    expect(metric(result, 'Honorable kills').outcome).toBe('tie');
   });
 
   it('compares appearance totals as a higher-is-better metric', () => {
@@ -80,8 +80,8 @@ describe('buildPlayerComparison', () => {
       ranked({ achievementPoints: 13390, honorableKills: 34597 })
     );
 
-    expect(metric(result, 'Achievement Points').difference).toBe(5725);
-    expect(metric(result, 'Honorable Kills').difference).toBe(36291);
+    expect(metric(result, 'Achievement points').difference).toBe(5725);
+    expect(metric(result, 'Honorable kills').difference).toBe(36291);
   });
 
   it('does not include recent movement rows', () => {

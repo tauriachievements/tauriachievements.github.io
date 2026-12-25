@@ -912,8 +912,20 @@ button or switch its own colours, border, text or height.
 - **Controls.** `app-filter-dropdown`, `filter-reset`, `segmented-switch`, `filter-input` and
   `app-pager`. A page sets their width and order, nothing else.
 
-These keep their own look: Hall of Fame, AP Chest Looters, Support, the addon page and the
-Christmas giveaway. The raid race pages have no `h1`, because their banner names the race. The
+Hall of Fame, Support and the addon page show a headline, a solid gold `h1` of 32 px (24 on
+phones), and Compare a hidden `page-name`. All four are drawn with the shared values:
+
+- no gradient, glow, capitals, wide letter spacing or badge above a title;
+- one highlight each: the class-coloured spec cards on Hall of Fame, with a flat gold crown above
+  the title (owner's decision), the numbers in gold on Compare, the screenshot on the addon page;
+- a gold or class-coloured line on top of a card marks an award or a spec, and a faction-coloured
+  one a character's faction;
+- the currency icons on Support are the SVG paths in `CURRENCY_ICON_PATHS` (`support.ts`).
+
+`scripts/style-tokens.test.js` fails when decoration comes back to these four, or when any
+template holds an emoji. Players' quotes on Support keep theirs, because they live in `support.ts`.
+
+AP Chest Looters keeps its joke look and the Christmas giveaway its festive one. The raid race pages have no `h1`, because their banner names the race. The
 small `.mini-table` on the explainer pages is an example in running text, so its rows stay low.
 
 ## Template and test gotchas
