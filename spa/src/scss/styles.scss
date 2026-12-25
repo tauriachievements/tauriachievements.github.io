@@ -58,6 +58,13 @@ body {
   overflow-wrap: anywhere;
 }
 
+.section-title {
+  color: $text-primary;
+  font-size: $size-lg;
+  font-weight: $weight-bold;
+  line-height: 1.3;
+}
+
 .page-name { @include hidden-visually; }
 
 :where(app-root img:not([data-loaded])) {

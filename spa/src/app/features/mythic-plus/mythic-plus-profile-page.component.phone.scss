@@ -16,7 +16,7 @@
     padding: 12px 12px 6px;
   }
 
-  .profile-crest { width: 56px; height: 56px; padding: 1px; border-radius: 8px; }
+  .profile-crest { width: 56px; height: 56px; padding: 1px; }
   .profile-identity { align-self: center; }
 
   .profile-score {
@@ -24,8 +24,6 @@
     align-items: baseline;
     gap: 10px;
   }
-
-  .profile-score-value { font-size: 1.8rem; }
 
   .scan-score-tooltip {
     top: calc(100% + 8px);

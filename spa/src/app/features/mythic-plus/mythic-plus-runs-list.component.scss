@@ -33,22 +33,22 @@
   height: 32px;
   margin: -4px auto;
   border: 0;
-  border-radius: 4px;
+  border-radius: $radius-control;
   background: none;
-  color: #fff;
+  color: $text-primary;
   cursor: pointer;
 
   &:focus-visible { outline: 2px solid $gold; }
 }
 
-.col-rank { font-size: 1.1rem; font-weight: 600; }
-.col-rank.unranked, .card-rank.unranked { color: #8a8a8a; }
+.col-rank { font-size: $size-lg; font-weight: $weight-bold; }
+.col-rank.unranked, .card-rank.unranked { color: $text-muted; }
 .invalid-tag { @include invalid-tag; }
-.col-dungeon { font-size: .8rem; font-weight: 700; }
-.col-level { color: #fff; font-size: 1rem; font-weight: 600; }
+.col-dungeon { font-size: $size-sm; font-weight: $weight-bold; }
+.col-level { color: $text-primary; font-size: $size-lg; font-weight: $weight-bold; }
 .col-time, .col-score { font-variant-numeric: tabular-nums; }
-.col-score { color: #fff; font-size: .95rem; }
-.depleted .col-level, .depleted .col-time, .depleted .col-completed { color: #8a8a8a; }
+.col-score { color: $text-primary; font-size: $size-lg; }
+.depleted .col-level, .depleted .col-time, .depleted .col-completed { color: $text-muted; }
 
 .affix {
   position: relative;
@@ -69,7 +69,7 @@
   position: relative;
   margin: 0 5px 0 -5px;
   padding: 8px 5px;
-  font-size: .85rem;
+  font-size: $size-md;
   text-decoration: none;
 
   .member-tooltip { bottom: calc(100% - 2px); }
@@ -105,7 +105,7 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px 4px 4px;
-  font-size: .85rem;
+  font-size: $size-md;
   white-space: nowrap;
   transform: translateX(-50%);
 
@@ -127,17 +127,17 @@
   place-items: center;
   width: 22px;
   height: 22px;
-  border: 1px solid #555;
+  border: 1px solid $hairline;
   border-radius: 50%;
-  background: #0c0c0c;
+  background: $surface-page;
 
   svg { width: 12px; height: 12px; fill: currentColor; }
-  &.tank { color: #6ea8ff; }
-  &.healer { color: #3ecf5e; }
-  &.dps { color: #e5484d; }
+  &.tank { color: $role-tank; }
+  &.healer { color: $role-healer; }
+  &.dps { color: $role-dps; }
 }
 
-.empty-row td { height: 120px; color: #9a9a9a; white-space: normal; }
+.empty-row td { height: 120px; color: $text-muted; white-space: normal; }
 
 .run-cards {
   margin: 0;
@@ -164,7 +164,7 @@
   padding: 8px 12px 8px 8px;
   border: 0;
   background: none;
-  color: #e0e0e0;
+  color: $text-primary;
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -174,8 +174,8 @@
 
 .card-rank {
   min-width: calc(var(--rank-width, 1) * 1ch);
-  font-size: clamp(.8rem, calc(4.2rem / var(--rank-width, 1)), 1.05rem);
-  font-weight: 700;
+  font-size: clamp($size-sm, calc(4.2rem / var(--rank-width, 1)), $size-lg);
+  font-weight: $weight-bold;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -188,31 +188,31 @@
   gap: 8px;
   white-space: nowrap;
 
-  .level { color: #fff; font-size: 1rem; font-weight: 600; }
+  .level { color: $text-primary; font-size: $size-lg; font-weight: $weight-bold; }
 }
 
-.card-dungeon-icon { width: 20px; height: 20px; flex: none; border-radius: 3px; }
-.card-dungeon { min-width: 2.6em; font-size: .8rem; font-weight: 700; }
-.card-time { color: #bdbdbd; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.card-dungeon-icon { width: 20px; height: 20px; flex: none; border-radius: $radius-control; }
+.card-dungeon { min-width: 2.6em; font-size: $size-sm; font-weight: $weight-bold; }
+.card-time { color: $text-secondary; font-size: $size-sm; font-variant-numeric: tabular-nums; }
 
 .depleted {
-  .card-line .level, .card-time { color: #8a8a8a; }
+  .card-line .level, .card-time { color: $text-muted; }
 }
 
 .card-roster {
   display: flex;
   flex-wrap: wrap;
   gap: 0 10px;
-  font-size: .8rem;
-  font-weight: 600;
+  font-size: $size-sm;
+  font-weight: $weight-bold;
   line-height: 1.4;
 }
 
 .card-member { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.card-score { min-width: 4.5ch; color: #fff; font-size: .95rem; text-align: center; font-variant-numeric: tabular-nums; }
+.card-score { min-width: 4.5ch; color: $text-primary; font-size: $size-lg; text-align: center; font-variant-numeric: tabular-nums; }
 
-.run-card-summary .caret { color: #9a9a9a; }
+.run-card-summary .caret { color: $text-muted; }
 
 .empty-cards { @include empty-cards; }
 
@@ -227,8 +227,8 @@
   width: 32px;
   height: 32px;
   margin: -4px auto;
-  border-radius: 4px;
-  color: #e6e6e6;
+  border-radius: $radius-control;
+  color: $text-primary;
 
   svg { width: 22px; height: 22px; fill: currentColor; }
 
@@ -242,7 +242,7 @@
 .card-video {
   display: inline-grid;
   flex: none;
-  color: #cfcfcf;
+  color: $text-secondary;
 
   svg { width: 16px; height: 16px; fill: currentColor; }
 }
@@ -255,6 +255,6 @@
   font: inherit;
   cursor: pointer;
 
-  &:hover { color: #fff; }
-  &:focus-visible { outline: 2px solid #f7b500; outline-offset: 2px; }
+  &:hover { color: $text-primary; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }

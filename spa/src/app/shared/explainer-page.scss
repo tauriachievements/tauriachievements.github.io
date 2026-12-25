@@ -34,8 +34,6 @@
     align-items: center;
     gap: $space-8;
     margin-bottom: $space-4;
-    color: $text-primary;
-    font-size: $size-xl;
   }
 
   h3 {
@@ -43,7 +41,7 @@
     padding-top: $space-16;
     border-top: 1px solid $hairline;
     color: $gold;
-    font-size: $size-lg;
+    font-size: $size-md;
     letter-spacing: .02em;
   }
 

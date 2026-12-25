@@ -40,7 +40,7 @@
                   <ng-container *ngTemplateOutlet="keyLevel; context: { $implicit: run }" />
                 </td>
                 <td class="week-when" [title]="'Timer ' + run.timerClock + ', ' + run.timerDelta">
-                  {{ run.clearClock }}<span class="week-date"> · <time [attr.datetime]="run.completedAt">{{ run.completedAt | dateLabel:'day' }}</time></span>
+                  {{ run.clearClock }} · <time [attr.datetime]="run.completedAt">{{ run.completedAt | dateLabel:'day' }}</time>
                 </td>
                 <td class="num week-rank">
                   @if (entry.rank; as rank) {

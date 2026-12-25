@@ -1,13 +1,13 @@
 @use '../../shared/mythic-plus-shared' as *;
 
-$timed: #7fdc8f;
-$depleted: #e06666;
+$shine: #fff3c2;
 
 :host { display: block; width: 100%; }
 
 @include caret;
 @include quality-colors;
 @include visually-hidden;
+@include back-link;
 @include details-reveal;
 
 .records-page {
@@ -17,24 +17,9 @@ $depleted: #e06666;
   gap: 16px;
   margin: 0 auto;
   padding: 48px 16px;
-  color: #e0e0e0;
+  color: $text-primary;
 }
 
-.back-link {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: 6px;
-  color: #bdbdbd;
-  font-size: .85rem;
-  font-weight: 600;
-  text-decoration: none;
-
-  span { color: $gold; font-size: 1.1rem; }
-
-  &:hover { color: #fff; }
-  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
-}
 
 .page-header {
   p { color: $text-secondary; line-height: 1.55; }
@@ -47,11 +32,11 @@ $depleted: #e06666;
   margin: 0;
 
   div { @include card; min-width: 0; padding: 12px 16px; }
-  dt { color: #9a9a9a; font-size: .75rem; }
-  dd { margin: 2px 0 0; color: #fff; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  dt { color: $text-muted; font-size: $size-xs; }
+  dd { margin: 2px 0 0; color: $text-primary; font-size: $size-2xl; font-weight: $weight-bold; font-variant-numeric: tabular-nums; }
 }
 
-.summary-note { display: block; color: #bdbdbd; font-size: .78rem; font-weight: 400; overflow-wrap: anywhere; }
+.summary-note { display: block; color: $text-secondary; font-size: $size-xs; font-weight: $weight-regular; overflow-wrap: anywhere; }
 
 .section { display: flex; min-width: 0; flex-direction: column; gap: 12px; margin-top: 8px; }
 
@@ -62,16 +47,15 @@ $depleted: #e06666;
   justify-content: space-between;
   gap: 8px 16px;
 
-  h2 { margin-bottom: 2px; color: #fff; font-size: 1.2rem; }
-  p { color: #9a9a9a; font-size: .8rem; line-height: 1.45; }
+  p { color: $text-muted; font-size: $size-sm; line-height: 1.45; }
 }
 
 .section-heading { min-width: 0; flex: 1 1 320px; }
 .section-filter { width: 220px; flex: none; }
-.section-empty { @include card; padding: 32px 16px; color: #9a9a9a; text-align: center; }
+.section-empty { @include card; padding: 32px 16px; color: $text-muted; text-align: center; }
 
-.timer-of { color: #9a9a9a; font-size: .85rem; }
-.timer-delta { color: $timed; font-size: .85rem; font-weight: 700; }
+.timer-of { color: $text-muted; font-size: $size-md; }
+.timer-delta { color: $good; font-size: $size-md; font-weight: $weight-bold; }
 
 .group {
   display: flex;
@@ -80,15 +64,15 @@ $depleted: #e06666;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: .85rem;
+  font-size: $size-md;
 
   li { display: inline-flex; min-width: 0; align-items: center; gap: 5px; }
-  img { width: 16px; height: 16px; flex: none; border-radius: 3px; }
+  img { width: 16px; height: 16px; flex: none; border-radius: $radius-control; }
 
   a {
     min-width: 0;
     padding: 3px 0;
-    font-weight: 700;
+    font-weight: $weight-bold;
     overflow-wrap: anywhere;
     text-decoration: none;
 
@@ -121,7 +105,7 @@ $depleted: #e06666;
 .record-card { @include spotlight-card; }
 
 .record-level .level-value {
-  background: linear-gradient(100deg, $gold 38%, #fff3c2 50%, $gold 62%) 100% 0 / 300% 100% no-repeat;
+  background: linear-gradient(100deg, $gold 38%, $shine 50%, $gold 62%) 100% 0 / 300% 100% no-repeat;
   background-clip: text;
   color: transparent;
 }
@@ -158,18 +142,18 @@ $depleted: #e06666;
   align-items: center;
   gap: 10px;
 
-  img { width: 40px; height: 40px; border: 1px solid rgba(247, 181, 0, .6); border-radius: 5px; }
-  h3 { color: #fff; font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
+  img { width: 40px; height: 40px; border: 1px solid rgba($gold, .6); border-radius: $radius-control; }
+  h3 { color: $text-primary; font-size: $size-lg; line-height: 1.25; overflow-wrap: anywhere; }
 }
 
 .record-level {
   color: $gold;
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: $size-2xl;
+  font-weight: $weight-bold;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 
-  .level-star { margin-left: 3px; font-size: .7rem; letter-spacing: -1px; vertical-align: super; }
+  .level-star { margin-left: 3px; font-size: $size-xs; letter-spacing: -1px; vertical-align: super; }
 }
 
 .record-time {
@@ -179,11 +163,11 @@ $depleted: #e06666;
   gap: 2px 8px;
   font-variant-numeric: tabular-nums;
 
-  strong { color: #fff; font-size: 1.05rem; }
+  strong { color: $text-primary; font-size: $size-lg; }
 }
 
-.record-date { color: #9a9a9a; font-size: .8rem; }
-.record-empty { color: #8a8a8a; font-size: .85rem; }
+.record-date { color: $text-muted; font-size: $size-sm; }
+.record-empty { color: $text-muted; font-size: $size-md; }
 
 .details-toggle {
   display: inline-flex;
@@ -195,13 +179,13 @@ $depleted: #e06666;
   border: 1px solid $hairline;
   border-radius: $radius-control;
   background: $surface-raised;
-  color: #bdbdbd;
+  color: $text-secondary;
   font: inherit;
-  font-size: .8rem;
-  font-weight: 600;
+  font-size: $size-sm;
+  font-weight: $weight-bold;
   cursor: pointer;
 
-  &:hover { border-color: $gold; color: #fff; }
+  &:hover { border-color: $gold; color: $text-primary; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
   &[aria-expanded='true'] { border-color: $gold; color: $gold; }
 }
@@ -226,7 +210,7 @@ $depleted: #e06666;
     bottom: 0;
     left: 47px;
     width: 2px;
-    background: linear-gradient($gold, rgba(247, 181, 0, .3)) top / 100% 100% no-repeat, #2e2716;
+    background: linear-gradient($gold, rgba($gold, .3)) top / 100% 100% no-repeat, $gold-surface;
     content: '';
   }
 }
@@ -282,7 +266,7 @@ $depleted: #e06666;
   padding: 10px 12px 10px 16px;
   cursor: pointer;
 
-  &:hover { background: rgba(255, 255, 255, .03); }
+  &:hover { background: $surface-hover; }
   .group { grid-area: group; }
 }
 
@@ -291,35 +275,35 @@ $depleted: #e06666;
   z-index: 1;
   min-width: 52px;
   padding: 3px 8px;
-  border: 1px solid rgba(247, 181, 0, .55);
+  border: 1px solid rgba($gold, .55);
   border-radius: 999px;
   background: $gold-surface;
   color: $gold;
-  font-weight: 700;
+  font-weight: $weight-bold;
   font-variant-numeric: tabular-nums;
   text-align: center;
   grid-area: level;
   justify-self: center;
 }
 
-.first:first-child .first-level { background: $gold; color: #111; }
+.first:first-child .first-level { background: $gold; color: $surface-card; }
 
-.first-date { color: #bdbdbd; font-size: .8rem; font-variant-numeric: tabular-nums; grid-area: date; }
+.first-date { color: $text-secondary; font-size: $size-sm; font-variant-numeric: tabular-nums; grid-area: date; }
 
 .first-dungeon {
   display: flex;
   min-width: 0;
   align-items: center;
   gap: 8px;
-  color: #fff;
-  font-size: .85rem;
-  font-weight: 600;
+  color: $text-primary;
+  font-size: $size-md;
+  font-weight: $weight-bold;
   grid-area: dungeon;
 
-  img { width: 24px; height: 24px; flex: none; border-radius: 4px; }
+  img { width: 24px; height: 24px; flex: none; border-radius: $radius-control; }
 }
 
-.first-time { color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums; grid-area: time; }
+.first-time { color: $text-primary; font-size: $size-md; font-variant-numeric: tabular-nums; grid-area: time; }
 
 .row-toggle {
   display: grid;
@@ -327,9 +311,9 @@ $depleted: #e06666;
   height: 32px;
   place-items: center;
   border: 0;
-  border-radius: 4px;
+  border-radius: $radius-control;
   background: none;
-  color: #fff;
+  color: $text-primary;
   cursor: pointer;
   grid-area: toggle;
 
@@ -354,8 +338,8 @@ $depleted: #e06666;
   place-items: center;
   border-radius: 50%;
   color: $gold;
-  font-size: 1.6rem;
-  font-weight: 800;
+  font-size: $size-2xl;
+  font-weight: $weight-bold;
   font-variant-numeric: tabular-nums;
 
   &::before {
@@ -373,7 +357,7 @@ $depleted: #e06666;
   flex-direction: column;
   gap: 6px;
 
-  h3 { color: #fff; font-size: 1.15rem; }
+  h3 { color: $text-primary; font-size: $size-lg; }
 }
 
 .bounty-grid {
@@ -389,7 +373,7 @@ $depleted: #e06666;
   flex-direction: column;
   gap: 6px;
   padding: 12px 14px;
-  border: 1px dashed #3a3a3a;
+  border: 1px dashed $hairline;
 }
 
 .bounty-head {
@@ -398,22 +382,22 @@ $depleted: #e06666;
   align-items: center;
   gap: 10px;
 
-  img { width: 32px; height: 32px; border-radius: 4px; opacity: .85; }
-  h3 { color: #fff; font-size: .95rem; line-height: 1.3; overflow-wrap: anywhere; }
+  img { width: 32px; height: 32px; border-radius: $radius-control; opacity: .85; }
+  h3 { color: $text-primary; font-size: $size-lg; line-height: 1.3; overflow-wrap: anywhere; }
 }
 
-.bounty-level { color: $gold; font-size: 1.05rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bounty-level { color: $gold; font-size: $size-lg; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .bounty-closest {
-  color: #e0e0e0;
-  font-size: .85rem;
+  color: $text-primary;
+  font-size: $size-md;
   font-variant-numeric: tabular-nums;
 
-  strong { color: $depleted; }
-  &.none { color: #8a8a8a; }
+  strong { color: $bad; }
+  &.none { color: $text-muted; }
 }
 
-.bounty-attempts { color: #9a9a9a; font-size: .78rem; }
+.bounty-attempts { color: $text-muted; font-size: $size-xs; }
 
 .bounty-claimed {
   display: flex;
@@ -423,7 +407,7 @@ $depleted: #e06666;
   padding-top: 8px;
   border-top: 1px solid $hairline;
 
-  p { color: $timed; font-size: .8rem; font-weight: 600; }
+  p { color: $good; font-size: $size-sm; font-weight: $weight-bold; }
 }
 
 .runners {
@@ -447,13 +431,13 @@ $depleted: #e06666;
   color: inherit;
   cursor: pointer;
 
-  &:hover { background: rgba(255, 255, 255, .03); }
+  &:hover { background: $surface-hover; }
   &:has(.runner-link:focus-visible) { outline: 2px solid $gold; outline-offset: -2px; }
 }
 
 .runner-rank {
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: $size-lg;
+  font-weight: $weight-bold;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
   text-align: center;
@@ -463,14 +447,14 @@ $depleted: #e06666;
 
 .runner-player { display: flex; min-width: 0; align-items: center; gap: 10px; grid-area: player; }
 .player-icons { display: inline-flex; flex: none; align-items: center; gap: 3px; }
-.class-icon { width: 20px; height: 20px; border-radius: 3px; }
-.spec-icon { @include affix-icon(20px); border-radius: 3px; }
+.class-icon { width: 20px; height: 20px; border-radius: $radius-control; }
+.spec-icon { @include affix-icon(20px); border-radius: $radius-control; }
 
 .runner-name {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  font-weight: 700;
+  font-weight: $weight-bold;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -480,12 +464,12 @@ $depleted: #e06666;
 
 .runner-guild {
   align-self: flex-start;
-  color: #8a8a8a;
-  font-size: .75rem;
-  font-weight: 400;
+  color: $text-muted;
+  font-size: $size-xs;
+  font-weight: $weight-regular;
   text-decoration: none;
 
-  &:hover { color: #fff; text-decoration: underline; }
+  &:hover { color: $text-primary; text-decoration: underline; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; border-radius: 2px; }
 }
 
@@ -494,37 +478,37 @@ $depleted: #e06666;
 .runner-count {
   min-width: 5.5em;
   flex: none;
-  color: #9a9a9a;
-  font-size: .8rem;
+  color: $text-muted;
+  font-size: $size-sm;
   font-variant-numeric: tabular-nums;
 
-  strong { color: #fff; font-size: 1rem; }
+  strong { color: $text-primary; font-size: $size-lg; }
 }
 
 .runner-bar {
   height: 6px;
   flex: 1;
   overflow: hidden;
-  border-radius: 3px;
-  background: #262626;
+  border-radius: $radius-control;
+  background: $surface-hover;
 
   span {
     display: block;
     width: calc(var(--share, 0) * 100%);
     height: 100%;
-    border-radius: 3px;
+    border-radius: $radius-control;
     background: $gold;
     transform-origin: left;
   }
 }
 
 .runner-stat {
-  color: #9a9a9a;
-  font-size: .78rem;
+  color: $text-muted;
+  font-size: $size-xs;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 
-  strong { color: #fff; font-size: .95rem; }
+  strong { color: $text-primary; font-size: $size-lg; }
 }
 
 .runner-timed { grid-area: timed; }
@@ -593,6 +577,5 @@ $depleted: #e06666;
   .bounty-grid { grid-template-columns: minmax(0, 1fr); }
 
   .server-bounty { gap: 8px 14px; padding: 14px; }
-  .server-bounty-level { width: 56px; height: 56px; font-size: 1.2rem; }
-  .bounty-body h3 { font-size: 1rem; }
+  .server-bounty-level { width: 56px; height: 56px; font-size: $size-xl; }
 }
