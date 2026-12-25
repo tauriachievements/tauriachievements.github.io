@@ -1,7 +1,9 @@
+@use './tokens' as *;
+
 $skeleton-bone: rgba(255, 255, 255, .07);
 $skeleton-shine: rgba(255, 226, 170, .1);
-$skeleton-frame: #0e0e10;
-$skeleton-line: rgba(255, 255, 255, .06);
+$skeleton-frame: $surface-card;
+$skeleton-line: $hairline;
 
 @mixin skeleton-bone {
   background-color: $skeleton-bone;
@@ -17,6 +19,6 @@ $skeleton-line: rgba(255, 255, 255, .06);
 
 @mixin skeleton-frame {
   border: 1px solid $skeleton-line;
-  border-radius: 8px;
+  border-radius: $radius-card;
   background: $skeleton-frame;
 }

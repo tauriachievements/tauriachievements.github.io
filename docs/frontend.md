@@ -12,7 +12,7 @@ folders:
 | Folder | Holds |
 |---|---|
 | `core/` | what the whole app runs on: the header (`update-bar`, `nav-sections.ts`, `page-header.ts`), the back-to-top button, the Christmas theme (`christmas.ts`, `app-snowfall`; [below](#the-christmas-theme)), the giveaway badge (`giveaway.ts`, `app-giveaway-badge`; [below](#the-giveaway-badge)), `url-state.ts`, `page-links.ts` (links into one feature's pages from another's), `DataFileService`, `ObservableCache`, `time-zone-label.ts`, `image-placeholders.ts` |
-| `shared/` | building blocks any page may use: the filter dropdown, the role filter, the mobile filter toggle, `app-load-state`, `app-skeleton` with `skeleton.ts` and `_skeleton.scss`, `app-pager` and `pager.ts`, `app-search-suggestions` and `search-suggestions.ts`, `app-guild-badge` and `guild-badge.ts`, `fnv1a.ts` (`fnv1a`, `characterHash`: the hash that names a character's file), `app-icon-tips`, `appTapTooltip`, `compact-viewport.ts`, `time-format.ts`, `score-quality.ts`, `scan-change.ts`, `places.ts`, `_mythic-plus-shared.scss`, `explainer-page.scss` |
+| `shared/` | building blocks any page may use: the filter dropdown, the role filter, the mobile filter toggle, `app-load-state`, `app-skeleton` with `skeleton.ts` and `_skeleton.scss`, `app-pager` and `pager.ts`, `app-search-suggestions` and `search-suggestions.ts`, `app-guild-badge` and `guild-badge.ts`, `fnv1a.ts` (`fnv1a`, `characterHash`: the hash that names a character's file), `app-icon-tips`, `appTapTooltip`, `compact-viewport.ts`, `time-format.ts`, `score-quality.ts`, `scan-change.ts`, `places.ts`, `_tokens.scss` ([below](#shared-values)), `_mythic-plus-shared.scss`, `explainer-page.scss` |
 | `shared/spec-charts/` | the spec and race charts the Mythic+, Raids and Arena statistics share: `spec-popularity.ts`, `spec-performance.ts`, `race-popularity.ts`, `app-race-by-spec`, `app-spec-popularity-chart` (a popularity chart's bars, axis, tooltips and class labels), and `spec-chart.scss`, the chart card's look (frame, header, switches, Reset, the base tooltip) every spec chart lists first in its `styleUrls`. The bars' look is `spec-popularity-chart.component.scss`. The Mythic+ and Raids charts still draw their own bars, so they list it second |
 | `shared/tier-list/` | the spec tier lists the Raids and Mythic+ Tier List pages share: `tier-list.ts` (the tiers and how a role's list is built, [scoring.md](scoring.md#spec-tier-lists)), `app-spec-tier-list` (the tables), `app-tier-list-download` and `tier-list-image.ts` (the PNG) |
 | `shared/motion/` | the motion directives and their helpers (`motion.ts`, `count-up.ts`, `decode-text.ts`) |
@@ -840,18 +840,47 @@ the `tr` toggles, and the links and the toggle button inside it stop the click f
   and its own rules after, as the spec charts do with `spec-chart.scss`: Rare Items' New
   findings page lists `rare-items-page.component.scss` first, for the same cards and table.
 - Text on a coloured cell keeps 4.5:1 contrast: the talents heatmap's gold and the Realm Stats
-  grid's gold stop at about half strength under their white figures. Most colours are literals. The shared
-  tokens are the motion variables (`_motion.scss`), `--update-bar-height`, `--class-<id>` and
-  the skeleton colours (`_skeleton.scss`).
-  The site colours are background `#050505`, text `#e0e0e0` and gold `#f7b500`. Body text is
-  Arial, and no web fonts are loaded. Introducing a design-token system is an architectural
-  decision.
+  grid's gold stop at about half strength under their white figures.
+- Body text is Arial, and no web fonts are loaded.
+- Colours, text sizes, spacing and corner radii come from `_tokens.scss`
+  ([below](#shared-values)). The other shared values are the motion variables (`_motion.scss`),
+  `--update-bar-height`, `--class-<id>` and the skeleton colours (`_skeleton.scss`).
 - Budgets (`angular.json`, production): the initial bundle warns at 700 kB and errors at 1 MB;
   a component stylesheet warns at 16 kB and errors at 24 kB. Several page stylesheets are
   close to theirs (`npm run build` lists any over it). Don't add to either. Move a page's
   motion into `<page>.motion.scss`, its phone rules into `<component>.phone.scss` (the ladder
   table, Talent Analytics, Trinket Analytics, the Mythic+ profile and Rated Battlegrounds do), shared rules into a mixin, and anything
   a first visit doesn't need into a lazy route.
+
+### Shared values
+
+`app/shared/_tokens.scss` holds the owner-approved values. They are SCSS variables, so they cost
+nothing in the browser. Adding or changing one is an architectural decision.
+
+| Group | Variables | Use |
+|---|---|---|
+| Surfaces | `$surface-page`, `$surface-card`, `$surface-raised`, `$surface-hover`, `$hairline` | each step sits on the one before it; `$hairline` is every border and divider |
+| Text | `$text-primary`, `$text-secondary`, `$text-muted` | names and numbers; labels and notes; realms, times and captions |
+| Accent | `$gold`, `$gold-surface` | the selection and the key number; the fill behind a selected item |
+| Meaning | `$good`, `$bad`, `$alliance`, `$horde` | gains and losses; the faction colours are fills, not text: they fall under 4.5:1 |
+| Type | `$size-xs` 12 px, `$size-sm` 13, `$size-md` 14, `$size-lg` 16, `$size-xl` 20, `$size-2xl` 24, `$size-3xl` 32 | labels and tags; buttons and captions; dropdowns and table rows; body and card names; section titles; key figures; page titles |
+| Weight | `$weight-regular`, `$weight-bold` | Arial has no 500 or 600, and 800 or more draws as Arial Black on Windows |
+| Spacing | `$space-4`, `-8`, `-12`, `-16`, `-20`, `-24`, `-32`, `-48` | padding, margin and gap; a nudge of 1 or 2 px stays a literal |
+| Radius | `$radius-control` 4 px, `$radius-card` 8, `$radius-panel` 12 | buttons, inputs, tags and icons; cards, tables, menus and tooltips; large panels and dialogs |
+
+- A stylesheet that uses `_mythic-plus-shared.scss` or `_raid-logs-shared.scss` already has them;
+  any other starts with `@use '../../shared/tokens' as *;`.
+- A translucent gold is `rgba($gold, .4)`, not a new colour.
+- Class, item quality and faction colours keep their own values, because they carry meaning. A
+  colour that isn't in the tokens gets a named variable at the top of its stylesheet.
+- `core/` and `shared/` use the tokens throughout, and `scripts/style-tokens.test.js` keeps it
+  that way. It skips the drawings (the guild badges and the Christmas theme) and also pins the
+  4.5:1 contrast of every text colour on every surface. Most pages in `features/` still hold
+  literals: use the tokens in new page styles, and move a page over when you restyle it.
+- The boot skeleton in `index.html` can't read SCSS, so it repeats the values it needs
+  ([above](#the-boot-skeleton)).
+- A local `$gold: …` in a stylesheet that uses a shared partial with `as *` reassigns the shared
+  variable, the partial's mixins included. Give a page's own colour a name the tokens don't use.
 
 ## Template and test gotchas
 

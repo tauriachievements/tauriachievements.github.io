@@ -1,3 +1,5 @@
+@use './tokens' as *;
+
 :host {
   display: none;
 }
@@ -13,26 +15,26 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: $space-8;
   min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-  background: linear-gradient(135deg, rgba(40, 40, 50, 0.9), rgba(25, 25, 32, 0.95));
-  color: #e0e0e0;
+  padding: 0 $space-12;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-raised;
+  color: $text-primary;
   cursor: pointer;
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: $size-md;
+  font-weight: $weight-bold;
   white-space: nowrap;
 
   &.has-active {
-    border-color: rgba(247, 181, 0, 0.55);
-    color: #ffe28a;
+    border-color: $gold;
+    color: $gold;
   }
 
   &:focus-visible {
-    outline: 2px solid rgba(247, 181, 0, 0.6);
+    outline: 2px solid rgba($gold, .6);
     outline-offset: 2px;
   }
 }
@@ -64,12 +66,12 @@
 
 .mobile-filter-count {
   min-width: 20px;
-  padding: 1px 6px;
+  padding: 1px $space-4;
   border-radius: 999px;
-  background: rgba(247, 181, 0, 0.9);
-  color: #1a1306;
-  font-size: 0.75rem;
-  font-weight: 800;
+  background: $gold;
+  color: $surface-page;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
   line-height: 18px;
   text-align: center;
 }
@@ -79,18 +81,18 @@
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: $space-4;
   margin: 0;
   padding: 0;
   list-style: none;
 
   li {
-    padding: 3px 10px;
-    border: 1px solid rgba(247, 181, 0, 0.3);
+    padding: $space-4 $space-8;
+    border: 1px solid rgba($gold, .4);
     border-radius: 999px;
-    background: rgba(247, 181, 0, 0.08);
-    color: #ffe28a;
-    font-size: 0.75rem;
-    font-weight: 700;
+    background: $gold-surface;
+    color: $gold;
+    font-size: $size-xs;
+    font-weight: $weight-bold;
   }
 }
