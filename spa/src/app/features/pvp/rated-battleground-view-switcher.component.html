@@ -4,15 +4,13 @@
     [class.active]="selectedView() === 'players'"
     [attr.aria-pressed]="selectedView() === 'players'"
     (click)="viewChange.emit('players')">
-    <span>Player leaderboard</span>
-    <strong>{{ playerCount().toLocaleString() }}</strong>
+    Players
   </button>
   <button
     type="button"
     [class.active]="selectedView() === 'matches'"
     [attr.aria-pressed]="selectedView() === 'matches'"
     (click)="viewChange.emit('matches')">
-    <span>Match explorer</span>
-    <strong>{{ matchCount().toLocaleString() }}</strong>
+    Matches
   </button>
 </nav>

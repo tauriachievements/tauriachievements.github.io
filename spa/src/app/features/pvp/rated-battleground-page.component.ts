@@ -27,7 +27,6 @@ import {
   RatedNewMatches,
   RatedPlayerMatchHistoryEntry,
   RatedPlayerSummary,
-  RatedTeamSummary,
   buildRatedBattlegroundAnalytics,
   buildTeamSummary,
   formatCompact,
@@ -298,10 +297,6 @@ export class RatedBattlegroundPageComponent implements OnInit {
       formatMetricAmount(magnitude, metric));
   }
 
-  teamName(team: RatedTeamSummary): string {
-    return team.won ? 'Winning team' : 'Challenging team';
-  }
-
   private loadMatches(): void {
     this.isLoading.set(true);
     this.loadError.set(undefined);
@@ -319,7 +314,7 @@ export class RatedBattlegroundPageComponent implements OnInit {
         error: (error: unknown) => {
           console.error('Failed to load rated battleground data:', error);
           this.matches.set([]);
-          this.loadError.set('We could not load the rated battleground archive. Please try again.');
+          this.loadError.set('The rated battlegrounds could not be loaded. Please try again.');
           this.isLoading.set(false);
         }
       });

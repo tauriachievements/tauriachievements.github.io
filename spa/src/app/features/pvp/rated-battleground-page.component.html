@@ -1,6 +1,8 @@
 <main class="rated-shell">
+  <h1 class="page-name">Rated battlegrounds</h1>
+
   @if (showLoading()) {
-    <app-skeleton [blocks]="['hero', 'toolbar:2', 'tiles:4', 'cards:2']" label="Reading the rated battleground archive..." />
+    <app-skeleton [blocks]="['toolbar:1', 'tiles:3', 'rows:7', 'chart']" label="Loading rated battlegrounds…" />
   }
 
   @if (showError()) {
@@ -12,147 +14,99 @@
   }
 
   @if (showContent()) {
-    <section class="season-hero">
-      <div class="season-copy">
-        <div class="season-kicker">
-          <span class="live-dot" aria-hidden="true"></span>
-          Vindictive PvP Season
-        </div>
-        <h1 class="page-name">Rated Battleground Intelligence</h1>
-        <p>
-          Every recorded 10v10 clash, distilled into map trends, team performance,
-          rating movement and player scoreboards.
-        </p>
-      </div>
-
-      <div class="season-aside">
-        <div class="season-record">
-          <span>Archive</span>
-          <strong>{{ analytics().matches | number }}</strong>
-          <small>rated matches</small>
-        </div>
-      </div>
+    <section class="toolbar" aria-label="Rated battleground filters">
+      <p class="match-count"><strong>{{ analytics().matches | number }}</strong> recorded {{ analytics().matches === 1 ? 'match' : 'matches' }}@if (selectedMap() !== 'all') { in {{ selectedMap() }}} this season</p>
+      <app-filter-dropdown
+        class="map-filter"
+        dropdownId="ratedMapFilter"
+        triggerId="ratedMapFilterTrigger"
+        ariaLabel="Filter by battleground"
+        [options]="mapOptions()"
+        [selectedValue]="selectedMap()"
+        (selectionChange)="setMap($event)" />
     </section>
 
-    <section class="filter-console" aria-label="Rated battleground filters">
-      <label class="filter-field">
-        <span>Battleground</span>
-        <app-filter-dropdown
-          dropdownId="ratedMapFilter"
-          triggerId="ratedMapFilterTrigger"
-          ariaLabel="Filter by battleground"
-          [options]="mapOptions()"
-          [selectedValue]="selectedMap()"
-          (selectionChange)="setMap($event)" />
-      </label>
-      <div class="filter-context">
-        <span>{{ analytics().matches | number }} matches in view</span>
-        <small>{{ analytics().uniquePlayers | number }} unique competitors</small>
+    <dl class="season-stats">
+      <div>
+        <dt>Players</dt>
+        <dd>{{ analytics().uniquePlayers | number }}</dd>
       </div>
-    </section>
+      <div>
+        <dt>Average match</dt>
+        <dd>{{ formatDuration(analytics().averageDurationMs) }}</dd>
+      </div>
+      <div>
+        <dt>Time played</dt>
+        <dd>{{ formatDuration(analytics().totalDurationMs) }}</dd>
+      </div>
+    </dl>
 
-    <section class="metric-grid" aria-label="Season overview">
-      <article class="metric-card metric-card--gold">
-        <span>Rated matches</span>
-        <strong>{{ analytics().matches | number }}</strong>
-        <small>{{ analytics().playerSlots | number }} player performances</small>
-      </article>
-      <article class="metric-card metric-card--teal">
-        <span>Unique players</span>
-        <strong>{{ analytics().uniquePlayers | number }}</strong>
-        <small>Across {{ analytics().maps.length | number }} battlegrounds</small>
-      </article>
-      <article class="metric-card metric-card--violet">
-        <span>Average battle</span>
-        <strong>{{ formatDuration(analytics().averageDurationMs) }}</strong>
-        <small>{{ formatDuration(analytics().totalDurationMs) }} total combat time</small>
-      </article>
-      <article class="metric-card metric-card--red metric-card--latest">
-        <span>Latest match</span>
-        <strong>{{ matchArchive()[0] ? formatUnixDateTime(matchArchive()[0].starttime) : 'Unavailable' }}</strong>
-      </article>
-    </section>
+    <div class="overview-grid">
+      <section class="panel" aria-labelledby="rated-maps-title">
+        <h2 id="rated-maps-title">Maps</h2>
 
-    <section class="overview-grid">
-      <article class="panel map-panel">
-        <header class="panel-heading">
-          <div>
-            <span class="eyebrow">Map pool</span>
-            <h2>Battleground breakdown</h2>
-          </div>
-          <span class="panel-note">Map IDs from the source archive</span>
-        </header>
+        <table class="map-table">
+          <thead>
+            <tr>
+              <th scope="col">Battleground</th>
+              <th scope="col">Matches</th>
+              <th scope="col" class="phone-hidden">Share</th>
+              <th scope="col" class="phone-hidden">Players</th>
+              <th scope="col">Average</th>
+              <th scope="col" class="phone-hidden">Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (map of analytics().maps; track map.name) {
+              <tr>
+                <th scope="row">
+                  {{ map.name }}
+                  <small class="phone-only">{{ map.share | percent:'1.0-0' }} · {{ map.uniquePlayers | number }} players · <span class="unbroken">{{ formatDuration(map.shortestDurationMs) }}–{{ formatDuration(map.longestDurationMs) }}</span></small>
+                </th>
+                <td>{{ map.matches | number }}</td>
+                <td class="phone-hidden">{{ map.share | percent:'1.0-0' }}</td>
+                <td class="phone-hidden">{{ map.uniquePlayers | number }}</td>
+                <td>{{ formatDuration(map.averageDurationMs) }}</td>
+                <td class="phone-hidden">{{ formatDuration(map.shortestDurationMs) }}–{{ formatDuration(map.longestDurationMs) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
 
-        <div class="map-list">
-          @for (map of analytics().maps; track map.name) {
-            <article class="map-row">
-              <div class="map-rank">{{ map.matches }}</div>
-              <div class="map-main">
-                <div class="map-title">
-                  <strong>{{ map.name }}</strong>
-                  <span>#{{ map.id }}</span>
-                </div>
-                <div class="map-bar" aria-hidden="true">
-                  <span [style.width.%]="map.share * 100"></span>
-                </div>
-                <div class="map-meta">
-                  <span>{{ map.share | percent:'1.0-0' }} of matches</span>
-                  <span>{{ map.uniquePlayers | number }} players</span>
-                  <span>Avg {{ formatDuration(map.averageDurationMs) }}</span>
-                  <span>{{ formatDuration(map.shortestDurationMs) }}–{{ formatDuration(map.longestDurationMs) }}</span>
-                </div>
-              </div>
-            </article>
-          }
-        </div>
-      </article>
+      <section class="panel activity-panel" aria-labelledby="rated-days-title">
+        <h2 id="rated-days-title">Matches per day</h2>
 
-      <article class="panel activity-panel">
-        <header class="panel-heading">
-          <div>
-            <span class="eyebrow">Season pulse</span>
-            <h2>Recorded activity</h2>
-          </div>
-        </header>
-
-        <div class="activity-chart" [appScrollToEnd]="analytics().activity.length" [attr.aria-label]="'Rated matches by day, ' + analytics().dateRangeLabel">
-          @for (day of analytics().activity; track day) {
+        <div class="activity-chart" role="group" [appScrollToEnd]="analytics().activity.length" [attr.aria-label]="'Matches per day, ' + analytics().dateRangeLabel">
+          @for (day of analytics().activity; track day.date) {
             <div class="activity-column">
-              <div class="activity-value">{{ day.matches }}</div>
+              <span class="activity-value">{{ day.matches }}</span>
               <div class="activity-track">
                 <span [style.height.%]="day.intensity * 100"></span>
               </div>
-              <strong>{{ day.label }}</strong>
-              <small>{{ day.playerSlots }} slots</small>
+              <span class="activity-day">{{ day.label }}</span>
             </div>
           }
         </div>
-      </article>
-    </section>
+      </section>
+    </div>
 
     <app-rated-battleground-view-switcher
       [selectedView]="selectedView()"
-      [playerCount]="rankedPlayers().length"
-      [matchCount]="matchArchive().length"
       (viewChange)="setView($event)" />
 
     @if (selectedView() === 'players') {
       <section #leaderboardPanel class="panel leaderboard-panel">
-        <header class="panel-heading leaderboard-heading">
-          <div>
-            <span class="eyebrow">Cross-match leaderboard</span>
-            <h2>Player performance</h2>
-          </div>
-
-          <div class="leaderboard-controls">
-            <app-filter-dropdown
-              dropdownId="ratedMetricFilter"
-              triggerId="ratedMetricFilterTrigger"
-              ariaLabel="Choose leaderboard metric"
-              [options]="metricOptions"
-              [selectedValue]="selectedMetric()"
-              (selectionChange)="setMetric($event)" />
-          </div>
+        <header class="leaderboard-heading">
+          <h2>Players</h2>
+          <app-filter-dropdown
+            class="metric-filter"
+            dropdownId="ratedMetricFilter"
+            triggerId="ratedMetricFilterTrigger"
+            ariaLabel="Choose leaderboard metric"
+            [options]="metricOptions"
+            [selectedValue]="selectedMetric()"
+            (selectionChange)="setMetric($event)" />
         </header>
 
         @if (changesSince(); as since) {
@@ -214,7 +168,7 @@
                           <span>{{ getSpec(player.specId).name }} {{ getClassName(player.classId) }}@if (player.guild) { &lt;{{ player.guild }}&gt;}</span>
                         </div>
                         <small>{{ player.realm }} · {{ getFactionLabel(player.faction) }}</small>
-                        <small class="player-stats">{{ player.games }} games · <b class="wins">{{ player.wins }}</b>–<b class="losses">{{ player.losses }}</b> · {{ player.winRate | percent:'1.0-0' }} · MMR {{ player.averageMmr | number:'1.0-0' }} / {{ player.peakMmr | number }}</small>
+                        <small class="player-stats"><b class="wins">{{ player.wins }}</b>–<b class="losses">{{ player.losses }}</b> · {{ player.winRate | percent:'1.0-0' }} · <span class="unbroken">MMR {{ player.averageMmr | number:'1.0-0' }} / {{ player.peakMmr | number }}</span></small>
                       </div>
                     </div>
                   </td>
@@ -255,14 +209,7 @@
 
     @if (selectedView() === 'matches') {
       <section #matchSection class="match-section">
-        <header class="section-heading">
-          <div>
-            <span class="eyebrow">Match explorer</span>
-            <h2>Open every scoreboard</h2>
-            <p>Inspect team totals, objective work, combat throughput, ratings and character context.</p>
-          </div>
-          <span>{{ matchArchive().length }} matches</span>
-        </header>
+        <h2>Matches</h2>
 
         <div #matchTabs class="match-tabs" role="list" aria-label="Rated battleground matches">
           @for (match of matchArchive(); track match.matchid) {
@@ -281,31 +228,16 @@
         @if (selectedMatch(); as match) {
           <article class="match-detail">
             <header class="match-detail-header">
-              <div>
-                <div class="match-badges">
-                  <span>Ranked</span>
-                  <span>{{ analytics().expansionLabel }}</span>
-                  <span>{{ match.side0 }}v{{ match.side1 }}</span>
-                </div>
-                <h2>{{ match.mapname }}</h2>
-                <p>{{ formatUnixDateTime(match.starttime) }} · {{ formatDuration(match.length) }}</p>
-              </div>
-              <div class="match-verdict">
-                <span>Winner</span>
-                <strong>Side {{ getWinningSide(match) + 1 }}</strong>
-                <small>{{ match.winnermmravg | number }} team MMR</small>
-              </div>
+              <h2>{{ match.mapname }}</h2>
+              <p>{{ formatUnixDateTime(match.starttime) }} · {{ formatDuration(match.length) }} · {{ match.side0 }}v{{ match.side1 }}</p>
             </header>
 
             <div class="team-summary-grid">
               @for (team of selectedTeams(); track team.side) {
-                <article class="team-summary" [class.team-summary--winner]="team.won">
-                  <header>
-                    <div>
-                      <span>Side {{ team.side + 1 }}</span>
-                      <strong>{{ teamName(team) }}</strong>
-                    </div>
-                    <b>{{ team.memberCount }} players</b>
+                <article class="team-summary">
+                  <header class="side-heading">
+                    <strong>Side {{ team.side + 1 }}</strong>
+                    <span [class.wins]="team.won" [class.losses]="!team.won">{{ team.won ? 'Victory' : 'Defeat' }}</span>
                   </header>
                   <div class="team-stat-grid">
                     <div><span>Team MMR</span><strong>{{ team.averageMmr | number }}</strong></div>
@@ -324,12 +256,9 @@
 
             @for (team of selectedTeams(); track team.side) {
               <section class="scoreboard">
-                <header class="scoreboard-heading" [class.winner]="team.won">
-                  <div>
-                    <span>Side {{ team.side + 1 }}</span>
-                    <strong>{{ team.won ? 'Victory' : 'Defeat' }}</strong>
-                  </div>
-                  <small>{{ team.averageMmr | number }} average MMR</small>
+                <header class="side-heading">
+                  <strong>Side {{ team.side + 1 }}</strong>
+                  <span [class.wins]="team.won" [class.losses]="!team.won">{{ team.won ? 'Victory' : 'Defeat' }}</span>
                 </header>
 
                 <div class="table-scroll">

@@ -18,11 +18,9 @@
       <article class="activity-panel activity-panel--daily" aria-label="Battleground counts on selected day">
         <div class="bg-count-groups">
           @for (group of stats().battlegroundGroups; track group.label) {
-            <section
-              class="bg-count-group"
-              >
+            <section class="bg-count-group">
               <div class="bg-count-group-heading">
-                <span>{{ group.label }}</span>
+                <h2>{{ group.label }}</h2>
                 <small>{{ group.totalStarts | number }} {{ group.totalStarts === 1 ? 'start' : 'starts' }}</small>
               </div>
               <div class="bg-count-list">
@@ -31,12 +29,8 @@
                     type="button"
                     class="bg-count-row"
                     [attr.aria-label]="'View start times for ' + row.name + ' on ' + stats().selectedDayLabel"
-                    (click)="openBattlegroundStarts(row)"
-                    >
-                    <div class="bg-count-main">
-                      <span>{{ row.name }}</span>
-                      <strong>{{ row.total | number }} {{ row.total === 1 ? 'start' : 'starts' }}</strong>
-                    </div>
+                    (click)="openBattlegroundStarts(row)">
+                    <span>{{ row.name }}</span>&ngsp;<strong [class.none]="row.total === 0">{{ row.total | number }}</strong>
                   </button>
                 }
               </div>
@@ -69,12 +63,7 @@
         </section>
 
         <article class="activity-panel activity-panel--hourly" aria-label="Hourly battleground volume">
-          <div class="panel-heading">
-            <div>
-              <span class="metric-label">Hourly volume</span>
-              <h2>Starts by hour</h2>
-            </div>
-          </div>
+          <h2>Starts by hour</h2>
 
           @if (!stats().hasSelectedDayData || stats().hourlyChart.maxCount === 0) {
             <div class="empty-state">
@@ -93,7 +82,7 @@
                   <div>
                     <span>Peak</span>
                     <strong>{{ busiestHour.label }}</strong>
-                    <small>{{ busiestHour.count | number }} starts</small>
+                    <small>{{ busiestHour.count | number }} {{ busiestHour.count === 1 ? 'start' : 'starts' }}</small>
                   </div>
                 }
               </div>
@@ -123,26 +112,11 @@
     </section>
 
     <section class="activity-panel" aria-label="Battleground average durations">
-      <div class="panel-heading duration-heading">
-        <div>
-          @if (stats().durationRangeStartLabel && stats().durationRangeEndLabel) {
-            <span
-              class="duration-range-label"
-              >
-              Data collected from
-              <strong>
-                {{ stats().durationRangeStartLabel }}@if (selectedEra() === 'legion') { (Legion release)}
-            </strong>
-            to
-            <strong>
-              {{ stats().durationRangeEndLabel }}@if (selectedEra() === 'legion') { (Today)}
-          </strong>
-        </span>
+      @if (stats().durationRangeStartLabel && stats().durationRangeEndLabel) {
+        <p class="duration-range">Data collected from <strong>{{ stats().durationRangeStartLabel }}@if (selectedEra() === 'legion') { (Legion release)}</strong> to <strong>{{ stats().durationRangeEndLabel }}@if (selectedEra() === 'legion') { (Today)}</strong></p>
       } @else {
-        <span class="duration-range-label">{{ stats().durationRangeLabel }}</span>
+        <p class="duration-range">{{ stats().durationRangeLabel }}</p>
       }
-    </div>
-  </div>
 
   @if (!stats().hasDurationData) {
     <div class="empty-state">
@@ -155,7 +129,7 @@
       <table class="duration-table">
         <thead>
           <tr>
-            <th scope="col">BG</th>
+            <th scope="col">Battleground</th>
             <th scope="col"><span class="phone-hidden">Samples</span><span class="phone-only">Runs</span></th>
             <th scope="col"><span class="phone-hidden">Average</span><span class="phone-only">Avg</span></th>
             <th scope="col"><span class="phone-hidden">Shortest</span><span class="phone-only">Min</span></th>
@@ -200,9 +174,8 @@
       (click)="$event.stopPropagation()">
       <header class="bg-start-modal-header">
         <div>
-          <span class="metric-label">Start times</span>
           <h2>{{ detail.name }}</h2>
-          <p>{{ detail.selectedDayLabel }} · {{ detail.total | number }} starts</p>
+          <p>{{ detail.total | number }} {{ detail.total === 1 ? 'start' : 'starts' }} on {{ detail.selectedDayLabel }}</p>
         </div>
 
         <button
@@ -231,7 +204,7 @@
                 >
                 <div class="bg-start-group-heading">
                   <span>{{ group.label }}</span>
-                  <small>{{ group.count | number }} starts</small>
+                  <small>{{ group.count | number }} {{ group.count === 1 ? 'start' : 'starts' }}</small>
                 </div>
 
                 <div class="bg-start-list">

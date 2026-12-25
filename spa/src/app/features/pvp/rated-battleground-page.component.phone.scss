@@ -1,35 +1,30 @@
 @use '../../shared/mythic-plus-shared' as *;
 
 @media (max-width: 720px) {
-  .rated-shell { padding: 28px 14px 48px; }
-  .season-hero { min-height: 0; padding: 27px 22px; align-items: stretch; flex-direction: column; }
-  .season-copy p { white-space: normal; }
-  .season-record { width: 100%; text-align: left; }
-  .season-aside { width: 100%; justify-items: start; }
-  .filter-console { align-items: stretch; flex-direction: column; }
-  .filter-field { width: 100%; }
-  .filter-context { text-align: left; }
-  .metric-grid { grid-template-columns: 1fr; }
-  .panel { padding: 17px; }
-  .panel-heading { align-items: stretch; flex-direction: column; }
-  .panel-note { display: none; }
-  .map-meta { gap: 5px 10px; }
-  .leaderboard-controls { flex-direction: column; }
-  .leaderboard-controls app-filter-dropdown { min-width: 0; }
-  .section-heading { align-items: flex-start; flex-direction: column; }
-  .match-detail-header { align-items: flex-start; flex-direction: column; padding: 19px; }
-  .match-verdict { text-align: left; }
-  .team-summary-grid { grid-template-columns: 1fr; padding: 12px 12px 0; }
-  .team-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .scoreboard { margin: 12px; }
-}
-
-@media (max-width: 430px) {
-  .map-row { align-items: flex-start; }
-  .team-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rated-shell { padding: $space-48 $space-12; }
+  .toolbar,
+  .leaderboard-heading { flex-wrap: wrap; gap: $space-8 $space-16; }
+  .map-filter,
+  .metric-filter { flex: 1 1 200px; width: auto; }
+  .season-stats { gap: $space-8; }
+  .season-stats > div { padding: $space-8 $space-12; }
+  .season-stats dt { font-size: $size-xs; }
+  .season-stats dd { font-size: $size-lg; }
+  .panel,
+  .match-detail { padding: $space-12; }
+  .team-summary-grid { grid-template-columns: minmax(0, 1fr); gap: $space-12; }
+  .team-summary { padding: $space-12; }
 }
 
 @media (max-width: $phone-breakpoint) {
+  .unbroken { white-space: nowrap; }
+
+  .map-table {
+    th, td { padding-inline: $space-4; }
+    tbody th { white-space: normal; }
+    small { display: block; margin-top: 2px; }
+  }
+
   .leaderboard-table {
     th, td { padding-inline: 6px; }
     td { font-size: $size-xs; }
@@ -41,31 +36,26 @@
   .rank-line .rank-move,
   .rank-line .rank-new { line-height: 1; }
   .with-changes .metric-line { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .metric-line .value-change { font-size: 0.69rem; line-height: 1; }
+  .metric-line .value-change { line-height: 1; }
   .player-primary { overflow: hidden; }
   .player-primary span { min-width: 0; @include truncate; }
-  .player-cell .player-stats { display: block; color: #8f98aa; }
+  .player-cell .player-stats { display: block; }
 
   .scoreboard-table {
-    min-width: 0;
-
     th, td { padding-inline: 6px; }
-    thead th { white-space: normal; }
+    td { white-space: nowrap; }
   }
 
   .scoreboard-table .member-td { @include fluid-cell; }
-  .member-cell { min-width: 0; }
-
-  .scoreboard-table td { white-space: nowrap; }
 
   .member-stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 3px 12px;
-    padding-left: 41px;
-    color: #7e8898;
-    font-size: 0.69rem;
+    gap: $space-4 $space-12;
+    padding-left: 44px;
+    color: $text-muted;
+    font-size: $size-xs;
 
-    strong { color: #dce1e8; }
+    strong { color: $text-secondary; }
   }
 }
