@@ -5,7 +5,7 @@ import { getClassIconPath } from '../../game/classIconHelper';
 import { formatCharacterAge } from './character-age';
 import { formatPlayedTime, formatSignedPlayedTime } from './played-time';
 import { LadderPlayerView, LadderSort } from './ladder.types';
-import { factionTone, nameHighlightClasses } from './name-highlight';
+import { factionTone, nameHighlightClasses } from '../../players/name-highlight';
 import { COMPACT_VIEWPORT_QUERY } from '../../shared/compact-viewport';
 
 export interface PlayerDetailMetric {

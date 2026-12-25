@@ -11,12 +11,13 @@ export interface IconTipSpell {
 
 @Component({
   selector: 'app-icon-tips',
-  template: `<ng-content /><span #tip class="icon-tip" aria-hidden="true"><b #name></b><span #note class="icon-tip-note"></span><span #details class="icon-tip-details"></span><span #description class="icon-tip-description"></span></span>`,
+  template: `<ng-content /><span #tip class="icon-tip" [class.instant]="instant()" aria-hidden="true"><b #name></b><span #note class="icon-tip-note"></span><span #details class="icon-tip-details"></span><span #description class="icon-tip-description"></span></span>`,
   styleUrl: './icon-tips.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class IconTipsComponent {
   readonly spells = input<ReadonlyMap<number, IconTipSpell>>(new Map());
+  readonly instant = input(false);
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly document = inject(DOCUMENT);

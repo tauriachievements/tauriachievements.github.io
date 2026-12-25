@@ -216,17 +216,7 @@
   object-fit: contain;
 }
 
-.player-name {
-  position: relative;
-  display: inline-block;
-  color: $text-primary;
-  font-weight: $weight-bold;
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
-}
+@include special-names;
 
 .player-identity {
   display: flex;

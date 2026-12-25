@@ -545,6 +545,10 @@ decision (ask first).
 - Every talent icon on the Raids pages carries `data-tip-spell` (`app-raid-talent-icons` sets
   it on its icons). A page passes its
   `talentTooltips()` signal to `[spells]`; until the file loads, tooltips show the name only.
+- A `data-tip-note` with line breaks shows one line each. `[instant]="true"` drops the fade, so the
+  tooltip appears at once: the names on Rare Achievements and New rare characters list their
+  achievements that way, like the ladder's own name tooltip. They have no `title`, which the
+  browser shows only after a delay.
 - One element serves every icon, so a table of 25 rows doesn't carry hundreds of hidden
   tooltips.
 - The tooltip is fixed to the viewport, at z-index 2001 over the header, because the tables it
@@ -916,12 +920,11 @@ button or switch its own colours, border, text or height.
 - **Faction.** `@include faction-rows` in the table's rule, with the faction (`Alliance`, `Horde`)
   as the row's class: neutral rows with a 3 px faction-coloured edge on the left. No row is tinted
   by faction; the style test fails when a page adds a tint.
-- **Special names.** The ladder's names glow for a rare achievement (owner's decision), because few
-  of its players have one, and New rare characters draws its names in the same green. On Rare Achievements everyone listed has one, so its names are plain
-  and class-coloured, and the tooltip lists the achievements. `nameHighlightClasses`
-  (`features/ladder/name-highlight.ts`) picks a name's text tone, line and halo when several
-  apply, and `$name-tones` in the table's stylesheet holds the colours. A new kind goes in those
-  two places, not in a selector of its own.
+- **Special names.** On the ladder and Rare Achievements a player with a rare achievement has a
+  glowing name, brighter on hover (owner's decision): `@include special-names` draws it, from the
+  colours in `$name-tones` (`_tables.scss`). `nameHighlightClasses` (`players/name-highlight.ts`)
+  picks the text tone, line and halo when several apply. A new kind goes in those two places, not
+  in a selector of its own.
 - **Controls.** `app-filter-dropdown`, `filter-reset`, `segmented-switch`, `filter-input` and
   `app-pager`. A page sets their width and order, nothing else.
 - **Labels.** Sentence case for every label, button, table header, menu entry and heading: "Raid
@@ -949,8 +952,8 @@ phones), and Compare a hidden `page-name`. All four are drawn with the shared va
   one a character's faction;
 - the currency icons on Support are the SVG paths in `CURRENCY_ICON_PATHS` (`support.ts`).
 
-`scripts/style-tokens.test.js` fails when decoration comes back to these four or to Rare Achievements, or
-when any template holds an emoji. Players' quotes on Support keep theirs, because they live in `support.ts`.
+`scripts/style-tokens.test.js` fails when decoration comes back to these four, or when any
+template holds an emoji. Players' quotes on Support keep theirs, because they live in `support.ts`.
 
 AP Chest Looters keeps its joke look and the Christmas giveaway its festive one. The raid race pages have no `h1`, because their banner names the race. The
 small `.mini-table` on the explainer pages is an example in running text, so its rows stay low.

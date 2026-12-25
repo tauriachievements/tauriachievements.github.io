@@ -28,7 +28,6 @@ import {
 import { RareAchievementsService } from '../../players/rare-achievements.service';
 import { RareAchievementsDataset, RareAchievementSummary } from '../../players/rare-achievements.types';
 import { getGuildArmoryUrl, getArmoryUrl } from '../../game/armory';
-import { getClassColor } from '../../game/class-colors';
 import { setPageHeader } from '../../core/page-header';
 import { CLASS_OPTIONS, REALM_OPTIONS } from '../../players/player-filter-options';
 import {
@@ -38,6 +37,7 @@ import {
   rankMatchingCharacters,
   toAchievementId
 } from './rare-achievement-matches';
+import { IconTipsComponent } from '../../shared/icon-tips.component';
 import { SkeletonComponent } from '../../shared/skeleton.component';
 
 type AchievementDropdownKey = 'r1Gladiators' | 'gladiatorMounts' | 'ratedBattlegroundHeroes' | 'keystoneMasters';
@@ -126,7 +126,7 @@ const GROUPED_ACHIEVEMENT_LABELS = new Map<AchievementFilterValue, string>([
   selector: 'app-rare-achievements-page',
   templateUrl: './rare-achievements-page.component.html',
   styleUrls: ['./rare-achievements-page.component.scss'],
-  imports: [DecimalPipe, FilterDropdownComponent, SkeletonComponent],
+  imports: [DecimalPipe, FilterDropdownComponent, IconTipsComponent, SkeletonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [FilterDropdownCoordinatorService]
 })
@@ -210,7 +210,6 @@ export class RareAchievementsPageComponent implements OnInit {
 
   readonly getArmoryUrl = getArmoryUrl;
   readonly getGuildArmoryUrl = getGuildArmoryUrl;
-  readonly getClassColor = getClassColor;
 
   constructor() {
     setPageHeader(() => ({ lastEdited: this.lastEdited() }));
@@ -283,10 +282,8 @@ export class RareAchievementsPageComponent implements OnInit {
     this.loadRareAchievements();
   }
 
-  getCharacterLinkTitle(character: RareAchievementMatchView): string {
-    return character.rareAchievementSummaryLabel
-      ? character.rareAchievementSummaryLabel
-      : `Open ${character.name} on Tauri armory`;
+  getCharacterLinkLabel(character: RareAchievementMatchView): string {
+    return [character.name, ...(character.rareAchievementSummaryLabel?.split('\n') ?? [])].join(', ');
   }
 
   onImageError(event: Event): void {

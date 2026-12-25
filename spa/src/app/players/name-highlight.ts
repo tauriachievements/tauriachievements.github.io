@@ -1,16 +1,12 @@
-import { LadderPlayerView } from './ladder.types';
+import { RareAchievementSummary } from './rare-achievements.types';
 
-export type HighlightedPlayer = Pick<
-  LadderPlayerView,
-  | 'faction'
-  | 'gladiatorTitleCount'
-  | 'gladiatorMountCount'
-  | 'ratedBattlegroundHeroCount'
-  | 'realmFirstCount'
-  | 'isNewRareAchievementCharacter'
->;
+export interface HighlightedPlayer extends Omit<RareAchievementSummary, 'achievementNames'> {
+  faction: string;
+  isNewRareAchievementCharacter?: boolean;
+  hasScarabLord?: boolean;
+}
 
-type NameTone = 'new-rare' | 'title' | 'realm-first' | 'alliance' | 'horde';
+export type NameTone = 'scarab-lord' | 'new-rare' | 'title' | 'realm-first' | 'alliance' | 'horde';
 
 export function factionTone(faction: string): NameTone {
   return faction === 'Horde' ? 'horde' : 'alliance';
@@ -33,6 +29,10 @@ function textTone(player: HighlightedPlayer): NameTone | undefined {
   const hasRealmFirst = player.realmFirstCount > 0;
   const tone = factionTone(player.faction);
 
+  if (player.hasScarabLord) {
+    return 'scarab-lord';
+  }
+
   if (player.isNewRareAchievementCharacter) {
     return 'new-rare';
   }
@@ -49,6 +49,10 @@ function textTone(player: HighlightedPlayer): NameTone | undefined {
 }
 
 function lineTone(player: HighlightedPlayer): NameTone | undefined {
+  if (player.hasScarabLord) {
+    return 'scarab-lord';
+  }
+
   if (player.isNewRareAchievementCharacter) {
     return 'new-rare';
   }

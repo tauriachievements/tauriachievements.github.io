@@ -89,79 +89,86 @@
   }
 
   @if (hasMatches()) {
-    <div class="wow-table-scroll">
-      <table class="wow-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Name</th>
-            <th>Race / class</th>
-            <th>Realm</th>
-            <th>Guild</th>
-            <th>{{ metricColumnLabel() }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (character of matchingCharacters(); track `${character.realm}::${character.name}`) {
-            <tr [class]="character.faction">
-              <td>{{ character.rank | number }}</td>
-              <td>
-                <div class="player-identity">
-                  <a
-                    class="player-name"
-                    [style.color]="getClassColor(character.classId)"
-                    [href]="getArmoryUrl(character.name, character.realm)"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    [title]="getCharacterLinkTitle(character)">
-                    <span class="tap-area" aria-hidden="true"></span>
-                    {{ character.name }}
-                  </a>
-                </div>
-              </td>
-              <td>
-                <img
-                  [src]="character.raceIcon"
-                  [alt]="'Race ' + character.race + '-' + character.gender"
-                  class="icon race-icon"
-                  loading="lazy"
-                  (error)="onImageError($event)" />
-                <img
-                  [src]="character.classIcon"
-                  [alt]="'Class ' + character.classId"
-                  class="icon class-icon"
-                  loading="lazy"
-                  (error)="onImageError($event)" />
-              </td>
-              <td>{{ character.realm }}</td>
-              <td>
-                @if (character.guild) {
-                  <a
-                    class="guild-name"
-                    [href]="getGuildArmoryUrl(character.guild, character.realm)"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    {{ character.guild }}
-                  </a>
-                }
-              </td>
-              <td>
-                @if (isCountRanking()) {
-                  <span class="rare-achievement-count">
-                    {{ countRankingMetric() === 'gladiatorTitleCount' ? character.gladiatorTitleCount : character.gladiatorMountCount }}
-                  </span>
-                } @else {
-                  <span
-                    class="rare-achievement-date"
-                    [attr.title]="character.obtainedAt ?? 'Unknown obtain date'">
-                    {{ character.obtainedAtLabel }}
-                  </span>
-                }
-              </td>
+    <app-icon-tips [instant]="true">
+      <div class="wow-table-scroll">
+        <table class="wow-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Race / class</th>
+              <th>Realm</th>
+              <th>Guild</th>
+              <th>{{ metricColumnLabel() }}</th>
             </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            @for (character of matchingCharacters(); track `${character.realm}::${character.name}`) {
+              <tr [class]="character.faction">
+                <td>{{ character.rank | number }}</td>
+                <td>
+                  <div class="player-identity">
+                    <a
+                      class="player-name"
+                      [class]="character.nameClasses"
+                      [href]="getArmoryUrl(character.name, character.realm)"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      [attr.data-tip]="character.rareAchievementSummaryLabel ? 'Rare achievements' : 'Open on the Tauri armory'"
+                      [attr.data-tip-note]="character.rareAchievementSummaryLabel"
+                      [attr.aria-label]="getCharacterLinkLabel(character)">
+                      <span class="tap-area" aria-hidden="true"></span>
+                      @if (character.sigilTone) {
+                        <span class="name-sigil" [class]="'name-sigil--' + character.sigilTone" aria-hidden="true">&#10022;</span>
+                      }
+                      {{ character.name }}
+                    </a>
+                  </div>
+                </td>
+                <td>
+                  <img
+                    [src]="character.raceIcon"
+                    [alt]="'Race ' + character.race + '-' + character.gender"
+                    class="icon race-icon"
+                    loading="lazy"
+                    (error)="onImageError($event)" />
+                  <img
+                    [src]="character.classIcon"
+                    [alt]="'Class ' + character.classId"
+                    class="icon class-icon"
+                    loading="lazy"
+                    (error)="onImageError($event)" />
+                </td>
+                <td>{{ character.realm }}</td>
+                <td>
+                  @if (character.guild) {
+                    <a
+                      class="guild-name"
+                      [href]="getGuildArmoryUrl(character.guild, character.realm)"
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      {{ character.guild }}
+                    </a>
+                  }
+                </td>
+                <td>
+                  @if (isCountRanking()) {
+                    <span class="rare-achievement-count">
+                      {{ countRankingMetric() === 'gladiatorTitleCount' ? character.gladiatorTitleCount : character.gladiatorMountCount }}
+                    </span>
+                  } @else {
+                    <span
+                      class="rare-achievement-date"
+                      [attr.title]="character.obtainedAt ?? 'Unknown obtain date'">
+                      {{ character.obtainedAtLabel }}
+                    </span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </app-icon-tips>
   }
 </div>

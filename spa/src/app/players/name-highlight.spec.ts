@@ -57,4 +57,9 @@ describe('nameHighlightClasses', () => {
     expect(nameHighlightClasses(player({ isNewRareAchievementCharacter: true, realmFirstCount: 1, gladiatorTitleCount: 1 })))
       .toBe('name-text--new-rare name-line--new-rare');
   });
+
+  it('gives a Scarab Lord their own tone, whatever else they have', () => {
+    expect(nameHighlightClasses(player({ hasScarabLord: true, realmFirstCount: 1, gladiatorTitleCount: 1, gladiatorMountCount: 1, faction: 'Horde' })))
+      .toBe('name-text--scarab-lord name-line--scarab-lord');
+  });
 });

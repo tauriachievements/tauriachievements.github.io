@@ -1,14 +1,5 @@
 @use '../../shared/tables' as *;
 @use '../../shared/tokens' as *;
-@use 'sass:map';
-
-$name-tones: (
-  new-rare: (text: #1eff00, near: rgb(30, 255, 0), far: rgb(30, 255, 0)),
-  title: (text: #ffe0b5, near: rgb(255, 168, 72), far: rgb(255, 110, 32)),
-  realm-first: (text: #f3d8ff, near: rgb(216, 126, 255), far: rgb(143, 57, 255)),
-  alliance: (text: #dff5ff, near: rgb(118, 213, 255), far: rgb(56, 150, 255)),
-  horde: (text: #ffc9c2, near: rgb(255, 132, 132), far: rgb(255, 66, 66)),
-);
 
 :host {
   display: block;
@@ -96,24 +87,7 @@ $name-tones: (
   object-fit: contain;
 }
 
-.player-name {
-  position: relative;
-  display: inline-block;
-  padding-bottom: 1px;
-  isolation: isolate;
-  color: $text-primary;
-  font-weight: $weight-bold;
-  text-decoration: none;
-  transition: color var(--dur-fast) ease;
-
-  &:hover {
-    color: $gold;
-  }
-
-  &:not([class*='name-line--']):hover {
-    text-decoration: underline;
-  }
-}
+@include special-names;
 
 .player-identity {
   display: flex;
@@ -140,72 +114,6 @@ $name-tones: (
   line-height: 1.25;
   pointer-events: none;
   white-space: pre-wrap;
-}
-
-.name-sigil {
-  position: absolute;
-  left: calc(100% + 4px);
-  top: 50%;
-  font-size: max(0.78em, 11px);
-  line-height: 1;
-  transform: translateY(-52%);
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-[class*='name-text--'],
-.name-sigil {
-  text-shadow: var(--name-glow);
-}
-
-[class*='name-line--'] {
-  font-weight: 800;
-
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -2px;
-    height: 3px;
-    border-radius: 999px;
-    background: var(--name-line);
-    pointer-events: none;
-  }
-}
-
-[class*='name-halo--']::before {
-  content: '';
-  position: absolute;
-  left: -5px;
-  right: -5px;
-  top: 58%;
-  height: 78%;
-  transform: translateY(-50%);
-  background: var(--name-halo);
-  pointer-events: none;
-  z-index: -1;
-}
-
-@each $tone, $colours in $name-tones {
-  $near: map.get($colours, near);
-  $far: map.get($colours, far);
-
-  .name-text--#{$tone} { color: map.get($colours, text); }
-  .name-sigil--#{$tone} { color: $near; }
-
-  .name-text--#{$tone},
-  .name-sigil--#{$tone} {
-    --name-glow: 0 0 8px #{rgba($near, 0.75)}, 0 0 18px #{rgba($far, 0.45)};
-  }
-
-  .name-line--#{$tone} {
-    --name-line: linear-gradient(90deg, #{rgba($near, 0.2)}, #{rgba($near, 0.95)}, #{rgba($far, 0.45)});
-  }
-
-  .name-halo--#{$tone} {
-    --name-halo: radial-gradient(circle at 50% 52%, #{rgba($near, 0.28)}, #{rgba($far, 0.12)} 48%, transparent 78%);
-  }
 }
 
 .guild-name {
