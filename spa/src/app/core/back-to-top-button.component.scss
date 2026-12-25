@@ -1,3 +1,5 @@
+@use '../shared/tokens' as *;
+
 :host {
   display: contents;
 }
@@ -9,9 +11,9 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: linear-gradient(135deg, rgba(40, 40, 50, 0.95), rgba(25, 25, 32, 0.98));
-  color: #ffd700;
+  border: 1px solid $hairline;
+  background: $surface-raised;
+  color: $gold;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -30,13 +32,13 @@
   }
 
   &:hover {
-    border-color: rgba(247, 181, 0, 0.5);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(247, 181, 0, 0.12);
+    border-color: rgba($gold, .5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba($gold, .12);
   }
 
   &:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(247, 181, 0, 0.35), 0 12px 30px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 0 3px rgba($gold, .35), 0 12px 30px rgba(0, 0, 0, 0.7);
   }
 }
 

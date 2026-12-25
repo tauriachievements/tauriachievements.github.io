@@ -9,15 +9,25 @@ const squash = (text) => text.replace(/\s+/g, "");
 
 const indexHtml = read("index.html");
 const bootCss = squash(indexHtml.match(/<style>([\s\S]*?)<\/style>/)[1]);
+const tokensScss = read("app/shared/_tokens.scss");
 const skeletonScss = read("app/shared/_skeleton.scss");
 const stylesScss = read("scss/styles.scss");
 const headerScss = read("app/core/update-bar.component.scss");
 const mythicPlusViews = read("app/features/mythic-plus/mythic-plus-views.ts");
 
+function resolveToken(value) {
+  if (!value.startsWith("$")) {
+    return squash(value);
+  }
+  const match = tokensScss.match(new RegExp(`\\${value}:\\s*([^;]+);`));
+  assert.ok(match, `${value} is defined in _tokens.scss`);
+  return squash(match[1]);
+}
+
 function scssVariable(name) {
   const match = skeletonScss.match(new RegExp(`\\$${name}:\\s*([^;]+);`));
   assert.ok(match, `$${name} is defined in _skeleton.scss`);
-  return squash(match[1]);
+  return resolveToken(match[1]);
 }
 
 function bootLayouts() {
@@ -45,7 +55,7 @@ test("the boot header has the real header's height, background and breakpoints",
   assert.ok(bootCss.includes(`height:${height};`));
 
   const background = headerScss.match(/\.site-bar\s*\{[^}]*?background:\s*([^;]+);/)[1];
-  assert.ok(bootCss.includes(`background:${squash(background)};`));
+  assert.ok(bootCss.includes(`background:${resolveToken(background)};`));
 
   for (const width of ["1499px", "1339px", "1023px", "960px", "640px"]) {
     assert.ok(headerScss.includes(`@media (max-width: ${width})`), `the header changes at ${width}`);

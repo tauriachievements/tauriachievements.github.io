@@ -1,25 +1,25 @@
+@use './tokens' as *;
+
 :host {
   display: block;
   width: 100%;
 }
 
 .filter-select {
-  background: linear-gradient(135deg, rgba(40, 40, 50, 0.9), rgba(25, 25, 32, 0.95));
-  color: #e0e0e0;
-  padding: 10px 14px;
-  padding-right: 42px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-weight: 500;
-  font-size: 0.95rem;
+  background-color: $surface-raised;
+  color: $text-primary;
+  padding: $space-8 $space-12;
+  padding-right: $space-48;
+  border-radius: $radius-control;
+  border: 1px solid $hairline;
+  font-weight: $weight-regular;
+  font-size: $size-md;
   cursor: pointer;
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   width: 100%;
   min-width: 0;
+  min-height: 40px;
   display: inline-flex;
   white-space: nowrap;
   appearance: none;
@@ -30,14 +30,17 @@
   background-size: 12px 8px;
 
   &:hover:not(:disabled) {
-    border-color: rgba(247, 181, 0, 0.3);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(247, 181, 0, 0.1);
+    border-color: rgba($gold, .4);
+    background-color: $surface-hover;
   }
 
   &:focus {
     outline: none;
-    border-color: rgba(247, 181, 0, 0.5);
-    box-shadow: 0 0 0 3px rgba(247, 181, 0, 0.15), 0 6px 16px rgba(0, 0, 0, 0.5);
+    border-color: rgba($gold, .5);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px rgba($gold, .4);
   }
 
   &:disabled {
@@ -59,8 +62,8 @@
 .dropdown-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding-right: 42px;
+  gap: $space-8;
+  padding-right: $space-48;
   min-width: 0;
   width: 100%;
   justify-content: flex-start;
@@ -93,55 +96,28 @@
 }
 
 .dropdown.has-selection .dropdown-trigger {
-  border-color: rgba(247, 181, 0, 0.55);
-  background: linear-gradient(135deg, rgba(78, 54, 12, 0.96), rgba(46, 31, 7, 0.98));
-  box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(247, 181, 0, 0.12),
-    inset 0 1px 0 rgba(255, 235, 179, 0.08);
-  color: #fff3cf;
-}
-
-.dropdown.has-selection .dropdown-trigger:hover,
-.dropdown.has-selection .dropdown-trigger:focus {
-  border-color: rgba(247, 181, 0, 0.7);
-  box-shadow:
-    0 0 0 3px rgba(247, 181, 0, 0.18),
-    0 8px 18px rgba(0, 0, 0, 0.52),
-    inset 0 1px 0 rgba(255, 235, 179, 0.08);
+  border-color: $gold;
+  color: $gold;
 }
 
 .dropdown.compact .filter-select {
-  min-height: 40px;
-  padding: 0 32px 0 11px;
-  border: 1px solid rgba(247, 181, 0, 0.2);
-  border-radius: 7px;
-  background-color: #30262c;
+  padding: 0 $space-32 0 $space-12;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23f7b500' d='M1.41 0 6 4.58 10.59 0 12 1.41 6 7.41 0 1.41 1.41 0Z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 10px 7px;
-  box-shadow: none;
-  color: #f3f3f3;
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.dropdown.compact .dropdown-trigger {
-  gap: 8px;
+  font-size: $size-sm;
+  font-weight: $weight-bold;
 }
 
 .dropdown.compact .dropdown-menu {
   max-height: none;
   overflow-y: visible;
-  gap: 3px;
-  padding: 6px;
+  padding: $space-4;
 }
 
 .dropdown.compact .dropdown-option {
-  gap: 8px;
   min-height: 34px;
-  padding: 6px 9px;
+  padding: $space-4 $space-8;
 }
 
 .dropdown-trigger.no-icon .option-icon.placeholder,
@@ -154,11 +130,11 @@
   top: calc(100% + 6px);
   left: 0;
   display: grid;
-  gap: 4px;
-  padding: 8px;
-  background: linear-gradient(135deg, #1f1f27, #14141a);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  gap: $space-4;
+  padding: $space-8;
+  background: $surface-card;
+  border: 1px solid $hairline;
+  border-radius: $radius-card;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
   min-width: 200px;
   z-index: 800;
@@ -182,34 +158,33 @@
 .dropdown-option {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: $space-8;
+  padding: $space-8 $space-12;
   width: 100%;
-  background: #1a1a22;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  color: #e0e0e0;
+  background: $surface-raised;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  color: $text-primary;
   cursor: pointer;
   text-align: left;
   transition: all 0.15s ease;
-  font-weight: 500;
+  font-weight: $weight-regular;
 
   &:hover {
-    background: linear-gradient(135deg, #32323f, #24242c);
-    border-color: rgba(247, 181, 0, 0.35);
-    color: #fff;
+    background: $surface-hover;
+    border-color: rgba($gold, .4);
   }
 
   &[aria-selected='true'] {
-    background: linear-gradient(135deg, rgba(247, 181, 0, 0.18), rgba(247, 181, 0, 0.08));
-    border-color: rgba(247, 181, 0, 0.3);
-    color: #fff6d3;
+    background: $gold-surface;
+    border-color: rgba($gold, .4);
+    color: $gold;
   }
 
   &:focus-visible {
     outline: none;
-    border-color: rgba(247, 181, 0, 0.5);
-    box-shadow: 0 0 0 3px rgba(247, 181, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.35);
+    border-color: rgba($gold, .5);
+    box-shadow: 0 0 0 2px rgba($gold, .4);
   }
 }
 
@@ -217,9 +192,9 @@
   width: 20px;
   height: 20px;
   object-fit: contain;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-card;
 }
 
 .option-icon.placeholder {
@@ -229,17 +204,13 @@
 
 .dropdown.round-icons .option-icon {
   flex: none;
-  padding: 4px;
-  border-color: #555;
+  padding: $space-4;
+  border-color: $hairline;
   border-radius: 50%;
-  background: #0c0c0c;
+  background: $surface-page;
 }
 
 @media (max-width: 640px) {
-  .filter-select {
-    font-size: 0.9rem;
-  }
-
   .dropdown-menu {
     min-width: 100%;
   }

@@ -1,8 +1,7 @@
 @use '../mythic-plus-shared' as shared;
+@use '../tokens' as *;
 
 $tier-ink: #1a1a17;
-$muted: #9a9a9a;
-$card: #161616;
 $tile: 60px;
 $tile-phone: 40px;
 
@@ -13,16 +12,16 @@ $tile-phone: 40px;
 app-icon-tips.tier-lists {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px 24px;
+  gap: $space-20 $space-24;
 }
 
-.tier-section { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
+.tier-section { display: flex; min-width: 0; flex-direction: column; gap: $space-8; }
 
 .tier-count {
   align-self: end;
-  padding: 0 12px 8px;
-  color: $muted;
-  font-size: .76rem;
+  padding: 0 $space-12 $space-8;
+  color: $text-muted;
+  font-size: $size-xs;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -46,8 +45,8 @@ app-icon-tips.tier-lists {
   align-items: center;
   justify-content: center;
   color: $tier-ink;
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: $size-lg;
+  font-weight: $weight-bold;
 }
 
 .tier-specs {
@@ -68,7 +67,7 @@ app-icon-tips.tier-lists {
 
   img { display: block; width: 100%; height: 100%; }
 
-  &:focus-visible { z-index: 1; outline: 2px solid shared.$gold; outline-offset: -2px; }
+  &:focus-visible { z-index: 1; outline: 2px solid $gold; outline-offset: -2px; }
 }
 
 @media (hover: hover) {
@@ -80,20 +79,20 @@ app-icon-tips.tier-lists {
   right: 2px;
   bottom: 2px;
   min-width: 16px;
-  padding: 0 4px;
-  border-radius: 8px;
+  padding: 0 $space-4;
+  border-radius: $radius-card;
   background: rgba(0, 0, 0, .82);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .3);
-  color: #fff;
-  font-size: .64rem;
-  font-weight: 700;
+  color: $text-primary;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
   line-height: 1.3;
   text-align: center;
 }
 
-.unplayed { margin: 0; color: $muted; font-size: .78rem; }
+.unplayed { margin: 0; color: $text-muted; font-size: $size-xs; }
 
-.empty-note { margin: 0; padding: 18px; border-radius: 4px; background: $card; color: $muted; text-align: center; }
+.empty-note { margin: 0; padding: $space-16; border-radius: $radius-card; background: $surface-card; color: $text-muted; text-align: center; }
 
 @media (min-width: 961px) {
   app-icon-tips.tier-lists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -103,15 +102,15 @@ app-icon-tips.tier-lists {
 @media (max-width: 640px) {
   .tier-row { min-height: $tile-phone; grid-template-columns: 36px minmax(0, 1fr); }
   .tier-row.has-corner { grid-template-columns: 36px minmax(0, 1fr) auto; }
-  .tier-count { padding: 0 6px 4px; font-size: .68rem; }
-  .tier-label { font-size: .95rem; }
+  .tier-count { padding: 0 $space-4 $space-4; font-size: $size-xs; }
+  .tier-label { font-size: $size-lg; }
   .tier-spec { width: $tile-phone; height: $tile-phone; }
 
   .few-players {
     right: 1px;
     bottom: 1px;
     min-width: 13px;
-    padding: 0 3px;
-    font-size: .56rem;
+    padding: 0 $space-4;
+    font-size: $size-xs;
   }
 }

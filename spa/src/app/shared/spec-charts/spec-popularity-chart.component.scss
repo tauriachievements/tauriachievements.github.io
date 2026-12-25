@@ -1,6 +1,8 @@
 @use '../mythic-plus-shared' as *;
 
 $plot-height: 180px;
+$baseline: #484848;
+$empty-bar: #3a3a3a;
 
 :host { display: block; }
 
@@ -10,7 +12,7 @@ $plot-height: 180px;
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
   min-width: 760px;
-  padding: 22px 4px 2px 0;
+  padding: $space-20 $space-4 2px 0;
 }
 
 .y-axis {
@@ -20,14 +22,14 @@ $plot-height: 180px;
   span {
     position: absolute;
     right: 8px;
-    color: #8a8a8a;
-    font-size: .69rem;
+    color: $text-muted;
+    font-size: $size-xs;
     font-variant-numeric: tabular-nums;
     transform: translateY(50%);
   }
 }
 
-.plot { position: relative; display: flex; justify-content: space-around; gap: 8px; }
+.plot { position: relative; display: flex; justify-content: space-around; gap: $space-8; }
 
 .gridlines {
   position: absolute;
@@ -37,8 +39,8 @@ $plot-height: 180px;
   height: $plot-height;
   pointer-events: none;
 
-  span { position: absolute; right: 0; left: 0; height: 1px; background: #2a2a2a; }
-  span:first-child { background: #484848; }
+  span { position: absolute; right: 0; left: 0; height: 1px; background: $surface-hover; }
+  span:first-child { background: $baseline; }
 }
 
 .class-group { display: flex; min-width: 76px; flex-direction: column; align-items: center; }
@@ -53,7 +55,7 @@ $plot-height: 180px;
   align-items: flex-end;
   padding: 0 1px;
   border: 0;
-  border-radius: 4px 4px 0 0;
+  border-radius: $radius-control $radius-control 0 0;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -68,16 +70,16 @@ $plot-height: 180px;
     &:hover .tooltip { @include tooltip-shown; }
     &:hover .bar { filter: brightness(1.2); }
   }
-  &:focus-visible { outline: 2px solid #f7b500; outline-offset: 2px; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
 .bar {
   position: relative;
   width: 100%;
   height: var(--bar);
-  border-radius: 4px 4px 0 0;
+  border-radius: $radius-control $radius-control 0 0;
 
-  &.empty { height: 2px !important; background: #3a3a3a !important; }
+  &.empty { height: 2px !important; background: $empty-bar !important; }
 }
 
 .bar-slot.filter-match .bar {
@@ -116,9 +118,9 @@ $plot-height: 180px;
   position: absolute;
   bottom: calc(100% + 3px);
   left: 50%;
-  color: #e0e0e0;
-  font-size: .69rem;
-  font-weight: 700;
+  color: $text-primary;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
   white-space: nowrap;
   transform: translateX(-50%);
 }
@@ -127,14 +129,14 @@ $plot-height: 180px;
 
 .flip .tooltip { right: calc(100% + 6px); left: auto; }
 .bar-slot.short-bar .tooltip { top: auto; bottom: 0; }
-.tooltip-meta { color: #8a8a8a; font-size: .69rem; }
-.tooltip-unit { color: #8a8a8a; font-size: .69rem; font-weight: 600; }
+.tooltip-meta { color: $text-muted; font-size: $size-xs; }
+.tooltip-unit { color: $text-muted; font-size: $size-xs; font-weight: $weight-bold; }
 
 .spec-icons {
   display: flex;
-  margin-top: 4px;
+  margin-top: $space-4;
 
-  img, .icon-placeholder { width: 20px; height: 20px; margin: 0 1px; border-radius: 3px; }
+  img, .icon-placeholder { width: 20px; height: 20px; margin: 0 1px; border-radius: $radius-control; }
   img.empty { opacity: .35; filter: grayscale(1); }
 
   .filter-match {
@@ -145,42 +147,42 @@ $plot-height: 180px;
   img.empty.filter-match { opacity: .8; }
 }
 
-.icon-placeholder { background: #2a2a2a; }
+.icon-placeholder { background: $surface-hover; }
 
 .class-label {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 4px;
-  color: #e0e0e0;
-  font-size: .7rem;
-  font-weight: 700;
+  margin-top: $space-4;
+  color: $text-primary;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
   line-height: 1.2;
   text-align: center;
 
-  img { width: 16px; height: 16px; margin-bottom: 1px; border-radius: 3px; }
+  img { width: 16px; height: 16px; margin-bottom: 1px; border-radius: $radius-control; }
 }
 
-.class-share { color: #8a8a8a; font-weight: 400; font-variant-numeric: tabular-nums; }
+.class-share { color: $text-muted; font-weight: $weight-regular; font-variant-numeric: tabular-nums; }
 
 .class-label.filter-match {
-  color: #fff;
+  color: $text-primary;
   text-shadow: 0 0 10px color-mix(in srgb, var(--class-color) 75%, transparent);
 
-  .class-share { color: #d2d2d2; }
+  .class-share { color: $text-secondary; }
 }
 
 @media (max-width: $phone-breakpoint) {
-  .chart { display: block; min-width: 0; padding: 4px 0 0; }
+  .chart { display: block; min-width: 0; padding: $space-4 0 0; }
   .y-axis, .gridlines { display: none; }
-  .plot { flex-direction: column; gap: 14px; }
+  .plot { flex-direction: column; gap: $space-12; }
 
   .class-group {
     display: grid;
     min-width: 0;
     grid-template-columns: 20px minmax(0, 1fr);
     align-items: center;
-    gap: 4px 8px;
+    gap: $space-4 $space-8;
   }
 
   .bars, .spec-icons { display: contents; }
@@ -195,9 +197,9 @@ $plot-height: 180px;
     grid-row: 1;
     grid-column: 1 / -1;
     flex-direction: row;
-    gap: 6px;
+    gap: $space-4;
     margin: 0;
-    font-size: .78rem;
+    font-size: $size-xs;
     text-align: left;
 
     img { margin: 0; }
@@ -208,14 +210,14 @@ $plot-height: 180px;
     width: auto;
     height: 16px;
     align-items: stretch;
-    padding: 0 52px 0 0;
-    border-radius: 0 4px 4px 0;
+    padding: 0 $space-48 0 0;
+    border-radius: 0 $radius-control $radius-control 0;
   }
 
-  .bar { width: var(--bar); height: 100%; border-radius: 0 4px 4px 0; }
+  .bar { width: var(--bar); height: 100%; border-radius: 0 $radius-control $radius-control 0; }
   .bar.empty { width: 2px !important; height: 100% !important; }
   .bar-value { top: 50%; bottom: auto; left: calc(100% + 6px); transform: translateY(-50%); }
-  .tooltip, .flip .tooltip { top: calc(100% + 4px); right: auto; left: 0; }
+  .tooltip, .flip .tooltip { top: calc(100% + 4px); right: auto; left: 0; width: max-content; max-width: calc(100vw - 96px); white-space: normal; }
 
   @include motion-safe {
     .chart[data-reveal='pending'] .bar { transform: none; width: 0; }

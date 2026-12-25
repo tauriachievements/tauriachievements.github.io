@@ -6,33 +6,33 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  gap: $space-8 $space-12;
 }
 
-.pager-buttons { display: flex; gap: 8px; }
+.pager-buttons { display: flex; gap: $space-8; }
 
 .pager-buttons button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid #5a5a5a;
-  border-radius: 4px;
-  background: #1a1a1a;
-  color: #fff;
+  gap: $space-4;
+  padding: $space-4 $space-12;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-card;
+  color: $text-primary;
   font: inherit;
-  font-size: .85rem;
+  font-size: $size-sm;
   cursor: pointer;
 
   &:hover:not(:disabled) { border-color: $gold; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
-  &:disabled { border-color: #333; background: #2a2a2a; color: #777; cursor: default; }
+  &:disabled { opacity: .45; cursor: default; }
 }
 
 .pager-status {
-  color: #9a9a9a;
-  font-size: .8rem;
+  color: $text-muted;
+  font-size: $size-sm;
   font-variant-numeric: tabular-nums;
 }
 
@@ -41,7 +41,7 @@
 }
 
 @media (max-width: $phone-breakpoint) {
-  .pager { flex-direction: column; align-items: stretch; gap: 6px; }
-  .pager-buttons button { flex: 1 1 0; padding: 6px 4px; }
+  .pager { flex-direction: column; align-items: stretch; gap: $space-4; }
+  .pager-buttons button { flex: 1 1 0; padding: $space-4; }
   .pager-status { text-align: center; }
 }

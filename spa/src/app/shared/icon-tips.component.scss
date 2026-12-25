@@ -13,27 +13,27 @@
   max-width: min(300px, calc(100vw - 16px));
   flex-direction: column;
   gap: 1px;
-  padding: 5px 9px;
-  font-size: .78rem;
+  padding: $space-4 $space-8;
+  font-size: $size-xs;
   line-height: 1.35;
   white-space: normal;
 
   &.shown { @include tooltip-shown; }
 
-  b { font-weight: 700; }
+  b { font-weight: $weight-bold; }
 }
 
 .icon-tip-note,
 .icon-tip-details {
-  color: #9a9a9a;
-  font-size: .72rem;
+  color: $text-muted;
+  font-size: $size-xs;
 
   &:empty { display: none; }
 }
 
 .icon-tip-description {
-  margin-top: 4px;
-  color: #e0e0e0;
+  margin-top: $space-4;
+  color: $text-primary;
   white-space: pre-line;
 
   &:empty { display: none; }

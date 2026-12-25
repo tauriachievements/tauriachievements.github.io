@@ -1,4 +1,4 @@
-@use '../mythic-plus-shared' as shared;
+@use '../tokens' as *;
 
 :host { display: contents; }
 
@@ -6,17 +6,17 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: $space-4;
   height: 30px;
   margin-left: auto;
-  padding: 0 10px;
-  border: 1px solid #3a3a3a;
-  border-radius: 7px;
-  background: #111;
-  color: #bdbdbd;
+  padding: 0 $space-8;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-card;
+  color: $text-secondary;
   font: inherit;
-  font-size: .78rem;
-  font-weight: 700;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
   cursor: pointer;
 
   svg {
@@ -29,12 +29,12 @@
     stroke-width: 1.6;
   }
 
-  &:hover:not(:disabled) { border-color: shared.$gold; color: #fff; }
-  &:focus-visible { outline: 2px solid shared.$gold; outline-offset: 2px; }
+  &:hover:not(:disabled) { border-color: $gold; color: $text-primary; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
   &:disabled { opacity: .45; cursor: default; }
 }
 
-.save-error { flex-basis: 100%; order: 1; margin: 0; color: #ff6b6b; font-size: .78rem; }
+.save-error { flex-basis: 100%; order: 1; margin: 0; color: $bad; font-size: $size-xs; }
 
 @media (pointer: coarse) {
   .download-button::after { position: absolute; inset: -5px 0; content: ''; }
