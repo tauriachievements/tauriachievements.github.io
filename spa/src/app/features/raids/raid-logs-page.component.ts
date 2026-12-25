@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -9,6 +9,7 @@ import { bossesInKillOrder, defaultDifficulty, encounterKey, logKey } from './ra
 import { fastestKills, latestKills } from './raid-progression';
 import { formatAgo, formatFightTime, formatPerSecond, raidBossLink } from './raid-display';
 import { raidLogLink } from '../../core/page-links';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { RevealDirective } from '../../shared/motion/reveal.directive';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { injectReplaceUrl } from '../../core/url-state';
@@ -27,7 +28,7 @@ const RECENT_KILLS = 12;
 
 @Component({
   selector: 'app-raid-logs-page',
-  imports: [RouterLink, RaidDifficultySwitchComponent, RevealDirective, DatePipe, DecimalPipe, LoadStateComponent],
+  imports: [RouterLink, RaidDifficultySwitchComponent, RevealDirective, DateLabelPipe, DecimalPipe, LoadStateComponent],
   templateUrl: './raid-logs-page.component.html',
   styleUrl: './raid-logs-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

@@ -1,10 +1,12 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Subscription, forkJoin } from 'rxjs';
 import { getClassIconPath } from '../../game/classIconHelper';
 import { getClassColor } from '../../game/class-colors';
+import { dateLabel } from '../../shared/date-format';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
@@ -100,7 +102,7 @@ interface SummaryTile {
     GuildBadgeComponent,
     GlideDirective,
     IconTipsComponent,
-    DatePipe,
+    DateLabelPipe,
     DecimalPipe,
     LoadStateComponent,
     PagerComponent
@@ -228,7 +230,7 @@ export class RaidLogsBossPageComponent {
       { label: 'Kills', value: kills.length.toLocaleString('en-US'), note: `${new Set(kills.flatMap(kill => kill.members.map(member => member.character))).size.toLocaleString('en-US')} characters` },
       {
         label: 'First kill',
-        value: first ? new Date(first.killedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '-',
+        value: first ? dateLabel(first.killedAt, 'day') : '-',
         note: first ? first.guild?.name || 'Pickup group' : 'Nobody yet'
       },
       { label: 'Fastest kill', value: fastest ? formatFightTime(fastest.fightMs) : '-', note: fastest ? fastest.guild?.name || 'Pickup group' : '-' },

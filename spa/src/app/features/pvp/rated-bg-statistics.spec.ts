@@ -8,6 +8,7 @@ import {
   RatedBgSession,
   RatedBgStatisticsRow,
   buildRatedBgStatistics,
+  formatSessionRange,
   matchesInSession,
   matchesInSessions,
   readRatedBgSessions,
@@ -20,6 +21,12 @@ const SESSION: RatedBgSession = {
   start: '2026-11-26T18:30:00+01:00',
   end: '2026-11-26T21:00:00+01:00'
 };
+
+describe('formatSessionRange', () => {
+  it('writes the day once, then the start and end on the server clock', () => {
+    expect(formatSessionRange(SESSION)).toBe('26 Nov 2026, 18:30–21:00');
+  });
+});
 
 describe('readRatedBgSessions', () => {
   it('reads ordered non-overlapping session windows', () => {

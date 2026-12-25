@@ -86,7 +86,7 @@ describe('rankMatchingCharacters', () => {
       [2, 'Older', 'Alliance'],
       [3, 'Bundled', 'Alliance']
     ]);
-    expect(rows[2].obtainedAtLabel).toBe('Unknown');
+    expect(rows.map(row => row.obtainedAtLabel)).toEqual(['1 Jan 2015', '1 Jan 2014', 'Unknown']);
   });
 
   it('ranks by title count, leaving out characters without one', () => {

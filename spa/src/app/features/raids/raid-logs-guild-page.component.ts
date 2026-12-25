@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -10,6 +10,7 @@ import { ProgressKill, fastestKills, guildProgression, latestKills } from './rai
 import { guildClears } from './raid-clears';
 import { killWeekPage, killWeeks } from './raid-kill-weeks';
 import { RaidKillWeekComponent } from './raid-kill-week.component';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { GuildBadgeComponent } from '../../shared/guild-badge.component';
 import { guildBadge } from '../../shared/guild-badge';
 import { formatAgo, formatFightTime, raidBossLink } from './raid-display';
@@ -36,7 +37,7 @@ interface SummaryTile {
 
 @Component({
   selector: 'app-raid-logs-guild-page',
-  imports: [RouterLink, RaidDifficultySwitchComponent, RaidKillWeekComponent, GuildBadgeComponent, DatePipe, DecimalPipe, LoadStateComponent, PagerComponent],
+  imports: [RouterLink, RaidDifficultySwitchComponent, RaidKillWeekComponent, GuildBadgeComponent, DateLabelPipe, DecimalPipe, LoadStateComponent, PagerComponent],
   templateUrl: './raid-logs-guild-page.component.html',
   styleUrl: './raid-logs-guild-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

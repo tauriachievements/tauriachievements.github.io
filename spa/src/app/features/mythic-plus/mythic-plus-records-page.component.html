@@ -53,7 +53,7 @@
               <span class="timer-delta">{{ run.timerDelta }}</span>
             </p>
             <p class="record-date">
-              <time [attr.datetime]="run.completedAt">{{ run.completedAt | date:'d MMM' }}</time> · {{ record.heldFor }}
+              <time [attr.datetime]="run.completedAt">{{ run.completedAt | dateLabel:'day' }}</time> · {{ record.heldFor }}
             </p>
             <ng-container *ngTemplateOutlet="group; context: { $implicit: run }"></ng-container>
             <button
@@ -112,7 +112,7 @@
             [class.expanded]="isExpanded('first', first.run.id)">
             <div class="first-row" (click)="toggle('first', first.run.id)">
               <span class="first-level">+{{ first.level }}</span>
-              <time class="first-date" [attr.datetime]="first.run.completedAt">{{ first.run.completedAt | date:'EEE d MMM, HH:mm' }}</time>
+              <time class="first-date" [attr.datetime]="first.run.completedAt">{{ first.run.completedAt | dateLabel:'weekdayTime' }}</time>
               <span class="first-dungeon">
                 <img [src]="first.run.dungeon.icon" alt="" loading="lazy" />{{ first.run.dungeon.name }}
               </span>
@@ -255,7 +255,7 @@
     <p class="bounty-closest">
       Closest:@if (!bounty.dungeon) { {{ run.dungeon.name }}}
     +{{ run.keyLevel }}, missed by <strong>{{ bounty.missedBy }}</strong>
-    · <time [attr.datetime]="run.completedAt">{{ run.completedAt | date:'d MMM' }}</time>
+    · <time [attr.datetime]="run.completedAt">{{ run.completedAt | dateLabel:'day' }}</time>
   </p>
   <p class="bounty-attempts">
     {{ bounty.attempts | number }} {{ bounty.attempts === 1 ? 'attempt' : 'attempts' }} at +{{ bounty.level }} or higher
@@ -270,7 +270,7 @@
     <p>
       <span aria-hidden="true">✓</span>
       +{{ run.keyLevel }}@if (!bounty.dungeon) { {{ run.dungeon.shortName }}}
-    claimed on <time [attr.datetime]="run.completedAt">{{ run.completedAt | date:'d MMM' }}</time> by
+    claimed on <time [attr.datetime]="run.completedAt">{{ run.completedAt | dateLabel:'day' }}</time> by
   </p>
   <ng-container *ngTemplateOutlet="group; context: { $implicit: run }"></ng-container>
 </div>

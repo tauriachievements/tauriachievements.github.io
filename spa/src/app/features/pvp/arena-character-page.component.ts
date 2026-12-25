@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe, PercentPipe } from '@angular/common';
+import { DecimalPipe, PercentPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -14,6 +14,7 @@ import { getClassColor } from '../../game/class-colors';
 import { getClassCrestPath } from '../../game/classIconHelper';
 import { getRaceIconPath } from '../../game/raceIconHelper';
 import { CLASS_NAMES, RACE_NAMES, realmFromSlug } from '../../game/wow';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { GlideDirective } from '../../shared/motion/glide.directive';
 import { SkeletonComponent } from '../../shared/skeleton.component';
 import { rankChangeLabel, signedChange, valueChangeLabel } from '../../shared/scan-change';
@@ -83,7 +84,7 @@ const MATCHUPS_SHOWN = 6;
     ArenaPeopleListComponent,
     ArenaRatingChartComponent,
     ArenaWinRateListComponent,
-    DatePipe,
+    DateLabelPipe,
     DecimalPipe,
     GlideDirective,
     PercentPipe,

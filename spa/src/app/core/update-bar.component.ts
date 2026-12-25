@@ -1,4 +1,4 @@
-import { DatePipe, Location, NgTemplateOutlet } from '@angular/common';
+import { Location, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,6 +13,7 @@ import {
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { DateLabelPipe } from '../shared/date-label.pipe';
 import { isChristmasSeason } from './christmas';
 import { DISCORD_INVITE_URL, NAV_SECTIONS, NavGroup, NavSection, findNavLocation } from './nav-sections';
 import { PageHeaderService } from './page-header';
@@ -23,7 +24,7 @@ const GROUP_SWITCH_DELAY_MS = 150;
   selector: 'app-update-bar',
   templateUrl: './update-bar.component.html',
   styleUrls: ['./update-bar.component.scss', './update-bar.christmas.scss'],
-  imports: [RouterLink, RouterLinkActive, DatePipe, NgTemplateOutlet],
+  imports: [RouterLink, RouterLinkActive, DateLabelPipe, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UpdateBarComponent {

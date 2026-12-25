@@ -1,10 +1,11 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Subscription, forkJoin, of } from 'rxjs';
 import { getClassIconPath } from '../../game/classIconHelper';
 import { getClassColor } from '../../game/class-colors';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
@@ -78,7 +79,7 @@ function parseRole(role: string | null, legacyMetric: string | null): Role {
     FilterDropdownComponent,
     RaidDifficultySwitchComponent,
     GlideDirective,
-    DatePipe,
+    DateLabelPipe,
     DecimalPipe,
     LoadStateComponent,
     PagerComponent,

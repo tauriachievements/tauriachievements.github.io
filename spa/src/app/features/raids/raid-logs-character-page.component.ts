@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe, NgTemplateOutlet, formatDate } from '@angular/common';
+import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -6,6 +6,8 @@ import { Subscription, forkJoin, of } from 'rxjs';
 import { getArmoryUrl } from '../../game/armory';
 import { getClassCrestPath, getClassIconPath } from '../../game/classIconHelper';
 import { getClassColor } from '../../game/class-colors';
+import { dateLabel } from '../../shared/date-format';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
@@ -103,7 +105,7 @@ const NOT_RANKED = 'Earlier character, not ranked';
     RaidKillChartComponent,
     RaidKillWeekComponent,
     GlideDirective,
-    DatePipe,
+    DateLabelPipe,
     DecimalPipe,
     LoadStateComponent,
     NgTemplateOutlet,
@@ -439,7 +441,7 @@ export class RaidLogsCharacterPageComponent {
   }
 
   recordTitle({ latest, record }: RecordCheck): string {
-    const day = (at: number) => formatDate(at, 'd MMM', 'en-US');
+    const day = (at: number) => dateLabel(at, 'day');
     return `Latest kill, ${day(latest.kill.killedAt)}: ${formatPerSecond(latest.value)}. Best kill before it, ${day(record.kill.killedAt)}: ${formatPerSecond(record.value)}.`;
   }
 

@@ -168,6 +168,7 @@ describe('formatting', () => {
   it('writes durations, splits and kill dates', () => {
     expect([formatRaceDuration(190), formatRaceDuration(30), formatRaceDuration(undefined)]).toEqual(['3h 10m', '30m', '']);
     expect([formatSplit(45), formatSplit(undefined)]).toEqual(['+45 min', '']);
-    expect([formatKillDate('2026-11-18'), formatKillDate(undefined)]).toEqual(['18 Nov 2026', '']);
+    expect([formatKillDate('2026-11-18'), formatKillDate('2026-09-08'), formatKillDate('soon'), formatKillDate(undefined)])
+      .toEqual(['18 Nov 2026', '8 Sep 2026', 'soon', '']);
   });
 });

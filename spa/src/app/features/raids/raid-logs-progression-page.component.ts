@@ -1,8 +1,10 @@
-import { DatePipe, DecimalPipe, formatDate } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, LOCALE_ID, OnInit, computed, inject, signal } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { dateLabel } from '../../shared/date-format';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
@@ -55,7 +57,7 @@ interface LoadedPickups {
 
 @Component({
   selector: 'app-raid-logs-progression-page',
-  imports: [RouterLink, RaidDifficultySwitchComponent, RaidPickupIconComponent, GuildBadgeComponent, FilterDropdownComponent, DatePipe, DecimalPipe, LoadStateComponent, GlideDirective, PagerComponent, SearchSuggestionsComponent],
+  imports: [RouterLink, RaidDifficultySwitchComponent, RaidPickupIconComponent, GuildBadgeComponent, FilterDropdownComponent, DateLabelPipe, DecimalPipe, LoadStateComponent, GlideDirective, PagerComponent, SearchSuggestionsComponent],
   templateUrl: './raid-logs-progression-page.component.html',
   styleUrl: './raid-logs-progression-page.component.scss',
   providers: [FilterDropdownCoordinatorService],
@@ -64,7 +66,6 @@ interface LoadedPickups {
 export class RaidLogsProgressionPageComponent implements OnInit {
   private readonly data = inject(RaidLogsDataService);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly locale = inject(LOCALE_ID);
   private readonly route = inject(ActivatedRoute);
   private readonly replaceUrl = injectReplaceUrl();
 
@@ -84,7 +85,7 @@ export class RaidLogsProgressionPageComponent implements OnInit {
   private readonly weekStart = raidWeekStart(Date.now());
   private readonly lastWeekStart = raidWeekStart(this.weekStart - 1);
   readonly weekTitle =
-    `Compare the last two raid weeks: the kills since the reset on ${formatDate(this.weekStart, 'EEE d MMM, HH:mm', this.locale)} and in the week before it`;
+    `Compare the last two raid weeks: the kills since the reset on ${dateLabel(this.weekStart, 'weekdayTime')} and in the week before it`;
   readonly hasFilters = computed(() =>
     this.factionFilter() !== undefined || this.realmFilter() !== undefined || this.period() === 'week' || this.groups() === 'all');
 
@@ -156,7 +157,7 @@ export class RaidLogsProgressionPageComponent implements OnInit {
 
   private readonly changesSince = computed(() => {
     const previousGeneratedAt = this.index()?.previousGeneratedAt;
-    return previousGeneratedAt ? `since the scan of ${formatDate(previousGeneratedAt, 'd MMM, HH:mm', this.locale)}` : 'since the last scan';
+    return previousGeneratedAt ? `since the scan of ${dateLabel(previousGeneratedAt, 'dayTime')}` : 'since the last scan';
   });
 
   readonly shownProgression = computed(() => filterProgression(this.progression(), {
@@ -331,7 +332,7 @@ export class RaidLogsProgressionPageComponent implements OnInit {
     if (!kill) {
       return `${boss.shortName}: not killed yet`;
     }
-    const title = `${boss.shortName}: first kill ${new Date(kill.killedAt).toLocaleDateString('en-GB')}`;
+    const title = `${boss.shortName}: first kill ${dateLabel(kill.killedAt, 'date')}`;
     return fresh ? `${title}, new ${this.changesSince()}` : title;
   }
 

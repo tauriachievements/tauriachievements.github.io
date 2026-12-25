@@ -25,7 +25,7 @@
           } @else {Pickup group}
         </h1>
         <p class="run-meta">
-          {{ current.realm }} · finished <time [attr.datetime]="current.endedAt | date:'yyyy-MM-ddTHH:mm:ss'">{{ current.endedAt | date:'EEEE d MMMM y, HH:mm' }}</time>
+          {{ current.realm }} · finished <time [attr.datetime]="current.endedAt | dateLabel:'iso'">{{ current.endedAt | dateLabel:'weekdayDateTime' }}</time>
         </p>
         <span class="clear-links">
           <a class="clear-leaderboard-link" routerLink="/raid-logs/clears" [queryParams]="{ difficulty: current.difficulty.slug, groups: current.guild ? null : 'all' }">Full clear leaderboard</a>
@@ -65,7 +65,7 @@
               <img [src]="kill.boss.portrait" alt="" loading="lazy" />
               <span class="kill-identity">
                 <strong>{{ kill.boss.shortName }}</strong>
-                <span>Boss {{ position + 1 }} · <time [attr.datetime]="kill.killedAt | date:'yyyy-MM-ddTHH:mm:ss'">{{ kill.killedAt | date:'HH:mm' }}</time></span>
+                <span>Boss {{ position + 1 }} · <time [attr.datetime]="kill.killedAt | dateLabel:'iso'">{{ kill.killedAt | dateLabel:'time' }}</time></span>
               </span>
               <span class="kill-stats">
                 <span><small>Fight time</small><strong>{{ formatFightTime(kill.fightMs) }}</strong></span>

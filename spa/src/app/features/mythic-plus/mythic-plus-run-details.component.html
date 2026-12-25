@@ -9,7 +9,7 @@
         </p>
         <p class="details-date">
           Completed
-          <time [attr.datetime]="row.completedAt">{{ row.completedAt | date:'EEE, d MMM y · HH:mm' }}</time>
+          <time [attr.datetime]="row.completedAt">{{ row.completedAt | dateLabel:'weekdayDateTime' }}</time>
         </p>
         @if (row.video; as video) {
           <a class="details-video" [href]="video" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path [attr.d]="videoIconPath" /></svg> Watch the video</a>

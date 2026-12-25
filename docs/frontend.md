@@ -517,6 +517,7 @@ decision (ask first).
 | `game/armory.ts` | `getArmoryUrl()` for every armory link |
 | `core/time-zone-label.ts` | the "GMT+2"-style label beside local times |
 | `mythicPlusProfileLink()`, `raidCharacterLink()`, `raidGuildLink()`, `raidLogLink()`, `raidRunLink()` (`core/page-links.ts`) | the router link to a character's Mythic+ profile or raid character page, a raid guild page, a raid log or a full run, from any page |
+| `dateLabel()` (`shared/date-format.ts`), `dateLabel` pipe (`shared/date-label.pipe.ts`) | every date and time on the site ([the format](#one-look)): `{{ kill.killedAt \| dateLabel:'dayTime' }}`, `dateLabel(date, 'date')`. A third argument is the time zone, a name or an offset, instead of the reader's own; `SERVER_TIME_ZONE` (`shared/time-format.ts`) is the server's. `date-format.ts` imports Angular, so a file the build scripts load ([data-pipeline.md](data-pipeline.md#hall-of-fame)) can't import it |
 | `formatClock()`, `formatDuration()` (`shared/time-format.ts`) | seconds as `29:07` / `1:02:05`, or the fixed-width `00:29:07` |
 | `scoreQuality()` (`shared/score-quality.ts`) | a score's item-quality tier against the best score (`artifact` down to `uncommon`), for the `quality-colors` mixin |
 | `scoreTiers()`, `scoreColor()` (`shared/score-quality.ts`) | the Mythic+ and raid leaderboard score colours: `scoreTiers(scores)` gives the stops of a list of scores, `scoreColor(score, tiers)` the blended colour for `[style.color]` ([scoring.md](scoring.md#mythic)) |
@@ -606,7 +607,7 @@ decision (ask first).
 - `.update-bar` has a `view-transition-name`, which makes it a backdrop root: a
   `backdrop-filter` inside the header never blurs the page. Use opaque backgrounds there.
 - The bar fits every section's label beside the timestamp, Support and Discord from 961 px up.
-  Below 1340 px the timestamp drops "Last updated:", the year and the time zone (`Dec 16 - 20:20`),
+  Below 1340 px the timestamp drops "Last updated:", the year and the time zone (`16 Dec, 20:20`),
   and below 1024 px the section links narrow from 14 to 12 px a side. A section's `label` is what
   the bar shows, so a long page name gets a short section label: the Christmas Giveaway page sits
   in a section labelled "Giveaway", while the menu button and the drawer show the page's own
@@ -958,9 +959,17 @@ that isn't a token, or corners rounder than the shared card's.
   `number` pipe in a template, `toLocaleString('en-US')` in code. Without the locale the visitor's
   browser picks the format, and one page shows two. Only IDs, such as a log's number, have none.
   The pipe throws on a value that's already text ("122 characters").
+- **Dates and times.** Day first, a three-letter month and 24-hour time: `25 Dec`, `25 Dec 2026`,
+  `25 Dec, 21:41`, `25 Dec 2026, 21:41`, with `Fri` in front where the weekday matters. Always the
+  `dateLabel` pipe in a template and `dateLabel()` in code, with one of the styles in
+  `shared/date-format.ts`; `iso` is for a `datetime` attribute. Angular's `date` pipe,
+  `toLocaleDateString` and a `DateTimeFormat` of your own are out: without a locale the visitor's
+  browser picks the format, and `en-GB` writes "Sept". Leave the year out only for days of the
+  live season.
 
 `scripts/style-tokens.test.js` also fails on capitals outside the pages named below, and on a
-number formatted without a locale.
+number formatted without a locale, and on a date written any other way. A file that only reads the
+clock with `DateTimeFormat` is in its `READS_THE_CLOCK`.
 
 Hall of Fame, Support and the addon page show a headline, a solid gold `h1` of 32 px (24 on
 phones), and Compare a hidden `page-name`. All four are drawn with the shared values:

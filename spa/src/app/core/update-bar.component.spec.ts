@@ -5,6 +5,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, Routes, provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NAV_SECTIONS } from './nav-sections';
+import { PageHeaderService } from './page-header';
 import { UpdateBarComponent } from './update-bar.component';
 
 @Component({ template: '' })
@@ -60,6 +61,17 @@ function openFlyouts(raids: HTMLElement): string[][] {
   return Array.from(raids.querySelectorAll<HTMLElement>('.site-nav-flyout:not([hidden])'))
     .map((flyout) => Array.from(flyout.querySelectorAll('.site-nav-page')).map((link) => link.textContent!.trim()));
 }
+
+describe('UpdateBarComponent timestamp', () => {
+  it('writes the date and time as one, the same as in its tooltip', async () => {
+    const fixture = await render('/');
+    TestBed.inject(PageHeaderService).show({}, { lastEdited: new Date('2026-12-25T20:41:00Z'), timeZone: '+0100', timeZoneLabel: 'CET' });
+    fixture.detectChanges();
+
+    expect(query(fixture, '.update-status-text').textContent?.replace(/\s+/g, ' ').trim()).toContain('25 Dec 2026, 21:41');
+    expect(query(fixture, '.update-status').getAttribute('title')).toBe('Last updated: 25 Dec 2026, 21:41 CET');
+  });
+});
 
 describe('UpdateBarComponent section groups', () => {
   afterEach(() => {

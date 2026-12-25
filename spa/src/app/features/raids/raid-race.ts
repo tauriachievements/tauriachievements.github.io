@@ -1,3 +1,4 @@
+import { dateLabel } from '../../shared/date-format';
 import { RaceBoss, RaidRace } from './raid-races';
 
 export interface RaceKillEntry {
@@ -140,7 +141,7 @@ export function formatKillDate(date: string | undefined): string {
   const parsed = new Date(`${date}T00:00:00Z`);
   return Number.isNaN(parsed.getTime())
     ? date
-    : new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(parsed);
+    : dateLabel(parsed, 'date', 'UTC');
 }
 
 function guildLane(

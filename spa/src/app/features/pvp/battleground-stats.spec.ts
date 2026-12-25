@@ -60,6 +60,15 @@ describe('computeBattlegroundStats', () => {
     expect(stats.hasSelectedDayData).toBe(true);
   });
 
+  it('writes the selected day and the data range day first', () => {
+    const bounds = getBattlegroundDateBounds(sampleRecords);
+    const stats = computeBattlegroundStats(sampleRecords, '2026-06-30');
+
+    expect(stats.selectedDayLabel).toBe('30 Jun 2026');
+    expect(bounds).toEqual({ min: '2026-06-29', max: '2026-07-02' });
+    expect(stats.durationRangeLabel).toBe('Data collected from 29 Jun 2026 to 2 Jul 2026');
+  });
+
   it('sorts battleground rows and includes hourly cells', () => {
     const records = sampleRecords;
     const stats = computeBattlegroundStats(records, '2026-06-30');

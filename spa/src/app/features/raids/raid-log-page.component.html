@@ -33,7 +33,7 @@
           } @else {Pickup group}
         </h1>
         <p class="log-meta">
-          <time [attr.datetime]="current.killedAt | date:'yyyy-MM-ddTHH:mm:ss'">{{ current.killedAt | date:'EEEE d MMMM y, HH:mm' }}</time>
+          <time [attr.datetime]="current.killedAt | dateLabel:'iso'">{{ current.killedAt | dateLabel:'weekdayDateTime' }}</time>
           · {{ current.guild?.realm || current.realm }} · log {{ current.logId }}
         </p>
         @if (finishedClear(); as clear) {

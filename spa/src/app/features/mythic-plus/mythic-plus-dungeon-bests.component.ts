@@ -1,5 +1,6 @@
-import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
+import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { MythicPlusDungeon, WeekType, upgradeStars } from './mythic-plus';
 import { DungeonRank } from './mythic-plus-profile';
 import { RunView } from './mythic-plus-views';
@@ -31,7 +32,7 @@ export interface WeekColumn {
 
 @Component({
   selector: 'app-mythic-plus-dungeon-bests',
-  imports: [DatePipe, DecimalPipe, NgTemplateOutlet],
+  imports: [DateLabelPipe, DecimalPipe, NgTemplateOutlet],
   templateUrl: './mythic-plus-dungeon-bests.component.html',
   styleUrl: './mythic-plus-dungeon-bests.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

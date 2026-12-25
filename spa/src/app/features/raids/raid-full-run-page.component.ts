@@ -1,9 +1,9 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { setPageHeader } from '../../core/page-header';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { LoadStateComponent } from '../../shared/load-state.component';
 import { RaidClearRun, clearEndedBy } from './raid-clears';
 import { formatFightTime } from './raid-display';
@@ -15,7 +15,7 @@ import { RaidLogsIndex } from './raid-logs.types';
 
 @Component({
   selector: 'app-raid-full-run-page',
-  imports: [RouterLink, DatePipe, LoadStateComponent, GuildBadgeComponent],
+  imports: [RouterLink, DateLabelPipe, LoadStateComponent, GuildBadgeComponent],
   templateUrl: './raid-full-run-page.component.html',
   styleUrl: './raid-full-run-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

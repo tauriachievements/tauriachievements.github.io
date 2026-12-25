@@ -1,5 +1,6 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { signedChange } from '../../shared/scan-change';
 import { RatingPoint } from './arena-character-stats';
 import { ratingChart } from './arena-character-views';
@@ -8,7 +9,7 @@ import { ratingChart } from './arena-character-views';
   selector: 'app-arena-rating-chart',
   templateUrl: './arena-rating-chart.component.html',
   styleUrls: ['./arena-rating-chart.component.scss'],
-  imports: [DatePipe, DecimalPipe],
+  imports: [DateLabelPipe, DecimalPipe],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ArenaRatingChartComponent {

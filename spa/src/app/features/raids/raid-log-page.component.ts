@@ -1,10 +1,11 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { getClassIconPath } from '../../game/classIconHelper';
 import { getClassColor } from '../../game/class-colors';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { GlideDirective } from '../../shared/motion/glide.directive';
 import { IconTipsComponent } from '../../shared/icon-tips.component';
 import {
@@ -78,7 +79,7 @@ interface SummaryTile {
 
 @Component({
   selector: 'app-raid-log-page',
-  imports: [RouterLink, GlideDirective, RevealDirective, IconTipsComponent, RaidTalentIconsComponent, RaidTrinketIconsComponent, GuildBadgeComponent, DatePipe, DecimalPipe, LoadStateComponent],
+  imports: [RouterLink, GlideDirective, RevealDirective, IconTipsComponent, RaidTalentIconsComponent, RaidTrinketIconsComponent, GuildBadgeComponent, DateLabelPipe, DecimalPipe, LoadStateComponent],
   templateUrl: './raid-log-page.component.html',
   styleUrl: './raid-log-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

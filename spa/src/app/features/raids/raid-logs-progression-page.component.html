@@ -154,7 +154,7 @@
                       </td>
                     }
                     @if (period() === 'season') {
-                      <td class="phone-hidden muted">{{ row.progressedAt | date:'d MMM, HH:mm' }}</td>
+                      <td class="phone-hidden muted">{{ row.progressedAt | dateLabel:'dayTime' }}</td>
                       <td class="num">{{ row.kills | number }}</td>
                     }
                   </tr>

@@ -1,3 +1,5 @@
+export const SERVER_TIME_ZONE = 'Europe/Budapest';
+
 export function formatDuration(totalSeconds: number): string {
   const seconds = normalizeSeconds(totalSeconds);
   return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60].map(pad).join(':');

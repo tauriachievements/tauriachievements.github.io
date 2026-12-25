@@ -1,5 +1,6 @@
 import { realmSlug } from '../../game/wow';
 import { specFor } from '../../game/wow-specs';
+import { SERVER_TIME_ZONE } from '../../shared/time-format';
 import {
   RaidSpecEntry,
   RaidGuildEntry,
@@ -317,7 +318,7 @@ export function defaultDifficulty(difficulties: readonly RaidDifficulty[]): Raid
 }
 
 const SERVER_CLOCK = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/Budapest',
+  timeZone: SERVER_TIME_ZONE,
   year: 'numeric',
   month: 'numeric',
   day: 'numeric',

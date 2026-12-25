@@ -530,15 +530,9 @@ $discord: #5865f2;
   font-weight: $weight-bold;
 }
 
-.update-status-date,
-.update-status-time {
+.update-status-date {
   color: $text-primary;
   font-weight: $weight-regular;
-}
-
-.update-status-separator {
-  color: $text-muted;
-  font-size: $size-xs;
 }
 
 .update-status-zone {

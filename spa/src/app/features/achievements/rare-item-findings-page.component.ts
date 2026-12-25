@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -7,6 +6,7 @@ import { DataFileService } from '../../core/data-file.service';
 import { getLocalTimeZoneLabel } from '../../core/time-zone-label';
 import { getArmoryUrl } from '../../game/armory';
 import { getClassColor } from '../../game/class-colors';
+import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { SkeletonComponent } from '../../shared/skeleton.component';
 import { FindingRow, FindingsScan, RareItemFindingsFile, findingScans } from './rare-item-findings';
 import { ElitePvpItemsFile, decodeEliteCatalog } from './rare-items';
@@ -15,7 +15,7 @@ import { ElitePvpItemsFile, decodeEliteCatalog } from './rare-items';
   selector: 'app-rare-item-findings-page',
   templateUrl: './rare-item-findings-page.component.html',
   styleUrls: ['./rare-items-page.component.scss', './rare-item-findings-page.component.scss'],
-  imports: [DatePipe, RouterLink, SkeletonComponent],
+  imports: [DateLabelPipe, RouterLink, SkeletonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RareItemFindingsPageComponent implements OnInit {

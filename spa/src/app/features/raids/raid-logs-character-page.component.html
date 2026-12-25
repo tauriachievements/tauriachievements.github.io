@@ -99,7 +99,7 @@
             <span class="record-check" [title]="recordTitle(check)">
               <span class="record-pill" [class.positive]="row.record.trend === 'up'" [class.negative]="row.record.trend === 'down'">{{ row.record.label }}</span>
               @if (dated) {
-                <span class="record-date muted"> {{ check.latest.kill.killedAt | date:'d MMM' }}</span>
+                <span class="record-date muted"> {{ check.latest.kill.killedAt | dateLabel:'day' }}</span>
               }
             </span>
           } @else if (row.best) {
@@ -184,11 +184,11 @@
                         <p class="record-sentence">
                           @if (row.history.check; as check) {
                             @switch (row.record?.trend) {
-                              @case ('up') {New PR on {{ check.latest.kill.killedAt | date:'d MMM' }}: <strong>{{ formatPerSecond(check.latest.value) }}</strong>, {{ row.record?.amount }} over the old PR of {{ formatPerSecond(check.record.value) }} ({{ check.record.kill.killedAt | date:'d MMM' }}).}
-                              @case ('down') {Latest kill on {{ check.latest.kill.killedAt | date:'d MMM' }}: <strong>{{ formatPerSecond(check.latest.value) }}</strong>, {{ row.record?.amount }} under the PR of {{ formatPerSecond(check.record.value) }} ({{ check.record.kill.killedAt | date:'d MMM' }}).}
-                              @default {Latest kill on {{ check.latest.kill.killedAt | date:'d MMM' }}: <strong>{{ formatPerSecond(check.latest.value) }}</strong>, level with the PR from {{ check.record.kill.killedAt | date:'d MMM' }}.}
+                              @case ('up') {New PR on {{ check.latest.kill.killedAt | dateLabel:'day' }}: <strong>{{ formatPerSecond(check.latest.value) }}</strong>, {{ row.record?.amount }} over the old PR of {{ formatPerSecond(check.record.value) }} ({{ check.record.kill.killedAt | dateLabel:'day' }}).}
+                              @case ('down') {Latest kill on {{ check.latest.kill.killedAt | dateLabel:'day' }}: <strong>{{ formatPerSecond(check.latest.value) }}</strong>, {{ row.record?.amount }} under the PR of {{ formatPerSecond(check.record.value) }} ({{ check.record.kill.killedAt | dateLabel:'day' }}).}
+                              @default {Latest kill on {{ check.latest.kill.killedAt | dateLabel:'day' }}: <strong>{{ formatPerSecond(check.latest.value) }}</strong>, level with the PR from {{ check.record.kill.killedAt | dateLabel:'day' }}.}
                             }
-                          } @else {First kill: <strong>{{ formatPerSecond(row.value) }}</strong> on {{ best.kill.killedAt | date:'d MMM' }}. The next kill is measured against it.}
+                          } @else {First kill: <strong>{{ formatPerSecond(row.value) }}</strong> on {{ best.kill.killedAt | dateLabel:'day' }}. The next kill is measured against it.}
                         </p>
                         <p class="detail-facts">
                           {{ row.history.kills.length }} {{ row.history.kills.length === 1 ? 'kill' : 'kills' }} ·
@@ -264,7 +264,7 @@
                       <td class="num center" [class.strong]="metric() === 'dps'">{{ formatPerSecond(entry.member.dps) }}</td>
                       <td class="num center" [class.strong]="metric() === 'hps'">{{ formatPerSecond(entry.member.hps) }}</td>
                       <td class="num center phone-hidden">{{ formatFightTime(entry.kill.fightMs) }}</td>
-                      <td class="center muted">{{ entry.kill.killedAt | date:'d MMM' }}</td>
+                      <td class="center muted">{{ entry.kill.killedAt | dateLabel:'day' }}</td>
                     </tr>
                   }
                 </tbody>

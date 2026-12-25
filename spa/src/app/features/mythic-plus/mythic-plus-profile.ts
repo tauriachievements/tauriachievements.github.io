@@ -19,6 +19,7 @@ import {
 } from './mythic-plus';
 import { MemberView, toMemberView } from './mythic-plus-views';
 import { realmSlug } from '../../game/wow';
+import { dateLabel } from '../../shared/date-format';
 import { SearchSuggestion, searchByName } from '../../shared/search-suggestions';
 
 type Character = Pick<MythicPlusMember, 'name' | 'realm'>;
@@ -350,8 +351,7 @@ export function scoreChart(days: readonly ScoreDay[], maxLabels: number): ScoreC
   const heights = days.map(day => (100 - percentOf(day.score, top)).toFixed(2));
   const line = (last === 0 ? [`0,${heights[0]}`, `1,${heights[0]}`] : heights.map((height, index) => `${index},${height}`)).join(' ');
 
-  const dateOf = (day: ScoreDay) => new Date(`${day.day}T12:00:00`);
-  const longDate = (day: ScoreDay) => dateOf(day).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  const dayLabel = ({ day }: ScoreDay) => dateLabel(day, 'day');
   const labelCount = Math.max(1, Math.min(maxLabels, days.length));
   const labelled = [...new Set(Array.from({ length: labelCount }, (_, step) =>
     labelCount === 1 ? 0 : Math.round((step * last) / (labelCount - 1))))];
@@ -363,11 +363,11 @@ export function scoreChart(days: readonly ScoreDay[], maxLabels: number): ScoreC
     area: `0,100 ${line} ${width},100`,
     gridlines: ticks.map(value => ({ value: value.toLocaleString('en-GB'), position: percentOf(value, top) })),
     labels: labelled.map(index => ({
-      label: dateOf(days[index]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+      label: dayLabel(days[index]),
       position: last === 0 ? 0 : (index / last) * 100
     })),
     ariaLabel: last === 0
-      ? `Score over the season: ${formatScore(first.score)} on ${longDate(first)}`
-      : `Score over the season, from ${formatScore(first.score)} on ${longDate(first)} to ${formatScore(final.score)} on ${longDate(final)}`
+      ? `Score over the season: ${formatScore(first.score)} on ${dayLabel(first)}`
+      : `Score over the season, from ${formatScore(first.score)} on ${dayLabel(first)} to ${formatScore(final.score)} on ${dayLabel(final)}`
   };
 }

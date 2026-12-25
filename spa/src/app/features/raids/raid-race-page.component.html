@@ -198,7 +198,7 @@
                       }
                       @if (kill.date) {
                         <time [attr.datetime]="kill.time ? kill.date + 'T' + kill.time : kill.date">
-                          {{ formatKillDate(kill.date) }}@if (kill.time) { &middot; {{ kill.time }}}
+                          {{ formatKillDate(kill.date) }}@if (kill.time) {, {{ kill.time }}}
                         </time>
                       }
                       @if (!kill.date && kill.time) {

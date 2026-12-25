@@ -1,3 +1,4 @@
+import { dateLabel } from '../date-format';
 import { FEW_PLAYERS, RoleTierList, TierSpec, describeTiers } from './tier-list';
 
 export interface TierListImageInfo {
@@ -63,10 +64,6 @@ function rowHeight(specCount: number, columns: number): number {
 
 function tableHeight(list: RoleTierList, columns: number): number {
   return list.rows.reduce((height, row) => height + rowHeight(row.specs.length, columns) + 1, 1);
-}
-
-export function formatImageDate(date: Date): string {
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 function localDay(date: Date): string {
@@ -174,7 +171,7 @@ function drawHeader(context: CanvasRenderingContext2D, width: number, info: Tier
   context.textAlign = 'right';
   context.fillStyle = TEXT;
   context.font = `15px ${FONT}`;
-  context.fillText(formatImageDate(date), right, PADDING + 52);
+  context.fillText(dateLabel(date, 'date'), right, PADDING + 52);
 }
 
 function drawHeading(context: CanvasRenderingContext2D, table: TablePlacement): void {

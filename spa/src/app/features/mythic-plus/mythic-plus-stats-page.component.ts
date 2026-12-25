@@ -25,6 +25,7 @@ import {
   weekSummaries
 } from './mythic-plus-activity';
 import { injectCompactViewport } from '../../shared/compact-viewport';
+import { dateLabel } from '../../shared/date-format';
 import { CountUpDirective } from '../../shared/motion/count-up.directive';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { GlideDirective } from '../../shared/motion/glide.directive';
@@ -204,14 +205,13 @@ export class MythicPlusStatsPageComponent implements OnInit {
     const split = this.daySplit();
     const today = localDay(new Date());
     return days.map((day, position) => {
-      const date = new Date(`${day.day}T12:00:00`);
       const segments = split === 'level'
         ? LEVEL_BANDS.map(({ band, label }) => this.segment(band, label, day[band as LevelBand], day.total))
         : RESULT_SEGMENTS.map(({ key, label }) => this.segment(key, label, day[key], day.total));
       return {
         day,
-        label: date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
-        longLabel: date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }),
+        label: dateLabel(day.day, 'day'),
+        longLabel: dateLabel(day.day, 'weekday'),
         showLabel: position % labelEvery === 0,
         partial: day.day === today,
         heightPercent: percentOf(day.total, top),
@@ -279,7 +279,7 @@ export class MythicPlusStatsPageComponent implements OnInit {
   });
 
   readonly weekRows = computed(() => {
-    const day = (at: number) => new Date(at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    const day = (at: number) => dateLabel(at, 'weekday');
     const weekEnd = (at: number) => {
       const end = new Date(at);
       end.setDate(end.getDate() + 7);

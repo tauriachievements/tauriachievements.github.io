@@ -1,3 +1,5 @@
+import { dateLabel } from '../../shared/date-format';
+
 export function splitLadderHistoryPlayerKey(playerKey: string): { realm: string; name: string } {
   const separatorIndex = playerKey.indexOf('::');
   if (separatorIndex === -1) {
@@ -15,8 +17,5 @@ export function buildHistoryComparisonLabel(snapshots: readonly Date[]): string 
     return '';
   }
 
-  return new Intl.DateTimeFormat(undefined, {
-    month: 'short',
-    day: 'numeric'
-  }).format(snapshots[snapshots.length - 2]);
+  return dateLabel(snapshots[snapshots.length - 2], 'day');
 }

@@ -464,22 +464,22 @@ describe('scoreChart', () => {
 
   it('labels the first day, the last day and evenly spaced days between, at most the number asked', () => {
     expect(scoreChart(days, 3)?.labels).toEqual([
-      { label: '20 Sept', position: 0 },
-      { label: '22 Sept', position: (2 / 3) * 100 },
-      { label: '23 Sept', position: 100 }
+      { label: '20 Sep', position: 0 },
+      { label: '22 Sep', position: (2 / 3) * 100 },
+      { label: '23 Sep', position: 100 }
     ]);
-    expect(scoreChart(days, 6)?.labels.map(label => label.label)).toEqual(['20 Sept', '21 Sept', '22 Sept', '23 Sept']);
+    expect(scoreChart(days, 6)?.labels.map(label => label.label)).toEqual(['20 Sep', '21 Sep', '22 Sep', '23 Sep']);
   });
 
   it('stretches a single day across the chart', () => {
     const chart = scoreChart([days[0]], 6);
 
     expect([chart?.viewBox, chart?.line]).toEqual(['0 0 1 100', '0,0.00 1,0.00']);
-    expect(chart?.labels).toEqual([{ label: '20 Sept', position: 0 }]);
+    expect(chart?.labels).toEqual([{ label: '20 Sep', position: 0 }]);
   });
 
   it('describes the season for screen readers', () => {
-    expect(scoreChart(days, 6)?.ariaLabel).toBe('Score over the season, from 100 on 20 September to 250.5 on 23 September');
-    expect(scoreChart([days[0]], 6)?.ariaLabel).toBe('Score over the season: 100 on 20 September');
+    expect(scoreChart(days, 6)?.ariaLabel).toBe('Score over the season, from 100 on 20 Sep to 250.5 on 23 Sep');
+    expect(scoreChart([days[0]], 6)?.ariaLabel).toBe('Score over the season: 100 on 20 Sep');
   });
 });

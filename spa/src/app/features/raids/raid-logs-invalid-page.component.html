@@ -29,7 +29,7 @@
                 </span>
                 <span class="reason">{{ kill.invalid }}</span>
                 <span class="fight-time">{{ formatFightTime(kill.fightMs) }}</span>
-                <time class="date" [attr.datetime]="kill.killedAt | date:'yyyy-MM-ddTHH:mm:ss'" [title]="kill.killedAt | date:'d MMM y, HH:mm'">{{ kill.killedAt | date:'d MMM' }}</time>
+                <time class="date" [attr.datetime]="kill.killedAt | dateLabel:'iso'" [title]="kill.killedAt | dateLabel:'dateTime'">{{ kill.killedAt | dateLabel:'day' }}</time>
               </a>
             </li>
           }

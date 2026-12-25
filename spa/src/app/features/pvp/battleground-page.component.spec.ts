@@ -68,7 +68,7 @@ describe('BattlegroundPageComponent', () => {
     fixture.detectChanges();
     const dialog: HTMLElement = fixture.nativeElement.querySelector('.bg-start-modal');
 
-    expect(dialog.textContent).toContain('1 start on Jul 16, 2026');
+    expect(dialog.textContent).toContain('1 start on 16 Jul 2026');
     expect(dialog.querySelector('.bg-start-group-heading small')?.textContent).toBe('1 start');
   });
 });
