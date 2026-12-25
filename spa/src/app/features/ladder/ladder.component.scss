@@ -1,3 +1,4 @@
+@use '../../shared/tables' as *;
 @use '../../shared/tokens' as *;
 
 :host {
@@ -28,10 +29,7 @@
 
 .ladder-status-banner,
 .ladder-feedback {
-  background: linear-gradient(135deg, rgba(30, 30, 35, 0.88), rgba(15, 15, 20, 0.94));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  @include card;
 }
 
 .ladder-status-banner {
@@ -55,18 +53,17 @@
 
 .status-action,
 .feedback-action {
-  padding: 9px 14px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: linear-gradient(135deg, rgba(40, 40, 50, 0.95), rgba(25, 25, 32, 0.98));
-  color: #f0f0f0;
+  padding: $space-8 $space-16;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-raised;
+  color: $text-primary;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  transition: border-color var(--dur-fast) ease;
 
   &:hover {
-    border-color: rgba(247, 181, 0, 0.35);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    border-color: $gold;
   }
 }
 

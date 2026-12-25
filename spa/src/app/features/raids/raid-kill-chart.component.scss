@@ -2,8 +2,8 @@
 
 $down: #ff9a9a;
 
-:host { --surface: #121212; display: block; min-width: 0; }
-:host(.compact) { --surface: #{$raid-card}; height: 30px; }
+:host { --surface: #{$surface-card}; display: block; min-width: 0; }
+:host(.compact) { height: 30px; }
 
 .chart { padding-top: 38px; }
 .chart > .plot { height: 160px; }

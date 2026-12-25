@@ -43,11 +43,8 @@
 
 .played-panel {
   scroll-margin-top: calc(var(--update-bar-height) + 12px);
+  @include card;
   padding: 8px 14px 14px;
-  border: 1px solid rgba(255, 255, 255, .08);
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(30, 30, 35, .86), rgba(15, 15, 20, .94));
-  box-shadow: 0 8px 32px rgba(0, 0, 0, .45);
 }
 
 .played-table {

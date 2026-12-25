@@ -3,15 +3,11 @@
 :host { display: block; }
 
 .waiting-room {
+  @include card;
   display: grid;
   justify-items: center;
   gap: 10px;
   padding: 40px 20px 36px;
-  border: 1px solid #262626;
-  border-radius: 10px;
-  background:
-    radial-gradient(ellipse 60% 70% at 50% 0%, rgba(247, 181, 0, .09), rgba(247, 181, 0, 0)),
-    #0c0c0c;
   text-align: center;
 }
 
@@ -23,7 +19,7 @@
   margin-bottom: 6px;
   border: 1px solid rgba(247, 181, 0, .35);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(247, 181, 0, .16), rgba(247, 181, 0, 0) 70%), #15120a;
+  background: $gold-surface;
 
   svg { width: 36px; height: 36px; overflow: visible; }
 }
@@ -66,14 +62,11 @@ h2 {
 }
 
 .queue-card {
+  @include card-tile;
   display: grid;
-  gap: 1px;
   width: min(380px, 100%);
   margin: 12px 0 6px;
   overflow: hidden;
-  border: 1px solid #2c2c2c;
-  border-radius: 8px;
-  background: #2c2c2c;
 
   div {
     display: flex;
@@ -81,8 +74,9 @@ h2 {
     justify-content: space-between;
     gap: 16px;
     padding: 9px 14px;
-    background: #121212;
   }
+
+  div + div { border-top: 1px solid $hairline; }
 
   dt { color: #8f8f8f; font-size: .8rem; text-align: left; }
   dd { margin: 0; color: #e0e0e0; font-size: .82rem; font-weight: 700; text-align: right; }
@@ -96,16 +90,16 @@ h2 {
 .leave-queue {
   min-height: 40px;
   padding: 0 18px;
-  border: 1px solid rgba(247, 181, 0, .45);
-  border-radius: 7px;
-  background: #231d0a;
+  border: 1px solid rgba($gold, .45);
+  border-radius: $radius-control;
+  background: $gold-surface;
   color: #fff;
   font: inherit;
   font-size: .85rem;
   font-weight: 700;
   cursor: pointer;
 
-  &:hover { border-color: $gold; background: #2e2716; }
+  &:hover { border-color: $gold; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 

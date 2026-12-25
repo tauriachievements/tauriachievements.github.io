@@ -17,17 +17,12 @@
 .table-scroll { @include phone-detail-rows; }
 
 .boss-header {
+  @include card;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
   padding: 10px 14px;
-  border: 1px solid $raid-line;
-  border-radius: 10px;
-  background:
-    radial-gradient(circle at 8% 0%, rgba(143, 12, 36, .5), transparent 45%),
-    radial-gradient(circle at 95% 120%, rgba(120, 40, 160, .18), transparent 50%),
-    #120a0c;
 
   app-raid-difficulty-switch { margin-left: auto; }
 }
@@ -72,7 +67,7 @@ td a.log-link { color: $gold; font-size: .8rem; font-weight: 600; }
   .boss-header app-raid-difficulty-switch { margin-left: 0; }
   .boss-portrait { width: 44px; height: 44px; }
   .boss-heading { flex: 1 1 calc(100% - 56px); }
-  @include summary-rows($raid-card-raised);
+  @include summary-rows;
   .view-switch { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .view-switch button { padding-inline: $space-4; }
   .role-slot { flex: 1 1 100%; }

@@ -1,3 +1,5 @@
+@use '../../shared/tokens' as *;
+
 :host {
   display: block;
 }
@@ -53,19 +55,19 @@
   white-space: nowrap;
 
   strong {
-    color: #fff3cf;
+    color: $text-primary;
     font-size: 0.88rem;
   }
 }
 
 .record {
-  color: #8f8a7d;
+  color: $text-muted;
   font-size: 0.74rem;
 }
 
 .details {
   grid-column: 1 / -1;
-  color: #8f8a7d;
+  color: $text-muted;
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
 }

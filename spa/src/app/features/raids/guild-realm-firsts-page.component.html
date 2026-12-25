@@ -56,7 +56,7 @@
                 }
                 @if (!row.expansion) {
                   <td
-                    class="expansion-logo-cell expansion-logo-cell--empty"
+                    class="expansion-logo-cell"
                     aria-hidden="true"></td>
                 }
                 <th scope="row">
@@ -77,7 +77,6 @@
                   <td
                     class="realm-cell"
                     [class.is-empty]="!cell.guild"
-                    [class.has-video]="cell.hasVideo"
                     [class.is-upcoming]="cell.isUpcoming"
                     [class.is-unclaimed]="cell.isUnclaimed">
                     @if (cell.guild && cell.hasVideo) {
@@ -121,7 +120,7 @@
       </div>
 
       <div class="realm-firsts-mobile-list" role="list" aria-label="Raid history achievements">
-        @for (row of rows(); track row.name; let rowIndex = $index) {
+        @for (row of rows(); track row.name) {
           @if (row.showsExpansionLogo && row.expansion) {
             <div class="mobile-expansion-heading">
               <img
@@ -135,7 +134,6 @@
 
           <article
             class="mobile-achievement-card"
-            [class.is-even-achievement-card]="rowIndex % 2 === 1"
             role="listitem">
             <header class="mobile-achievement-header">
               @if (row.iconUrl) {
@@ -155,7 +153,6 @@
                 <div
                   class="mobile-realm-result"
                   [class.is-empty]="!cell.guild"
-                  [class.has-video]="cell.hasVideo"
                   [class.is-upcoming]="cell.isUpcoming"
                   [class.is-unclaimed]="cell.isUnclaimed">
                   <span class="mobile-realm-label">{{ cell.realm }}</span>

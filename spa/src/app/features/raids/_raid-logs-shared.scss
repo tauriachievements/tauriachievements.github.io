@@ -1,9 +1,6 @@
 @forward '../../shared/mythic-plus-shared';
 @use '../../shared/mythic-plus-shared' as *;
 
-$raid-card: #161616;
-$raid-card-raised: #1b1b1b;
-$raid-line: rgba(255, 255, 255, .08);
 $raid-muted: #9a9a9a;
 $raid-text: #e0e0e0;
 $pickup-silver: #b9c3d0;
@@ -32,7 +29,7 @@ $difficulty-colors: (
     gap: 10px;
     margin: 0;
 
-    > div { min-width: 0; padding: 12px 16px; border-radius: 4px; background: $raid-card-raised; }
+    > div { @include card; min-width: 0; padding: 12px 16px; }
     dt { color: $raid-muted; font-size: .75rem; }
     dd { margin: 2px 0 0; color: #fff; font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   }
@@ -40,10 +37,14 @@ $difficulty-colors: (
   .summary-note { display: block; color: #bdbdbd; font-size: .78rem; font-weight: 400; overflow-wrap: anywhere; }
 }
 
-@mixin summary-rows($background: rgba(255, 255, 255, .04)) {
-  .summary { display: flex; flex-direction: column; gap: 0; border: 1px solid rgba(255, 255, 255, .06); border-radius: 4px; background: $background; }
+@mixin summary-tiles-in-card {
+  .summary > div { @include card-tile; border: 0; }
+}
+
+@mixin summary-rows {
+  .summary { @include card; display: flex; flex-direction: column; gap: 0; }
   .summary > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 4px 8px; border: 0; border-radius: 0; background: none; }
-  .summary > div + div { border-top: 1px solid rgba(255, 255, 255, .06); }
+  .summary > div + div { border-top: 1px solid $hairline; }
   .summary dt { flex: none; }
   .summary dd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 6px; font-size: .95rem; text-align: right; }
   .summary-note { display: inline; }
@@ -63,7 +64,7 @@ $difficulty-colors: (
     p { margin: 0; color: $raid-muted; font-size: .85rem; line-height: 1.5; }
   }
 
-  .empty-note { margin: 0; padding: 18px; border-radius: 4px; background: $raid-card; color: $raid-muted; text-align: center; }
+  .empty-note { @include card; margin: 0; padding: 18px; color: $raid-muted; text-align: center; }
 }
 
 @mixin clear-links {
@@ -193,15 +194,13 @@ $difficulty-colors: (
   }
 
   .boss-pick {
+    @include card;
     display: flex;
     min-width: 0;
     flex-direction: column;
     align-items: center;
     gap: 5px;
     padding: 7px 4px;
-    border: 1px solid $raid-line;
-    border-radius: 7px;
-    background: $raid-card;
     color: #bdbdbd;
     font: inherit;
     font-size: .72rem;
@@ -214,7 +213,7 @@ $difficulty-colors: (
     > span:last-child { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
 
     &:hover:not(:disabled) { border-color: rgba(247, 181, 0, .35); color: #fff; img { opacity: 1; } }
-    &.active { border-color: rgba(247, 181, 0, .7); background: #1d1a10; color: #fff; img { opacity: 1; } }
+    &.active { border-color: rgba(247, 181, 0, .7); background: $gold-surface; color: #fff; img { opacity: 1; } }
     &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
     &:disabled { opacity: .35; cursor: not-allowed; }
   }
@@ -239,8 +238,8 @@ $difficulty-colors: (
 
 @mixin faction-marks {
   .faction { display: inline-block; width: 8px; height: 8px; flex: none; border-radius: 2px; }
-  .faction-0 { background: #3b78d8; }
-  .faction-1 { background: #c8322e; }
+  .faction-0 { background: $alliance; }
+  .faction-1 { background: $horde; }
 }
 
 @mixin kill-guild {
@@ -324,13 +323,11 @@ $raid-down: #ff6b6b;
   .insight-text { color: #bdbdbd; font-size: .8rem; line-height: 1.45; }
 
   .insight {
+    @include card;
     display: flex;
     gap: 12px;
     padding: 12px 14px;
-    border: 1px solid $raid-line;
-    border-left: 3px solid rgba(247, 181, 0, .6);
-    border-radius: 6px;
-    background: $raid-card-raised;
+    border-left: 3px solid rgba($gold, .6);
 
     &.up { border-left-color: $raid-up; }
     &.down { border-left-color: $raid-down; }
@@ -353,20 +350,17 @@ $raid-down: #ff6b6b;
   }
 
   .spec-card {
+    @include class-card;
     display: flex;
     height: 100%;
     flex-direction: column;
     gap: 10px;
     padding: 12px;
-    border: 1px solid $raid-line;
-    border-top: 2px solid var(--class-color);
-    border-radius: 6px;
-    background: $raid-card;
     color: inherit;
     text-decoration: none;
     transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, translate var(--dur-fast) var(--ease-out);
 
-    &:hover { border-color: rgba(247, 181, 0, .35); border-top-color: var(--class-color); background: #1a1a1a; }
+    &:hover { border-color: rgba(247, 181, 0, .35); border-top-color: var(--class-color); background: $surface-raised; }
     &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
     &.nobody { opacity: .55; }
   }
@@ -412,18 +406,15 @@ $raid-down: #ff6b6b;
 
 @mixin spec-header {
   .spec-header {
+    @include class-card;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 14px 18px;
     padding: 18px;
-    border: 1px solid $raid-line;
-    border-radius: 10px;
-    background:
-      radial-gradient(circle at 6% 0%, color-mix(in srgb, var(--class-color) 20%, transparent), transparent 50%),
-      #121212;
 
     .summary { width: 100%; }
+    @include summary-tiles-in-card;
   }
 
   .spec-header-icon {
@@ -439,11 +430,10 @@ $raid-down: #ff6b6b;
   .eyebrow { margin: 0; color: $gold; font-size: $size-xs; font-weight: 700; }
 
   .thin-note {
+    @include card;
     margin: 0;
     padding: 10px 14px;
-    border: 1px solid rgba(247, 181, 0, .25);
-    border-radius: 6px;
-    background: #17140a;
+    border-color: rgba($gold, .4);
     color: #e6d7a8;
     font-size: .82rem;
   }
@@ -551,7 +541,7 @@ $raid-down: #ff6b6b;
     font-size: .8rem;
     font-variant-numeric: tabular-nums;
     text-align: center;
-    box-shadow: inset 0 0 0 1px $raid-card;
+    box-shadow: inset 0 0 0 1px $surface-card;
 
     &.thin { opacity: .45; }
     &.selected { box-shadow: inset 2px 0 0 rgba(247, 181, 0, .6), inset -2px 0 0 rgba(247, 181, 0, .6); }
@@ -566,7 +556,7 @@ $raid-down: #ff6b6b;
     th { color: $raid-muted; font-size: .7rem; text-align: right; }
     td { padding: 6px 4px; color: $raid-muted; font-size: .74rem; font-variant-numeric: tabular-nums; text-align: center; }
     td.selected { color: $gold; }
-    th, td { border-top: 1px solid $raid-line; border-bottom: 0; }
+    th, td { border-top: 1px solid $hairline; border-bottom: 0; }
   }
 }
 

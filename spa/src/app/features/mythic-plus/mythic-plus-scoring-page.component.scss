@@ -1,4 +1,5 @@
-$gold: #f7b500;
+@use '../../shared/tokens' as *;
+
 $base: #6f6f6f;
 $time: #3fbf5f;
 $penalty: #e06666;
@@ -28,9 +29,9 @@ $penalty: #e06666;
   gap: 6px;
   margin: 10px 0 12px;
   padding: 12px 14px;
-  border: 1px solid #333;
-  border-radius: 6px;
-  background: #111;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-raised;
   font-family: Consolas, 'Courier New', monospace;
   font-size: .9rem;
 }

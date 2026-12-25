@@ -30,17 +30,12 @@ $loadout-breakpoint: 1160px;
 }
 
 .log-header {
+  @include card;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 18px;
   padding: 18px;
-  border: 1px solid $raid-line;
-  border-radius: 10px;
-  background:
-    radial-gradient(circle at 8% 0%, rgba(64, 200, 120, .14), transparent 45%),
-    radial-gradient(circle at 95% 120%, rgba(120, 40, 160, .18), transparent 50%),
-    #101210;
 }
 
 .boss-portrait { @include boss-portrait(64px); }
@@ -78,7 +73,7 @@ $loadout-breakpoint: 1160px;
   padding: 0;
   list-style: none;
 
-  li { padding: 6px 10px; border-radius: 5px; background: rgba(255, 255, 255, .04); color: #bdbdbd; font-size: .8rem; }
+  li { @include card-tile; padding: 6px 10px; color: #bdbdbd; font-size: .8rem; }
   strong { color: #fff; }
 }
 
@@ -115,13 +110,11 @@ $loadout-breakpoint: 1160px;
   list-style: none;
 
   a {
+    @include card;
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 8px 10px;
-    border: 1px solid $raid-line;
-    border-radius: 6px;
-    background: $raid-card;
     font-size: .88rem;
     font-weight: 600;
     text-decoration: none;

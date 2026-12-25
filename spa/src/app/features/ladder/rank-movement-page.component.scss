@@ -19,12 +19,8 @@
   gap: 12px;
   align-items: center;
   margin-bottom: 12px;
+  @include card;
   padding: 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(135deg, rgba(30, 30, 35, 0.8), rgba(15, 15, 20, 0.9));
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(10px);
   justify-content: flex-start;
   position: relative;
   z-index: 1000;
@@ -54,11 +50,8 @@
 
 .movement-feedback {
   margin-bottom: 12px;
+  @include card;
   padding: 22px 20px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(135deg, rgba(30, 30, 35, 0.86), rgba(15, 15, 20, 0.94));
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 }
 
 .movement-feedback h2 {

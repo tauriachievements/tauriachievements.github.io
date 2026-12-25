@@ -29,6 +29,7 @@ $below: #5b9cf5;
 }
 
 .rate-card {
+  @include card;
   position: relative;
   display: flex;
   min-width: 0;
@@ -36,11 +37,6 @@ $below: #5b9cf5;
   gap: 10px;
   overflow: hidden;
   padding: 20px 22px;
-  border: 1px solid rgba(247, 181, 0, .28);
-  border-radius: 8px;
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgba(247, 181, 0, .12), transparent 60%),
-    $raid-card-raised;
 }
 
 .eyebrow { color: $gold; font-size: $size-xs; font-weight: 700; }
@@ -84,12 +80,7 @@ $below: #5b9cf5;
 .rate-error { color: $raid-muted; font-size: .75rem; font-variant-numeric: tabular-nums; }
 .rate-foot { margin-top: auto; color: $raid-muted; font-size: .75rem; }
 
-.curve-card {
-  padding: 18px 16px 12px;
-  border: 1px solid $raid-line;
-  border-radius: 6px;
-  background: $raid-card;
-}
+.curve-card { @include card; padding: 18px 16px 12px; }
 
 .curve {
   position: relative;
@@ -207,15 +198,13 @@ $below: #5b9cf5;
 }
 
 .twin {
+  @include card;
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 10px;
   padding: 12px 14px;
-  border: 1px solid $raid-line;
   border-left: 3px solid var(--class-color);
-  border-radius: 6px;
-  background: $raid-card-raised;
 }
 
 .twin-spec {
@@ -242,15 +231,14 @@ $below: #5b9cf5;
 .twin-players { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 
 .twin-player {
+  @include card-tile;
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 2px;
   padding: 8px 10px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, .03);
 
-  &.more { background: rgba(247, 181, 0, .07); }
+  &.more { background: $gold-surface; }
 }
 
 .twin-name {
@@ -276,7 +264,7 @@ $below: #5b9cf5;
   gap: 5px;
   padding: 2px 8px;
   border: 1px solid rgba(91, 156, 245, .35);
-  border-radius: 10px;
+  border-radius: 999px;
   color: #cfcfcf;
   font-size: .72rem;
   text-decoration: none;
@@ -290,9 +278,9 @@ $below: #5b9cf5;
 .show-more {
   align-self: center;
   padding: 7px 16px;
-  border: 1px solid $raid-line;
-  border-radius: 6px;
-  background: $raid-card-raised;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-raised;
   color: #e0e0e0;
   font: inherit;
   font-size: .85rem;

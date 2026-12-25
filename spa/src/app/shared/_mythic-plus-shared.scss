@@ -148,7 +148,7 @@ $week-tyrannical-over-time: #998572;
   }
 }
 
-@mixin glide-frame($radius: 6px) {
+@mixin glide-frame($radius: $radius-card) {
   position: relative;
 
   &.glide-ready::after {
@@ -173,30 +173,6 @@ $week-tyrannical-over-time: #998572;
       transition: transform var(--dur-slow) var(--ease-spring), width var(--dur-slow) var(--ease-spring), height var(--dur-slow) var(--ease-spring);
     }
   }
-}
-
-@mixin crest-glow($spread, $strength: 50%) {
-  position: relative;
-
-  &::before {
-    position: absolute;
-    z-index: -1;
-    inset: -$spread;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--class-color) $strength, transparent), transparent);
-    content: '';
-    filter: blur(6px);
-    opacity: .55;
-    pointer-events: none;
-  }
-
-  @include motion-safe {
-    &::before { transition: opacity var(--dur) ease, scale var(--dur) var(--ease-spring); }
-  }
-}
-
-@mixin crest-glow-lit($opacity: .95, $scale: 1.12) {
-  &::before { opacity: $opacity; scale: $scale; }
 }
 
 @mixin spotlight-card($lift: true) {
@@ -582,9 +558,8 @@ $week-tyrannical-over-time: #998572;
 }
 
 @mixin empty-cards {
+  @include card;
   padding: $space-48 $space-16;
-  border-radius: $radius-card;
-  background: $surface-raised;
   color: $text-muted;
   text-align: center;
 }

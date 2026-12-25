@@ -110,6 +110,11 @@ function filesUnder(folder, extension) {
     .filter((file) => file.endsWith(extension));
 }
 
+function withoutNestedRules(body) {
+  const outer = body.replace(/#\{[^{}]*\}/g, "").replace(/\{[^{}]*\}/g, ";");
+  return outer === body ? body : withoutNestedRules(outer);
+}
+
 function rules(scss) {
   const found = [];
   const open = [];
@@ -124,8 +129,7 @@ function rules(scss) {
       start = index + 1;
     } else if (scss[index] === "}") {
       const { selector, bodyStart } = open.pop();
-      const body = scss.slice(bodyStart, index);
-      found.push({ selector, own: body.replace(/[^;{}]*\{[^{}]*\}/g, "") });
+      found.push({ selector, own: withoutNestedRules(scss.slice(bodyStart, index)) });
       start = index + 1;
     }
   }
@@ -268,4 +272,62 @@ test("labels are in sentence case, apart from initials and the festive and joke 
         .map(({ selector }) => `${file}: ${selector}`)
     );
   assert.deepEqual(capitals, []);
+});
+
+const OWN_CARD_LOOK = [
+  "app/features/christmas-giveaway/",
+  "app/features/hall-of-fame/",
+  "app/features/raids/raid-race-page",
+];
+const DRAWN_WITH_A_GRADIENT = [
+  "app/features/achievements/new-rare-characters-page.component.scss: &::after",
+  "app/features/mythic-plus/mythic-plus-records-page.component.scss: .record-level .level-value",
+  "app/features/mythic-plus/mythic-plus-records-page.component.scss: &::before",
+  "app/features/mythic-plus/mythic-plus-run-details.component.scss: .timer-fill",
+  "app/features/mythic-plus/mythic-plus-run-details.component.scss: .timer-fill.over",
+  "app/features/pvp/arena-rating-chart.component.scss: .plot",
+  "app/features/pvp/rated-bg-picker-page.component.scss: &::after",
+  "app/features/raids/raid-spec-output-chart.component.scss: .bar, .light-text .bar",
+  "app/features/realm-stats/class-race-matrix.component.scss: i",
+  "app/shared/_mythic-plus-shared.scss: &::after",
+  "app/shared/_mythic-plus-shared.scss: &::before",
+  "app/shared/_skeleton.scss: @media (prefers-reduced-motion: no-preference)",
+];
+const CARD = /(?:^|[\s.-])(?:card|tile|panel|header|hero|banner|feedback|results|strip|bounty|rival|room|not-found|empty-note|empty-cards)$/;
+const CARD_FILL = /^(?:\$(?:surface-card|surface-raised|gold-surface)|none|transparent)$/;
+const ROUNDEST_LITERAL_PX = 9;
+
+function pageRules() {
+  return ["app/features", "app/shared"]
+    .flatMap((folder) => filesUnder(folder, ".scss"))
+    .filter((file) => !ARTWORK.includes(file) && !OWN_CARD_LOOK.some((path) => file.startsWith(path)))
+    .flatMap((file) => rules(read(file)).map((rule) => ({ file, ...rule })));
+}
+
+test("no page draws a card, header, filter bar or backdrop with a gradient", () => {
+  const gradients = pageRules()
+    .filter(({ own }) => /(?:^|[\s;])background(?:-image)?:[^;]*gradient\(/.test(own))
+    .map(({ file, selector }) => `${file}: ${selector}`)
+    .filter((rule) => !DRAWN_WITH_A_GRADIENT.includes(rule));
+  assert.deepEqual(gradients, []);
+});
+
+test("a card takes its fill from the tokens", () => {
+  const ownFill = pageRules().flatMap(({ file, selector, own }) =>
+    selector.split(",").some((part) => CARD.test(part.trim()))
+      ? [...own.matchAll(/(?:^|[\s;])background(?:-color)?:\s*([^;]+)/g)]
+        .filter(([, value]) => !CARD_FILL.test(value.trim()))
+        .map(([, value]) => `${file}: ${selector}: ${value.trim().replace(/\s+/g, " ")}`)
+      : []
+  );
+  assert.deepEqual(ownFill, []);
+});
+
+test("no page rounds a corner more than the shared card, apart from pills and circles", () => {
+  const rounder = pageRules().flatMap(({ file, selector, own }) =>
+    [...own.matchAll(/(?:^|[\s;])border-radius:\s*([^;]+)/g)]
+      .filter(([, value]) => pixels(value).some((amount) => amount > ROUNDEST_LITERAL_PX && amount !== 999))
+      .map(([, value]) => `${file}: ${selector}: ${value.trim()}`)
+  );
+  assert.deepEqual(rounder, []);
 });

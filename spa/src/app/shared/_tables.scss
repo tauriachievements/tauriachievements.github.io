@@ -209,9 +209,23 @@ $name-tones: (
   }
 }
 
-@mixin table-frame {
-  @include table-scroll;
+@mixin card {
   border: 1px solid $hairline;
   border-radius: $radius-card;
   background: $surface-card;
+}
+
+@mixin class-card {
+  @include card;
+  border-top: 2px solid var(--class-color, #{$hairline});
+}
+
+@mixin card-tile {
+  border-radius: $radius-control;
+  background: $surface-raised;
+}
+
+@mixin table-frame {
+  @include table-scroll;
+  @include card;
 }

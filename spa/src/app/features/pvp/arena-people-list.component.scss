@@ -1,3 +1,5 @@
+@use '../../shared/tokens' as *;
+
 :host {
   display: block;
 }
@@ -57,7 +59,7 @@
 
 .realm {
   overflow: hidden;
-  color: #8f8a7d;
+  color: $text-muted;
   font-size: 0.72rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -79,7 +81,7 @@
 }
 
 .record {
-  color: #8f8a7d;
+  color: $text-muted;
   font-size: 0.72rem;
 
   .won { color: #7fd99a; }
@@ -87,7 +89,7 @@
 }
 
 .rating {
-  color: #a39e91;
+  color: $text-muted;
   font-size: 0.72rem;
   font-weight: 700;
 

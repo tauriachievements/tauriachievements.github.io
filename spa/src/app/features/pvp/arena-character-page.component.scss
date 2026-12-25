@@ -4,9 +4,6 @@
   display: block;
   width: 100%;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 50% -10%, rgba(247, 181, 0, 0.12), transparent 38rem),
-    #050505;
 }
 
 .arena-character-page {
@@ -20,36 +17,29 @@
 
 .back-link {
   justify-self: start;
-  color: #bdb8ab;
+  color: $text-secondary;
   font-size: 0.85rem;
   text-decoration: none;
 
-  &:hover { color: #fff3cf; }
-  &:focus-visible { outline: 2px solid #f7b500; outline-offset: 2px; }
-}
-
-.card,
-.hero {
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 14px;
-  background: linear-gradient(145deg, rgba(33, 30, 22, 0.96), rgba(14, 13, 10, 0.98));
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  &:hover { color: $text-primary; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
 .card {
+  @include card;
   min-width: 0;
   padding: 16px 18px;
 
   h2 {
     margin: 0 0 14px;
-    color: #f7b500;
+    color: $gold;
     font-size: $size-xs;
     font-weight: $weight-bold;
   }
 
   h3 {
     margin: 18px 0 8px;
-    color: #8f8a7d;
+    color: $text-muted;
     font-size: $size-xs;
     font-weight: 700;
 
@@ -63,7 +53,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: #bdb8ab;
+  color: $text-secondary;
 
   p { margin: 0; }
 }
@@ -71,42 +61,32 @@
 .retry {
   min-height: 36px;
   padding: 0 14px;
-  border: 1px solid rgba(247, 181, 0, 0.35);
-  border-radius: 7px;
-  background: #2e2716;
-  color: #fff3cf;
+  border: 1px solid rgba($gold, .4);
+  border-radius: $radius-control;
+  background: $gold-surface;
+  color: $text-primary;
   font: inherit;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
 
-  &:focus-visible { outline: 2px solid #f7b500; outline-offset: 2px; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
 .quiet {
   margin: 10px 0 0;
-  color: #8f8a7d;
+  color: $text-muted;
   font-size: 0.78rem;
   line-height: 1.45;
 }
 
 .hero {
-  position: relative;
+  @include class-card;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 16px;
   align-items: center;
   padding: 18px 20px;
-  overflow: hidden;
-  isolation: isolate;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(circle at 0 50%, color-mix(in srgb, var(--class-color) 22%, transparent), transparent 22rem);
-  }
 }
 
 .crest img {
@@ -128,7 +108,7 @@
 
 .eyebrow {
   margin: 0 0 4px;
-  color: #f7b500;
+  color: $gold;
   font-size: $size-xs;
   font-weight: $weight-bold;
 }
@@ -139,7 +119,7 @@
   align-items: center;
   gap: 4px 10px;
   margin: 6px 0 0;
-  color: #bdb8ab;
+  color: $text-secondary;
   font-size: 0.86rem;
 
   .race {
@@ -152,12 +132,12 @@
 }
 
 .armory {
-  color: #f7b500;
+  color: $gold;
   font-size: 0.8rem;
   text-decoration: none;
 
   &:hover { text-decoration: underline; }
-  &:focus-visible { outline: 2px solid #f7b500; outline-offset: 2px; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
 .bracket-switch {
@@ -174,17 +154,15 @@
 }
 
 .tile {
+  @include card;
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
   padding: 12px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
-  background: rgba(20, 18, 13, 0.92);
 
   dt {
-    color: #8f8a7d;
+    color: $text-muted;
     font-size: $size-xs;
     font-weight: 700;
   }
@@ -194,22 +172,22 @@
     align-items: baseline;
     gap: 8px;
     margin: 0;
-    color: #fff3cf;
+    color: $text-primary;
     font-size: 1.45rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
   }
 
   .sub {
-    color: #a39e91;
+    color: $text-muted;
     font-size: 0.74rem;
 
-    &.titled { color: #f7b500; font-weight: 700; }
+    &.titled { color: $gold; font-weight: 700; }
   }
 }
 
 .delta {
-  color: #a39e91;
+  color: $text-muted;
   font-size: 0.78rem;
   font-weight: 700;
 
@@ -253,7 +231,7 @@
 .comp-name { min-width: 0; }
 
 .comp-record {
-  color: #bdb8ab;
+  color: $text-secondary;
   font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
 }
@@ -261,7 +239,7 @@
 .lengths,
 .kills {
   margin: 0;
-  color: #bdb8ab;
+  color: $text-secondary;
   font-size: 0.78rem;
 }
 
@@ -272,7 +250,7 @@
   gap: 4px 10px;
 }
 
-.kills-label { color: #8f8a7d; }
+.kills-label { color: $text-muted; }
 
 .kill {
   display: inline-flex;
@@ -296,13 +274,13 @@
   gap: 0 8px;
 
   dt {
-    color: #8f8a7d;
+    color: $text-muted;
     font-weight: 700;
   }
 
   dd {
     margin: 0;
-    color: #bdb8ab;
+    color: $text-secondary;
     font-variant-numeric: tabular-nums;
   }
 
@@ -337,15 +315,15 @@
     text-decoration: none;
 
     &:hover { text-decoration: underline; }
-    &:focus-visible { outline: 2px solid #f7b500; outline-offset: 2px; }
+    &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
   }
 }
 
 .team-names { min-width: 0; }
-.plus { color: #8f8a7d; }
+.plus { color: $text-muted; }
 
 .team-numbers {
-  color: #8f8a7d;
+  color: $text-muted;
   font-size: 0.74rem;
   font-variant-numeric: tabular-nums;
 }
@@ -357,27 +335,23 @@
 }
 
 .rival {
+  @include card-tile;
   display: flex;
   flex-direction: column;
   gap: 3px;
   min-width: 0;
   padding: 12px;
   border: 1px solid rgba(255, 107, 95, 0.35);
-  border-radius: 10px;
-  background: rgba(255, 107, 95, 0.07);
   text-decoration: none;
 
-  &.target {
-    border-color: rgba(76, 217, 100, 0.35);
-    background: rgba(76, 217, 100, 0.06);
-  }
+  &.target { border-color: rgba(76, 217, 100, 0.35); }
 
   &:hover { border-color: rgba(247, 181, 0, 0.6); }
-  &:focus-visible { outline: 2px solid #f7b500; outline-offset: 2px; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
 .rival-label {
-  color: #8f8a7d;
+  color: $text-muted;
   font-size: $size-xs;
   font-weight: 700;
 }
@@ -391,7 +365,7 @@
 }
 
 .rival-record {
-  color: #bdb8ab;
+  color: $text-secondary;
   font-size: 0.76rem;
 }
 
@@ -404,13 +378,13 @@
   div { min-width: 0; }
 
   dt {
-    color: #8f8a7d;
+    color: $text-muted;
     font-size: 0.7rem;
   }
 
   dd {
     margin: 2px 0 0;
-    color: #fff3cf;
+    color: $text-primary;
     font-size: 1.1rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
@@ -426,24 +400,23 @@
   list-style: none;
 
   li {
+    @include card-tile;
     display: flex;
     flex-direction: column;
     gap: 2px;
     min-width: 0;
     padding: 10px 12px;
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.25);
   }
 }
 
 .highlight-label {
-  color: #8f8a7d;
+  color: $text-muted;
   font-size: $size-xs;
   font-weight: 700;
 }
 
 .highlight-value {
-  color: #fff3cf;
+  color: $text-primary;
   font-size: 1.15rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -451,7 +424,7 @@
 
 .highlight-detail {
   overflow: hidden;
-  color: #a39e91;
+  color: $text-muted;
   font-size: 0.72rem;
   text-overflow: ellipsis;
   white-space: nowrap;
