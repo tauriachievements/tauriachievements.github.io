@@ -67,7 +67,7 @@ export class RaceBySpecComponent {
   readonly rows = computed<SpecRow[]>(() => this.result().specs.map(spec => {
     const races = spec.races.map((race): RaceView => ({
       ...race,
-      icon: getRaceIconPath(race.race === 24 ? 25 : race.race, 0),
+      icon: getRaceIconPath(race.race, 0),
       shareLabel: shareLabel(race.share)
     }));
     const rest = races.slice(SHOWN_RACES).reduce((sum, race) => sum + race.share, 0);

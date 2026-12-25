@@ -8,9 +8,11 @@ export interface VisualPage {
   readonly only?: ViewportName;
   readonly fail?: readonly string[];
   readonly hold?: readonly string[];
-  readonly wide?: boolean;
+  readonly wide?: boolean | readonly number[];
   readonly date?: string;
 }
+
+const DESKTOP_WIDTHS: readonly number[] = [1280, 1366, 1440, 1600, 1920];
 
 const CHRISTMAS_EVE = '2026-12-24T12:00:00Z';
 
@@ -20,8 +22,8 @@ const RATED_BG_TEAMS = '/rated-bg-picker?t=1T433'
   + 'CCNCBlvBBgxbWnCCbApwnCBAet4nCBKJmnnCCXH0JnCCw414nCB4-CZnCBkqLUnCBzxXVnCB2gtdnCB_g6MnDDaRSYBb-HXBcSjlBHQOAB';
 
 export const VISUAL_PAGES: readonly VisualPage[] = [
-  { name: 'ladder', path: '/' },
-  { name: 'ladder-filtered', path: '/?sort=honorableKills&realm=Evermoon&faction=Horde&class=8' },
+  { name: 'ladder', path: '/', wide: DESKTOP_WIDTHS },
+  { name: 'ladder-filtered', path: '/?sort=honorableKills&realm=Evermoon&faction=Horde&class=8', wide: DESKTOP_WIDTHS },
   { name: 'top-gainers', path: '/top-gainers' },
   { name: 'played-since-legion', path: '/played-since-legion', wide: true },
   { name: 'played-since-legion-filtered', path: '/played-since-legion?realm=tauri&class=8&q=a', wide: true },
@@ -49,7 +51,7 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'rated-bg-picker-info', path: '/rated-bg-picker/info', wide: true },
   { name: 'rated-bg-picker-statistics', path: '/rated-bg-picker/statistics', wide: true },
   { name: 'rated-bg-picker-statistics-session', path: '/rated-bg-picker/statistics?session=session-1', wide: true },
-  { name: 'raid-logs', path: '/raid-logs' },
+  { name: 'raid-logs', path: '/raid-logs', wide: DESKTOP_WIDTHS },
   { name: 'raid-logs-heroic', path: '/raid-logs?difficulty=heroic' },
   { name: 'raid-logs-guilds', path: '/raid-logs/guilds' },
   { name: 'raid-logs-clears', path: '/raid-logs/clears' },
@@ -135,7 +137,8 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'state-menu-section', path: '/', clicks: ['.site-nav-trigger:has-text("Mythic+")'], only: 'desktop' },
   { name: 'state-ladder-row-details', path: '/', clicks: ['.row-toggle >> nth=0'], only: 'phone' },
   { name: 'state-ladder-search', path: '/?search=Lara' },
-  { name: 'state-ladder-sort-mounts', path: '/?sort=mountCount' },
+  { name: 'state-ladder-sort-mounts', path: '/?sort=mountCount', wide: DESKTOP_WIDTHS },
+  { name: 'state-ladder-sort-played-time', path: '/?sort=playedTime', wide: DESKTOP_WIDTHS },
   { name: 'state-compare-two', path: '/compare?a=Tauri:Larahh&b=Tauri:Darkpaladino' },
   { name: 'state-mythic-plus-dropdown', path: '/mythic-plus?view=players', clicks: ['#mythicPlusRealmTrigger'], only: 'desktop' },
   { name: 'state-mythic-plus-role-menu', path: '/mythic-plus?view=players&role=melee', clicks: ['#mythicPlusRoleTrigger'], only: 'desktop' },
@@ -281,7 +284,9 @@ export const VISUAL_VIEWPORTS: ReadonlyArray<{ readonly name: ViewportName; read
 
 export const PHONE_WIDTHS: readonly number[] = [320, 360, 390, 412];
 
-export const WIDE_WIDTHS: readonly number[] = [641, 768, 1280];
+const WIDE_WIDTHS: readonly number[] = [641, 768, 1280];
+
+export const widePageWidths = ({ wide }: VisualPage): readonly number[] => (typeof wide === 'object' ? wide : wide ? WIDE_WIDTHS : []);
 
 export const SIDEWAYS_BY_DESIGN: ReadonlyArray<{ readonly selector: string; readonly reason: string; readonly phonesOnly?: boolean }> = [
   { selector: 'app-rated-battleground-page .match-tabs', reason: 'a swipe strip of match cards; the next card peeks in' },

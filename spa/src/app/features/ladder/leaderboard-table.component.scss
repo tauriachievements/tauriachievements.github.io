@@ -508,7 +508,7 @@
 
 .metric-inline {
   display: inline-grid;
-  grid-template-columns: minmax(var(--metric-delta-col, 52px), max-content) max-content minmax(44px, 1fr);
+  grid-template-columns: minmax(var(--metric-delta-col, 52px), max-content) max-content minmax(max-content, 1fr);
   align-items: center;
   justify-content: start;
   white-space: nowrap;
@@ -533,6 +533,10 @@
 .metric-side-end {
   justify-content: flex-start;
   padding-left: 8px;
+
+  &:empty {
+    padding-left: 0;
+  }
 }
 
 .metric-value {
@@ -671,5 +675,51 @@
     margin-left: 4px;
     font-size: 0.75rem;
     white-space: nowrap;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1679px) {
+  .wow-table :is(th, td) {
+    padding: 14px 8px;
+  }
+
+  .wow-table :is(th, td):nth-child(2) {
+    padding-right: 16px;
+  }
+
+  .wow-table th {
+    letter-spacing: 0.3px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1499px) {
+  .wow-table :is(th, td) {
+    padding: 14px 6px;
+  }
+
+  .wow-table th {
+    font-size: 0.7rem;
+    letter-spacing: 0.2px;
+  }
+
+  .wow-table td {
+    --metric-delta-col: 40px;
+    font-size: 0.85rem;
+  }
+
+  .wow-table .icon {
+    margin-right: 0;
+  }
+
+  .guild-name {
+    max-width: 140px;
+  }
+
+  .wow-table td:nth-child(9) {
+    --metric-delta-col: 64px;
+  }
+
+  .metric-side-start {
+    padding-right: 6px;
   }
 }

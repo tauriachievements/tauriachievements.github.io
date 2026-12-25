@@ -299,6 +299,16 @@ $difficulty-colors: (
   .faction-1 { background: #c8322e; }
 }
 
+@mixin kill-guild {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #bdbdbd;
+  font-size: .8rem;
+
+  .kill-guild-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
 @mixin change-pill {
   display: inline-flex;
   min-width: 34px;

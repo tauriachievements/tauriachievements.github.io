@@ -78,9 +78,13 @@ which kept the faces sharper than bicubic or xBR scaling did, then given the GIF
 corners back (their transparency, scaled up smoothly) and saved as WebP at quality 90 (2 to
 2.6 kB each). No larger copy of these portraits was at hand: the game's icon servers refuse
 requests from outside a browser. Real higher-resolution portraits would look better still.
+A neutral Pandaren (race 24) has no portrait of its own: `getRaceIconPath` gives it the Alliance
+Pandaren's (25), the same face.
 
 `trial-of-valor-the-race-to.webp` is the Race to Trial of Valor banner: 1920 × 552, saved as
-WebP at quality 85 (69 kB; the Emerald Nightmare banner is still a 1.2 MB PNG). The race pages'
+WebP at quality 85 (69 kB; the Emerald Nightmare banner is still a 1.2 MB PNG). The company
+logos on the Emerald Nightmare banner are a joke the owner wants to keep, not sponsors: leave
+them in. The race pages'
 boss icons are the game's 36 px icons from `https://legion-static.tauri.hu/images/icons/medium/`
 (the Emerald Nightmare Xavius is `achievement_emeraldnightmare_xavius.png` there):
 `trial-of-valor/01-odyn.png` and `02-guarm.png` are `achievement_boss_odyn` and
@@ -759,6 +763,13 @@ steps in order, and stop when the table fits:
 4. **Shorten labels.** Pair `<span class="phone-hidden">Shortest</span>` with
    `<span class="phone-only">Min</span>`, or the dungeon's `shortName` in an `<abbr>`.
 
+The ladder keeps all twelve columns on a desktop and fits them from 1280 px, with 1,000 rows
+shown and room for a scrollbar: cells have 16 px a side from 1680 px, 8 px from 1500 px and 6 px
+below that, where the text is also a little smaller and a guild name ends in an ellipsis at
+140 px. A metric cell makes room for the daily change in every row, so the numbers line up
+(`--metric-delta-col`), but for the rank change only in the sorted column, the one that shows it.
+Between 641 px and about 1240 px it still scrolls sideways.
+
 Past the phone breakpoint a table still has to fit its box. Most pages cap their column's
 width, so a table can scroll sideways on a tablet or a desktop too. The Arena table takes steps 1
 and 3 up to 1031 px (the name gives way, the realm and guild move under it, cells keep 8 px a
@@ -922,14 +933,17 @@ loading states are in, because their skeletons have to fit a phone like any page
 - an element that runs past a box that clips it (cropped icons and text ending in an ellipsis
   pass). For text it measures where the text ends, not the element's own box: a table header
   wider than its fixed-width cell spills past the cell while the cell stays inside the table;
-- text cut off without an ellipsis;
+- text cut off without an ellipsis, also when it shares its box with an icon or a dot. Text
+  directly inside a flex box never gets an ellipsis, so give it an element of its own;
 - a link or button that sits under a bar fixed to the bottom of the screen at the end of the
   page.
 
 Entries marked `wide` are also opened at 641, 768 and 1280 px (`WIDE_WIDTHS`), as a desktop
 browser without touch: the first width past the phone breakpoint, a tablet, and the visual
 check's desktop. Many pages still scroll sideways at 768 px, so a page is marked `wide` once it
-fits there.
+fits there. A page that only fits a desktop lists its widths instead: the ladder and Raids use
+`wide: DESKTOP_WIDTHS` (1280, 1366, 1440, 1600 and 1920 px). The check's browser draws no
+scrollbar, which takes about 17 px on Windows, so leave that much to spare.
 
 It also opens every menu and flyout of the desktop header at 1280 px and fails on a label cut
 short. The menus are `max-content` wide and never narrower than their trigger, so a
