@@ -93,7 +93,7 @@
                 </span>
                 <span class="kill-guild">
                   <span class="faction" [class]="'faction-' + kill.faction" aria-hidden="true"></span>
-                  {{ kill.guild?.name || 'Pickup group' }}
+                  <span class="kill-guild-name">{{ kill.guild?.name || 'Pickup group' }}</span>
                 </span>
               </span>
               <span class="kill-time">{{ formatFightTime(kill.fightMs) }}</span>

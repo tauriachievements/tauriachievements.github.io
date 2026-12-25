@@ -130,4 +130,5 @@
   .wow-table :is(th, td):nth-child(1) { width: 32px; min-width: 32px; }
   .wow-table .icon { margin-right: 3px; }
   .wow-table .icon:last-child { margin-right: 0; }
+  .wow-table td:nth-child(9) .metric-value { white-space: normal; }
 }

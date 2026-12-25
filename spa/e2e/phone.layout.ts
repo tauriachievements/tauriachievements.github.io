@@ -1,6 +1,6 @@
 import { Page, expect, test } from '@playwright/test';
 import { openPage } from './page-setup';
-import { PHONE_WIDTHS, SIDEWAYS_BY_DESIGN, VISUAL_PAGES, VisualPage, WIDE_WIDTHS } from './visual-pages';
+import { PHONE_WIDTHS, SIDEWAYS_BY_DESIGN, VISUAL_PAGES, VisualPage, widePageWidths } from './visual-pages';
 
 interface Finding {
   readonly rule: 'scrolls-sideways' | 'cut-off' | 'text-cut' | 'covered-at-page-end';
@@ -27,6 +27,11 @@ function findLayoutProblems(sidewaysByDesign: readonly string[]): Finding[] {
   const textOf = (element: Element) => (element.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 40);
   const clips = (style: CSSStyleDeclaration) => /(hidden|clip)/.test(style.overflowX);
   const scrolls = (style: CSSStyleDeclaration) => /(auto|scroll)/.test(style.overflowX);
+  const textRight = (node: Node) => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    return range.getBoundingClientRect().right;
+  };
   const extentOf = (element: Element, style: CSSStyleDeclaration) => {
     const box = element.getBoundingClientRect();
     if (element.children.length > 0 || clips(style) || !textOf(element)) {
@@ -45,6 +50,14 @@ function findLayoutProblems(sidewaysByDesign: readonly string[]): Finding[] {
     const style = getComputedStyle(element);
     if (scrolls(style) && element.scrollWidth > element.clientWidth + 2 && !sidewaysByDesign.some(selector => element.matches(selector))) {
       findings.push({ rule: 'scrolls-sideways', where: describe(element), detail: `${element.scrollWidth} px in ${element.clientWidth} px: "${textOf(element)}"` });
+    }
+
+    if (element.children.length > 0 && clips(style) && !(style.textOverflow === 'ellipsis' && style.display.includes('block'))) {
+      const edge = element.getBoundingClientRect().right;
+      const cutText = Array.from(element.childNodes).find(node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim() && textRight(node) > edge + 2);
+      if (cutText) {
+        findings.push({ rule: 'text-cut', where: describe(element), detail: `"${textOf(element)}"` });
+      }
     }
 
     const isLeaf = element.children.length === 0 || /^(IMG|SVG|CANVAS|BUTTON|A|INPUT|SELECT)$/i.test(element.tagName);
@@ -149,11 +162,11 @@ test.describe('desktop menus', () => {
   });
 });
 
-for (const width of WIDE_WIDTHS) {
+for (const width of [...new Set(VISUAL_PAGES.flatMap(widePageWidths))].sort((left, right) => left - right)) {
   test.describe(`${width} px`, () => {
     test.use({ viewport: { width, height: 900 } });
 
-    for (const visualPage of VISUAL_PAGES.filter(entry => entry.wide)) {
+    for (const visualPage of VISUAL_PAGES.filter(entry => widePageWidths(entry).includes(width))) {
       test(visualPage.name, ({ page }) => expectNoLayoutProblems(page, visualPage, width));
     }
   });
