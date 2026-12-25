@@ -109,7 +109,7 @@ export class GuildAnalysisPageComponent {
 
   readonly classCounts = countClasses(this.sourcePlayers);
   readonly classFilterOptions: ReadonlyArray<FilterDropdownOption<number | undefined>> = [
-    { value: undefined, label: 'All Classes' },
+    { value: undefined, label: 'All classes' },
     ...this.classCounts
       .map((entry) => ({
         value: entry.id,

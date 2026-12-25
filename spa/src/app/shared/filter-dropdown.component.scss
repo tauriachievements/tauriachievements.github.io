@@ -14,7 +14,7 @@
   font-weight: $weight-regular;
   font-size: $size-md;
   cursor: pointer;
-  transition: border-color .15s ease, background-color .15s ease;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
   position: relative;
   width: 100%;
   min-width: 0;
@@ -120,7 +120,7 @@
   visibility: hidden;
   pointer-events: none;
   transform: translateY(-4px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
   max-height: min(520px, calc(100vh - 120px));
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -148,7 +148,7 @@
   font: inherit;
   font-size: $size-md;
   text-align: left;
-  transition: background-color .15s ease;
+  transition: background-color var(--dur-fast) ease;
 
   &:hover { background: $surface-hover; }
 

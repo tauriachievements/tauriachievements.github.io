@@ -94,7 +94,7 @@ $empty-bar: #3a3a3a;
 }
 
 @include motion-safe {
-  .bar { transition: opacity var(--dur) ease, box-shadow 420ms var(--ease-out), filter var(--dur) ease; }
+  .bar { transition: opacity var(--dur) ease, box-shadow var(--dur) var(--ease-out), filter var(--dur) ease; }
 
   .chart[data-reveal='pending'] {
     .bar { transform: scaleY(0); }

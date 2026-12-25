@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { upgradeStars } from './mythic-plus';
 import { MythicPlusRunDetailsComponent } from './mythic-plus-run-details.component';
 import { VIDEO_ICON_PATH } from './mythic-plus-videos';
-import { RunRow, rankDigits } from './mythic-plus-views';
+import { RunRow, rankWidth } from './mythic-plus-views';
 
 @Component({
   selector: 'app-mythic-plus-runs-list',
@@ -26,7 +26,7 @@ export class MythicPlusRunsListComponent {
 
   readonly toggleRun = output<string>();
 
-  readonly rankDigits = computed(() => rankDigits(this.rows()));
+  readonly rankWidth = computed(() => rankWidth(this.rows()));
 
   private readonly now = signal(Date.now());
 

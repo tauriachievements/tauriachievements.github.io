@@ -30,7 +30,7 @@ export class GuildPresencePageComponent implements OnInit {
   readonly displayLimitOptions = GUILD_DISPLAY_LIMIT_OPTIONS;
   readonly sourceLimit = signal(DEFAULT_GUILD_SOURCE_LIMIT);
   readonly displayLimit = signal(DEFAULT_GUILD_DISPLAY_LIMIT);
-  readonly selectedSourceLimitLabel = computed(() => this.getSelectedLabel(this.sourceLimitOptions, this.sourceLimit(), 'Top 1000'));
+  readonly selectedSourceLimitLabel = computed(() => this.getSelectedLabel(this.sourceLimitOptions, this.sourceLimit(), 'Top 1,000'));
   readonly selectedDisplayLimitLabel = computed(() => this.getSelectedLabel(this.displayLimitOptions, this.displayLimit(), 'Top 10'));
 
   readonly guildPresence = this.guildPresencePageStore.guildPresence;

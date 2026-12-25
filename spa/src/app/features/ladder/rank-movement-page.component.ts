@@ -33,27 +33,27 @@ const DEFAULT_HONORABLE_KILL_SOURCE_LIMIT: number | undefined = undefined;
 const DEFAULT_PLAYED_TIME_SOURCE_LIMIT: number | undefined = undefined;
 const DEFAULT_APPEARANCE_SOURCE_LIMIT: number | undefined = undefined;
 const ACHIEVEMENT_SOURCE_LIMIT_OPTIONS: ReadonlyArray<FilterDropdownOption<number | undefined>> = [
-  { value: 100, label: 'Achievement Top 100' },
-  { value: 500, label: 'Achievement Top 500' },
-  { value: 1000, label: 'Achievement Top 1000' },
+  { value: 100, label: 'Achievement top 100' },
+  { value: 500, label: 'Achievement top 500' },
+  { value: 1000, label: 'Achievement top 1,000' },
   { value: undefined, label: 'All players' }
 ];
 const HONORABLE_KILL_SOURCE_LIMIT_OPTIONS: ReadonlyArray<FilterDropdownOption<number | undefined>> = [
-  { value: 100, label: 'HK Top 100' },
-  { value: 500, label: 'HK Top 500' },
-  { value: 1000, label: 'HK Top 1000' },
+  { value: 100, label: 'HK top 100' },
+  { value: 500, label: 'HK top 500' },
+  { value: 1000, label: 'HK top 1,000' },
   { value: undefined, label: 'All players' }
 ];
 const PLAYED_TIME_SOURCE_LIMIT_OPTIONS: ReadonlyArray<FilterDropdownOption<number | undefined>> = [
-  { value: 100, label: 'Played Time Top 100' },
-  { value: 500, label: 'Played Time Top 500' },
-  { value: 1000, label: 'Played Time Top 1000' },
+  { value: 100, label: 'Played time top 100' },
+  { value: 500, label: 'Played time top 500' },
+  { value: 1000, label: 'Played time top 1,000' },
   { value: undefined, label: 'All players' }
 ];
 const APPEARANCE_SOURCE_LIMIT_OPTIONS: ReadonlyArray<FilterDropdownOption<number | undefined>> = [
-  { value: 100, label: 'Appearance Top 100' },
-  { value: 500, label: 'Appearance Top 500' },
-  { value: 1000, label: 'Appearance Top 1000' },
+  { value: 100, label: 'Appearance top 100' },
+  { value: 500, label: 'Appearance top 500' },
+  { value: 1000, label: 'Appearance top 1,000' },
   { value: undefined, label: 'All players' }
 ];
 
@@ -84,7 +84,7 @@ export class TopGainersPageComponent implements OnInit {
   readonly currentClass = signal<number | undefined>(undefined);
   readonly limitOptions: ReadonlyArray<FilterDropdownOption<number>> = PAGE_SIZE_OPTIONS.map((size) => ({
     value: size,
-    label: `Display Top ${size}`
+    label: `Display top ${size.toLocaleString('en-US')}`
   }));
   readonly achievementSourceLimitOptions = ACHIEVEMENT_SOURCE_LIMIT_OPTIONS;
   readonly honorableKillSourceLimitOptions = HONORABLE_KILL_SOURCE_LIMIT_OPTIONS;
@@ -92,7 +92,7 @@ export class TopGainersPageComponent implements OnInit {
   readonly appearanceSourceLimitOptions = APPEARANCE_SOURCE_LIMIT_OPTIONS;
   readonly realmOptions = REALM_OPTIONS;
   readonly classOptions: ReadonlyArray<FilterDropdownOption<number | undefined>> = [
-    { value: undefined, label: 'All Classes' },
+    { value: undefined, label: 'All classes' },
     ...CLASS_OPTIONS.map((option) => ({
       value: option.id,
       label: option.name,
@@ -190,7 +190,7 @@ export class TopGainersPageComponent implements OnInit {
   }
 
   get selectedLimitLabel(): string {
-    return this.limitOptions.find((option) => option.value === this.topGainersLimit())?.label ?? 'Display Top 100';
+    return this.limitOptions.find((option) => option.value === this.topGainersLimit())?.label ?? 'Display top 100';
   }
 
   get selectedAchievementSourceLimitLabel(): string {
@@ -212,11 +212,11 @@ export class TopGainersPageComponent implements OnInit {
   }
 
   get selectedRealmLabel(): string {
-    return this.realmOptions.find((option) => option.value === this.currentRealm())?.label ?? 'All Realms';
+    return this.realmOptions.find((option) => option.value === this.currentRealm())?.label ?? 'All realms';
   }
 
   get selectedClassLabel(): string {
-    return this.selectedClassOption?.label ?? 'All Classes';
+    return this.selectedClassOption?.label ?? 'All classes';
   }
 
   get selectedClassIcon(): string | undefined {

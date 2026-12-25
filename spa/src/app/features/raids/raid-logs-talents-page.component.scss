@@ -83,7 +83,7 @@ app-icon-tips { display: flex; min-width: 0; flex-direction: column; gap: 16px; 
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 
-  span { color: $raid-muted; font-size: .7rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+  span { color: $raid-muted; font-size: $size-xs; font-weight: 600; }
 }
 
 .tier-swap { color: $raid-muted; font-size: .7rem; line-height: 1.3; }

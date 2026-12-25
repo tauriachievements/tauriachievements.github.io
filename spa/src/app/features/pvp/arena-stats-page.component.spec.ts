@@ -87,8 +87,8 @@ describe('ArenaStatsPageComponent', () => {
     expect(dataFiles.requests).toEqual(['arena-ladder-3v3.json']);
     expect(page.popularity().total).toBe(1);
     expect(element.querySelector('.chart-subtitle')?.textContent)
-      .toBe('Rated 3v3 arena · Healer · Current rating 2000+ · 1 character · Grouped by popularity');
-    expect(element.querySelector('.rating-filter [aria-pressed="true"]')?.textContent?.trim()).toBe('2000+');
+      .toBe('Rated 3v3 arena · Healer · Current rating 2,000+ · 1 character · Grouped by popularity');
+    expect(element.querySelector('.rating-filter [aria-pressed="true"]')?.textContent?.trim()).toBe('2,000+');
   });
 
   it('counts every character with a spec when nothing is filtered', async () => {
@@ -126,7 +126,7 @@ describe('ArenaStatsPageComponent', () => {
     harness.detectChanges();
 
     expect(element.querySelector('app-spec-popularity-chart')).toBeNull();
-    expect(element.querySelector('.chart-empty')?.textContent?.trim()).toBe('Nobody in 3v3 is rated 2500 or higher right now.');
+    expect(element.querySelector('.chart-empty')?.textContent?.trim()).toBe('Nobody in 3v3 is rated 2,500 or higher right now.');
     expect(element.querySelectorAll('app-race-by-spec')).toHaveLength(0);
   });
 
@@ -136,7 +136,7 @@ describe('ArenaStatsPageComponent', () => {
     page.setRole('tank');
     harness.detectChanges();
 
-    expect(element.querySelector('.chart-empty')?.textContent?.trim()).toBe('No Tank players in 3v3 are rated 2000 or higher right now.');
+    expect(element.querySelector('.chart-empty')?.textContent?.trim()).toBe('No Tank players in 3v3 are rated 2,000 or higher right now.');
     expect(element.querySelectorAll('app-race-by-spec')).toHaveLength(3);
   });
 

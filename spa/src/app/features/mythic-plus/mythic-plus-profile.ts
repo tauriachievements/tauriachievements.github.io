@@ -280,9 +280,9 @@ export function profileScanChange(index: MythicPlusIndex | undefined, key: strin
 
 export function rankChangeLabel(change: number): string {
   return change > 0
-    ? `Climbed ${change} ${change === 1 ? 'rank' : 'ranks'} since the last scan`
+    ? `Climbed ${change.toLocaleString('en-US')} ${change === 1 ? 'rank' : 'ranks'} since the last scan`
     : change < 0
-      ? `Fell ${Math.abs(change)} ${change === -1 ? 'rank' : 'ranks'} since the last scan`
+      ? `Fell ${Math.abs(change).toLocaleString('en-US')} ${change === -1 ? 'rank' : 'ranks'} since the last scan`
       : 'Rank unchanged since the last scan';
 }
 

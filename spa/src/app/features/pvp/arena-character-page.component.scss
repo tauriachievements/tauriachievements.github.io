@@ -43,19 +43,15 @@
   h2 {
     margin: 0 0 14px;
     color: #f7b500;
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: $size-xs;
+    font-weight: $weight-bold;
   }
 
   h3 {
     margin: 18px 0 8px;
     color: #8f8a7d;
-    font-size: 0.7rem;
+    font-size: $size-xs;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 
     &.first { margin-top: 0; }
   }
@@ -133,10 +129,8 @@
 .eyebrow {
   margin: 0 0 4px;
   color: #f7b500;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
 }
 
 .meta {
@@ -191,10 +185,8 @@
 
   dt {
     color: #8f8a7d;
-    font-size: 0.7rem;
+    font-size: $size-xs;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   dd {
@@ -249,8 +241,6 @@
   margin: 0;
   color: #e0e0e0;
   font-size: 0.9rem;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .comp-icons {
@@ -388,10 +378,8 @@
 
 .rival-label {
   color: #8f8a7d;
-  font-size: 0.68rem;
+  font-size: $size-xs;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .rival-name {
@@ -450,10 +438,8 @@
 
 .highlight-label {
   color: #8f8a7d;
-  font-size: 0.7rem;
+  font-size: $size-xs;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .highlight-value {

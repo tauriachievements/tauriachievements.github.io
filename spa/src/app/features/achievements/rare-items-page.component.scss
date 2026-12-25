@@ -35,10 +35,8 @@
 .eyebrow {
   margin: 0 0 4px;
   color: #9fc96c;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
 }
 
 h2 { margin: 0; color: #f4f7ee; font-size: 1.35rem; }

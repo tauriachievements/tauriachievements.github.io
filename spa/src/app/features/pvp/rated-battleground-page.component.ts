@@ -274,7 +274,7 @@ export class RatedBattlegroundPageComponent implements OnInit {
     const metric = this.selectedMetric();
     const value = metricValue(player, metric);
     if (metric === 'rating') {
-      return `${value > 0 ? '+' : ''}${value.toLocaleString()}`;
+      return `${value > 0 ? '+' : ''}${value.toLocaleString('en-US')}`;
     }
     return formatMetricAmount(value, metric);
   }

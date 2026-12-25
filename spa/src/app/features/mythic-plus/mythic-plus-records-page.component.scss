@@ -374,11 +374,6 @@ $depleted: #e06666;
   }
 }
 
-@include motion-safe {
-  .server-bounty-level { animation: mp-seal-glow 3.2s ease-in-out infinite alternate; }
-  .server-bounty-level::before { animation: mp-seal-turn 24s linear infinite; }
-}
-
 .bounty-body {
   display: flex;
   min-width: 0;

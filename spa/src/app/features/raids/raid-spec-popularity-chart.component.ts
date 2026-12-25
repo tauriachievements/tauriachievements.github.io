@@ -76,7 +76,7 @@ export class RaidSpecPopularityChartComponent {
     this.difficulties().find(difficulty => difficulty.slug === this.selectedDifficulty())?.name
       ?? this.selectedDifficulty());
 
-  readonly title = computed(() => this.view() === 'performance' ? 'Spec Performance' : 'Spec Popularity');
+  readonly title = computed(() => this.view() === 'performance' ? 'Spec performance' : 'Spec popularity');
 
   readonly subtitle = computed(() => {
     const selected = this.role();

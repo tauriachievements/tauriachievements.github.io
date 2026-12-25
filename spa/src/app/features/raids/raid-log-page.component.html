@@ -6,7 +6,7 @@
       <span aria-hidden="true">‹</span> All {{ current.boss.shortName }} {{ current.difficulty.name }} kills
     </a>
   } @else {
-    <a class="back-link" routerLink="/raid-logs"><span aria-hidden="true">‹</span> Back to Raid Logs</a>
+    <a class="back-link" routerLink="/raid-logs"><span aria-hidden="true">‹</span> Back to raid logs</a>
   }
 
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['hero', 'tiles:5', 'switch:4', 'rows:10']" loadingText="Reading the log..." (retry)="reload()" />

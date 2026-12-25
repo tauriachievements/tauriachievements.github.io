@@ -1,3 +1,4 @@
+import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,7 +15,7 @@ import { SearchSuggestion } from './search-suggestions';
 
 @Component({
   selector: 'app-search-suggestions',
-  imports: [RouterLink],
+  imports: [DecimalPipe, RouterLink],
   templateUrl: './search-suggestions.component.html',
   styleUrls: ['./search-suggestions.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

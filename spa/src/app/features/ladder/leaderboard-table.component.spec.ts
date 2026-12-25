@@ -94,7 +94,7 @@ describe('LeaderboardTableComponent row details', () => {
       'Realm',
       'Guild',
       'Character achievements',
-      'Account wide achievements',
+      'Account-wide achievements',
       'Honorable kills',
       'Time played',
       'Item level',
@@ -113,7 +113,7 @@ describe('LeaderboardTableComponent row details', () => {
     expect(byLabel.get('Appearances')).toMatchObject({ delta: '-3', deltaClass: 'negative' });
     expect(byLabel.get('Mounts')).toEqual({ label: 'Mounts', value: '281', delta: '+2', deltaClass: 'positive' });
     expect(byLabel.get('Honorable kills')?.delta).toBeUndefined();
-    expect(byLabel.get('Item level')).toEqual({ label: 'Item level', value: (873.5).toLocaleString() });
+    expect(byLabel.get('Item level')).toEqual({ label: 'Item level', value: (873.5).toLocaleString('en-US') });
   });
 
   it('lists the name tooltip\'s rare achievements in the details panel', async () => {
@@ -145,9 +145,9 @@ describe('LeaderboardTableComponent row details', () => {
     const component = TestBed.createComponent(LeaderboardTableComponent).componentInstance;
     const metric = component
       .getDetailMetrics(createPlayer({ achievementsTotal: -1, achievementsTotalDelta: 5 }))
-      .find((item) => item.label === 'Account wide achievements');
+      .find((item) => item.label === 'Account-wide achievements');
 
-    expect(metric).toEqual({ label: 'Account wide achievements', value: '-' });
+    expect(metric).toEqual({ label: 'Account-wide achievements', value: '-' });
   });
 
   it('shows no mount count or change before a scan has counted mounts', () => {

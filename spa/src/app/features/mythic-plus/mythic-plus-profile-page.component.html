@@ -1,7 +1,7 @@
 <main class="profile-page">
   <div class="profile-top">
     <a class="back-link" routerLink="/mythic-plus">
-      <span aria-hidden="true">‹</span> Back to the M+ Leaderboard
+      <span aria-hidden="true">‹</span> Back to the M+ leaderboard
     </a>
     @if (!loadError()) {
       <app-mythic-plus-character-search [ranking]="ranking()" [character]="key()" />
@@ -84,7 +84,7 @@
           <span class="profile-score-label">
             {{ selectedSpec() ?? 'Mythic+' }} score@if (seasonLabel(); as season) { · {{ season }}}
             @if (headerScanChange()?.isNew) {
-              <span class="profile-new" title="New since the last scan">new</span>
+              <span class="profile-new" title="New since the last scan">New</span>
             }
           </span>
         </div>
@@ -117,7 +117,7 @@
                   </span>
                 }
                 @if (tile.newSinceLastScan) {
-                  <span class="profile-new" title="New since the last scan">new</span>
+                  <span class="profile-new" title="New since the last scan">New</span>
                 }
               </span>
               <span class="rank-label">
@@ -282,7 +282,7 @@
           <span>Find a character</span>
           <input
             type="search"
-            placeholder="Character name..."
+            placeholder="Find a character"
             autocomplete="off"
             enterkeyhint="search"
             [value]="searchQuery()"

@@ -13,7 +13,7 @@ export interface ArenaRatingOption {
 
 export const ARENA_RATING_OPTIONS: readonly ArenaRatingOption[] = [
   { value: undefined, label: 'All', title: 'Every character on the ladder' },
-  ...RATING_FLOORS.map(floor => ({ value: floor, label: `${floor}+`, title: `Current rating ${floor} and higher` }))
+  ...RATING_FLOORS.map(floor => ({ value: floor, label: `${floor.toLocaleString('en-US')}+`, title: `Current rating ${floor.toLocaleString('en-US')} and higher` }))
 ];
 
 export function parseRatingFloor(value: string | null): number | undefined {
@@ -64,7 +64,7 @@ export function arenaSpecSamples(players: readonly ArenaPlayer[], ratingFloor = 
 }
 
 function ratingLabel(ratingFloor: number | undefined): string {
-  return ratingFloor === undefined ? 'All ratings' : `Current rating ${ratingFloor}+`;
+  return ratingFloor === undefined ? 'All ratings' : `Current rating ${ratingFloor.toLocaleString('en-US')}+`;
 }
 
 export interface ArenaStatsSubtitle extends ArenaStatsUrlState {
@@ -89,11 +89,11 @@ export function arenaStatsEmptyText(bracket: ArenaBracket, ratingFloor?: number,
   if (role === undefined) {
     return ratingFloor === undefined
       ? `Nobody is on the ${bracket} ladder yet.`
-      : `Nobody in ${bracket} is rated ${ratingFloor} or higher right now.`;
+      : `Nobody in ${bracket} is rated ${ratingFloor.toLocaleString('en-US')} or higher right now.`;
   }
 
   const players = `No ${ROLE_FILTER_LABELS[role]} players`;
   return ratingFloor === undefined
     ? `${players} are on the ${bracket} ladder yet.`
-    : `${players} in ${bracket} are rated ${ratingFloor} or higher right now.`;
+    : `${players} in ${bracket} are rated ${ratingFloor.toLocaleString('en-US')} or higher right now.`;
 }

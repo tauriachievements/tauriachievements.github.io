@@ -9,7 +9,7 @@ export function formatPlayedTime(playedTimeSeconds: number | null | undefined): 
   const minutes = Math.floor((totalSeconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE);
 
   if (days > 0) {
-    return `${days}d ${hours}h ${minutes}m`;
+    return `${days.toLocaleString('en-US')}d ${hours}h ${minutes}m`;
   }
 
   if (hours > 0) {

@@ -13,12 +13,12 @@ export interface LadderClassOption {
 }
 
 export const REALM_OPTIONS: ReadonlyArray<LadderSelectOption<string | undefined>> = [
-  { value: undefined, label: 'All Realms' },
+  { value: undefined, label: 'All realms' },
   ...REALMS.map(realm => ({ value: realm, label: realm }))
 ];
 
 export const FACTION_OPTIONS: ReadonlyArray<LadderSelectOption<string | undefined>> = [
-  { value: undefined, label: 'All Factions' },
+  { value: undefined, label: 'All factions' },
   { value: 'Horde', label: 'Horde' },
   { value: 'Alliance', label: 'Alliance' }
 ];

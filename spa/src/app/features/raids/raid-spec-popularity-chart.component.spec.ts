@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { MAX_SCORE } from './raid-scores';
 import { RaidBoss, RaidDifficulty, RaidKillDetails, RaidMember, RaidSpec } from './raid-logs.types';
 import { RaidSpecPopularityChartComponent } from './raid-spec-popularity-chart.component';
 import { RoleFilter } from '../../game/wow';
@@ -137,7 +136,7 @@ describe('RaidSpecPopularityChartComponent', () => {
     views[1].click();
     fixture.detectChanges();
     expect(chart.view()).toBe('performance');
-    expect(element.querySelector('h2')?.textContent).toContain('Spec Performance');
+    expect(element.querySelector('h2')?.textContent).toContain('Spec performance');
 
     fixture.componentRef.setInput('kills', [
       kill(1, [member('Spark', FIRE, 100), member('Ember', FIRE, 50), member('Chill', FROST, 80)])
@@ -146,8 +145,8 @@ describe('RaidSpecPopularityChartComponent', () => {
     const mage = chart.plot().groups[0];
     expect(mage.className).toBe('Mage');
     expect(mage.specs.map(spec => [spec.spec, spec.valueLabel])).toEqual([
-      ['Frost', String(Math.floor(MAX_SCORE * .8))],
-      ['Fire', String(Math.round((MAX_SCORE + Math.floor(MAX_SCORE * .5)) / 2))],
+      ['Frost', '5,575'],
+      ['Fire', '5,227'],
       ['Arcane', '0']
     ]);
     expect(chart.subtitle()).toContain('3 characters');
@@ -170,8 +169,8 @@ describe('RaidSpecPopularityChartComponent', () => {
 
     chart.role.set('tank');
     const [deathKnight] = chart.plot().groups;
-    expect(deathKnight.specs[0].valueLabel).toBe(String(MAX_SCORE));
-    expect(chart.barLabel(deathKnight.specs[0], deathKnight)).toContain(`Tank score ${MAX_SCORE}`);
+    expect(deathKnight.specs[0].valueLabel).toBe('6,969');
+    expect(chart.barLabel(deathKnight.specs[0], deathKnight)).toContain('Tank score 6,969');
     expect(chart.subtitle()).toContain('Tank scores, averaged');
 
     chart.role.set('healer');

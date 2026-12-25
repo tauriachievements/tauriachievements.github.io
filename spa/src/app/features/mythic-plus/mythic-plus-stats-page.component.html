@@ -1,6 +1,6 @@
 <main class="stats-page">
   <a class="back-link" routerLink="/mythic-plus" [queryParams]="urlParams()">
-    <span aria-hidden="true">‹</span> Back to the M+ Leaderboard
+    <span aria-hidden="true">‹</span> Back to the M+ leaderboard
   </a>
 
   <header class="page-header">
@@ -107,7 +107,7 @@
                       [class.partial]="bar.partial"
                       role="img"
                       tabindex="0"
-                      [attr.aria-label]="bar.longLabel + ': ' + bar.day.total + ' runs' + (bar.partial ? ' so far' : '')">
+                      [attr.aria-label]="bar.longLabel + ': ' + (bar.day.total | number) + ' runs' + (bar.partial ? ' so far' : '')">
                       <span class="stack" [style.height.%]="bar.heightPercent">
                         @for (segment of bar.segments; track $index) {
                           <span
@@ -172,7 +172,7 @@
                   appTapTooltip
                   role="img"
                   tabindex="0"
-                  [attr.aria-label]="row.dungeon.name + ': ' + row.runs + ' runs, ' + row.segments[0].count + ' ' + row.segments[0].label.toLowerCase() + ', ' + row.segments[1].count + ' ' + row.segments[1].label.toLowerCase()">
+                  [attr.aria-label]="row.dungeon.name + ': ' + (row.runs | number) + ' runs, ' + (row.segments[0].count | number) + ' ' + row.segments[0].label.toLowerCase() + ', ' + (row.segments[1].count | number) + ' ' + row.segments[1].label.toLowerCase()">
                   @for (segment of row.segments; track $index) {
                     <span [class]="'segment ' + segment.key" [style.width.%]="segment.width"></span>
                   }
@@ -258,7 +258,7 @@
                         [class.wide]="bar.wide"
                         role="img"
                         tabindex="0"
-                        [attr.aria-label]="'+' + bar.level + ': ' + bar.runs + ' runs, ' + bar.timedRate + ' timed'">
+                        [attr.aria-label]="'+' + bar.level + ': ' + (bar.runs | number) + ' runs, ' + bar.timedRate + ' timed'">
                         <span class="stack" [style.height.%]="bar.heightPercent">
                           @for (segment of bar.segments; track $index) {
                             <span [class]="'segment ' + segment.key" [style.height.%]="segment.percent"></span>

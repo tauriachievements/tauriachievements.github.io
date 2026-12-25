@@ -41,7 +41,7 @@ export class ApChestLootersPageComponent {
   }
 
   displayCount(count: number | '?'): string {
-    return count === '?' ? '?' : count.toLocaleString();
+    return count === '?' ? '?' : count.toLocaleString('en-US');
   }
 
   classColor(classId: number): string {

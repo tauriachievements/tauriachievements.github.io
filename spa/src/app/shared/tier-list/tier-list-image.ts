@@ -41,7 +41,7 @@ const GOLD = '#f7b500';
 const TEXT = '#e0e0e0';
 const MUTED = '#9a9a9a';
 const INK = '#1a1a17';
-const TITLE = 'Spec Tier List';
+const TITLE = 'Spec tier list';
 const SITE = 'tauriachievements.github.io';
 
 export function imageColumns(list: RoleTierList): number {

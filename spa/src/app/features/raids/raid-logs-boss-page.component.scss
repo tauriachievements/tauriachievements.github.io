@@ -34,7 +34,7 @@
 
 .boss-portrait { @include boss-portrait(48px); }
 .boss-heading { min-width: 0; flex: 1 1 260px; }
-.eyebrow { margin: 0; color: $gold; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.eyebrow { margin: 0; color: $gold; font-size: $size-xs; font-weight: 700; }
 
 .summary { gap: 8px; }
 .summary > div { padding: 6px 12px; }

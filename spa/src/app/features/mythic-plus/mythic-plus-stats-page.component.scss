@@ -66,7 +66,7 @@ $day-label-overhang: 18px;
   font-size: .8rem;
   font-weight: 600;
   text-decoration: none;
-  transition: border-color .15s ease, color .15s ease;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
 
   svg { width: 14px; height: 14px; flex: none; fill: $gold; }
 
@@ -271,7 +271,7 @@ $day-label-overhang: 18px;
   overflow: hidden;
   border-radius: 3px 3px 0 0;
   transform-origin: bottom;
-  transition: height .25s ease;
+  transition: height var(--dur) var(--ease-out);
 
   .segment { flex: none; }
 }
@@ -352,7 +352,7 @@ $day-label-overhang: 18px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity .12s ease;
+  transition: opacity var(--dur-fast) ease;
   @include shared.tooltip-pop;
 
   strong { color: #fff; font-size: .9rem; }

@@ -728,7 +728,7 @@ Phones come first (see the product rules in [AGENTS.md](../AGENTS.md)).
     that sticks to the page stops sticking once its table sits in an `overflow-x: auto` box.
   - A card's rank column sized for the top ranks overflows once ranks grow: Mythic+ run ranks
     reach six digits in the newest-first lists. The runs list's cards size the column for the
-    widest rank on the page (`rankDigits` in `mythic-plus-views.ts`, set as `--rank-digits` on
+    widest rank on the page, its commas included (`rankWidth` in `mythic-plus-views.ts`, set as `--rank-width` on
     the list), so every card lines up, and shrink a rank of five or more digits down to the
     roster's .8rem, so the top line's video icon still fits at 320 px. The layout check doesn't
     catch text running into a neighbouring grid cell that doesn't clip, so check a new rank
@@ -911,6 +911,20 @@ button or switch its own colours, border, text or height.
   grid with `role="table"`) uses `table-head`.
 - **Controls.** `app-filter-dropdown`, `filter-reset`, `segmented-switch`, `filter-input` and
   `app-pager`. A page sets their width and order, nothing else.
+- **Labels.** Sentence case for every label, button, table header, menu entry and heading: "Raid
+  logs", "All classes". Names keep their capitals (Hall of Fame, Mythic+, Rated BG, an item or a
+  boss). No `text-transform: uppercase`, and no label under 12 px.
+- **Wording.** A filter that is off reads "All …" ("All realms"), and the same filter has the same
+  words on every page. A search box says what it finds, without dots: "Find a character", "Find a
+  guild", or "Name or guild" where it searches both, because the longer wording is cut off beside
+  the ladder's filters. The layout check doesn't measure placeholders.
+- **Numbers.** A thousands separator everywhere, ranks, ratings and page numbers included: the
+  `number` pipe in a template, `toLocaleString('en-US')` in code. Without the locale the visitor's
+  browser picks the format, and one page shows two. Only IDs, such as a log's number, have none.
+  The pipe throws on a value that's already text ("122 characters").
+
+`scripts/style-tokens.test.js` also fails on capitals outside the pages named below, and on a
+number formatted without a locale.
 
 Hall of Fame, Support and the addon page show a headline, a solid gold `h1` of 32 px (24 on
 phones), and Compare a hidden `page-name`. All four are drawn with the shared values:

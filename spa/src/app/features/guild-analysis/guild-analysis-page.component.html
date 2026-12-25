@@ -87,7 +87,7 @@
             <option value="guildRankName">Rank</option>
             <option value="artifactTraits">Traits</option>
             <option value="artifactKnowledge">AK</option>
-            <option value="itemLevel">ilvl</option>
+            <option value="itemLevel">Ilvl</option>
           </select>
         </span>
         <button
@@ -111,7 +111,7 @@
                 <span class="header-label">Name</span>
               </button>
             </th>
-            <th class="plain-heading race-class-heading" scope="col">Race / Class</th>
+            <th class="plain-heading race-class-heading" scope="col">Race / class</th>
             <th [attr.aria-sort]="ariaSort('guildRankName')">
               <button type="button" (click)="sortBy('guildRankName')" [class.active-sort]="sortColumn() === 'guildRankName'">
                 <span class="header-label">Rank</span>
@@ -130,7 +130,7 @@
             </th>
             <th [attr.aria-sort]="ariaSort('itemLevel')">
               <button type="button" (click)="sortBy('itemLevel')" [class.active-sort]="sortColumn() === 'itemLevel'">
-                <span class="header-label">ilvl</span>
+                <span class="header-label">Ilvl</span>
               </button>
             </th>
             <th class="plain-heading" scope="col">Legendaries</th>
@@ -152,7 +152,7 @@
                   {{ player.name }}
                 </a>
               </td>
-              <td class="icons" data-label="Race / Class">
+              <td class="icons" data-label="Race / class">
                 <img [src]="raceIcon(player)" [alt]="'Race ' + player.race" />
                 <img [src]="getClassIconPath(player.class)" [alt]="'Class ' + player.class" />
               </td>
@@ -186,7 +186,7 @@
                 } @else {—}
               </td>
               <td data-label="AK" title="Artifact Knowledge">{{ player.artifactKnowledge ?? '—' }}</td>
-              <td data-label="ilvl">{{ player.itemLevel | number:'1.2-2' }}</td>
+              <td data-label="Ilvl">{{ player.itemLevel | number:'1.2-2' }}</td>
               <td class="legendary-cell" data-label="Legendaries">
                 @if (player.legendaries?.length) {
                   @for (item of player.legendaries; track item) {

@@ -45,8 +45,8 @@
             type="button"
             [class.active]="pageSize() === size"
             [attr.aria-pressed]="pageSize() === size"
-            [attr.aria-label]="'Show ' + size + ' entries'"
-            (click)="onPageSizeSelect(size)">{{ size }}</button>
+            [attr.aria-label]="'Show ' + (size | number) + ' entries'"
+            (click)="onPageSizeSelect(size)">{{ size | number }}</button>
         }
       </div>
     </div>

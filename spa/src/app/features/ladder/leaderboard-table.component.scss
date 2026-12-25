@@ -30,12 +30,12 @@
 
   tr.Alliance {
     background: linear-gradient(90deg, rgba(25, 35, 55, 0.8) 0%, rgba(15, 25, 45, 0.9) 100%);
-    transition: all 0.2s ease;
+    transition: box-shadow var(--dur-fast) ease;
   }
 
   tr.Horde {
     background: linear-gradient(90deg, rgba(50, 15, 15, 0.8) 0%, rgba(40, 10, 10, 0.9) 100%);
-    transition: all 0.2s ease;
+    transition: box-shadow var(--dur-fast) ease;
   }
 
   @media (hover: hover) {
@@ -125,7 +125,7 @@
 
   &.clickable {
     cursor: pointer;
-    transition: color 0.2s ease, text-shadow 0.2s ease, filter 0.2s ease;
+    transition: color var(--dur-fast) ease, text-shadow var(--dur-fast) ease, filter var(--dur-fast) ease;
     text-decoration: none;
     display: inline-block;
 
@@ -472,7 +472,7 @@
 
   &.clickable {
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: color var(--dur-fast) ease, text-shadow var(--dur-fast) ease;
     text-decoration: none;
     display: inline-block;
 
@@ -623,7 +623,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0.75;
-  transition: transform 0.18s ease;
+  transition: transform var(--dur-fast) var(--ease-out);
 
   .is-expanded & {
     transform: rotate(180deg);
@@ -653,10 +653,8 @@
 
   dt {
     color: #9a9fab;
-    font-size: 0.69rem;
+    font-size: $size-xs;
     font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
   }
 
   dd {

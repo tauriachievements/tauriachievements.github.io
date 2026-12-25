@@ -49,7 +49,7 @@
                   [attr.aria-controls]="group.anchor"
                   (click)="$event.stopPropagation(); toggleMount(group, mountRow)"><span class="caret" aria-hidden="true"></span>{{ group.name }}</button>
               </td>
-              <td class="pieces">{{ group.count }}</td>
+              <td class="pieces">{{ group.count | number }}</td>
             </tr>
 
             @if (isOpen(group)) {

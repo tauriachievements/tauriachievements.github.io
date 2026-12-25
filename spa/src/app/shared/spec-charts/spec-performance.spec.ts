@@ -99,15 +99,15 @@ describe('performanceChart', () => {
 
   it('sizes each bar by its score against the top tick and writes the value over the best spec only', () => {
     expect(mage.specs.map(spec => [spec.spec, spec.heightPercent, spec.valueLabel, spec.showValue])).toEqual([
-      ['Fire', expect.closeTo(77.175), '3087', true],
-      ['Frost', expect.closeTo(47.9), '1916', false],
+      ['Fire', expect.closeTo(77.175), '3,087', true],
+      ['Frost', expect.closeTo(47.9), '1,916', false],
       ['Arcane', 0, '0', false]
     ]);
     expect(mage.specs[0].best?.name).toBe('Best');
   });
 
   it("labels a class with its score, or a dash when nobody played it", () => {
-    expect(mage).toMatchObject({ classIcon: 'assets/class-icons/8.gif', valueLabel: String(Math.round((6000 + 1916) / 2)) });
+    expect(mage).toMatchObject({ classIcon: 'assets/class-icons/8.gif', valueLabel: '3,958' });
     expect(chart.groups.find(group => group.className === 'Rogue')?.valueLabel).toBe('-');
   });
 });

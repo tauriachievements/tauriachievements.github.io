@@ -60,14 +60,13 @@
   font-size: .67rem;
   font-weight: 700;
   line-height: 1;
-  text-transform: none;
   font-variant-numeric: tabular-nums;
 }
 
 .rank-change.up { color: #61d887; }
 .rank-change.down { color: #ff7373; }
 .rank-change { font-size: .78rem; }
-.player-new { color: $gold; text-transform: uppercase; }
+.player-new { color: $gold; }
 
 .score-metric.score-gained,
 .card-score.score-gained { color: #61d887; }

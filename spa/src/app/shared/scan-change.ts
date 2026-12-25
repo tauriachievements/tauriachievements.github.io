@@ -35,13 +35,15 @@ export function scanChanges<T>(
   return changes;
 }
 
-export function signedChange(change: number, format: (magnitude: number) => string = String): string {
+const withSeparators = (magnitude: number) => magnitude.toLocaleString('en-US');
+
+export function signedChange(change: number, format: (magnitude: number) => string = withSeparators): string {
   return `${change > 0 ? '+' : '−'}${format(Math.abs(change))}`;
 }
 
 export function rankChangeLabel(change: number, since = SINCE_LAST_SCAN): string {
   const ranks = Math.abs(change) === 1 ? 'rank' : 'ranks';
-  return `${change > 0 ? 'Climbed' : 'Fell'} ${Math.abs(change)} ${ranks} ${since}`;
+  return `${change > 0 ? 'Climbed' : 'Fell'} ${withSeparators(Math.abs(change))} ${ranks} ${since}`;
 }
 
 export function valueChangeLabel(

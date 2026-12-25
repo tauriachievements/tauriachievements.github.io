@@ -73,7 +73,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .info-chevron { transition: transform 160ms ease; }
+  .info-chevron { transition: transform var(--dur-fast) var(--ease-out); }
 }
 
 .header-top {
@@ -107,10 +107,8 @@
 
 .games-filter-label {
   color: #8f8a7d;
-  font-size: 0.7rem;
+  font-size: $size-xs;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .empty-state { margin: 0; padding: 28px 18px; color: #a39e91; text-align: center; }
@@ -135,13 +133,11 @@
 
   dt {
     color: #8f8a7d;
-    font-size: 0.7rem;
+    font-size: $size-xs;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
-  small { margin-left: 4px; color: #6f6a5f; font-size: 0.7rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+  small { margin-left: 4px; color: #6f6a5f; font-size: 0.7rem; font-weight: 600; }
   small.is-green { color: #8fcf7a; }
 
   dd {
@@ -164,10 +160,8 @@
 .titles-heading {
   margin: 0 0 6px;
   color: #8f8a7d;
-  font-size: 0.72rem;
+  font-size: $size-xs;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .titles-scroll {
@@ -308,10 +302,8 @@ app-pager {
 
 .group-name {
   color: var(--tier);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
 }
 
 .group-detail { margin-left: 10px; color: #a39e91; font-size: 0.76rem; }

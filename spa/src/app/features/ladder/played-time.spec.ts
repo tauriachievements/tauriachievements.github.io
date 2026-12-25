@@ -22,6 +22,7 @@ describe('formatPlayedTime', () => {
   it('formats values of a day or more as days, hours, and minutes', () => {
     expect(formatPlayedTime(86400)).toBe('1d 0h 0m');
     expect(formatPlayedTime(310 * 86400 + 13 * 3600 + 18 * 60)).toBe('310d 13h 18m');
+    expect(formatPlayedTime(1174 * 86400 + 21 * 3600 + 8 * 60)).toBe('1,174d 21h 8m');
   });
 });
 

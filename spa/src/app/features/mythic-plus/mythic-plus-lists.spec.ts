@@ -85,7 +85,7 @@ describe('MythicPlusRunsListComponent', () => {
     fixture.detectChanges();
 
     const list: HTMLElement = fixture.nativeElement.querySelector('.run-cards');
-    expect(list.style.getPropertyValue('--rank-digits')).toBe('5');
+    expect(list.style.getPropertyValue('--rank-width')).toBe('5.5');
   });
 
   it('shows the points each run adds instead of its run score, with the run score on hover', () => {
@@ -526,7 +526,7 @@ describe('MythicPlusPlayersListComponent', () => {
     fixture.detectChanges();
 
     expect([...fixture.nativeElement.querySelectorAll('.player-new')].map((node: Element) => node.textContent?.trim()))
-      .toEqual(['new', 'new']);
+      .toEqual(['New', 'New']);
   });
 });
 

@@ -3,7 +3,7 @@ import { MythicPlusDungeon, MythicPlusMember, MythicPlusRun, WeekType } from './
 import { dungeonTimers } from './mythic-plus-activity';
 import { rankGuilds } from './mythic-plus-guild';
 import {
-  bestRunCells, bestRunTitle, keyLabel, rankDigits, scoreGainMembers, scoreGains, toGuildRow, toMemberView, toRunView, viewScoreGain
+  bestRunCells, bestRunTitle, keyLabel, rankWidth, scoreGainMembers, scoreGains, toGuildRow, toMemberView, toRunView, viewScoreGain
 } from './mythic-plus-views';
 
 function dungeon(id: string): MythicPlusDungeon {
@@ -66,18 +66,18 @@ describe('toRunView', () => {
   });
 });
 
-describe('rankDigits', () => {
-  it('counts the digits of the widest rank on the page, so every card gets the same rank column', () => {
-    expect(rankDigits([{ rank: 38038 }, { rank: 7975 }, { rank: 81427 }])).toBe(5);
-    expect(rankDigits([{ rank: 1 }, { rank: 25 }])).toBe(2);
+describe('rankWidth', () => {
+  it('measures the widest rank on the page, half a digit for its comma, so every card gets the same rank column', () => {
+    expect(rankWidth([{ rank: 38038 }, { rank: 7975 }, { rank: 81427 }])).toBe(5.5);
+    expect(rankWidth([{ rank: 1 }, { rank: 25 }])).toBe(2);
   });
 
   it('leaves out invalid runs, which show a dash instead of their rank', () => {
-    expect(rankDigits([{ rank: 4 }, { rank: 120000, invalid: 'Over the limit' }])).toBe(1);
+    expect(rankWidth([{ rank: 4 }, { rank: 120000, invalid: 'Over the limit' }])).toBe(1);
   });
 
   it('is one digit for an empty page', () => {
-    expect(rankDigits([])).toBe(1);
+    expect(rankWidth([])).toBe(1);
   });
 });
 

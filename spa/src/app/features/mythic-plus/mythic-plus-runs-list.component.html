@@ -1,6 +1,6 @@
 @if (cards()) {
   @if (rows().length) {
-    <ol class="run-cards" [attr.aria-label]="caption()" [style.--rank-digits]="rankDigits()">
+    <ol class="run-cards" [attr.aria-label]="caption()" [style.--rank-width]="rankWidth()">
       @for (row of rows(); track row.id) {
         <li
           class="run-card"
@@ -15,7 +15,7 @@
             @if (row.invalid) {
               <span class="card-rank unranked" aria-hidden="true">–</span>
             } @else {
-              <span class="card-rank" [style.color]="row.color"><span class="visually-hidden">Rank </span>{{ row.rank }}</span>
+              <span class="card-rank" [style.color]="row.color"><span class="visually-hidden">Rank </span>{{ row.rank | number }}</span>
             }
             <span class="card-body">
               <span class="card-line">
@@ -133,7 +133,7 @@
                 class="row-toggle"
                 [attr.aria-expanded]="isExpanded(row.id)"
                 [attr.aria-controls]="'run-details-' + row.id"
-                [attr.aria-label]="(isExpanded(row.id) ? 'Hide' : 'Show') + ' details for ' + (row.invalid ? 'this invalid run' : 'rank ' + row.rank)"
+                [attr.aria-label]="(isExpanded(row.id) ? 'Hide' : 'Show') + ' details for ' + (row.invalid ? 'this invalid run' : 'rank ' + (row.rank | number))"
                 (click)="$event.stopPropagation(); toggleRun.emit(row.id)">
                 <span class="caret" aria-hidden="true"></span>
               </button>
@@ -141,7 +141,7 @@
             @if (row.invalid) {
               <td class="col-rank unranked"><span aria-hidden="true">–</span><span class="visually-hidden">Not ranked</span></td>
             } @else {
-              <td class="col-rank" [style.color]="row.color">{{ row.rank }}</td>
+              <td class="col-rank" [style.color]="row.color">{{ row.rank | number }}</td>
             }
             <td class="col-dungeon" [title]="row.dungeon.name">{{ row.dungeon.shortName }}</td>
             <td class="col-level">

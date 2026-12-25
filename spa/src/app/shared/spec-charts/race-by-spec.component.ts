@@ -90,7 +90,7 @@ export class RaceBySpecComponent {
       tiedWith: races.slice(1).filter(race => race.count === races[0].count).map(race => race.name),
       segments,
       label: races.length
-        ? `${name}, ${spec.total} characters: ${races.map(race => `${race.name} ${race.shareLabel}`).join(', ')}`
+        ? `${name}, ${spec.total.toLocaleString('en-US')} characters: ${races.map(race => `${race.name} ${race.shareLabel}`).join(', ')}`
         : `${name}: nobody yet`
     };
   }));

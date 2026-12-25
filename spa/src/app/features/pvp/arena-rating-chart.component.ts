@@ -23,7 +23,7 @@ export class ArenaRatingChartComponent {
     const points = this.points();
     const last = points[points.length - 1];
     return last
-      ? `Rating after each of ${points.length} games, from ${points[0].rating} to ${last.rating}, between ${this.chart().low} and ${this.chart().high}.`
+      ? `Rating after each of ${points.length} games, from ${points[0].rating.toLocaleString('en-US')} to ${last.rating.toLocaleString('en-US')}, between ${this.chart().low.toLocaleString('en-US')} and ${this.chart().high.toLocaleString('en-US')}.`
       : '';
   });
 

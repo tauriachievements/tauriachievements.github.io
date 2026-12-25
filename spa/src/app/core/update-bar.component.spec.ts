@@ -71,7 +71,7 @@ describe('UpdateBarComponent section groups', () => {
     const raids = openRaids(fixture);
     const groups = Array.from(raids.querySelectorAll('.site-nav-group')).map((button) => button.textContent!.trim());
 
-    expect(groups).toEqual(['Logs & Rankings', 'Analytics', 'Realm First Race']);
+    expect(groups).toEqual(['Logs & rankings', 'Analytics', 'Realm first race']);
     expect(openFlyouts(raids)).toEqual([]);
     expect(groupButton(raids, 'Analytics').getAttribute('aria-expanded')).toBe('false');
   });
@@ -84,7 +84,7 @@ describe('UpdateBarComponent section groups', () => {
     analytics.click();
     fixture.detectChanges();
     expect(analytics.getAttribute('aria-expanded')).toBe('true');
-    expect(openFlyouts(raids)).toEqual([['Raid Statistics', 'Tier List', 'Damage & Healing', 'Talent Analytics', 'Trinket Analytics', 'Trait Analytics']]);
+    expect(openFlyouts(raids)).toEqual([['Raid statistics', 'Tier list', 'Damage & healing', 'Talent analytics', 'Trinket analytics', 'Trait analytics']]);
 
     analytics.click();
     fixture.detectChanges();
@@ -94,15 +94,15 @@ describe('UpdateBarComponent section groups', () => {
   it('opens a group under the mouse at once and keeps it open on the click that follows', async () => {
     const fixture = await render('/');
     const raids = openRaids(fixture);
-    const races = groupButton(raids, 'Realm First Race');
+    const races = groupButton(raids, 'Realm first race');
 
     point(races, 'pointerenter');
     fixture.detectChanges();
-    expect(openFlyouts(raids)).toEqual([['Race to Trial of Valor', 'Race to Emerald Nightmare', 'Realm First History']]);
+    expect(openFlyouts(raids)).toEqual([['Race to Trial of Valor', 'Race to Emerald Nightmare', 'Realm first history']]);
 
     races.click();
     fixture.detectChanges();
-    expect(openFlyouts(raids)).toEqual([['Race to Trial of Valor', 'Race to Emerald Nightmare', 'Realm First History']]);
+    expect(openFlyouts(raids)).toEqual([['Race to Trial of Valor', 'Race to Emerald Nightmare', 'Realm first history']]);
   });
 
   it('waits before switching groups, so a mouse crossing a group on its way to a flyout keeps it', async () => {
@@ -110,18 +110,18 @@ describe('UpdateBarComponent section groups', () => {
     const raids = openRaids(fixture);
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
 
-    point(groupButton(raids, 'Logs & Rankings'), 'pointerenter');
+    point(groupButton(raids, 'Logs & rankings'), 'pointerenter');
     point(groupButton(raids, 'Analytics'), 'pointerenter');
     vi.advanceTimersByTime(100);
     point(groupButton(raids, 'Analytics'), 'pointerleave');
     vi.advanceTimersByTime(500);
     fixture.detectChanges();
-    expect(openFlyouts(raids)[0]).toContain('Raid Logs');
+    expect(openFlyouts(raids)[0]).toContain('Raid logs');
 
-    point(groupButton(raids, 'Realm First Race'), 'pointerenter');
+    point(groupButton(raids, 'Realm first race'), 'pointerenter');
     vi.advanceTimersByTime(200);
     fixture.detectChanges();
-    expect(openFlyouts(raids)).toEqual([['Race to Trial of Valor', 'Race to Emerald Nightmare', 'Realm First History']]);
+    expect(openFlyouts(raids)).toEqual([['Race to Trial of Valor', 'Race to Emerald Nightmare', 'Realm first history']]);
   });
 
   it('marks the group that holds the current page', async () => {
@@ -151,7 +151,7 @@ describe('UpdateBarComponent section groups', () => {
       .find((section) => section.querySelector('.site-drawer-heading')?.textContent?.includes('Raids'))!;
     const subheadings = Array.from(raids.querySelectorAll('.site-drawer-subheading')).map((heading) => heading.textContent!.trim());
 
-    expect(subheadings).toEqual(['Logs & Rankings', 'Analytics', 'Realm First Race']);
+    expect(subheadings).toEqual(['Logs & rankings', 'Analytics', 'Realm first race']);
     expect(raids.querySelectorAll('.site-drawer-page')).toHaveLength(13);
     expect(fixture.nativeElement.querySelectorAll('.site-drawer-subheading')).toHaveLength(3);
   });
@@ -183,8 +183,8 @@ describe('UpdateBarComponent drawer', () => {
     const fixture = await render('/raid-logs/leaderboard');
     const toggle = query<HTMLButtonElement>(fixture, '.site-menu-toggle');
 
-    expect(toggle.textContent).toContain('Character Rankings');
-    expect(toggle.getAttribute('aria-label')).toBe('Menu: Character Rankings');
+    expect(toggle.textContent).toContain('Character rankings');
+    expect(toggle.getAttribute('aria-label')).toBe('Menu: Character rankings');
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
   });
 
@@ -199,7 +199,7 @@ describe('UpdateBarComponent drawer', () => {
     fixture.detectChanges();
 
     expect(TestBed.inject(Router).navigated).toBe(false);
-    expect(query<HTMLButtonElement>(fixture, '.site-menu-toggle').textContent).toContain('Character Rankings');
+    expect(query<HTMLButtonElement>(fixture, '.site-menu-toggle').textContent).toContain('Character rankings');
   });
 
   it('reads just "Menu" on a page outside the navigation', async () => {
@@ -210,15 +210,15 @@ describe('UpdateBarComponent drawer', () => {
     expect(toggle.hasAttribute('aria-label')).toBe(false);
   });
 
-  it('names the giveaway Giveaway in the bar and Christmas Giveaway in the menu', async () => {
+  it('names the giveaway Giveaway in the bar and Christmas giveaway in the menu', async () => {
     const fixture = await render('/christmas-giveaway');
     const tab = query<HTMLAnchorElement>(fixture, '[data-nav-section="christmas-giveaway"] a.site-nav-trigger');
     const drawer = openDrawer(fixture);
 
     expect(tab.textContent?.trim()).toBe('Giveaway');
     expect(tab.getAttribute('aria-current')).toBe('page');
-    expect(query(fixture, '.site-menu-label').textContent?.trim()).toBe('Christmas Giveaway');
-    expect(drawer.querySelector('.site-drawer-nav [aria-current="page"]')?.textContent).toContain('Christmas Giveaway');
+    expect(query(fixture, '.site-menu-label').textContent?.trim()).toBe('Christmas giveaway');
+    expect(drawer.querySelector('.site-drawer-nav [aria-current="page"]')?.textContent).toContain('Christmas giveaway');
   });
 
   it('opens with every page listed and only the current one marked', async () => {
@@ -246,12 +246,12 @@ describe('UpdateBarComponent drawer', () => {
     const fixture = await render('/');
     const drawer = openDrawer(fixture);
     const apChestLooters = Array.from(drawer.querySelectorAll('.site-drawer-page'))
-      .find((link) => link.textContent?.includes('AP Chest Looters'));
+      .find((link) => link.textContent?.includes('AP chest looters'));
 
     expect(apChestLooters?.querySelector('.site-drawer-tag')?.textContent).toBe('Archive');
   });
 
-  it('opens Raid Statistics, Tier List, Talent Analytics and Trinket Analytics on Mythic from both menus', async () => {
+  it('opens Raid statistics, Tier list, Talent analytics and Trinket analytics on Mythic from both menus', async () => {
     const fixture = await render('/');
     const hrefs = (selector: string) => Array.from(fixture.nativeElement.querySelectorAll(selector) as NodeListOf<HTMLAnchorElement>)
       .map((link) => link.getAttribute('href'))

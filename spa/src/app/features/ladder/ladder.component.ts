@@ -73,8 +73,8 @@ export class AchievementLadderComponent implements OnInit {
     this.isLoading() && this.hasSourcePlayers() && !this.isAwaitingCompleteDataset() && !this.isSearchingAllPlayers());
   readonly showSearchingBanner = computed(() => this.isSearchingAllPlayers() && this.players().length > 0);
   readonly searchingMessage = computed(() =>
-    `Showing matches among the top ${this.ladderPageStore.loadedPlayerCount().toLocaleString()} characters. `
-    + `Searching all ${this.ladderPageStore.totalPlayerCount().toLocaleString()}...`);
+    `Showing matches among the top ${this.ladderPageStore.loadedPlayerCount().toLocaleString('en-US')} characters. `
+    + `Searching all ${this.ladderPageStore.totalPlayerCount().toLocaleString('en-US')}...`);
   readonly loadingTitle = computed(() => {
     if (this.isAwaitingCompleteDataset()) {
       return 'Loading every character...';
@@ -88,7 +88,7 @@ export class AchievementLadderComponent implements OnInit {
     }
 
     return this.isSearchingAllPlayers()
-      ? `No match among the top ${this.ladderPageStore.loadedPlayerCount().toLocaleString()} characters, so the rest of the server is loading.`
+      ? `No match among the top ${this.ladderPageStore.loadedPlayerCount().toLocaleString('en-US')} characters, so the rest of the server is loading.`
       : '';
   });
   readonly showErrorBanner = computed(() => !!this.loadError() && this.hasSourcePlayers());

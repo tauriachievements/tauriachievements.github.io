@@ -50,7 +50,7 @@
   grid-area: heading;
 }
 
-.eyebrow { color: #9a9a9a; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.eyebrow { color: #9a9a9a; font-size: $size-xs; font-weight: 700; }
 
 .guild-meta {
   display: flex;
@@ -76,7 +76,7 @@
   margin: 0;
 
   div { padding: 10px 14px; border-radius: 4px; background: #141414; }
-  dt { color: #9a9a9a; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  dt { color: #9a9a9a; font-size: $size-xs; font-weight: 700; }
   dd { display: flex; flex-direction: column; margin: 2px 0 0; }
 }
 
@@ -136,7 +136,7 @@ a.summary-note {
   font-weight: 700;
   letter-spacing: .04em;
   cursor: pointer;
-  transition: border-color .15s ease, background .15s ease, color .15s ease;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease, color var(--dur-fast) ease;
 
   img { width: 40px; height: 40px; border-radius: 4px; }
   .dungeon-tile-all { width: 36px; height: 36px; border-radius: 4px; }

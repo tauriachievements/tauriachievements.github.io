@@ -134,7 +134,7 @@
                   <td class="num strong" [style.color]="qualityColor(row.relative)">{{ row.best ? percent(row.relative) : '' }}</td>
                   <td class="num">
                     @if (row.rank) {
-                      <span class="rank-cell">#{{ row.rank }} <span class="muted phone-hidden">/ {{ row.ranked | number }}</span></span>
+                      <span class="rank-cell">#{{ row.rank | number }} <span class="muted phone-hidden">/ {{ row.ranked | number }}</span></span>
                     }
                   </td>
                   <td class="phone-hidden progress-cell">

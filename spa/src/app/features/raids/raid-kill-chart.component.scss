@@ -78,7 +78,7 @@ svg.line .trend { fill: none; stroke: #fff; stroke-opacity: .45; stroke-dasharra
   box-shadow: 0 0 0 2px var(--surface);
   transform: translate(-50%, 50%);
 
-  @include motion-safe { transition: transform .12s ease; }
+  @include motion-safe { transition: transform var(--dur-fast) var(--ease-out); }
 }
 
 .best .dot, .dot.best { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px $gold; }
@@ -139,13 +139,13 @@ svg.line .trend { fill: none; stroke: #fff; stroke-opacity: .45; stroke-dasharra
 
   strong { color: #fff; font-size: .92rem; }
 
-  @include motion-safe { transition: opacity .12s ease; }
+  @include motion-safe { transition: opacity var(--dur-fast) ease; }
 }
 
 .flip .tooltip { right: calc(50% + 14px); left: auto; }
 .tooltip-row { display: flex; align-items: center; gap: 6px; }
 .tooltip-key { width: 12px; height: 3px; flex: none; border-radius: 2px; }
-.tooltip-best { color: $gold; font-size: .66rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.tooltip-best { color: $gold; font-size: $size-xs; font-weight: $weight-bold; }
 .tooltip-meta { color: $raid-muted; }
 
 .kill:focus-visible .tooltip { opacity: 1; visibility: visible; }

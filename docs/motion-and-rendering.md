@@ -10,6 +10,16 @@ touching motion or layering.
 - **Tokens** in `src/scss/_motion.scss`: `--ease-out`, `--ease-in-out`, `--ease-spring`,
   `--dur-fast`, `--dur`, `--dur-slow`. `--ease-spring` must stay in step with `SPRING` in
   `src/app/shared/motion/motion.ts`, which the directives use for Web Animations.
+- **Transitions** name the properties that change, never `all`: `all` also animates whatever a
+  later rule happens to touch. The duration is `--dur-fast` for feedback (hover, focus, press),
+  `--dur` for something that opens or moves, and `--dur-slow` for bars that grow. Movement
+  (`transform`, `translate`, `scale`, a size or a position) takes its easing from the tokens too; a
+  colour, shadow or opacity fade uses `ease`. `scripts/style-tokens.test.js` checks all of this.
+- **Loops.** What runs forever: the header's Support button (its pulse and glint stay by the
+  owner's decision), the giveaway badge, the guild badges, the Christmas theme, loading states, the
+  raid race replay hint, the hourglass of a season that hasn't started, and the dot beside "Season
+  in progress" on Hall of Fame. Don't add another without asking. The seal on the Mythic+ records
+  page stands still.
 - **Keyframes:** every one the M+ and Support motion uses is global in `_motion.scss`, with an
   `mp-` prefix (see the first gotcha).
 - **Skeletons:** `mp-skeleton-sweep` moves one light band across every skeleton bone and every
