@@ -51,4 +51,24 @@ describe('BattlegroundPageComponent', () => {
     expect(dateInput.getAttribute('max')).toBe('2026-07-16');
     expect(fixture.componentInstance.selectedDay()).toBe('2026-07-16');
   });
+
+  it('shows the number alone beside a battleground, since its group already says starts', async () => {
+    const fixture = await renderPage();
+    const rows: HTMLElement[] = [...fixture.nativeElement.querySelectorAll('.bg-count-row')];
+
+    expect(rows.slice(0, 2).map(row => row.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
+      'Warsong Gulch 1',
+      'Silvershard Mines 0'
+    ]);
+  });
+
+  it('counts a single start in the singular in the start times dialog', async () => {
+    const fixture = await renderPage();
+    fixture.nativeElement.querySelector('.bg-count-row').click();
+    fixture.detectChanges();
+    const dialog: HTMLElement = fixture.nativeElement.querySelector('.bg-start-modal');
+
+    expect(dialog.textContent).toContain('1 start on Jul 16, 2026');
+    expect(dialog.querySelector('.bg-start-group-heading small')?.textContent).toBe('1 start');
+  });
 });

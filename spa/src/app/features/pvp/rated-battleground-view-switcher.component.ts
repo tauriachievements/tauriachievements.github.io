@@ -10,7 +10,5 @@ export type RatedBattlegroundContentView = 'players' | 'matches';
 })
 export class RatedBattlegroundViewSwitcherComponent {
   readonly selectedView = input.required<RatedBattlegroundContentView>();
-  readonly playerCount = input(0);
-  readonly matchCount = input(0);
   readonly viewChange = output<RatedBattlegroundContentView>();
 }

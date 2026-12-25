@@ -241,7 +241,7 @@ The query parameters each page reads:
 | `/arena` | `bracket`: `2v2` (default) or `3v3`; `games`: the minimum rated games for an active player, `50` (default), `45`, `40`, `35` or `30` ([scoring.md](scoring.md#arena-titles)); `class` (a class id); `spec` (a spec name, only with `class`); `page` |
 | `/arena/stats` | `bracket`: `2v2` (default) or `3v3`; `rating`: a current-rating floor, `1500`, `1750`, `2000`, `2200` or `2500` (every character by default; [scoring.md](scoring.md#spec-and-race-popularity)); `role` |
 | `/<name>-<realm>/pvp` | `bracket`: the bracket that isn't the character's default (the one with more recorded games, [scoring.md](scoring.md#arena-character-page)); `page` (the match history). A name in any case opens the page and is rewritten in lower case |
-| `/rated-battleground` | `view`: `players` (default) or `matches`; `page` (the players view); `match` (the matches view: the open match's `matchid`). The match explorer always writes `match`, the latest match's too: the latest changes with every sync, so it isn't a default, and a copied address keeps opening the same match. A link that names a match scrolls down to the match explorer and brings that match's card into view in the strip; an id the archive doesn't have opens the latest match |
+| `/rated-battleground` | `view`: `players` (default) or `matches`; `page` (the players view); `match` (the matches view: the open match's `matchid`). The matches view always writes `match`, the latest match's too: the latest changes with every sync, so it isn't a default, and a copied address keeps opening the same match. A link that names a match scrolls down to the matches and brings that match's card into view in the strip; an id the archive doesn't have opens the latest match |
 | `/rated-bg-picker` (unlisted) | `t`: the whole page in one value (`pickerLink` and `openPickerLink` in `rated-bg-picker-link.ts`), rewritten on every tick, FC mark, dropdown, Ignore role counts toggle, crown, shuffle, Change players and Clear, and left out on a fresh page. It starts with `1` normally or `2` while Ignore role counts is on, then `T` while the teams show or `P` while players are being picked, the Each team melee, ranged and healers as three digits, then 5 characters per player: the player's code (`playerCode`: 4 base64url characters from an FNV-1a hash of their key, `Name-Realm` or `Name-Realm-Spec`, so a code never changes when the list does) and one character whose bits say ticked (1), place (2 and 4 together: first team, second team or bench; while picking, first team marks a person who played the last match), FC (8), back from the bench (16) and has sat out (32). Sat out adds two characters: matches sat out so far and in a row. The players go first team, second team, bench, the rest ticked, then anyone who has sat out and isn't ticked; each team's first is its leader. A value that can't be read says so and is dropped from the address. Older links with `a`, `b` (each team's 10 keys joined by commas) and `leaders` still open, and the address turns them into `t` ([scoring.md](scoring.md#rated-bg-picker-teams)) |
 | `/rated-bg-picker/statistics` (unlisted) | `session`: an id from `rated-bg-sessions.json`; absent for the Every session view, which adds up all the sessions. The session buttons use `replaceState`, so switching keeps the scroll position. An unknown id is dropped. |
 | `/mythic-plus` | `season` (a season that hasn't started, `legion-s2`: its waiting room; [below](#mythic-seasons)), `view` (`runs`, `players`, `guilds`), `sort` (`best`, `latest` on Runs; `key`, `runs` on Guilds), `affix` (`fortified`, `tyrannical`: the Runs view's week-type switch, left out for All; [scoring.md](scoring.md#mythic)), `period` (`season`, `week`), `dungeon`, `realm`, `class`, `spec`, `role` (the players view's role dropdown: `tank`, `healer`, `dps`, `melee`, `ranged`), `chart` (`performance`; popularity by default), `chartRole` (the spec chart's role), `page`, `character` (`Name-Realm`: the runs view shows only theirs, the players view picks out their row) |
@@ -792,6 +792,11 @@ level and Guild columns and the name cell gives way (the realm shortens first, t
 so Talents and Trinkets still fit beside it from 641 px. Its `raid-logs-boss-fastest` and `raid-logs-boss` (the
 damage ranking) entries are marked `wide`.
 
+The Rated Battlegrounds match scoreboard fits its nine columns from 1280 px and scrolls inside its
+own box between 641 px and there. A page whose content holds a wide strip or table sets
+`width: 100%; min-width: 0` on its `:host`: `app-root` is a flex row, so without it the strip of
+match cards widens the whole page past the screen and cuts off both sides.
+
 A few things scroll sideways by design: charts over time that open at the latest point
 (`appScrollToEnd`), a strip of cards you swipe through, and the raid race
 timelines. Each one is listed, with its reason, in `SIDEWAYS_BY_DESIGN` (`e2e/visual-pages.ts`).
@@ -896,6 +901,9 @@ button or switch its own colours, border, text or height.
   `<h1 class="page-title">`, 24 px, in the page's header card. A character's name keeps its class
   colour. The heading that repeats the filters on Talent, Trinket and Trait Analytics is a hidden
   `page-name` too. A raid page's hidden name includes the raid (`Raid logs · The Emerald Nightmare`).
+- **Section.** On Rated Battlegrounds and Battlegrounds a section has one `h2`, 16 px, in sentence
+  case, with no second label. The match count opens Rated Battlegrounds and doesn't come back in a
+  tile, the switch or a heading.
 - **Table.** `@include data-table` in the table's rule: a 40 px header in sentence case and 48 px
   rows. Use `data-table($table-row-height-dense)`, 40 px, for one-line rows full of icons or
   numbers. Rows that need more grow: these are lowest heights. Set only `padding-inline` on

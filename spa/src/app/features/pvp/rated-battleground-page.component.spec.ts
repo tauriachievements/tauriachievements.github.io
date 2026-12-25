@@ -34,6 +34,39 @@ async function open(url: string) {
 
 const text = (element: Element | null | undefined) => element?.textContent?.replace(/\s+/g, ' ').trim();
 
+describe('RatedBattlegroundPageComponent overview', () => {
+  const summary = (element: Element) => text(element.querySelector('.match-count'));
+  const headings = (element: Element) => [...element.querySelectorAll('h2')].map(text);
+
+  it('counts the recorded matches in one plain line, by battleground once one is picked', async () => {
+    const { harness, page, element } = await open('/rated-battleground');
+    expect(summary(element)).toBe('3 recorded matches this season');
+
+    page.setMap('Warsong Gulch');
+    harness.detectChanges();
+    expect(summary(element)).toBe('2 recorded matches in Warsong Gulch this season');
+
+    page.setMap('Twin Peaks');
+    harness.detectChanges();
+    expect(summary(element)).toBe('1 recorded match in Twin Peaks this season');
+  });
+
+  it('gives each section one heading', async () => {
+    const { harness, page, element } = await open('/rated-battleground');
+    expect(headings(element)).toEqual(['Maps', 'Matches per day', 'Players']);
+
+    page.setView('matches');
+    harness.detectChanges();
+    expect(headings(element)).toEqual(['Maps', 'Matches per day', 'Matches', 'Warsong Gulch']);
+  });
+
+  it('leaves the counts off the view switch, since the page already shows them', async () => {
+    const { element } = await open('/rated-battleground');
+
+    expect([...element.querySelectorAll('.content-switcher button')].map(text)).toEqual(['Players', 'Matches']);
+  });
+});
+
 describe('RatedBattlegroundPageComponent match links', () => {
   const scrollIntoView = vi.fn();
 

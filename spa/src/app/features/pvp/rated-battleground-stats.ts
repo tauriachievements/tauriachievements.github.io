@@ -75,7 +75,6 @@ export type RatedLeaderboardMetric =
   | 'wins';
 
 export interface RatedMapSummary {
-  id: number;
   name: string;
   matches: number;
   share: number;
@@ -89,7 +88,6 @@ export interface RatedActivityDay {
   date: string;
   label: string;
   matches: number;
-  playerSlots: number;
   intensity: number;
 }
 
@@ -128,11 +126,9 @@ export interface RatedPlayerSummary {
 export interface RatedBattlegroundAnalytics {
   matches: number;
   uniquePlayers: number;
-  playerSlots: number;
   totalDurationMs: number;
   averageDurationMs: number;
   dateRangeLabel: string;
-  expansionLabel: string;
   maps: RatedMapSummary[];
   activity: RatedActivityDay[];
   players: RatedPlayerSummary[];
@@ -141,7 +137,6 @@ export interface RatedBattlegroundAnalytics {
 export interface RatedTeamSummary {
   side: number;
   won: boolean;
-  memberCount: number;
   averageMmr: number;
   averagePersonalRating: number;
   damageDone: number;
@@ -220,7 +215,6 @@ export function buildRatedBattlegroundAnalytics(
       const durations = mapMatches.map(match => Math.max(0, match.length));
       const uniquePlayers = new Set(mapMatches.flatMap(match => match.members.map(playerKey))).size;
       return {
-        id: mapMatches[0]?.mapid ?? 0,
         name,
         matches: mapMatches.length,
         share: matches.length ? mapMatches.length / matches.length : 0,
@@ -239,7 +233,6 @@ export function buildRatedBattlegroundAnalytics(
       date,
       label: formatDateFromKey(date, { month: 'short', day: 'numeric' }),
       matches: dayMatches.length,
-      playerSlots: dayMatches.reduce((total, match) => total + match.members.length, 0),
       intensity: maxDailyMatches ? dayMatches.length / maxDailyMatches : 0
     }));
 
@@ -250,18 +243,15 @@ export function buildRatedBattlegroundAnalytics(
   const totalDurationMs = matches.reduce((total, match) => total + Math.max(0, match.length), 0);
   const startDate = matches[0]?.starttime;
   const endDate = matches[matches.length - 1]?.starttime;
-  const expansions = [...new Set(matches.map(match => match.expansion))];
 
   return {
     matches: matches.length,
     uniquePlayers: players.length,
-    playerSlots: matches.reduce((total, match) => total + match.members.length, 0),
     totalDurationMs,
     averageDurationMs: matches.length ? totalDurationMs / matches.length : 0,
     dateRangeLabel: startDate && endDate
       ? `${formatUnixDate(startDate)} – ${formatUnixDate(endDate)}`
       : 'No recorded matches',
-    expansionLabel: expansions.length === 1 && expansions[0] === 6 ? 'Legion' : 'Mixed expansions',
     maps,
     activity,
     players
@@ -277,7 +267,6 @@ export function buildTeamSummary(match: RatedBattlegroundMatch, side: number): R
   return {
     side,
     won,
-    memberCount: members.length,
     averageMmr: won ? match.winnermmravg : match.losermmravg,
     averagePersonalRating: won ? match.winnerpersonalavg : match.loserpersonalavg,
     damageDone: sum(members, member => member.damage_done),
