@@ -13,7 +13,6 @@ import {
 import { RouterLink } from '@angular/router';
 import { prefersReducedMotion } from '../../shared/motion/motion';
 import { ScrollRiseDirective } from '../../shared/motion/scroll-rise.directive';
-import { SpotlightDirective } from '../../shared/motion/spotlight.directive';
 
 export const LEGION_KEY_HISTORY_DOWNLOAD_URL =
   'https://github.com/bez-wow/legionkeyhistory/releases/latest/download/LegionKeyHistory.zip';
@@ -96,7 +95,7 @@ const FEATURES: readonly Feature[] = [
 
 @Component({
   selector: 'app-legion-key-history-page',
-  imports: [RouterLink, ScrollRiseDirective, SpotlightDirective, NgTemplateOutlet],
+  imports: [RouterLink, ScrollRiseDirective, NgTemplateOutlet],
   templateUrl: './legion-key-history-page.component.html',
   styleUrls: ['./legion-key-history-page.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush

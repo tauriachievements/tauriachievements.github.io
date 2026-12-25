@@ -1,71 +1,38 @@
 @use '../../shared/mythic-plus-shared' as *;
 
-$gold: #f7b500;
-
 :host { display: block; width: 100%; }
 
 @include visually-hidden;
 
 .hall {
-  position: relative;
-  isolation: isolate;
   display: flex;
   width: min(1080px, 100%);
   flex-direction: column;
-  gap: 32px;
+  gap: $space-48;
   margin: 0 auto;
-  padding: 48px 16px 64px;
-
-  &::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0 0 auto;
-    height: 460px;
-    background: radial-gradient(ellipse 55% 100% at 50% 0, rgba($gold, .13), transparent 72%);
-    content: '';
-    pointer-events: none;
-  }
+  padding: ($space-48 + $space-16) $space-16 $space-48;
 }
 
 .hall-hero {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: $space-12;
   text-align: center;
 }
 
 .hero-crown {
-  width: 58px;
-  height: 36px;
+  width: 40px;
+  height: 25px;
   fill: $gold;
-  filter: drop-shadow(0 0 14px rgba($gold, .5));
-}
-
-.eyebrow {
-  margin: 0;
-  color: $gold;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .3em;
-  text-transform: uppercase;
 }
 
 h1 {
   margin: 0;
-  background:
-    linear-gradient(100deg, transparent 40%, rgba(#fff, .7) 50%, transparent 60%) no-repeat,
-    linear-gradient(180deg, #ffe7a3, $gold 55%, #a87a06);
-  background-position: -150% 0, 0 0;
-  background-size: 60% 100%, 100% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-size: clamp(30px, 6vw, 54px);
-  font-weight: 800;
-  letter-spacing: .05em;
-  line-height: 1.1;
-  text-transform: uppercase;
+  color: $gold;
+  font-size: $size-3xl;
+  font-weight: $weight-bold;
+  line-height: 1.2;
 }
 
 .season-bar {
@@ -73,16 +40,15 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px 16px;
-  margin-top: 6px;
+  gap: $space-12 $space-16;
 }
 
 .season-status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: #c8c8c8;
-  font-size: 13px;
+  gap: $space-8;
+  color: $text-secondary;
+  font-size: $size-sm;
 
   &.sealed { color: $gold; }
 }
@@ -96,93 +62,78 @@ h1 {
 
 .intro {
   max-width: 700px;
-  margin: 4px 0 0;
-  color: #c8c8c8;
-  font-size: 15px;
+  margin: 0;
+  color: $text-secondary;
+  font-size: $size-md;
   line-height: 1.55;
 }
 
 .hall-section {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: $space-16;
 }
 
 .section-heading {
-  display: flex;
-  align-items: center;
-  gap: 16px;
   margin: 0;
-  color: $gold;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-
-  &::before,
-  &::after {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba($gold, .55));
-    content: '';
-  }
-
-  &::after { background: linear-gradient(90deg, rgba($gold, .55), transparent); }
+  color: $text-primary;
+  font-size: $size-xl;
+  font-weight: $weight-bold;
 }
 
-.title-cards {
+.title-cards,
+.plaques,
+.records {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: $space-16;
+}
+
+.title-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+
+.title-card,
+.plaque,
+.record {
+  display: flex;
+  flex-direction: column;
+  gap: $space-12;
+  padding: $space-16;
+  border: 1px solid $hairline;
+  border-radius: $radius-card;
+  background: $surface-card;
 }
 
 .title-card {
   --title-color: #{$gold};
 
-  @include spotlight-card;
-
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 18px 20px;
-  border: 1px solid color-mix(in srgb, var(--title-color) 45%, #262219);
-  border-radius: 10px;
-  background:
-    radial-gradient(120% 150% at 0 0, color-mix(in srgb, var(--title-color) 16%, transparent), transparent 62%),
-    #0d0c09;
-  box-shadow: 0 0 28px color-mix(in srgb, var(--title-color) 12%, transparent);
+  border-top: 2px solid var(--title-color);
 }
 
-.title-season-gladiator { --title-color: #ff8000; }
+.title-season-gladiator { --title-color: #{$quality-legendary}; }
 
 .title-head {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: baseline;
+  gap: $space-8;
 
   h3 {
     margin: 0;
     color: var(--title-color);
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: .06em;
-    text-transform: uppercase;
+    font-size: $size-lg;
+    font-weight: $weight-bold;
   }
 }
 
 .bracket {
-  padding: 2px 8px;
-  border: 1px solid color-mix(in srgb, var(--title-color) 55%, transparent);
-  border-radius: 999px;
-  color: var(--title-color);
-  font-size: 12px;
-  font-weight: 700;
+  order: 1;
+  color: $text-muted;
+  font-size: $size-xs;
 }
 
 .holders {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: $space-12;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -191,31 +142,30 @@ h1 {
 .holder {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: $space-8;
 }
 
 .holder-spec {
   width: 22px;
   height: 22px;
   flex: none;
-  border-radius: 4px;
+  border-radius: $radius-control;
 }
 
 .holder-who {
   display: flex;
   flex: 1;
   align-items: baseline;
-  gap: 8px;
+  gap: $space-8;
   min-width: 0;
 }
 
 .holder-name,
 .champion-name {
-  overflow: hidden;
-  font-weight: 700;
+  @include truncate;
+
+  font-weight: $weight-bold;
   text-decoration: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 
   &:hover,
   &:focus-visible { text-decoration: underline; }
@@ -223,99 +173,87 @@ h1 {
 
 .holder-realm,
 .champion-realm {
-  overflow: hidden;
-  color: #8d8d8d;
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @include truncate;
+
+  color: $text-muted;
+  font-size: $size-xs;
 }
 
-.holder-rating {
-  color: var(--title-color);
-  font-size: 16px;
+.holder-rating,
+.champion-score {
+  color: $text-primary;
+  font-size: $size-lg;
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
-}
-
-.plaques {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
-  gap: 14px;
+  font-weight: $weight-bold;
 }
 
 .plaque {
-  @include spotlight-card;
-
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px 12px;
-  border: 1px solid #262219;
   border-top: 2px solid var(--class-color);
-  border-radius: 10px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--class-color) 9%, #0e0d0b), #0a0a0a 72%);
+  background: color-mix(in srgb, var(--class-color) 6%, $surface-card);
 }
 
-.plaque-head {
+.plaque-head,
+.record-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-
-.spec-art {
-  width: 44px;
-  height: 44px;
-  flex: none;
-  border: 1px solid var(--class-color);
-  border-radius: 50%;
-  box-shadow: 0 0 14px color-mix(in srgb, var(--class-color) 45%, transparent);
-  object-fit: cover;
-}
-
-.plaque-title {
-  min-width: 0;
+  gap: $space-12;
 
   h3 {
     margin: 0;
-    color: var(--class-color);
-    font-size: 16px;
-    font-weight: 700;
+    font-size: $size-lg;
+    font-weight: $weight-bold;
   }
 }
 
-.class-name {
+.plaque-head h3 { color: var(--class-color); }
+.record-head h3 { color: $text-primary; }
+
+.spec-art,
+.boss-portrait {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid $hairline;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.spec-art { border-color: var(--class-color); }
+
+.plaque-title,
+.record-title { min-width: 0; }
+
+.class-name,
+.record-raid {
   margin: 0;
-  color: #8d8d8d;
-  font-size: 12px;
+  color: $text-muted;
+  font-size: $size-xs;
 }
 
 .seats {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: $space-12;
   margin: 0;
 }
 
 .seat {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-top: 8px;
-  border-top: 1px solid #201d16;
+  gap: $space-4;
+  padding-top: $space-12;
+  border-top: 1px solid $hairline;
 
   dt {
-    color: #b2924a;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
+    color: $text-secondary;
+    font-size: $size-xs;
   }
 }
 
 .champion {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: $space-12;
   margin: 0;
 }
 
@@ -328,108 +266,46 @@ h1 {
 
 .champion-name { color: var(--class-color); }
 
-.champion-score {
-  color: #f3d27a;
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-}
-
 .unclaimed {
   margin: 0;
-  color: #6d6d6d;
-  font-style: italic;
+  color: $text-muted;
+  font-size: $size-md;
 }
 
 .section-note {
-  margin: -6px 0 0;
-  color: #8d8d8d;
-  font-size: 13px;
-  text-align: center;
-}
-
-.records {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
-  gap: 14px;
-}
-
-.record {
-  @include spotlight-card;
-
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px;
-  border: 1px solid #262219;
-  border-top: 2px solid rgba($gold, .6);
-  border-radius: 10px;
-  background: linear-gradient(180deg, rgba($gold, .06), #0a0a0a 72%);
+  margin: (-$space-12) 0 0;
+  color: $text-muted;
+  font-size: $size-sm;
 }
 
 .clear-record {
-  justify-content: center;
-  padding: 18px 22px;
-  border: 1px solid rgba($gold, .45);
-  background:
-    radial-gradient(120% 150% at 0 0, rgba($gold, .16), transparent 62%),
-    #0d0c09;
-  box-shadow: 0 0 28px rgba($gold, .12);
+  border-top: 2px solid $gold;
 
-  .record-guild { font-size: 22px; }
+  .record-guild { font-size: $size-xl; }
 
-  .record-time { font-size: 30px; }
-}
-
-.record-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  h3 {
-    margin: 0;
-    color: #f0e6cc;
-    font-size: 16px;
-    font-weight: 700;
+  .record-time {
+    color: $gold;
+    font-size: $size-3xl;
   }
 }
 
 .record-icon {
-  width: 40px;
-  height: 40px;
-  flex: none;
-  fill: none;
-  filter: drop-shadow(0 0 10px rgba($gold, .45));
-  stroke: $gold;
-  stroke-linecap: round;
-  stroke-width: 1.8;
-}
-
-.record-title { min-width: 0; }
-
-.record-kicker {
-  margin: 0;
-  color: $gold;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-}
-
-.boss-portrait {
   width: 44px;
   height: 44px;
   flex: none;
-  border: 1px solid rgba($gold, .6);
+  padding: $space-8;
+  border: 1px solid $hairline;
   border-radius: 50%;
-  box-shadow: 0 0 14px rgba($gold, .25);
-  object-fit: cover;
+  fill: none;
+  stroke: $text-secondary;
+  stroke-linecap: round;
+  stroke-width: 1.8;
 }
 
 .record-holder {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: $space-12;
 }
 
 .record-who {
@@ -440,28 +316,29 @@ h1 {
 }
 
 .record-guild {
-  overflow: hidden;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 700;
+  @include truncate;
+
+  color: $text-primary;
+  font-size: $size-lg;
+  font-weight: $weight-bold;
   text-decoration: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 
   &:hover,
   &:focus-visible { text-decoration: underline; }
 }
 
-.record-realm {
-  color: #8d8d8d;
-  font-size: 12px;
+.record-realm,
+.record-meta {
+  margin: 0;
+  color: $text-muted;
+  font-size: $size-xs;
 }
 
 .record-time {
-  color: #f3d27a;
-  font-size: 20px;
+  color: $text-primary;
+  font-size: $size-xl;
   font-variant-numeric: tabular-nums;
-  font-weight: 800;
+  font-weight: $weight-bold;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -471,19 +348,11 @@ a.record-time {
   &:focus-visible { text-decoration: underline; }
 }
 
-.record-meta {
-  margin: 0;
-  color: #8d8d8d;
-  font-size: 12px;
-}
-
 @media (min-width: $phone-breakpoint + 1) {
   .clear-record { grid-column: span 2; }
 }
 
 @include motion-safe {
-  h1 { animation: mp-sheen 7s ease-in-out 1s infinite; }
-
   .live-dot { animation: mp-ping 2s ease-out infinite; }
 }
 
@@ -499,29 +368,11 @@ a.record-time {
 
 @media (max-width: $phone-breakpoint) {
   .hall {
-    gap: 26px;
-    padding-top: 32px;
+    gap: $space-32;
+    padding-top: $space-48;
   }
 
-  .intro { font-size: 14px; }
+  h1 { font-size: $size-2xl; }
 
-  .section-heading {
-    gap: 10px;
-    font-size: 13px;
-  }
-
-  .title-card { padding: 16px; }
-
-  .title-head h3 {
-    font-size: 16px;
-    letter-spacing: .04em;
-  }
-
-  .clear-record {
-    padding: 16px;
-
-    .record-guild { font-size: 18px; }
-
-    .record-time { font-size: 24px; }
-  }
+  .clear-record .record-time { font-size: $size-2xl; }
 }

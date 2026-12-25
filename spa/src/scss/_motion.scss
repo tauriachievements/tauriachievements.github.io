@@ -120,7 +120,6 @@
 @keyframes mp-delta-in { from { opacity: 0; translate: -4px 0; } }
 
 @keyframes mp-rise { from { opacity: 0; translate: 0 8px; } }
-@keyframes mp-dot-pop { from { opacity: 0; scale: 0; } }
 
 @keyframes mp-score-land {
   0% { text-shadow: 0 0 0 transparent; }
@@ -131,27 +130,6 @@
 @keyframes mp-fade-in { from { opacity: 0; } }
 
 @keyframes mp-materialize { from { opacity: 0; translate: 0 10px; filter: blur(6px); } }
-@keyframes mp-grid-scan { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-@keyframes mp-grid-drift { to { translate: 0 220px; opacity: .35; } }
-
-@keyframes mp-scan-sweep {
-  0% { opacity: 0; translate: 0 0; }
-  12% { opacity: 1; }
-  75% { opacity: .9; }
-  100% { opacity: 0; translate: 0 560px; }
-}
-
-@keyframes mp-edge-ignite {
-  0% { opacity: 0; scale: 0 1; }
-  45% { opacity: 1; filter: brightness(1.8) drop-shadow(0 0 4px rgba(247, 181, 0, .9)); }
-}
-
-@keyframes mp-bar-ignite {
-  from { opacity: 0; scale: 1 0; }
-  50% { box-shadow: 0 0 14px rgba(247, 181, 0, 1); }
-}
-
-@keyframes mp-edge-flash { 30% { border-color: rgba(247, 181, 0, .3); } }
 
 @keyframes mp-ping {
   0% { box-shadow: 0 0 0 0 rgba(247, 181, 0, .6); }
@@ -160,7 +138,6 @@
 
 @keyframes mp-skeleton-sweep { from { background-position: -100vw 0; } to { background-position: 100vw 0; } }
 
-@keyframes mp-sheen { from { background-position: -150% 0; } to { background-position: 250% 0; } }
 @keyframes mp-sheen-hover { from { background-position: -150% 0; } to { background-position: 250% 0; } }
 
 @keyframes mp-support-glint {

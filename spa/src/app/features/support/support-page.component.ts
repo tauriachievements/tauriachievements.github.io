@@ -6,12 +6,11 @@ import { getClassColor } from '../../game/class-colors';
 import { DecodeDirective } from '../../shared/motion/decode.directive';
 import { RevealDirective } from '../../shared/motion/reveal.directive';
 import { ScrollRiseDirective } from '../../shared/motion/scroll-rise.directive';
-import { SpotlightDirective } from '../../shared/motion/spotlight.directive';
 import {
+  CURRENCY_ICON_PATHS,
   DONATIONS,
   PlayerName,
   TESTIMONIALS,
-  donationIcon,
   formatDonation,
   quoteSpans,
   testimonialSourceLabel
@@ -36,7 +35,6 @@ function shownName({ name, classId, realm, mythicPlusProfile }: PlayerName) {
     DecodeDirective,
     RevealDirective,
     ScrollRiseDirective,
-    SpotlightDirective,
     NgTemplateOutlet
   ],
   templateUrl: './support-page.component.html',
@@ -48,7 +46,7 @@ export class SupportPageComponent {
   protected readonly donations = DONATIONS.map((donation) => ({
     ...donation,
     names: donation.names.map(shownName),
-    icon: donationIcon(donation.currency),
+    iconPath: CURRENCY_ICON_PATHS[donation.currency],
     amountLabel: formatDonation(donation)
   }));
   protected readonly testimonials = TESTIMONIALS.map((testimonial, index) => ({

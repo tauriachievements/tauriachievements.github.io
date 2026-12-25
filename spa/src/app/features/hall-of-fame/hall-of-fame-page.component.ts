@@ -9,7 +9,6 @@ import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-c
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { FilterDropdownValue } from '../../shared/filter-dropdown.types';
 import { LoadStateComponent } from '../../shared/load-state.component';
-import { SpotlightDirective } from '../../shared/motion/spotlight.directive';
 import {
   HALL_OF_FAME_FILE,
   HallOfFameFile,
@@ -25,7 +24,7 @@ import {
   selector: 'app-hall-of-fame-page',
   templateUrl: './hall-of-fame-page.component.html',
   styleUrls: ['./hall-of-fame-page.component.scss'],
-  imports: [DatePipe, DecimalPipe, FilterDropdownComponent, LoadStateComponent, NgTemplateOutlet, RouterLink, SpotlightDirective],
+  imports: [DatePipe, DecimalPipe, FilterDropdownComponent, LoadStateComponent, NgTemplateOutlet, RouterLink],
   providers: [FilterDropdownCoordinatorService],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
