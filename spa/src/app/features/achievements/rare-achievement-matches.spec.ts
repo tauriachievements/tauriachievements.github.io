@@ -117,12 +117,6 @@ describe('rankMatchingCharacters', () => {
     expect(names({ classId: 8 })).toEqual(['Exa']);
     expect(names({ search: ' MIRA ' })).toEqual(['Sosa']);
   });
-
-  it('marks Scarab Lords', () => {
-    const rows = rankMatchingCharacters([character('Lord', [[PRIDEFUL, null], [SCARAB_LORD, null]])], PRIDEFUL, new Map(), noFilters);
-
-    expect(rows[0].hasScarabLord).toBe(true);
-  });
 });
 
 describe('parseDate', () => {

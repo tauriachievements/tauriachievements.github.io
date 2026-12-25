@@ -89,6 +89,21 @@ $table-row-height-dense: 40px;
   }
 }
 
+@mixin faction-rows {
+  tbody tr {
+    background: $surface-card;
+
+    > td:first-child { box-shadow: inset 3px 0 0 var(--faction-edge, transparent); }
+
+    @media (hover: hover) {
+      &:hover { background: $surface-raised; }
+    }
+  }
+
+  tr.Alliance { --faction-edge: #{$alliance}; }
+  tr.Horde { --faction-edge: #{$horde}; }
+}
+
 @mixin table-frame {
   @include table-scroll;
   border: 1px solid $hairline;

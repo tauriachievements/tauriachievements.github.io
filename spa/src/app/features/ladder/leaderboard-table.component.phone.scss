@@ -43,18 +43,8 @@
     padding-left: 6px;
   }
 
-  .wow-table :is(th, td):nth-child(n + 4) {
+  .wow-table :is(th, td):nth-child(n + 4):not(.is-sorted) {
     display: none;
-  }
-
-  .wow-table:not(.sort-achievements-total, .sort-honorable-kills, .sort-played-time, .sort-item-level, .sort-appearances, .sort-mounts) :is(th, td):nth-child(6),
-  .wow-table.sort-achievements-total :is(th, td):nth-child(7),
-  .wow-table.sort-honorable-kills :is(th, td):nth-child(8),
-  .wow-table.sort-played-time :is(th, td):nth-child(9),
-  .wow-table.sort-item-level :is(th, td):nth-child(10),
-  .wow-table.sort-appearances :is(th, td):nth-child(11),
-  .wow-table.sort-mounts :is(th, td):nth-child(12) {
-    display: table-cell;
   }
 
   .wow-table td:nth-child(2) {
@@ -83,32 +73,21 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 2px 4px;
+    gap: 2px $space-4;
   }
 
   .metric-value {
-    order: -1;
     flex-basis: 100%;
-    text-align: center;
   }
 
-  .metric-side-start,
-  .metric-side-end {
-    padding: 0;
+  .metric-gain,
+  .metric-rank {
+    position: static;
+    transform: none;
   }
 
-  .metric-side:empty {
-    display: none;
-  }
-
-  .metric-delta {
-    font-size: 0.69rem;
-  }
-
-  .metric-rank-pill {
-    min-width: 28px;
-    padding-left: 6px;
-    padding-right: 6px;
+  .wow-table th:nth-child(n + 6) {
+    min-width: 0;
   }
 
   .player-identity {
@@ -119,7 +98,7 @@
     padding-bottom: 0;
   }
 
-  .player-name-rbg-sigil {
+  .name-sigil {
     left: calc(100% + 3px);
     font-size: max(0.72em, 11px);
   }

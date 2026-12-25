@@ -1,7 +1,7 @@
 import { getClassIconPath } from '../../game/classIconHelper';
 import { getRaceIconPath } from '../../game/raceIconHelper';
 import { raceFaction } from '../../game/wow';
-import { SCARAB_LORD_ACHIEVEMENT_ID, buildRareAchievementCharacterKey } from '../../players/rare-achievement-groups';
+import { buildRareAchievementCharacterKey } from '../../players/rare-achievement-groups';
 import {
   GLADIATOR_MOUNT_IDS,
   GLADIATOR_TITLE_IDS,
@@ -42,9 +42,6 @@ export interface RareAchievementMatchView {
   obtainedAtSortValue: number | undefined;
   gladiatorTitleCount: number;
   gladiatorMountCount: number;
-  ratedBattlegroundHeroCount: number;
-  realmFirstCount: number;
-  hasScarabLord: boolean;
   rareAchievementSummaryLabel?: string;
 }
 
@@ -180,11 +177,6 @@ function toMatchingCharacterView(
     obtainedAtSortValue,
     gladiatorTitleCount: rareAchievementSummary?.gladiatorTitleCount ?? 0,
     gladiatorMountCount: rareAchievementSummary?.gladiatorMountCount ?? 0,
-    ratedBattlegroundHeroCount: rareAchievementSummary?.ratedBattlegroundHeroCount ?? 0,
-    realmFirstCount: rareAchievementSummary?.realmFirstCount ?? 0,
-    hasScarabLord: character.achievements.some((ownedAchievement) =>
-      ownedAchievement.id === SCARAB_LORD_ACHIEVEMENT_ID
-    ),
     rareAchievementSummaryLabel: buildRareAchievementSummaryLabel(rareAchievementSummary)
   };
 }

@@ -36,7 +36,7 @@ everyone who shows the same number has the same rank, and the places they take a
 - **Not shared:** lists of kills and runs keep their own tie rule (the boss rankings, fastest
   kills and clears, Mythic+ runs and dungeon ranks: the earlier or faster first), and so does
   guild raid progression (who got there first). The Rare Achievements count lists ("Most Rank 1
-  Gladiator Titles", "Most Gladiator Mounts") and the Mythic+ records' Most runs number their
+  titles", "Most Gladiator mounts") and the Mythic+ records' Most runs number their
   rows by position.
 - **Tests:** `places.spec.ts`, `scan-change.spec.ts`, `scripts/player-ranking.test.js`, and the
   tie cases in the specs of each leaderboard below.
@@ -154,10 +154,10 @@ everyone who shows the same number has the same rank, and the places they take a
 - Heroic: Nefarian and Heroic: Maloriak count as rare only for a character who earned both on
   3 May 2015. The character scan applies this (`RareScanCatalog.RareAchievementDateRequirements`,
   through `CharacterScanner`).
-- One achievement: newest first. A group ("All Gladiator Titles", "All Gladiator Mounts", "All
-  Rated Battleground Titles") lists each character once, dated by their latest achievement in
+- One achievement: newest first. A group ("All Gladiator titles", "All Gladiator mounts", "All
+  Rated BG titles") lists each character once, dated by their latest achievement in
   the group.
-- "Most Rank 1 Gladiator Titles" and "Most Gladiator Mounts" rank by the count in the rare
+- "Most Rank 1 titles" and "Most Gladiator mounts" rank by the count in the rare
   achievement summary, then newest first. A character without a count isn't listed.
 - An achievement without a date comes after every dated one; ties go to realm, then name.
 - The side comes from the race: Alliance races are Alliance, everything else reads Horde.

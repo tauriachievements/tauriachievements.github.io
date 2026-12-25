@@ -1,7 +1,7 @@
-<div class="ladder-container rare-achievements-container">
+<div class="ladder-container">
   <h1 class="page-name">Rare achievements</h1>
 
-  <section class="ladder-header rare-achievements-header" aria-label="Rare achievement filters">
+  <section class="ladder-header" aria-label="Rare achievement filters">
     <div class="rare-achievements-filter-row rare-achievements-filter-row--primary">
       <div class="filter-group reset-group">
         <button type="button" class="filter-reset" (click)="resetFilter()">Reset</button>
@@ -90,7 +90,7 @@
 
   @if (hasMatches()) {
     <div class="wow-table-scroll">
-      <table class="wow-table wow-table-rare-achievements">
+      <table class="wow-table">
         <thead>
           <tr>
             <th>#</th>
@@ -108,26 +108,13 @@
               <td>
                 <div class="player-identity">
                   <a
-                    class="player-name clickable"
-                    [class.player-name--gladiator-title]="character.gladiatorTitleCount > 0"
-                    [class.player-name--gladiator-mount]="character.gladiatorMountCount > 0"
-                    [class.player-name--rbg-hero-alliance]="character.ratedBattlegroundHeroCount > 0 && character.faction === 'Alliance'"
-                    [class.player-name--rbg-hero-horde]="character.ratedBattlegroundHeroCount > 0 && character.faction === 'Horde'"
-                    [class.player-name--realm-first]="character.realmFirstCount > 0"
-                    [class.player-name--scarab-lord]="character.hasScarabLord"
+                    class="player-name"
+                    [style.color]="getClassColor(character.classId)"
                     [href]="getArmoryUrl(character.name, character.realm)"
                     target="_blank"
                     rel="noopener noreferrer"
                     [title]="getCharacterLinkTitle(character)">
                     <span class="tap-area" aria-hidden="true"></span>
-                    @if (character.ratedBattlegroundHeroCount > 0) {
-                      <span
-                        class="player-name-rbg-sigil"
-                        [class]="character.faction === 'Alliance' ? 'player-name-rbg-sigil--alliance' : 'player-name-rbg-sigil--horde'"
-                        aria-hidden="true">
-                        &#10022;
-                      </span>
-                    }
                     {{ character.name }}
                   </a>
                 </div>
@@ -150,7 +137,7 @@
               <td>
                 @if (character.guild) {
                   <a
-                    class="guild-name clickable"
+                    class="guild-name"
                     [href]="getGuildArmoryUrl(character.guild, character.realm)"
                     target="_blank"
                     rel="noopener noreferrer">
@@ -166,7 +153,6 @@
                 } @else {
                   <span
                     class="rare-achievement-date"
-                    [class.is-unknown]="!character.obtainedAt"
                     [attr.title]="character.obtainedAt ?? 'Unknown obtain date'">
                     {{ character.obtainedAtLabel }}
                   </span>

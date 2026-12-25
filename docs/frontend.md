@@ -750,8 +750,8 @@ steps in order, and stop when the table fits:
    width the numbers leave and shortens with an ellipsis: `phone-fluid` on raid tables (the
    `raid-table` mixin), or `@include fluid-cell` in a page's own table. `fluid-identity` adds the
    icon-and-text layout those cells share. The ladder's names carry glow effects an ellipsis
-   would clip, so below 360 px the ladder and Rare Achievements shrink their headers, padding
-   and icon gaps instead.
+   would clip, so below 360 px the ladder and Rare Achievements shrink their padding and icon
+   gaps instead.
 2. **Hide what another column already says.** Use `phone-hidden` (≤640 px) or
    `narrow-phone-hidden` (≤359 px) on the `th` and every `td` of the column. Losses go before
    wins and games; item level goes before DPS.
@@ -768,8 +768,12 @@ steps in order, and stop when the table fits:
 The ladder keeps all twelve columns on a desktop and fits them from 1280 px, with 1,000 rows
 shown and room for a scrollbar: cells have 16 px a side from 1680 px, 8 px from 1500 px and 6 px
 below that, where the text is also a little smaller and a guild name ends in an ellipsis at
-140 px. A metric cell makes room for the daily change in every row, so the numbers line up
-(`--metric-delta-col`), but for the rank change only in the sorted column, the one that shows it.
+140 px. Every total is centred under its header (owner's decision). The daily change sits
+to its right and the rank change, which only the sorted column shows, to its left, both
+absolutely positioned, so neither moves the total. They take no width of their own: the
+`min-width` of each `th` leaves the room, so raise it when a column's changes grow into the next
+one. The sorted column's cells have `is-sorted`: gold marks that column alone, and it is the one
+metric phones keep.
 Between 641 px and about 1240 px it still scrolls sideways.
 
 Past the phone breakpoint a table still has to fit its box. Most pages cap their column's
@@ -909,6 +913,15 @@ button or switch its own colours, border, text or height.
   numbers. Rows that need more grow: these are lowest heights. Set only `padding-inline` on
   cells, or the heights drift apart again. A page that needs a header cell alone (a sticky header, a
   grid with `role="table"`) uses `table-head`.
+- **Faction.** `@include faction-rows` in the table's rule, with the faction (`Alliance`, `Horde`)
+  as the row's class: neutral rows with a 3 px faction-coloured edge on the left. No row is tinted
+  by faction; the style test fails when a page adds a tint.
+- **Special names.** The ladder's names glow for a rare achievement (owner's decision), because few
+  of its players have one, and New rare characters draws its names in the same green. On Rare Achievements everyone listed has one, so its names are plain
+  and class-coloured, and the tooltip lists the achievements. `nameHighlightClasses`
+  (`features/ladder/name-highlight.ts`) picks a name's text tone, line and halo when several
+  apply, and `$name-tones` in the table's stylesheet holds the colours. A new kind goes in those
+  two places, not in a selector of its own.
 - **Controls.** `app-filter-dropdown`, `filter-reset`, `segmented-switch`, `filter-input` and
   `app-pager`. A page sets their width and order, nothing else.
 - **Labels.** Sentence case for every label, button, table header, menu entry and heading: "Raid
@@ -936,8 +949,8 @@ phones), and Compare a hidden `page-name`. All four are drawn with the shared va
   one a character's faction;
 - the currency icons on Support are the SVG paths in `CURRENCY_ICON_PATHS` (`support.ts`).
 
-`scripts/style-tokens.test.js` fails when decoration comes back to these four, or when any
-template holds an emoji. Players' quotes on Support keep theirs, because they live in `support.ts`.
+`scripts/style-tokens.test.js` fails when decoration comes back to these four or to Rare Achievements, or
+when any template holds an emoji. Players' quotes on Support keep theirs, because they live in `support.ts`.
 
 AP Chest Looters keeps its joke look and the Christmas giveaway its festive one. The raid race pages have no `h1`, because their banner names the race. The
 small `.mini-table` on the explainer pages is an example in running text, so its rows stay low.

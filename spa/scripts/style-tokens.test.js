@@ -184,10 +184,11 @@ const PLAIN_PAGES = [
   "app/features/mythic-plus/legion-key-history-page.component.scss",
   "app/features/support/support-page.component.scss",
   "app/features/support/support-page.motion.scss",
+  "app/features/achievements/rare-achievements-page.component.scss",
 ];
 const DECORATION = /(?:gradient\(|background-clip:\s*text|text-shadow:|box-shadow:(?! 0 \d+px \d+px rgba\(0, 0, 0)|drop-shadow\(|text-transform:\s*uppercase|letter-spacing:|monospace)/;
 
-test("Hall of Fame, Compare, Support and the addon page have no gradients, glows or capitals", () => {
+test("Hall of Fame, Compare, Support, the addon page and Rare Achievements have no gradients, glows or capitals", () => {
   const decorated = PLAIN_PAGES.flatMap((file) =>
     read(file)
       .split(/\r?\n/)
@@ -195,6 +196,20 @@ test("Hall of Fame, Compare, Support and the addon page have no gradients, glows
       .map((line) => `${file}: ${line.trim()}`)
   );
   assert.deepEqual(decorated, []);
+});
+
+test("a row shows its faction with the shared edge, not with a tint of its own", () => {
+  const tinted = filesUnder("app/features", ".scss").flatMap((file) =>
+    rules(read(file))
+      .filter(({ selector, own }) => /tr\.(Alliance|Horde|Mixed)\b/.test(selector) && /background/.test(own))
+      .map(({ selector }) => `${file}: ${selector}`)
+  );
+  assert.deepEqual(tinted, []);
+});
+
+test("one rule draws the glow of every name on the ladder", () => {
+  const glows = read("app/features/ladder/leaderboard-table.component.scss").match(/text-shadow:/g) ?? [];
+  assert.equal(glows.length, 1);
 });
 
 test("no template holds an emoji", () => {

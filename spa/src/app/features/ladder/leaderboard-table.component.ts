@@ -5,6 +5,7 @@ import { getClassIconPath } from '../../game/classIconHelper';
 import { formatCharacterAge } from './character-age';
 import { formatPlayedTime, formatSignedPlayedTime } from './played-time';
 import { LadderPlayerView, LadderSort } from './ladder.types';
+import { factionTone, nameHighlightClasses } from './name-highlight';
 import { COMPACT_VIEWPORT_QUERY } from '../../shared/compact-viewport';
 
 export interface PlayerDetailMetric {
@@ -33,6 +34,8 @@ export class LeaderboardTableComponent {
   readonly getClassIconPath = getClassIconPath;
   readonly getArmoryUrl = getArmoryUrl;
   readonly getGuildArmoryUrl = getGuildArmoryUrl;
+  readonly factionTone = factionTone;
+  readonly nameHighlightClasses = nameHighlightClasses;
 
   playerKey(player: LadderPlayerView): string {
     return `${player.realm}::${player.name}`;
