@@ -44,10 +44,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 5px 0;
-  color: #fff;
-  font-size: 1.7rem;
-  line-height: 1.2;
+  margin-block: $space-4;
   overflow-wrap: anywhere;
 
   a { color: inherit; text-decoration: none; }
@@ -113,7 +110,6 @@
   .raid-page { padding-top: 32px; }
   .run-header { align-items: flex-start; gap: 12px; padding: 14px; }
   .run-portrait { width: 52px; height: 52px; }
-  .run-heading h1 { font-size: 1.3rem; }
   @include summary-rows;
 
   .boss-kill {

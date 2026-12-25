@@ -8,7 +8,7 @@
 
 .over-time { color: #8a8a8a; }
 
-.table-scroll { @include leaderboard-table-frame; }
+.table-scroll { @include table-frame; }
 
 .players-table {
   @include leaderboard-table;
@@ -21,7 +21,7 @@
 
 .player-row.highlighted,
 .player-cards li.highlighted {
-  background: #36302a;
+  background: $gold-surface;
   box-shadow: inset 3px 0 0 $gold;
 }
 

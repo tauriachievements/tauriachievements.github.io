@@ -1,5 +1,5 @@
 <main class="raid-page">
-  <h1 class="visually-hidden">Character leaderboard, {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
+  <h1 class="page-title desktop-only">Character leaderboard · {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
 
   <section class="section" aria-label="Character leaderboard" #rankingsSection>
     @if (index(); as loadedIndex) {
@@ -40,7 +40,6 @@
               [widthLabels]="classWidthLabels"
               [selectedValue]="classFilter()"
               [showIcons]="true"
-              [compact]="true"
               [highlightWhenSelected]="true"
               (selectionChange)="setClassFilter($event)" />
           </div>
@@ -53,7 +52,6 @@
               [widthLabels]="specWidthLabels()"
               [selectedValue]="specFilter()"
               [showIcons]="true"
-              [compact]="true"
               [highlightWhenSelected]="true"
               [disabled]="classFilter() === undefined"
               (selectionChange)="setSpecFilter($event)" />
@@ -66,7 +64,6 @@
               [options]="realmOptions"
               [widthLabels]="realmWidthLabels"
               [selectedValue]="realmFilter()"
-              [compact]="true"
               [highlightWhenSelected]="true"
               (selectionChange)="setRealmFilter($event)" />
           </div>

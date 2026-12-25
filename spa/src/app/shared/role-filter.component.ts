@@ -15,7 +15,6 @@ const ALL_ROLES_LABEL = 'All roles';
       ariaLabel="Filter by role"
       [options]="options()"
       [selectedValue]="selected()"
-      [compact]="true"
       [showIcons]="true"
       [roundIcons]="true"
       [highlightWhenSelected]="includeAll()"

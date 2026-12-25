@@ -1,5 +1,5 @@
 <main class="picker-page">
-  <h1 class="visually-hidden">Rated BG Picker</h1>
+  <h1 class="page-title desktop-only">Rated BG Picker</h1>
 
   <app-load-state
     [loading]="isLoading()"
@@ -99,7 +99,6 @@
               [options]="choice.options"
               [selectedValue]="composition()[choice.id]"
               [widthLabels]="choice.widthLabels"
-              [compact]="true"
               [disabled]="ignoreComposition()"
               (selectionChange)="setComposition(choice.id, $event)" />
           </div>

@@ -1,4 +1,5 @@
 @use '../../shared/tables' as *;
+@use '../../shared/tokens' as *;
 
 @media (max-width: 640px) {
   .wow-table {
@@ -26,7 +27,7 @@
   }
 
   .wow-table :is(th, td) {
-    padding: 10px 12px;
+    padding-inline: 12px;
     font-size: 0.78rem;
   }
 
@@ -63,8 +64,8 @@
   }
 
   .wow-table th {
-    font-size: 0.69rem;
-    letter-spacing: 0.3px;
+    font-size: $size-xs;
+    white-space: normal;
   }
 
   .wow-table :is(th, td):nth-child(3) {
@@ -125,8 +126,7 @@
 }
 
 @media (max-width: $narrow-phone-breakpoint) {
-  .wow-table :is(th, td) { padding: 10px 6px; }
-  .wow-table th { font-size: .6rem; letter-spacing: 0; white-space: normal; }
+  .wow-table :is(th, td) { padding-inline: 6px; }
   .wow-table :is(th, td):nth-child(1) { width: 32px; min-width: 32px; }
   .wow-table .icon { margin-right: 3px; }
   .wow-table .icon:last-child { margin-right: 0; }

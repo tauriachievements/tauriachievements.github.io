@@ -1,3 +1,5 @@
+@use '../../shared/mythic-plus-shared' as *;
+
 :host {
   display: block;
   width: 100%;
@@ -36,85 +38,10 @@
 .guild-page-hero {
   grid-column: 1 / -1;
   grid-row: 1;
-  position: relative;
-  padding: 4px 24px 12px;
-  overflow: hidden;
-  text-align: center;
+  min-width: 0;
 
-  &::after {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: min(560px, 72%);
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #9c6719 25%, #f7b500 50%, #9c6719 75%, transparent);
-    box-shadow: 0 0 9px rgba(247, 181, 0, 0.38);
-    content: '';
-    transform: translateX(-50%);
-  }
-
-  p {
-    margin: 0 0 2px;
-    color: #a7834b;
-    font-size: 0.69rem;
-    font-weight: 800;
-    letter-spacing: 2.3px;
-    text-transform: uppercase;
-  }
-
-  strong {
-    display: block;
-    margin-top: 2px;
-    color: #d9c79e;
-    font-size: 0.69rem;
-    letter-spacing: 2.7px;
-    text-transform: uppercase;
-  }
-}
-
-.guild-title-row {
-  display: grid;
-  grid-template-columns: minmax(28px, 1fr) auto minmax(28px, 1fr);
-  align-items: center;
-  gap: 16px;
-  max-width: 760px;
-  margin: 0 auto;
-
-  > span {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(247, 181, 0, 0.72));
-
-    &:last-child {
-      background: linear-gradient(90deg, rgba(247, 181, 0, 0.72), transparent);
-    }
-  }
-
-  h1 {
-    margin: 0;
-    color: #ffd76a;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(1.65rem, 3vw, 2.35rem);
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    line-height: 1.05;
-    text-shadow:
-      0 2px 0 #5d3109,
-      0 0 14px rgba(247, 181, 0, 0.38);
-  }
-}
-
-.guild-faction--horde .guild-title-row h1 {
-  color: #c41e3a;
-  text-shadow:
-    0 2px 0 #4a0713,
-    0 0 14px rgba(196, 30, 58, 0.48);
-}
-
-.guild-faction--alliance .guild-title-row h1 {
-  color: #69ccf0;
-  text-shadow:
-    0 2px 0 #102d55,
-    0 0 14px rgba(105, 204, 240, 0.48);
+  h1 { overflow-wrap: anywhere; }
+  p { margin: $space-4 0 0; color: $text-secondary; font-size: $size-md; }
 }
 
 .summary-panel {
@@ -162,31 +89,7 @@
   margin: 0;
 }
 
-.reset-filters {
-  width: auto;
-  min-height: 40px;
-  height: 40px;
-  margin-top: 0;
-  padding: 0 16px;
-  border: 1px solid rgba(247, 181, 0, 0.24);
-  border-radius: 7px;
-  background: rgba(247, 181, 0, 0.08);
-  color: #d7b75f;
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.65px;
-  text-transform: uppercase;
-
-  &:hover,
-  &:focus-visible {
-    border-color: #f7b500;
-    background: rgba(247, 181, 0, 0.16);
-    color: #ffd700;
-    outline: none;
-  }
-}
+@include filter-reset;
 
 .show-more {
   display: grid;
@@ -287,8 +190,8 @@
   width: 100%;
   min-width: 0;
   overflow: visible;
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  border-radius: $radius-card;
+  box-shadow: 0 0 0 1px $hairline;
 }
 
 .table-scroll--overflowing {
@@ -304,126 +207,59 @@
 }
 
 table {
-  width: 100%;
-  table-layout: auto;
+  @include data-table;
   border-collapse: separate;
   border-spacing: 0;
 
-  thead {
-    background: #20202a;
-  }
-
-  th {
+  thead th {
     position: sticky;
     top: var(--update-bar-height);
     z-index: 50;
     padding: 0;
-    border-bottom: 1px solid rgba(247, 181, 0, 0.16);
-    background: linear-gradient(135deg, #282832, #191923);
-    box-shadow: 0 8px 14px -10px rgba(0, 0, 0, 0.95);
+    background: $surface-card;
     text-align: left;
-    white-space: nowrap;
 
     &:first-child,
-    &:nth-child(n + 4) {
-      text-align: center;
-    }
+    &:nth-child(n + 4) { text-align: center; }
   }
 
-  .plain-heading {
-    height: 52px;
-    padding: 10px 12px;
-    color: #bbb;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.65px;
-    line-height: 1.2;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .race-class-heading {
-    text-align: center;
-  }
+  thead .plain-heading { padding-inline: $space-12; }
+  thead .race-class-heading { text-align: center; }
 
   th button {
     display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 4px;
     width: 100%;
-    min-height: 52px;
-    padding: 10px 12px;
+    min-height: $table-head-height;
+    align-items: center;
+    gap: $space-4;
+    padding: 0 $space-12;
     border: 0;
     background: transparent;
-    color: #bbb;
-    cursor: pointer;
+    color: inherit;
     font: inherit;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.65px;
     text-align: inherit;
-    text-transform: uppercase;
+    cursor: pointer;
 
-    &:hover,
-    &:focus-visible {
-      color: #ffd700;
-      background: rgba(247, 181, 0, 0.08);
-      outline: none;
-    }
-
-    &.active-sort {
-      color: #f7b500;
-      background: rgba(247, 181, 0, 0.06);
-    }
-
-    .header-label {
-      line-height: 1.2;
-      white-space: nowrap;
-    }
+    &:hover { color: $text-primary; }
+    &:focus-visible { outline: 2px solid $gold; outline-offset: -2px; }
+    &.active-sort { color: $gold; }
   }
 
-  th:nth-child(n + 4) button {
-    justify-content: center;
-  }
+  th:nth-child(n + 4) button { justify-content: center; }
 
   tbody tr {
-    background: linear-gradient(90deg, rgba(50, 15, 15, 0.8), rgba(40, 10, 10, 0.9));
-    transition: background 0.2s ease;
+    background: $surface-card;
 
-    &:hover {
-      background: linear-gradient(90deg, rgba(85, 25, 25, 0.9), rgba(70, 15, 15, 0.95));
-    }
-  }
-
-  .guild-faction--alliance & tbody tr {
-    background: linear-gradient(90deg, rgba(25, 35, 55, 0.8), rgba(15, 25, 45, 0.9));
-
-    &:hover {
-      background: linear-gradient(90deg, rgba(35, 50, 75, 0.9), rgba(25, 40, 65, 0.95));
-      box-shadow: inset 0 0 20px rgba(100, 150, 255, 0.1);
-    }
+    &:hover { background: $surface-raised; }
   }
 
   td {
-    height: 56px;
-    padding: 11px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.035);
-    font-size: 0.9rem;
+    padding-inline: $space-12;
     white-space: nowrap;
 
     &:first-child,
-    &:nth-child(n + 4) {
-      text-align: center;
-      font-weight: 500;
-    }
+    &:nth-child(n + 4) { text-align: center; }
   }
-}
-
-.row-number-heading {
-  color: #777;
-  font-size: 0.72rem;
-  font-weight: 700;
 }
 
 .row-number {
@@ -474,10 +310,6 @@ table {
   img + img {
     margin-left: 8px;
   }
-}
-
-table .traits-cell {
-  padding-block: 6px;
 }
 
 .spec-traits {
@@ -680,25 +512,7 @@ table .traits-cell {
     width: 100%;
   }
 
-  .guild-page-hero {
-    padding: 2px 8px 10px;
-
-    p {
-      font-size: 0.69rem;
-      letter-spacing: 1.5px;
-    }
-
-    strong {
-      font-size: 0.69rem;
-      letter-spacing: 1.8px;
-    }
-  }
-
-  .guild-title-row {
-    gap: 9px;
-  }
-
-  .reset-filters {
+  .filter-reset {
     width: 100%;
   }
 
@@ -851,12 +665,8 @@ table .traits-cell {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       overflow: hidden;
-      border: 1px solid rgba(247, 181, 0, 0.12);
-      border-radius: 10px;
-      background:
-        radial-gradient(circle at 100% 0, rgba(247, 181, 0, 0.06), transparent 45%),
-        linear-gradient(135deg, rgba(55, 16, 16, 0.96), rgba(30, 10, 13, 0.98));
-      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.28);
+      border: 1px solid $hairline;
+      border-radius: $radius-card;
     }
 
     td {

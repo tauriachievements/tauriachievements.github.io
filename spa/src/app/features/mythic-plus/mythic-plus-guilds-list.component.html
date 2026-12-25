@@ -74,8 +74,8 @@
         </tr>
       </thead>
       <tbody>
-        @for (row of rows(); track row.key; let odd = $odd) {
-          <tr class="guild-row" [class.alt]="odd" [class.linked]="!!row.link" (click)="openGuild(row)">
+        @for (row of rows(); track row.key) {
+          <tr class="guild-row" [class.linked]="!!row.link" (click)="openGuild(row)">
             <td class="col-rank" [style.color]="row.color">{{ row.rank }}</td>
             <td class="col-guild">
               @if (row.link) {

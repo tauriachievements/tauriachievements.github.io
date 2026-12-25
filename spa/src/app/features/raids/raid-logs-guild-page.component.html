@@ -10,7 +10,7 @@
       <span class="crest" [class]="'faction-' + current.faction" aria-hidden="true">{{ current.name.charAt(0) }}</span>
       <div class="guild-heading">
         <p class="eyebrow">Guild · {{ index()?.raid?.name }}</p>
-        <h1>
+        <h1 class="page-title">
           {{ current.name }}
           @if (guildBadge(current); as badge) {
             <app-guild-badge [badge]="badge" size="heading" />

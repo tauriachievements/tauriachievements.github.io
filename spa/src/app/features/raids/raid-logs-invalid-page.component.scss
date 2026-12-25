@@ -2,7 +2,6 @@
 
 :host { display: block; width: 100%; }
 
-@include visually-hidden;
 @include back-link;
 @include sections;
 @include difficulty-colors;

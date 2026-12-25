@@ -15,12 +15,6 @@
 .played-intro {
   margin-bottom: 14px;
 
-  h1 {
-    margin: 0 0 6px;
-    color: #f4f4f7;
-    font-size: 1.5rem;
-  }
-
   p {
     margin: 0;
     color: #bdbdc6;
@@ -43,19 +37,8 @@
 }
 
 .search-input {
+  @include filter-input;
   flex: 1 1 200px;
-  min-width: 0;
-  height: 40px;
-  padding: 0 12px;
-  border: 1px solid #3a3a3a;
-  border-radius: 7px;
-  background: #111;
-  color: #e0e0e0;
-  font: inherit;
-  font-size: .9rem;
-
-  &::placeholder { color: #8d8d95; }
-  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
 .played-panel {
@@ -68,30 +51,17 @@
 }
 
 .played-table {
-  width: 100%;
-  margin-bottom: 12px;
-  border-collapse: collapse;
-
+  @include data-table;
   @include phone-columns;
+  margin-bottom: 12px;
 
   tr.Alliance { background: linear-gradient(90deg, rgba(25, 35, 55, .55) 0%, rgba(15, 25, 45, .68) 100%); }
   tr.Horde { background: linear-gradient(90deg, rgba(50, 15, 15, .55) 0%, rgba(40, 10, 10, .68) 100%); }
 
   th,
   td {
-    padding: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, .06);
+    padding-inline: $space-8;
     text-align: left;
-    vertical-align: middle;
-  }
-
-  th {
-    color: #aab0bc;
-    font-size: .72rem;
-    font-weight: 800;
-    letter-spacing: .65px;
-    text-transform: uppercase;
-    white-space: nowrap;
   }
 
   .number {
@@ -182,6 +152,6 @@
 
   .played-table {
     th,
-    td { padding: 9px 6px; }
+    td { padding-inline: 6px; }
   }
 }

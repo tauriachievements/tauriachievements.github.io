@@ -31,7 +31,6 @@ export class FilterDropdownComponent {
   readonly showIcons = input(false);
   readonly roundIcons = input(false);
   readonly highlightWhenSelected = input(false);
-  readonly compact = input(false);
   readonly disabled = input(false);
   readonly widthLabels = input<ReadonlyArray<string>>();
 

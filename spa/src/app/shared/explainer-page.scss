@@ -13,7 +13,7 @@
 .page-header {
   margin-bottom: $space-20;
 
-  h1 { margin-bottom: $space-4; color: $text-primary; font-size: $size-2xl; line-height: 1.25; }
+  h1 { margin-bottom: $space-4; }
   p { max-width: 760px; color: $text-secondary; }
   strong { color: $text-primary; }
 }
@@ -141,10 +141,8 @@
 
   thead th {
     color: $text-muted;
-    font-size: $size-xs;
+    font-size: $size-sm;
     font-weight: $weight-bold;
-    letter-spacing: .05em;
-    text-transform: uppercase;
   }
 
   td:last-child, th:last-child { text-align: right; }
@@ -163,5 +161,4 @@
 @media (max-width: 640px) {
   .explainer-page { padding-top: $space-32; }
   .panel { padding: $space-16 $space-12 $space-20; }
-  .page-header h1 { font-size: $size-2xl; }
 }

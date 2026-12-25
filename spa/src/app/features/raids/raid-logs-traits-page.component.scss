@@ -5,7 +5,6 @@ $below: #5b9cf5;
 
 :host { display: block; width: 100%; }
 
-@include visually-hidden;
 @include summary-tiles;
 @include sections;
 @include raid-table;
@@ -156,7 +155,7 @@ $below: #5b9cf5;
   table-layout: fixed;
 
   th { overflow: hidden; padding-right: 2px; padding-left: 2px; text-align: center; text-overflow: clip; }
-  .heat-cell { height: 38px; font-weight: 600; }
+  .heat-cell { font-weight: 600; }
   .heat-cell.blank { background: transparent; }
 
   small { display: block; color: rgba(255, 255, 255, .6); font-size: .62rem; font-weight: 400; line-height: 1; }

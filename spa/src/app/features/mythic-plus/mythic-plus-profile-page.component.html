@@ -17,7 +17,7 @@
           <img [src]="classCrest()" [alt]="member.className" width="256" height="256" [style.view-transition-name]="crestTransition()" />
         </span>
         <div class="profile-identity">
-          <h1 [style.color]="member.color" [style.view-transition-name]="nameTransition()">{{ member.name }}</h1>
+          <h1 class="page-title" [style.color]="member.color" [style.view-transition-name]="nameTransition()">{{ member.name }}</h1>
           <p class="profile-meta">
             <span>{{ member.realm }}</span>
             @if (member.guildLink) {
@@ -240,7 +240,6 @@
           [options]="dungeonOptions()"
           [selectedValue]="selectedDungeonId()"
           [showIcons]="true"
-          [compact]="true"
           [highlightWhenSelected]="true"
           (selectionChange)="setDungeon($event)" />
       </div>
@@ -268,13 +267,13 @@
   } @else {
     @if (ambiguous().length) {
       <section class="not-found">
-        <h1>Which {{ urlName() }}?</h1>
+        <h1 class="page-title">Which {{ urlName() }}?</h1>
         <p>More than one character on {{ realmName() }} goes by that name. Pick one:</p>
         <ng-container *ngTemplateOutlet="characterList; context: { $implicit: ambiguous() }"></ng-container>
       </section>
     } @else {
       <section class="not-found">
-        <h1>No Mythic+ runs this season</h1>
+        <h1 class="page-title">No Mythic+ runs this season</h1>
         <p>
           <strong>{{ urlName() }}</strong> on {{ realmName() }} has no Mythic+ run this season. The character
           may have been renamed or moved to another realm, or not have finished a key yet.

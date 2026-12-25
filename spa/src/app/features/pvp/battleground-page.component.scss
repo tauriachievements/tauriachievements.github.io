@@ -1,4 +1,4 @@
-@use '../../shared/tables' as *;
+@use '../../shared/mythic-plus-shared' as *;
 
 :host {
   display: block;
@@ -11,6 +11,8 @@
   padding: 52px 32px 48px;
   color: #e7eaf0;
 }
+
+.page-title { margin-bottom: $space-16; }
 
 .metric-label {
   color: #79d9c9;
@@ -58,30 +60,9 @@
   }
 
   input {
+    @include filter-input;
     width: 100%;
-    min-height: 40px;
-    padding: 0 10px;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: 7px;
-    background: rgba(255, 255, 255, 0.045);
-    color: #f2f4f8;
     color-scheme: dark;
-    font: inherit;
-    outline: none;
-    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
-
-    &:focus {
-      border-color: rgba(121, 217, 201, 0.58);
-      background: rgba(121, 217, 201, 0.08);
-      box-shadow: 0 0 0 3px rgba(121, 217, 201, 0.14);
-    }
-  }
-
-}
-
-.date-console--inline .date-field {
-  input {
-    min-height: 38px;
   }
 }
 
@@ -604,17 +585,13 @@
 }
 
 .duration-table {
-  width: 100%;
-  min-width: 640px;
-  border-collapse: collapse;
-  font-size: 0.86rem;
-
+  @include data-table;
   @include phone-columns;
+  min-width: 640px;
 
   th,
   td {
-    padding: 12px 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-inline: $space-12;
     text-align: center;
     white-space: nowrap;
   }
@@ -622,14 +599,6 @@
   th:first-child,
   td:first-child {
     text-align: left;
-  }
-
-  thead th {
-    color: #8f98aa;
-    font-size: 0.69rem;
-    font-weight: 850;
-    letter-spacing: 0;
-    text-transform: uppercase;
   }
 
   tbody th {
@@ -646,7 +615,6 @@
   }
 
   .duration-group-row th {
-    padding: 14px;
     border-bottom-color: rgba(121, 217, 201, 0.18);
     background: rgba(121, 217, 201, 0.06);
     color: #79d9c9;
@@ -675,11 +643,6 @@
   tbody td {
     color: #cbd1dc;
     font-variant-numeric: tabular-nums;
-  }
-
-  tbody tr:last-child th,
-  tbody tr:last-child td {
-    border-bottom: 0;
   }
 }
 
@@ -766,7 +729,8 @@
   .duration-table {
     min-width: 0;
 
-    th, td { padding: 10px 4px; white-space: normal; }
+    th, td { padding-inline: $space-4; white-space: normal; }
+    thead th { white-space: normal; }
   }
 }
 

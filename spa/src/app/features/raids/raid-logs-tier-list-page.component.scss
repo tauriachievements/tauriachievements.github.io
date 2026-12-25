@@ -2,8 +2,6 @@
 
 :host { display: block; width: 100%; }
 
-@include visually-hidden;
-
 .raid-page { @include raid-page; }
 
 .controls {
@@ -12,8 +10,6 @@
   align-items: center;
   gap: 10px 16px;
 }
-
-.meta-title { margin: 0; color: #fff; font-size: 1.15rem; }
 
 .method-note { margin: 8px 0 0; color: $raid-muted; font-size: .78rem; line-height: 1.5; }
 .method-note a { color: $gold; }

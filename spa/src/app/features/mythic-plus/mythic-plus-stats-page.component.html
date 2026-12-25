@@ -5,7 +5,7 @@
 
   <header class="page-header">
     <div class="page-heading">
-      <h1>Mythic+ stats@if (season(); as picked) { · {{ picked.name }}}</h1>
+      <h1 class="page-title">Mythic+ stats@if (season(); as picked) { · {{ picked.name }}}</h1>
       <p>How much Mythic+ is being played: runs per day, per dungeon and per key level, each affix week side by side, and which race each spec plays.</p>
     </div>
     <a class="records-link" routerLink="/mythic-plus/records">
@@ -216,7 +216,6 @@
                 [options]="levelDungeonOptions()"
                 [selectedValue]="levelDungeon()"
                 [showIcons]="true"
-                [compact]="true"
                 [highlightWhenSelected]="true"
                 (selectionChange)="setLevelDungeon($event)" />
             </div>

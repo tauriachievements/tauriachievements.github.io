@@ -72,16 +72,7 @@
   min-width: 0;
   max-width: none;
   flex: 1;
-
-  h1 {
-    margin: 12px 0 12px;
-    color: #fff;
-    font-size: clamp(2.15rem, 5vw, 3.75rem);
-    font-weight: 950;
-    letter-spacing: -0.055em;
-    line-height: 0.98;
-    white-space: nowrap;
-  }
+  h1 { margin-block: $space-8; }
 
   p {
     max-width: none;
@@ -455,30 +446,12 @@
 
 .leaderboard-table,
 .scoreboard-table {
-  width: 100%;
-  border-collapse: collapse;
+  @include data-table;
   font-variant-numeric: tabular-nums;
 
-  th {
-    color: #788293;
-    font-size: 0.69rem;
-    font-weight: 850;
-    letter-spacing: 0.035em;
-    text-align: left;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  td {
-    color: #bdc5d1;
-    font-size: 0.74rem;
-  }
-
-  th,
-  td {
-    padding: 10px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.052);
-  }
+  th, td { padding-inline: $space-12; }
+  th { text-align: left; }
+  td { color: $text-secondary; }
 
   @media (hover: hover) {
     tbody tr:hover {
@@ -864,10 +837,7 @@
   @include phone-columns;
   @include phone-detail-rows;
 
-  th,
-  td { padding: 9px 10px; }
-
-  tbody tr:last-child td { border-bottom: 0; }
+  th, td { padding-inline: 10px; }
 }
 
 .member-cell {

@@ -124,10 +124,9 @@
         </tr>
       </thead>
       <tbody>
-        @for (row of rows(); track row.key; let odd = $odd) {
+        @for (row of rows(); track row.key) {
           <tr
             class="player-row"
-            [class.alt]="odd"
             [class.highlighted]="row.key === highlightKey()"
             (click)="openProfile(row)">
             <td class="col-rank" [style.color]="row.color">

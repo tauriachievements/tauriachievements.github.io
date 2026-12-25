@@ -48,7 +48,7 @@ $day-label-overhang: 18px;
   justify-content: space-between;
   gap: 10px 24px;
 
-  h1 { margin-bottom: 6px; color: #fff; font-size: 1.6rem; line-height: 1.25; }
+  h1 { margin-bottom: shared.$space-4; }
   p { color: #bdbdbd; line-height: 1.55; }
 }
 
@@ -107,31 +107,7 @@ $day-label-overhang: 18px;
   pointer-events: none;
 }
 
-.segmented {
-  display: inline-flex;
-  padding: 3px;
-  border: 1px solid #333;
-  border-radius: 6px;
-  background: #111;
-  @include shared.glide-pill;
-
-  button {
-    padding: 7px 14px;
-    border: 0;
-    border-radius: 4px;
-    background: transparent;
-    color: #bdbdbd;
-    font: inherit;
-    font-size: .85rem;
-    font-weight: 600;
-    cursor: pointer;
-
-    &:hover:not(:disabled) { color: #fff; }
-    &.active { background: #2e2716; color: $gold; }
-    &:disabled { opacity: .45; cursor: not-allowed; }
-    &:focus-visible { outline: 2px solid $gold; outline-offset: 1px; }
-  }
-}
+.segmented { @include shared.segmented-switch; }
 
 .summary {
   display: grid;
@@ -468,12 +444,9 @@ $day-label-overhang: 18px;
 .table-scroll { overflow-x: auto; }
 
 .weeks {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: .82rem;
+  @include shared.data-table(shared.$table-row-height-dense);
 
-  th, td { padding: 9px 10px; border-bottom: 1px solid #2a2a2a; text-align: left; white-space: nowrap; }
-  th { color: #8a8a8a; font-size: .72rem; font-weight: 600; }
+  th, td { padding-inline: 10px; text-align: left; white-space: nowrap; }
   .num { text-align: center; font-variant-numeric: tabular-nums; }
   .center { text-align: center; }
   .dates { color: #bdbdbd; }
@@ -552,19 +525,17 @@ $day-label-overhang: 18px;
 }
 
 @media (pointer: coarse) {
-  .segmented button { min-height: 40px; }
   .back-link, .records-link { min-height: 40px; }
   .track::before { position: absolute; inset: -10px 0; content: ''; }
 }
 
 @media (max-width: shared.$phone-breakpoint) {
   .stats-page { padding-top: 42px; }
-  .page-header h1 { font-size: 1.35rem; }
 
   .chart-card { padding: 12px 12px 14px; }
 
   .chart-header .segmented, .chart-controls .segmented { flex: 1 1 100%; }
-  .chart-header .segmented button, .chart-controls .segmented button { flex: 1 1 0; padding: 7px 6px; }
+  .chart-header .segmented button, .chart-controls .segmented button { flex: 1 1 0; padding-inline: 6px; }
 
   .chart-header.with-corner { flex-wrap: wrap; }
   .corner-filter { width: 100%; }

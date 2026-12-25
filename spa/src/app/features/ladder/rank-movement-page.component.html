@@ -1,4 +1,6 @@
 <div class="movement-page-container">
+  <h1 class="page-title desktop-only">Top gainers</h1>
+
   @if (historyAvailable()) {
     <div
       id="top-gainers-filters"
@@ -12,7 +14,7 @@
         (expandedChange)="filtersOpen.set($event)" />
 
       <div class="movement-filter-group reset-group collapsible-filter">
-        <button type="button" class="movement-reset-button" (click)="resetFilters()">Reset</button>
+        <button type="button" class="filter-reset" (click)="resetFilters()">Reset</button>
       </div>
 
       @for (dropdown of dropdowns; track dropdown.key) {

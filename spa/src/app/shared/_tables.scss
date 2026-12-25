@@ -1,5 +1,11 @@
+@use 'tokens' as *;
+
 $phone-breakpoint: 640px;
 $narrow-phone-breakpoint: 359px;
+
+$table-head-height: 40px;
+$table-row-height: 48px;
+$table-row-height-dense: 40px;
 
 @mixin table-scroll {
   position: relative;
@@ -26,8 +32,8 @@ $narrow-phone-breakpoint: 359px;
 
   @media (max-width: $breakpoint) {
     .phone-detail-row { display: table-row; }
-    tr:has(+ .phone-detail-row) > td { border-bottom: 0; padding-bottom: 2px; }
-    .phone-detail-row > td { padding-top: 0; }
+    tr:has(+ .phone-detail-row) > td { height: auto; border-bottom: 0; padding-block: $space-8 2px; }
+    tr.phone-detail-row > td { height: auto; padding-block: 0 $space-8; }
   }
 }
 
@@ -50,4 +56,42 @@ $narrow-phone-breakpoint: 359px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+@mixin table-head {
+  height: $table-head-height;
+  padding-block: 0;
+  border-bottom: 1px solid $hairline;
+  color: $text-muted;
+  font-size: $size-sm;
+  font-weight: $weight-bold;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@mixin data-table($row-height: $table-row-height) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $size-md;
+
+  thead th { @include table-head; }
+
+  td, tbody th {
+    height: $row-height;
+    padding-block: $space-4;
+    border-bottom: 1px solid $hairline;
+  }
+
+  tbody tr:last-child :is(td, th) { border-bottom: 0; }
+
+  @media (max-width: $phone-breakpoint) {
+    thead th { font-size: $size-xs; }
+  }
+}
+
+@mixin table-frame {
+  @include table-scroll;
+  border: 1px solid $hairline;
+  border-radius: $radius-card;
+  background: $surface-card;
 }

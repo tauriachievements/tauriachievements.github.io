@@ -1,6 +1,6 @@
 <div class="played-page">
   <header class="played-intro">
-    <h1>Played Since Legion</h1>
+    <h1 class="page-title">Played since Legion</h1>
     @if (launch()) {
       <p>The characters with the most /played since Legion launched on {{ launch() }} server time.</p>
     }
@@ -16,7 +16,6 @@
         [options]="realmOptions"
         [selectedValue]="realm()"
         [widthLabels]="realmWidthLabels"
-        [compact]="true"
         (selectionChange)="setRealm($event)" />
     </div>
     <div class="filter-slot">
@@ -28,7 +27,6 @@
         [selectedValue]="classId()"
         [widthLabels]="classWidthLabels"
         [showIcons]="true"
-        [compact]="true"
         (selectionChange)="setClass($event)" />
     </div>
     <input

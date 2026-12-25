@@ -1,3 +1,6 @@
+@use '../../shared/tables' as *;
+@use '../../shared/tokens' as *;
+
 :host {
   display: block;
 }
@@ -9,6 +12,8 @@
   padding: 42px 16px 20px;
   color: #e0e0e0;
 }
+
+.page-title { margin-bottom: $space-16; }
 
 .realm-firsts-feedback,
 .realm-firsts-table-panel {
@@ -80,37 +85,15 @@
 }
 
 .realm-firsts-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
+  @include data-table;
   table-layout: fixed;
-  font-family: 'Arial', sans-serif;
-  font-size: 0.9rem;
-}
-
-.realm-firsts-table thead {
-  background: linear-gradient(135deg, rgba(40, 40, 50, 0.95), rgba(25, 25, 35, 0.98));
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55);
 }
 
 .realm-firsts-table th,
 .realm-firsts-table td {
-  padding: 10px 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  padding-inline: $space-8;
   text-align: left;
   vertical-align: middle;
-}
-
-.realm-firsts-table thead th {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  color: #d0b46b;
-  font-size: 0.69rem;
-  font-weight: 900;
-  letter-spacing: 0;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .realm-firsts-table thead th.realm-column,
@@ -147,18 +130,8 @@
   filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.55));
 }
 
-.realm-firsts-table tbody tr {
-  background: linear-gradient(90deg, rgba(24, 28, 37, 0.82), rgba(13, 15, 20, 0.9));
-  transition: background 0.18s ease, box-shadow 0.18s ease;
-}
-
-.realm-firsts-table tbody tr.is-even-achievement-row {
-  background: linear-gradient(90deg, rgba(31, 24, 18, 0.78), rgba(15, 13, 11, 0.92));
-}
-
 .realm-firsts-table tbody tr.expansion-separator-row {
   background: transparent;
-  transition: none;
 }
 
 .realm-firsts-table tbody tr.expansion-separator-row td {
@@ -175,14 +148,8 @@
 
 @media (hover: hover) {
   .realm-firsts-table tbody tr:not(.expansion-separator-row):hover {
-    background: linear-gradient(90deg, rgba(43, 42, 48, 0.9), rgba(22, 22, 28, 0.96));
-    box-shadow: inset 0 0 22px rgba(247, 181, 0, 0.08);
+    background: $surface-raised;
   }
-}
-
-.realm-firsts-table tbody tr:last-child th,
-.realm-firsts-table tbody tr:last-child td {
-  border-bottom: none;
 }
 
 .realm-firsts-table tbody th {

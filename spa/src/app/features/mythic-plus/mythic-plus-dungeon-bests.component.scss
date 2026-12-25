@@ -9,13 +9,10 @@ $muted: #8a8a8a;
 @include visually-hidden;
 
 .bests {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: .85rem;
+  @include data-table($table-row-height-dense);
   font-variant-numeric: tabular-nums;
 
-  th, td { height: 42px; padding: 0 12px; border-bottom: 1px solid $rule; text-align: left; white-space: nowrap; }
-  thead th { height: auto; padding: 0 12px 8px; color: $muted; font-size: .72rem; font-weight: 600; }
+  th, td { padding-inline: $space-12; text-align: left; white-space: nowrap; }
   tbody th { max-width: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; }
   td { width: 1%; }
   .num { text-align: right; }

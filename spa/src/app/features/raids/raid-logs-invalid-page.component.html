@@ -1,14 +1,13 @@
 <main class="raid-page">
-  <h1 class="visually-hidden">Invalid raid logs, {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
-
   <a class="back-link" routerLink="/raid-logs"><span aria-hidden="true">‹</span> Back to Raid Logs</a>
+
+  <h1 id="invalid-title" class="page-title">Invalid raid logs · {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
 
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['rows:10']" loadingText="Reading the logs..." (retry)="loadData()" />
 
   @if (!isLoading() && !loadError()) {
     <section class="section" aria-labelledby="invalid-title">
       <header class="section-header">
-        <h2 id="invalid-title">Invalid logs</h2>
         <p>These kills count toward no ranking, record or statistic. Latest first.</p>
       </header>
 

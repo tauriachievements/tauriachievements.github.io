@@ -377,15 +377,15 @@ $text: #e0e0e0;
 .action {
   display: grid;
   place-items: center;
-  min-height: 36px;
+  min-height: 40px;
   padding: 0 14px;
-  border: 1px solid #3a3a3a;
-  border-radius: 7px;
-  background: #111;
-  color: #bdbdbd;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-card;
+  color: $text-secondary;
   font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: $size-md;
+  font-weight: $weight-bold;
   text-decoration: none;
   cursor: pointer;
 
@@ -513,7 +513,6 @@ $text: #e0e0e0;
 }
 
 @media (pointer: coarse) {
-  .action { min-height: 40px; }
   .ignore-composition { min-height: 40px; }
   .pick-row { min-height: 40px; }
   .flag-carrier,
@@ -525,8 +524,8 @@ $text: #e0e0e0;
 
   .info-link {
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     padding: 0;
     border-color: #3a3a3a;
     border-radius: 7px;

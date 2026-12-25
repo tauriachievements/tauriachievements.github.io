@@ -1,4 +1,5 @@
 @use '../../shared/tables' as *;
+@use '../../shared/tokens' as *;
 
 :host {
   display: block;
@@ -14,19 +15,17 @@
   margin: 0 auto;
   border-collapse: separate;
   border-spacing: 0;
-  border-radius: 12px;
+  border: 1px solid $hairline;
+  border-radius: $radius-card;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   position: relative;
   z-index: 1;
 
   thead {
-    background: linear-gradient(135deg, rgba(40, 40, 50, 0.95), rgba(25, 25, 35, 0.98));
-    border-bottom: 2px solid rgba(247, 181, 0, 0.3);
+    background: $surface-card;
     position: sticky;
     top: 0;
     z-index: 9;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55);
   }
 
   tr.Alliance {
@@ -52,12 +51,8 @@
   }
 
   th {
-    color: #bbb;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    padding: 16px;
+    @include table-head;
+    padding-inline: $space-16;
     text-align: left;
     position: sticky;
     top: 0;
@@ -78,9 +73,10 @@
   }
 
   td {
-    padding: 14px 16px;
+    height: $table-row-height;
+    padding: $space-4 $space-16;
     vertical-align: middle;
-    font-size: 0.9rem;
+    font-size: $size-md;
 
     &:nth-child(3) {
       display: flex;
@@ -680,26 +676,21 @@
 
 @media (min-width: 641px) and (max-width: 1679px) {
   .wow-table :is(th, td) {
-    padding: 14px 8px;
+    padding-inline: 8px;
   }
 
   .wow-table :is(th, td):nth-child(2) {
     padding-right: 16px;
   }
-
-  .wow-table th {
-    letter-spacing: 0.3px;
-  }
 }
 
 @media (min-width: 641px) and (max-width: 1499px) {
   .wow-table :is(th, td) {
-    padding: 14px 6px;
+    padding-inline: 6px;
   }
 
   .wow-table th {
-    font-size: 0.7rem;
-    letter-spacing: 0.2px;
+    font-size: $size-xs;
   }
 
   .wow-table td {

@@ -1,6 +1,6 @@
 <main class="rare-items-page">
   <section class="rare-items-header mounts-intro">
-    <h1>Rare mounts</h1>
+    <h1 class="page-title">Rare mounts</h1>
     <p>Who has each of these mounts, from the nightly scan of every character on the ladder. Pick a mount to see its owners.</p>
     @if (view(); as view) {
       <p class="scan">Scanned <time [attr.datetime]="view.scannedAt.toISOString()">{{ view.scannedAt | date:'MMM d, y, HH:mm' }}</time> <span class="zone">{{ timeZoneLabel() }}</span></p>

@@ -8,47 +8,23 @@
 @include visually-hidden;
 @include details-reveal;
 
-.table-scroll {
-  @include table-scroll;
-  border-radius: 4px;
-  background: #1b1b1b;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
-}
+.table-scroll { @include table-frame; }
 
 .runs-table {
-  width: 100%;
-  min-width: 1040px;
-  border-collapse: collapse;
-  font-size: .875rem;
-
-  th {
-    padding: 12px 8px;
-    background: #141414;
-    color: #fff;
-    font-size: .95rem;
-    font-weight: 600;
-    text-align: center;
-    white-space: nowrap;
-  }
-
-  td { height: 42px; padding: 0 8px; text-align: center; white-space: nowrap; }
+  @include leaderboard-table(1040px);
 
   .col-member, .col-dps { text-align: left; }
   .col-toggle { width: 36px; }
-  .col-video { width: 40px; padding: 0 8px 0 0; }
+  .col-video { width: 40px; padding-left: 0; }
 }
 
 .run-row {
-  border-bottom: 1px solid #141414;
-  background: #2b2b2b;
-  cursor: pointer;
+  @include leaderboard-row;
 
-  &.alt { background: #262626; }
-  &:hover { background: #333; }
-  &.expanded { background: #36302a; }
+  &.expanded { background: $gold-surface; }
 }
 
-.details-row td { height: auto; padding: 0; border-bottom: 1px solid #141414; }
+.runs-table .details-row td { height: auto; padding: 0; }
 
 .row-toggle {
   display: grid;
@@ -167,17 +143,15 @@
   margin: 0;
   padding: 0;
   overflow: hidden;
-  border-radius: 4px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  border: 1px solid $hairline;
+  border-radius: $radius-card;
+  background: $surface-card;
   list-style: none;
 }
 
 .run-card {
-  border-bottom: 1px solid #141414;
-  background: #2b2b2b;
-
-  &:nth-child(even) { background: #262626; }
-  &.expanded { background: #36302a; }
+  &:not(:last-child) { border-bottom: 1px solid $hairline; }
+  &.expanded { background: $gold-surface; }
 }
 
 .run-card-summary {

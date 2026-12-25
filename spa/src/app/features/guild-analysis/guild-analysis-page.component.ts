@@ -81,7 +81,6 @@ export class GuildAnalysisPageComponent {
 
   readonly guildName = this.analysis.guild?.name ?? this.guild.name;
   readonly realmName = this.analysis.guild?.realm ?? this.guild.realm;
-  readonly factionName = this.analysis.guild?.faction;
   readonly loadFailed = !this.loadedAnalysis;
   readonly players = signal<GuildAnalysisPlayer[]>([]);
   private readonly isCompactViewport = injectCompactViewport();

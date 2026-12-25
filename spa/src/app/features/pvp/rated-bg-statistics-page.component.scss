@@ -29,7 +29,7 @@ $panel: #191919;
   gap: 16px;
 }
 
-.page-heading h1 { margin: 2px 0 8px; color: #fff; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; }
+.page-heading h1 { margin-block: $space-4 $space-8; }
 
 .intro,
 .session-heading p,
@@ -109,21 +109,18 @@ $panel: #191919;
   grid-template-columns: minmax(150px, 1fr) repeat(6, minmax(60px, 88px));
   align-items: center;
   gap: 8px;
-  min-height: 52px;
-  padding: 7px 18px;
-  border-top: 1px solid #292929;
+  min-height: $table-row-height;
+  padding: $space-4 18px;
+  border-top: 1px solid $hairline;
 
   &:first-child { border-top: 0; }
 }
 
 .table-head {
-  min-height: 36px;
-  background: #141414;
-  color: #888;
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  @include table-head;
+  height: auto;
+  min-height: $table-head-height;
+  border-bottom: 0;
 
   > span:not(:first-child) {
     display: flex;
@@ -144,8 +141,6 @@ $panel: #191919;
   background: none;
   color: inherit;
   font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
   cursor: pointer;
 
   &.is-active { color: $gold; }
@@ -197,7 +192,7 @@ $panel: #191919;
   .statistics-heading { display: block; padding: 14px 10px; }
   .statistics-heading p { margin-top: 5px; font-size: .76rem; text-align: left; }
   .statistics-row { grid-template-columns: minmax(0, 1fr) 38px 20px 20px 34px 36px 40px; gap: 4px; padding-inline: 10px; }
-  .table-head { font-size: .62rem; letter-spacing: 0; }
+  .table-head { font-size: .69rem; }
   .number { font-size: .75rem; }
   .player strong { font-size: .82rem; }
   .player span { font-size: .64rem; }
@@ -205,5 +200,5 @@ $panel: #191919;
 
 @media (max-width: 350px) {
   .session-total span { display: none; }
-  .table-head { font-size: .58rem; }
+  .table-head { font-size: .62rem; }
 }

@@ -5,7 +5,7 @@
 @include back-link;
 @include summary-tiles;
 @include sections;
-@include raid-table;
+@include raid-table($table-row-height);
 @include difficulty-colors;
 @include faction-marks;
 
@@ -45,7 +45,7 @@
 }
 
 .guild-heading { min-width: 0; flex: 1 1 260px; }
-.guild-heading h1 { margin: 2px 0 4px; color: #fff; font-size: 1.6rem; line-height: 1.2; overflow-wrap: anywhere; }
+.guild-heading h1 { margin-block: 2px $space-4; }
 .eyebrow { margin: 0; color: $gold; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 
 .guild-meta {
@@ -107,7 +107,6 @@ tr.alive td { color: $raid-muted; }
   .guild-header { padding: 14px; }
   .guild-header app-raid-difficulty-switch { margin-left: 0; }
   .crest { width: 52px; height: 52px; font-size: 1.4rem; }
-  .guild-heading h1 { font-size: 1.3rem; }
   .history a { grid-template-columns: 30px minmax(0, 1fr) 4.2em 6em; }
   .history-players { display: none; }
 }

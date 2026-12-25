@@ -1,3 +1,5 @@
+@use '../../shared/tokens' as *;
+
 :host {
   display: block;
   min-width: 0;
@@ -23,6 +25,8 @@
   position: relative;
   z-index: 1;
 }
+
+.page-title { margin-bottom: $space-12; }
 
 .ladder-status-banner,
 .ladder-feedback {
