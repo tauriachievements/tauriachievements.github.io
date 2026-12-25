@@ -41,7 +41,7 @@ app-icon-tips { display: flex; min-width: 0; flex-direction: column; gap: 16px; 
 .card-trinket-name { overflow: hidden; color: var(--quality-color); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .card-trinket-share { color: #bdbdbd; font-variant-numeric: tabular-nums; }
 .card-trinket:first-child .card-trinket-share { color: #fff; font-weight: 700; }
-.card-foot { margin-top: auto; color: $raid-muted; font-size: .72rem; }
+.card-foot { margin-top: auto; color: $raid-muted; font-size: $size-xs; }
 
 .trinket {
   display: inline-flex;

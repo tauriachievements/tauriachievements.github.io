@@ -188,9 +188,9 @@ td.guild { font-weight: 600; }
   th.col-score { width: 84px; }
   th.col-bosses { width: 64px; }
   .with-changes .rank-cell { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-  .rank-move { font-size: .72rem; line-height: 1; }
-  .rank-new { font-size: .6rem; line-height: 1; }
-  .value-change { font-size: .69rem; }
+  .rank-move { font-size: $size-xs; line-height: 1; }
+  .rank-new { font-size: $size-xs; line-height: 1; }
+  .value-change { font-size: $size-xs; }
   .filter-slot { flex: 1 1 28%; }
   .search { order: 1; width: auto; flex: 1 1 60%; }
   .filter-reset { order: 2; }

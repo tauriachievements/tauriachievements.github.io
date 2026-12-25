@@ -242,7 +242,7 @@
 
   .dungeon-tile {
     padding: 5px 2px;
-    font-size: .7rem;
+    font-size: $size-xs;
 
     img { width: 32px; height: 32px; }
     .dungeon-tile-all { width: 30px; height: 30px; }

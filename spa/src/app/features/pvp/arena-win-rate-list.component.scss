@@ -62,13 +62,13 @@
 
 .record {
   color: $text-muted;
-  font-size: 0.74rem;
+  font-size: $size-xs;
 }
 
 .details {
   grid-column: 1 / -1;
   color: $text-muted;
-  font-size: 0.72rem;
+  font-size: $size-xs;
   font-variant-numeric: tabular-nums;
 }
 

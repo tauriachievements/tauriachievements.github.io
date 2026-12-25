@@ -767,7 +767,10 @@ steps in order, and stop when the table fits:
    640 px down; `phone-detail-rows(900px)` shows them from a wider breakpoint, for a table that
    needs them above the phone breakpoint too (below).
 4. **Shorten labels.** Pair `<span class="phone-hidden">Shortest</span>` with
-   `<span class="phone-only">Min</span>`, or the dungeon's `shortName` in an `<abbr>`.
+   `<span class="phone-only">Min</span>`, or the dungeon's `shortName` in an `<abbr>`. A dense grid
+   drops the unit instead: Trait Analytics' grid has nine columns of 27 px at 320 px, too narrow
+   for "100%" at 12 px, so phones show "100" and the legend says the numbers are % of the median
+   (owner's decision). The Talent and Trinket heatmaps have seven columns and keep their %.
 
 The ladder keeps all twelve columns on a desktop and fits them from 1280 px, with 1,000 rows
 shown and room for a scrollbar: cells have 16 px a side from 1680 px, 8 px from 1500 px and 6 px
@@ -834,7 +837,8 @@ column is the link to its kill's log. A mouse gets a tooltip, while a tap opens 
 talent icons do. The same component, with `compact`, draws the small progress line in each boss
 row, without links. With `predict`, `killChart` adds one more column for the predicted next kill
 ([scoring.md](scoring.md)): a hollow dot, a dashed line from the latest kill and a "Next" tick,
-with the grid sized by `columns`, not by the number of kills. A point's `edge` lines its date
+with the grid sized by `columns`, not by the number of kills. On phones the tick is just "Next",
+without "prediction" under it, which would run into the tick before it. A point's `edge` lines its date
 tick up with the chart's first or last column; its `labelEdge` does the same for its value and
 PR labels, and with a prediction it is `end` on the latest kill too, so its "under PR" label
 grows leftwards instead of running past the chart on a phone. When not every kill gets a date
@@ -939,7 +943,13 @@ that isn't a token, or corners rounder than the shared card's.
   `app-pager`. A page sets their width and order, nothing else.
 - **Labels.** Sentence case for every label, button, table header, menu entry and heading: "Raid
   logs", "All classes". Names keep their capitals (Hall of Fame, Mythic+, Rated BG, an item or a
-  boss). No `text-transform: uppercase`, and no label under 12 px.
+  boss). No `text-transform: uppercase`.
+- **Smallest text.** No text under 12 px (`$size-xs`), chart axes, heatmaps and tooltips
+  included. Where 12 px doesn't fit on a phone, show less: a shorter label, fewer columns, or no
+  unit. Only symbols may be smaller: stars, sort and movement arrows, the ▲ mark and a name's
+  sigil. `scripts/style-tokens.test.js` finds them by the end of their selector (`SYMBOL`), and
+  fails on any other size under 12 px and on a font size set in a template. AP Chest Looters, the
+  Christmas giveaway and the raid race pages are left out.
 - **Wording.** A filter that is off reads "All …" ("All realms"), and the same filter has the same
   words on every page. A search box says what it finds, without dots: "Find a character", "Find a
   guild", or "Name or guild" where it searches both, because the longer wording is cut off beside

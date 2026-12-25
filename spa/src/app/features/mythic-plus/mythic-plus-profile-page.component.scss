@@ -254,7 +254,7 @@ button.spec-pill {
   grid-area: summary;
 
   div { display: flex; min-width: 3.25rem; flex-direction: column; gap: 2px; }
-  dt { color: #9a9a9a; font-size: .72rem; white-space: nowrap; }
+  dt { color: #9a9a9a; font-size: $size-xs; white-space: nowrap; }
   dd { margin: 0; color: #fff; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
 }
 
@@ -324,7 +324,7 @@ button.spec-pill {
 
 .rank-total {
   color: #9a9a9a;
-  font-size: .7rem;
+  font-size: $size-xs;
   font-variant-numeric: tabular-nums;
   grid-area: total;
 
@@ -444,7 +444,7 @@ button.spec-pill {
   position: absolute;
   right: 0;
   color: #6f6f6f;
-  font-size: .68rem;
+  font-size: $size-xs;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   transform: translateY(50%);
@@ -478,7 +478,7 @@ button.spec-pill {
     position: absolute;
     top: 0;
     color: #6f6f6f;
-    font-size: .68rem;
+    font-size: $size-xs;
     white-space: nowrap;
     transform: translateX(-50%);
   }

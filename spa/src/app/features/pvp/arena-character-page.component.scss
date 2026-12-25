@@ -180,7 +180,7 @@
 
   .sub {
     color: $text-muted;
-    font-size: 0.74rem;
+    font-size: $size-xs;
 
     &.titled { color: $gold; font-weight: 700; }
   }
@@ -324,7 +324,7 @@
 
 .team-numbers {
   color: $text-muted;
-  font-size: 0.74rem;
+  font-size: $size-xs;
   font-variant-numeric: tabular-nums;
 }
 
@@ -379,7 +379,7 @@
 
   dt {
     color: $text-muted;
-    font-size: 0.7rem;
+    font-size: $size-xs;
   }
 
   dd {
@@ -425,7 +425,7 @@
 .highlight-detail {
   overflow: hidden;
   color: $text-muted;
-  font-size: 0.72rem;
+  font-size: $size-xs;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

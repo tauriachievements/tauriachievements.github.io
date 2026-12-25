@@ -29,7 +29,7 @@
 .kill { display: flex; min-width: 0; flex-direction: column; }
 .boss { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: #fff; font-weight: 700; }
 .boss-name { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
-.difficulty { font-size: .74rem; font-weight: 600; }
+.difficulty { font-size: $size-xs; font-weight: 600; }
 .kill-guild { @include kill-guild; }
 .reason { color: #ff9a9a; font-size: .82rem; line-height: 1.35; }
 .fight-time { color: #fff; font-variant-numeric: tabular-nums; font-weight: 700; }

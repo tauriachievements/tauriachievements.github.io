@@ -388,6 +388,10 @@ export function curveBars(curve: readonly TraitCurvePoint[]): CurveBar[] {
   });
 }
 
+export function shortBandLabel(band: TraitBand): string {
+  return band.to === undefined ? band.label : `${band.from ?? band.label}`;
+}
+
 export function formatRelative(relative: number): string {
   return `${Math.round(relative * 100)}%`;
 }

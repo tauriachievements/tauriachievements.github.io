@@ -131,7 +131,7 @@
     font-weight: 700;
   }
 
-  small { margin-left: 4px; color: $text-muted; font-size: 0.7rem; font-weight: 600; }
+  small { margin-left: 4px; color: $text-muted; font-size: $size-xs; font-weight: 600; }
   small.is-green { color: #8fcf7a; }
 
   dd {
@@ -199,7 +199,7 @@
     display: inline-block;
     margin-left: 5px;
     color: $text-muted;
-    font-size: 0.72rem;
+    font-size: $size-xs;
     font-weight: 700;
   }
 
@@ -211,7 +211,7 @@
   .exact-inline { display: none; }
 }
 
-.titles-note { margin: 6px 0 0; color: $text-muted; font-size: 0.74rem; line-height: 1.45; }
+.titles-note { margin: 6px 0 0; color: $text-muted; font-size: $size-xs; line-height: 1.45; }
 
 .feedback {
   display: flex;
@@ -395,7 +395,7 @@ app-pager {
     .share,
     tr > :nth-child(3) { display: none; }
     .share-inline,
-    .exact-inline { display: block; margin-top: 1px; color: $text-muted; font-size: 0.7rem; font-weight: 600; }
+    .exact-inline { display: block; margin-top: 1px; color: $text-muted; font-size: $size-xs; font-weight: 600; }
   }
 
   .players-table {
@@ -413,7 +413,7 @@ app-pager {
   }
 
   .with-changes .rating-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .rating-cell .value-change { justify-self: auto; font-size: 0.69rem; line-height: 1; }
+  .rating-cell .value-change { justify-self: auto; font-size: $size-xs; line-height: 1; }
 
   .sort-button { flex-direction: column; align-items: center; gap: 2px; }
   .sort-arrow { position: static; margin: 0; }

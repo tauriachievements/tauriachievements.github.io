@@ -331,3 +331,27 @@ test("no page rounds a corner more than the shared card, apart from pills and ci
   );
   assert.deepEqual(rounder, []);
 });
+
+const SMALLEST_LABEL_PX = 12;
+const SYMBOL = /(?:\.star|-star|-arrow|-mark|-sigil|-link-icon)$/;
+
+function smallestPixels(value) {
+  const relative = value.match(/^([\d.]+)em$/);
+  return relative ? Number(relative[1]) * 16 : Math.min(...pixels(value.replace(/^clamp\(([^,]+),[\s\S]*$/, "$1")));
+}
+
+test("no page label is smaller than 12px, apart from symbols", () => {
+  const small = pageRules().flatMap(({ file, selector, own }) =>
+    [...own.matchAll(/(?:^|[\s;])font(?:-size)?:\s*([^;]+)/g)]
+      .filter(([, value]) => !SYMBOL.test(selector) && smallestPixels(value.trim()) < SMALLEST_LABEL_PX)
+      .map(([, value]) => `${file}: ${selector}: ${value.trim()}`)
+  );
+  assert.deepEqual(small, []);
+});
+
+test("no template sets a text size of its own", () => {
+  const sized = filesUnder("app", ".html").flatMap((file) =>
+    [...read(file).matchAll(/\[style\.font-?size[^\]]*\]|style="[^"]*font-size/gi)].map(([binding]) => `${file}: ${binding}`)
+  );
+  assert.deepEqual(sized, []);
+});

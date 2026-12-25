@@ -204,7 +204,7 @@ $day-label-overhang: 18px;
     position: absolute;
     right: 8px;
     color: #8a8a8a;
-    font-size: .69rem;
+    font-size: shared.$size-xs;
     font-variant-numeric: tabular-nums;
     line-height: 1;
     transform: translateY(50%);
@@ -325,7 +325,7 @@ $day-label-overhang: 18px;
     justify-content: center;
     overflow: visible;
     color: #8a8a8a;
-    font-size: .69rem;
+    font-size: shared.$size-xs;
     white-space: nowrap;
   }
 }
@@ -345,7 +345,7 @@ $day-label-overhang: 18px;
   background: #0d0d0d;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .6);
   color: #bdbdbd;
-  font-size: .72rem;
+  font-size: shared.$size-xs;
   white-space: nowrap;
   opacity: 0;
   visibility: hidden;
@@ -358,7 +358,7 @@ $day-label-overhang: 18px;
 
 .flip .tooltip { right: calc(100% + 6px); left: auto; }
 .column.wide .tooltip { right: auto; left: 50%; transform: translateX(-50%); }
-.tooltip-meta { color: #8a8a8a; font-size: .69rem; }
+.tooltip-meta { color: #8a8a8a; font-size: shared.$size-xs; }
 
 .tooltip-row {
   display: flex;
@@ -435,7 +435,7 @@ $day-label-overhang: 18px;
   line-height: 1.25;
 
   b { color: #fff; font-size: .85rem; }
-  span { color: #8a8a8a; font-size: .7rem; }
+  span { color: #8a8a8a; font-size: shared.$size-xs; }
 }
 
 .table-scroll { overflow-x: auto; }
@@ -473,7 +473,7 @@ $day-label-overhang: 18px;
   border: 1px solid rgba(247, 181, 0, .45);
   border-radius: 999px;
   color: $gold;
-  font-size: .68rem;
+  font-size: shared.$size-xs;
   font-weight: 700;
 }
 
@@ -517,7 +517,7 @@ $day-label-overhang: 18px;
   gap: 6px 10px;
   margin: 8px 0 0;
 
-  dt { color: #8a8a8a; font-size: .72rem; }
+  dt { color: #8a8a8a; font-size: shared.$size-xs; }
   dd { margin: 0; color: #fff; font-size: .95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 }
 
