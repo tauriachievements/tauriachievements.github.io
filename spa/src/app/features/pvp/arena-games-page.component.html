@@ -239,7 +239,7 @@
               <tr>
                 <td class="rank">
                   <span class="rank-cell">
-                    <span>{{ rank(index) }}</span>
+                    <span>{{ rank(index) | number }}</span>
                     <ng-container *ngTemplateOutlet="rankMove; context: { $implicit: change(player) }" />
                   </span>
                 </td>
@@ -272,7 +272,7 @@
                       {{ player.name }}
                     </a>
                   </span>
-                  <span class="realm-inline"><span class="rank-inline">#{{ rank(index) }}</span><ng-container *ngTemplateOutlet="rankMove; context: { $implicit: change(player) }" /><span class="realm-name">{{ player.realm }}</span>@if (player.guild) {<span class="guild-inline">· {{ player.guild }}</span>}</span>
+                  <span class="realm-inline"><span class="rank-inline">#{{ rank(index) | number }}</span><ng-container *ngTemplateOutlet="rankMove; context: { $implicit: change(player) }" /><span class="realm-name">{{ player.realm }}</span>@if (player.guild) {<span class="guild-inline">· {{ player.guild }}</span>}</span>
                 </td>
                 <td class="guild"><span class="guild-name" [attr.title]="player.guild || null">{{ player.guild }}</span></td>
                 <td class="realm">{{ player.realm }}</td>
@@ -308,7 +308,7 @@
                 [class.up]="moved.rank > 0"
                 [title]="rankChangeLabel(moved.rank)"><span aria-hidden="true"><span class="move-arrow">{{ moved.rank > 0 ? '▲' : '▼' }}</span>{{ moved.rank > 0 ? moved.rank : -moved.rank }}</span><span class="visually-hidden">, {{ rankChangeLabel(moved.rank) }}</span></span>
             } @else if (moved.isNew) {
-              <span class="rank-new" title="New on the list since the last scan">new</span>
+              <span class="rank-new" title="New on the list since the last scan">New</span>
             }
           }
         </ng-template>

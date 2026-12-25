@@ -87,7 +87,7 @@
             <p>
               On each boss, the character's best {{ metric().toUpperCase() }} is compared to the best {{ metric().toUpperCase() }}
               any {{ roleTab().peers }} did on that boss. These relative performances are added together and averaged. The average then
-              sets the score, out of an arbitrary maximum of {{ maxScore }}: the character's score is the maximum score
+              sets the score, out of an arbitrary maximum of {{ maxScore | number }}: the character's score is the maximum score
               times their performance.
             </p>
 
@@ -96,11 +96,11 @@
               <ol>
                 <li><span>Boss 1</span><span class="help-math">10 / 100</span><strong>10%</strong></li>
                 <li><span>Boss 2</span><span class="help-math">160 / 200</span><strong>80%</strong></li>
-                <li><span>Boss 3</span><span class="help-math">300 / 1000</span><strong>30%</strong></li>
-                <li><span>Boss 4</span><span class="help-math">0 / 1000</span><strong>0%</strong></li>
+                <li><span>Boss 3</span><span class="help-math">300 / 1,000</span><strong>30%</strong></li>
+                <li><span>Boss 4</span><span class="help-math">0 / 1,000</span><strong>0%</strong></li>
               </ol>
               <p>Overall performance: (10 + 80 + 30 + 0) / 4 = <strong>30%</strong></p>
-              <p>Score: {{ maxScore }} × 0.3 = 2090.7, rounded down to <strong>2090</strong></p>
+              <p>Score: {{ maxScore | number }} × 0.3 = 2,090.7, rounded down to <strong>2,090</strong></p>
               <p class="muted">The example raid has only four bosses, and the character didn't kill the last one.</p>
             </div>
 
@@ -199,7 +199,7 @@
                 <tr>
                   <td class="rank" [style.color]="scoreColor(entry)">
                     <span class="rank-cell">
-                      <span>{{ entry.rank }}</span>
+                      <span>{{ entry.rank | number }}</span>
                       @if (change(entry); as moved) {
                         @if (moved.rank) {
                           <span
@@ -207,7 +207,7 @@
                             [class.up]="moved.rank > 0"
                             [title]="rankChangeLabel(moved.rank)"><span aria-hidden="true"><span class="move-arrow">{{ moved.rank > 0 ? '▲' : '▼' }}</span>{{ moved.rank > 0 ? moved.rank : -moved.rank }}</span><span class="visually-hidden">, {{ rankChangeLabel(moved.rank) }}</span></span>
                         } @else if (moved.isNew) {
-                          <span class="rank-new" title="New since the last scan">new</span>
+                          <span class="rank-new" title="New since the last scan">New</span>
                         }
                       }
                     </span>
@@ -229,7 +229,7 @@
                   <td class="center phone-hidden muted col-realm">{{ entry.character.realm }}</td>
                   <td class="num center strong score" [style.color]="scoreColor(entry)">
                     <span class="score-cell">
-                      <span class="score-value">{{ entry.score }}</span>
+                      <span class="score-value">{{ entry.score | number }}</span>
                       @if (change(entry)?.value; as scoreChange) {
                         <span
                           class="value-change"

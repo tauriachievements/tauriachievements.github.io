@@ -69,7 +69,7 @@ describe('SearchSuggestionsComponent', () => {
     const { element, input } = await renderSearch();
 
     expect(element.querySelector('.search-field .visually-hidden')?.textContent?.trim()).toBe('Find a guild');
-    expect(input.placeholder).toBe('Find a guild…');
+    expect(input.placeholder).toBe('Find a guild');
   });
 
   it('hands every keystroke to the page and lists the suggestions it gets back', async () => {

@@ -60,7 +60,7 @@
     background-position: center;
     background-repeat: no-repeat;
     background-size: 12px 12px;
-    transition: filter 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+    transition: filter var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) ease;
     opacity: 0.9;
 
     &:hover {

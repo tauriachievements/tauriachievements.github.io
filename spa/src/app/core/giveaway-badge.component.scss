@@ -52,7 +52,7 @@
   width: 64px;
   height: auto;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 6px rgba(90, 200, 255, 0.3));
-  transition: scale 0.18s ease;
+  transition: scale var(--dur-fast) var(--ease-out);
 }
 
 @media (hover: hover) {

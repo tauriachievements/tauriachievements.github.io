@@ -152,7 +152,7 @@
                             [class.up]="moved.rank > 0"
                             [title]="rankChangeLabel(moved.rank)"><span aria-hidden="true"><span class="move-arrow">{{ moved.rank > 0 ? '▲' : '▼' }}</span>{{ moved.rank > 0 ? moved.rank : -moved.rank }}</span><span class="visually-hidden">, {{ rankChangeLabel(moved.rank) }}</span></span>
                         } @else if (moved.isNew) {
-                          <span class="rank-new" [title]="'New since ' + changesSince()">new</span>
+                          <span class="rank-new" [title]="'New since ' + changesSince()">New</span>
                         }
                       }
                     </span>

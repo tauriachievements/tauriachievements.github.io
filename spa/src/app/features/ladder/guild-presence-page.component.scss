@@ -108,7 +108,7 @@
   color: #f0f0f0;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 
   &:hover {
     border-color: rgba(247, 181, 0, 0.35);

@@ -49,7 +49,7 @@
 }
 
 .character-heading { min-width: 0; flex: 0 1 auto; }
-.eyebrow { margin: 0; color: #bdbdbd; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.eyebrow { margin: 0; color: #bdbdbd; font-size: $size-xs; font-weight: 700; }
 
 .character-meta {
   display: flex;
@@ -111,7 +111,7 @@ td a.log-link { color: $gold; font-size: .8rem; font-weight: 600; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
-.chevron { display: inline-block; @include motion-safe { transition: transform .15s ease; } }
+.chevron { display: inline-block; @include motion-safe { transition: transform var(--dur-fast) var(--ease-out); } }
 
 tr.opens { cursor: pointer; }
 tr.open > td { border-bottom-color: transparent; }

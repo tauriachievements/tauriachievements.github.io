@@ -92,11 +92,11 @@ export class HistorySummaryComponent {
 
   formatSignedValue(value: number): string {
     if (value > 0) {
-      return `+${value.toLocaleString()}`;
+      return `+${value.toLocaleString('en-US')}`;
     }
 
     if (value < 0) {
-      return value.toLocaleString();
+      return value.toLocaleString('en-US');
     }
 
     return '0';

@@ -1,7 +1,9 @@
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { prefersReducedMotion } from './motion/motion';
 
 @Component({
+  imports: [DecimalPipe],
   selector: 'app-pager',
   templateUrl: './pager.component.html',
   styleUrl: './pager.component.scss',

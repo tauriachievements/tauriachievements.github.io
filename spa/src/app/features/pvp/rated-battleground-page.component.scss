@@ -297,7 +297,7 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color .15s ease, background-color .15s ease;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 
   &:hover { background: $surface-raised; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: -2px; }

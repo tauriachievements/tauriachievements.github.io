@@ -37,8 +37,8 @@
             <input
               type="text"
               class="slot-search-input"
-              placeholder="Search character A"
-              aria-label="Search character A"
+              placeholder="Find character A"
+              aria-label="Find character A"
               [value]="searchA()"
               (input)="onSearch('a', $any($event.target).value)" />
             @if (suggestionsA().length > 0) {
@@ -82,8 +82,8 @@
             <input
               type="text"
               class="slot-search-input"
-              placeholder="Search character B"
-              aria-label="Search character B"
+              placeholder="Find character B"
+              aria-label="Find character B"
               [value]="searchB()"
               (input)="onSearch('b', $any($event.target).value)" />
             @if (suggestionsB().length > 0) {

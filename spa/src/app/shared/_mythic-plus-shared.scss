@@ -95,7 +95,7 @@ $week-tyrannical-over-time: #998572;
     border-top: 5px solid transparent;
     border-bottom: 5px solid transparent;
     border-left: 6px solid currentColor;
-    transition: transform .15s ease;
+    transition: transform var(--dur-fast) var(--ease-out);
   }
 
   .expanded .caret { transform: rotate(90deg); }
@@ -141,7 +141,7 @@ $week-tyrannical-over-time: #998572;
 
   @include motion-safe {
     &.glide-ready::before {
-      transition: transform 460ms var(--ease-spring), width 460ms var(--ease-spring), height 460ms var(--ease-spring);
+      transition: transform var(--dur-slow) var(--ease-spring), width var(--dur-slow) var(--ease-spring), height var(--dur-slow) var(--ease-spring);
     }
 
     > button { transition: color var(--dur) ease; }
@@ -170,7 +170,7 @@ $week-tyrannical-over-time: #998572;
 
   @include motion-safe {
     &.glide-ready::after {
-      transition: transform 520ms var(--ease-spring), width 520ms var(--ease-spring), height 520ms var(--ease-spring);
+      transition: transform var(--dur-slow) var(--ease-spring), width var(--dur-slow) var(--ease-spring), height var(--dur-slow) var(--ease-spring);
     }
   }
 }
@@ -191,7 +191,7 @@ $week-tyrannical-over-time: #998572;
   }
 
   @include motion-safe {
-    &::before { transition: opacity var(--dur) ease, scale 420ms var(--ease-spring); }
+    &::before { transition: opacity var(--dur) ease, scale var(--dur) var(--ease-spring); }
   }
 }
 
@@ -233,7 +233,7 @@ $week-tyrannical-over-time: #998572;
 
     @if $lift {
       @include motion-safe {
-        transition: transform 420ms var(--ease-spring), box-shadow var(--dur) ease, border-color var(--dur-fast) ease;
+        transition: transform var(--dur) var(--ease-spring), box-shadow var(--dur) ease, border-color var(--dur-fast) ease;
 
         &:hover { box-shadow: 0 16px 40px rgba(0, 0, 0, .6); transform: translateY(-2px); }
       }
@@ -293,7 +293,7 @@ $week-tyrannical-over-time: #998572;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity .12s ease;
+  transition: opacity var(--dur-fast) ease;
   @include tooltip-pop;
 
   strong { color: $text-primary; font-size: $size-md; }
@@ -383,7 +383,7 @@ $week-tyrannical-over-time: #998572;
   &:focus { border-color: $gold; outline: none; }
 }
 
-@mixin new-tag { color: $gold; font-size: $size-xs; font-weight: $weight-bold; letter-spacing: .04em; text-transform: uppercase; }
+@mixin new-tag { color: $gold; font-size: $size-xs; font-weight: $weight-bold; }
 
 @mixin back-link {
   .back-link {
@@ -416,7 +416,7 @@ $week-tyrannical-over-time: #998572;
   font-weight: $weight-bold;
   text-decoration: none;
   white-space: nowrap;
-  transition: color .15s ease, border-color .15s ease;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 
   &:hover { border-color: rgba($gold, .45); color: $text-primary; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
@@ -445,9 +445,7 @@ $week-tyrannical-over-time: #998572;
   color: $bad;
   font-size: $size-xs;
   font-weight: $weight-bold;
-  letter-spacing: .04em;
   line-height: 1.4;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 

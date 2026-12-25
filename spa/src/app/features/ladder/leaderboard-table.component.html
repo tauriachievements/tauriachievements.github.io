@@ -17,7 +17,7 @@
         <th>Realm</th>
         <th>Guild</th>
         <th>Character<br />achievements</th>
-        <th>Account wide<br />achievements</th>
+        <th>Account-wide<br />achievements</th>
         <th>Honorable kills</th>
         <th>Time played</th>
         <th>Item level</th>
@@ -32,7 +32,7 @@
           [class.is-expanded]="isExpanded(player)"
           (click)="onRowClick($event, player)">
           <td>
-            <span class="rank-text">{{ player.rank }}</span>
+            <span class="rank-text">{{ player.rank | number }}</span>
             <button
               type="button"
               class="row-toggle"
@@ -41,7 +41,7 @@
               [attr.aria-controls]="getDetailsId(player)"
               [attr.aria-label]="(isExpanded(player) ? 'Hide' : 'Show') + ' details for ' + player.name"
               (click)="togglePlayerDetails(player)">
-              {{ player.rank }}
+              {{ player.rank | number }}
               <svg class="row-toggle-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
                 <path d="M2.5 4.5 6 8l3.5-3.5" />
               </svg>

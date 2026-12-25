@@ -1,6 +1,6 @@
 <main class="guild-page">
   <a class="back-link" routerLink="/mythic-plus" [queryParams]="{ view: 'players' }">
-    <span aria-hidden="true">‹</span> Back to the M+ Leaderboard
+    <span aria-hidden="true">‹</span> Back to the M+ leaderboard
   </a>
 
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['hero', 'switch:2', 'icons:10', 'toolbar:3', 'rows:12']" loadingText="Charging the keystones..." (retry)="loadData()" />
@@ -159,7 +159,7 @@
             <span class="visually-hidden">Search members by name</span>
             <input
               type="search"
-              placeholder="Search member..."
+              placeholder="Find a member"
               autocomplete="off"
               enterkeyhint="search"
               [value]="search()"

@@ -35,7 +35,7 @@ function player(name: string, overrides: Partial<ArenaPlayer> = {}): ArenaPlayer
 describe('ARENA_RATING_OPTIONS', () => {
   it('offers every player, then each rating floor from 1500 to 2500', () => {
     expect(ARENA_RATING_OPTIONS.map(option => option.label))
-      .toEqual(['All', '1500+', '1750+', '2000+', '2200+', '2500+']);
+      .toEqual(['All', '1,500+', '1,750+', '2,000+', '2,200+', '2,500+']);
     expect(ARENA_RATING_OPTIONS.map(option => option.value))
       .toEqual([undefined, 1500, 1750, 2000, 2200, 2500]);
   });
@@ -108,24 +108,24 @@ describe('arenaStatsSubtitle', () => {
     expect(arenaStatsSubtitle({ bracket: '2v2', total: 844 }))
       .toBe('Rated 2v2 arena · All roles · All ratings · 844 characters · Grouped by popularity');
     expect(arenaStatsSubtitle({ bracket: '3v3', ratingFloor: 2000, role: 'healer', total: 1 }))
-      .toBe('Rated 3v3 arena · Healer · Current rating 2000+ · 1 character · Grouped by popularity');
+      .toBe('Rated 3v3 arena · Healer · Current rating 2,000+ · 1 character · Grouped by popularity');
   });
 });
 
 describe('arenaRaceContext', () => {
   it('names the bracket, and the rating floor when one is set', () => {
     expect(arenaRaceContext('2v2')).toBe('Rated 2v2 arena');
-    expect(arenaRaceContext('3v3', 1750)).toBe('Rated 3v3 arena · Current rating 1750+');
+    expect(arenaRaceContext('3v3', 1750)).toBe('Rated 3v3 arena · Current rating 1,750+');
   });
 });
 
 describe('arenaStatsEmptyText', () => {
   it('says nobody holds the rating yet', () => {
-    expect(arenaStatsEmptyText('3v3', 2500)).toBe('Nobody in 3v3 is rated 2500 or higher right now.');
+    expect(arenaStatsEmptyText('3v3', 2500)).toBe('Nobody in 3v3 is rated 2,500 or higher right now.');
   });
 
   it('names the role when one is picked', () => {
-    expect(arenaStatsEmptyText('3v3', 2200, 'tank')).toBe('No Tank players in 3v3 are rated 2200 or higher right now.');
+    expect(arenaStatsEmptyText('3v3', 2200, 'tank')).toBe('No Tank players in 3v3 are rated 2,200 or higher right now.');
     expect(arenaStatsEmptyText('2v2', undefined, 'melee')).toBe('No Melee DPS players are on the 2v2 ladder yet.');
   });
 

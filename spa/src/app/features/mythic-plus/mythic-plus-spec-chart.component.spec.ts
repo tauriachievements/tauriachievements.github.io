@@ -47,6 +47,19 @@ describe('MythicPlusSpecChartComponent', () => {
     expect(chart.popularity().total).toBe(1);
   });
 
+  it('writes the runs and player slots with thousands separators', async () => {
+    await TestBed.configureTestingModule({ imports: [MythicPlusSpecChartComponent], providers: [FilterDropdownCoordinatorService] }).compileComponents();
+    const fixture = TestBed.createComponent(MythicPlusSpecChartComponent);
+    fixture.componentRef.setInput('runs', Array.from({ length: 1200 }, (_, index) => run(`r${index}`, 10, 'Restoration')));
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.subtitle()).toContain('1,200 player slots from 1,200 runs');
+    const bar = [...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('.bar-slot')]
+      .find(slot => slot.getAttribute('aria-label')?.includes('Restoration Druid'));
+    expect(bar?.getAttribute('aria-label')).toContain('1,200 of 1,200 player slots');
+    expect(bar?.querySelector('.tooltip-meta')?.textContent).toBe('1,200 of 1,200 player slots');
+  });
+
   it('resets role, key level and count mode in one click', async () => {
     await TestBed.configureTestingModule({ imports: [MythicPlusSpecChartComponent], providers: [FilterDropdownCoordinatorService] }).compileComponents();
     const fixture = TestBed.createComponent(MythicPlusSpecChartComponent);
@@ -100,7 +113,7 @@ describe('MythicPlusSpecChartComponent', () => {
     views[1].click();
     fixture.detectChanges();
     expect(chart.view()).toBe('performance');
-    expect(element.querySelector('h2')?.textContent).toContain('Spec Performance');
+    expect(element.querySelector('h2')?.textContent).toContain('Spec performance');
     expect(element.querySelector('[aria-label="How characters are counted"]')).toBeNull();
     expect(chart.plot().groups[0].className).toBe('Druid');
     expect(chart.plot().groups[0].specs[0]).toMatchObject({ spec: 'Restoration', valueLabel: '350' });

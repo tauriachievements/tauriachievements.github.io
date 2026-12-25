@@ -79,7 +79,7 @@
         <div class="toolbar" #leaderboard>
           <div class="toolbar-title">
             <h2>{{ selectedDungeon()?.name ?? 'All dungeons' }}</h2>
-            <span>Page {{ currentPage() }} of {{ totalPages() }} · {{ resultCount() | number }} {{ resultUnit() }}</span>
+            <span>Page {{ currentPage() | number }} of {{ totalPages() | number }} · {{ resultCount() | number }} {{ resultUnit() }}</span>
           </div>
           <div class="toolbar-actions">
             @if (view() === 'guilds') {
@@ -241,7 +241,7 @@
               <span class="visually-hidden">{{ view() === 'guilds' ? 'Search by guild name' : 'Search by player name' }}</span>
               <input
                 type="search"
-                [placeholder]="view() === 'guilds' ? 'Search guild...' : 'Search player...'"
+                [placeholder]="view() === 'guilds' ? 'Find a guild' : 'Find a character'"
                 autocomplete="off"
                 enterkeyhint="search"
                 [value]="search()"

@@ -129,7 +129,7 @@
                           @default {
                             <strong>{{ spec.valueLabel }}</strong>
                             <span>{{ spec.spec }} {{ group.className }}</span>
-                            <span class="tooltip-meta">{{ spec.count }} of {{ popularity().total }} {{ unitLabel() }}</span>
+                            <span class="tooltip-meta">{{ spec.count | number }} of {{ popularity().total | number }} {{ unitLabel() }}</span>
                           }
                         }
                       </span>

@@ -93,7 +93,7 @@ export class MythicPlusSpecChartComponent {
   readonly plot = computed<SpecChart<SpecBar>>(() =>
     this.view() === 'performance' ? performanceChart(this.performance()) : popularityChart(this.popularity()));
 
-  readonly title = computed(() => this.view() === 'performance' ? 'Spec Performance' : 'Spec Popularity');
+  readonly title = computed(() => this.view() === 'performance' ? 'Spec performance' : 'Spec popularity');
 
   readonly unitLabel = computed(() => this.countMode() === 'characters' ? 'characters' : 'player slots');
 
@@ -128,7 +128,7 @@ export class MythicPlusSpecChartComponent {
       role,
       keys,
       this.countMode() === 'characters' ? 'Unique characters' : 'All runs',
-      `${total} ${this.unitLabel()} from ${runCount} ${runCount === 1 ? 'run' : 'runs'}`,
+      `${total.toLocaleString('en-US')} ${this.unitLabel()} from ${runCount.toLocaleString('en-US')} ${runCount === 1 ? 'run' : 'runs'}`,
       'Grouped by popularity'
     ].join(' · ');
   });
@@ -142,6 +142,6 @@ export class MythicPlusSpecChartComponent {
     if (this.view() === 'performance') {
       return spec.count ? `${name}: score ${spec.valueLabel}. ${this.scoreSample(spec)}` : `${name}: nobody played it`;
     }
-    return `${name}: ${spec.valueLabel}, ${spec.count} of ${this.popularity().total} ${this.unitLabel()}`;
+    return `${name}: ${spec.valueLabel}, ${spec.count.toLocaleString('en-US')} of ${this.popularity().total.toLocaleString('en-US')} ${this.unitLabel()}`;
   }
 }

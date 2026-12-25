@@ -6,7 +6,7 @@
           <div class="player-card" (click)="openProfile(row)">
             <span class="card-rank" [style.color]="row.color">
               <span class="rank-metric">
-                <span><span class="visually-hidden">Rank </span>{{ row.rank }}</span>
+                <span><span class="visually-hidden">Rank </span>{{ row.rank | number }}</span>
                 @if (row.change?.rank; as rankChange) {
                   <span
                     class="rank-change"
@@ -18,7 +18,7 @@
                   </span>
                 }
                 @if (row.newSinceLastScan) {
-                  <span class="player-new" title="New since the last scan">new</span>
+                  <span class="player-new" title="New since the last scan">New</span>
                 }
               </span>
             </span>
@@ -91,7 +91,7 @@
                 <span class="visually-hidden">. {{ scoreChangeLabel(scoreChange) }}</span>
               }
               @if (row.newSinceLastScan) {
-                <span class="player-new" title="New since the last scan">new</span>
+                <span class="player-new" title="New since the last scan">New</span>
               }
             </span>
           </div>
@@ -131,7 +131,7 @@
             (click)="openProfile(row)">
             <td class="col-rank" [style.color]="row.color">
               <span class="rank-metric">
-                <span class="metric-value">{{ row.rank }}</span>
+                <span class="metric-value">{{ row.rank | number }}</span>
                 @if (row.change?.rank; as rankChange) {
                   <span
                     class="rank-change"
@@ -143,7 +143,7 @@
                   </span>
                 }
                 @if (row.newSinceLastScan) {
-                  <span class="player-new" title="New since the last scan">new</span>
+                  <span class="player-new" title="New since the last scan">New</span>
                 }
               </span>
             </td>
@@ -186,7 +186,7 @@
                     class="overall-link"
                     routerLink="/mythic-plus"
                     [queryParams]="overall.queryParams"
-                    [title]="'#' + overall.rank + ' on the whole leaderboard. Show it there'"
+                    [title]="'#' + (overall.rank | number) + ' on the whole leaderboard. Show it there'"
                     (click)="$event.stopPropagation()">#{{ overall.rank | number }}</a>
                 }
               </td>
@@ -230,7 +230,7 @@
                   <span class="visually-hidden">. {{ scoreChangeLabel(scoreChange) }}</span>
                 }
                 @if (row.newSinceLastScan) {
-                  <span class="player-new" title="New since the last scan">new</span>
+                  <span class="player-new" title="New since the last scan">New</span>
                 }
               </span>
             </td>

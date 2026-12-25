@@ -29,6 +29,12 @@ describe('PagerComponent', () => {
     expect(button('Last').disabled).toBe(false);
   });
 
+  it('writes the page numbers with thousands separators', async () => {
+    const { element } = await renderPager({ page: 1200, pages: 2822, count: '141,055 runs' });
+
+    expect(element.querySelector('.pager-status')?.textContent?.trim()).toBe('Page 1,200 of 2,822 · 141,055 runs');
+  });
+
   it('disables every button when there is one page', async () => {
     const { element } = await renderPager({ page: 1, pages: 1 });
 

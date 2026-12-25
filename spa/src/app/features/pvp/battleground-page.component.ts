@@ -32,7 +32,7 @@ interface BattlegroundStartGroup {
 
 const BATTLEGROUND_ERA_OPTIONS: ReadonlyArray<{ value: BattlegroundEra; label: string }> = [
   { value: 'legion', label: 'Legion' },
-  { value: 'wod-prepatch', label: 'WoD Prepatch' }
+  { value: 'wod-prepatch', label: 'WoD prepatch' }
 ];
 
 @Component({

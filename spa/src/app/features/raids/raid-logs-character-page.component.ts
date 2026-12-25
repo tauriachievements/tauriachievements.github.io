@@ -328,14 +328,14 @@ export class RaidLogsCharacterPageComponent {
       { label: 'Bosses killed', value: `${killed.length}/${rows.length}`, note: `${this.appearances().length} kills` },
       {
         label: `${ROLE_FILTER_LABELS[this.scoreRole()]} score`,
-        value: score ? String(score.score) : '-',
+        value: score ? score.score.toLocaleString('en-US') : '-',
         note: score
-          ? `#${score.rank} of ${this.scores().length.toLocaleString('en-US')} ${byClass ? 'among all players' : 'on the leaderboard'}`
+          ? `#${score.rank.toLocaleString('en-US')} of ${this.scores().length.toLocaleString('en-US')} ${byClass ? 'among all players' : 'on the leaderboard'}`
           : unranked
       },
       {
         label: `Best ${this.metric() === 'hps' ? 'healing' : 'damage'} rank`,
-        value: bestRank ? `#${bestRank.rank}` : '-',
+        value: bestRank ? `#${bestRank.rank?.toLocaleString('en-US')}` : '-',
         note: bestRank
           ? `${bestRank.boss.shortName}, of ${bestRank.ranked.toLocaleString('en-US')}${narrowed ? ` ${this.comparedPlural()}` : ''}`
           : unranked

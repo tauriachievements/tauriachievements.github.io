@@ -64,12 +64,12 @@ export class LeaderboardTableComponent {
       delta !== 0 ? { label, value, delta: formattedDelta, deltaClass: this.getDeltaClass(delta) } : { label, value };
 
     return [
-      metric('Character achievements', player.achievementPoints.toLocaleString(), player.achievementPointsDelta, this.formatSignedValue(player.achievementPointsDelta)),
-      metric('Account wide achievements', this.formatAchievementsTotal(player), this.showAchievementsTotalDelta(player) ? player.achievementsTotalDelta : 0, this.formatSignedValue(player.achievementsTotalDelta)),
-      metric('Honorable kills', player.honorableKills.toLocaleString(), player.honorableKillsDelta, this.formatSignedValue(player.honorableKillsDelta)),
+      metric('Character achievements', player.achievementPoints.toLocaleString('en-US'), player.achievementPointsDelta, this.formatSignedValue(player.achievementPointsDelta)),
+      metric('Account-wide achievements', this.formatAchievementsTotal(player), this.showAchievementsTotalDelta(player) ? player.achievementsTotalDelta : 0, this.formatSignedValue(player.achievementsTotalDelta)),
+      metric('Honorable kills', player.honorableKills.toLocaleString('en-US'), player.honorableKillsDelta, this.formatSignedValue(player.honorableKillsDelta)),
       metric('Time played', this.formatPlayedTime(player), player.playedTimeDelta, this.formatPlayedTimeDelta(player)),
-      metric('Item level', player.ilvl.toLocaleString(undefined, { maximumFractionDigits: 2 }), 0, ''),
-      metric('Appearances', player.appearanceCount.toLocaleString(), player.appearanceCountDelta, this.formatSignedValue(player.appearanceCountDelta)),
+      metric('Item level', player.ilvl.toLocaleString('en-US', { maximumFractionDigits: 2 }), 0, ''),
+      metric('Appearances', player.appearanceCount.toLocaleString('en-US'), player.appearanceCountDelta, this.formatSignedValue(player.appearanceCountDelta)),
       metric('Mounts', this.formatMountCount(player), this.showMountDelta(player) ? player.mountCountDelta : 0, this.formatSignedValue(player.mountCountDelta))
     ];
   }
@@ -103,7 +103,7 @@ export class LeaderboardTableComponent {
   }
 
   formatMountCount(player: LadderPlayerView): string {
-    return this.hasMountCountValue(player) ? player.mountCount.toLocaleString() : '-';
+    return this.hasMountCountValue(player) ? player.mountCount.toLocaleString('en-US') : '-';
   }
 
   showMountDelta(player: LadderPlayerView): boolean {
@@ -135,7 +135,7 @@ export class LeaderboardTableComponent {
   }
 
   formatAchievementsTotal(player: LadderPlayerView): string {
-    return this.hasAchievementsTotalValue(player) ? player.achievementsTotal.toLocaleString() : '-';
+    return this.hasAchievementsTotalValue(player) ? player.achievementsTotal.toLocaleString('en-US') : '-';
   }
 
   getAchievementsTotalValueTitle(player: LadderPlayerView): string {
@@ -172,11 +172,11 @@ export class LeaderboardTableComponent {
 
   formatSignedValue(value: number): string {
     if (value > 0) {
-      return `+${value.toLocaleString()}`;
+      return `+${value.toLocaleString('en-US')}`;
     }
 
     if (value < 0) {
-      return value.toLocaleString();
+      return value.toLocaleString('en-US');
     }
 
     return '0';
@@ -330,11 +330,11 @@ export class LeaderboardTableComponent {
     const rankLabel = Math.abs(rankDelta) === 1 ? 'rank' : 'ranks';
 
     if (rankDelta > 0) {
-      return `${playerName} climbed ${rankDelta.toLocaleString()} ${rankLabel}`;
+      return `${playerName} climbed ${rankDelta.toLocaleString('en-US')} ${rankLabel}`;
     }
 
     if (rankDelta < 0) {
-      return `${playerName} dropped ${Math.abs(rankDelta).toLocaleString()} ${rankLabel}`;
+      return `${playerName} dropped ${Math.abs(rankDelta).toLocaleString('en-US')} ${rankLabel}`;
     }
 
     return `${playerName} had no rank change`;

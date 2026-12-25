@@ -131,11 +131,11 @@ export function performanceChart<T>(performance: SpecPerformanceSummary<T>): Spe
       className: group.className,
       color: group.color,
       classIcon: getClassIconPath(group.classId),
-      valueLabel: group.count ? String(group.score) : '-',
+      valueLabel: group.count ? group.score.toLocaleString('en-US') : '-',
       specs: group.specs.map((spec, index) => ({
         ...spec,
         heightPercent: (spec.score / top) * 100,
-        valueLabel: String(spec.score),
+        valueLabel: spec.score.toLocaleString('en-US'),
         showValue: index === 0 && spec.count > 0
       }))
     }))

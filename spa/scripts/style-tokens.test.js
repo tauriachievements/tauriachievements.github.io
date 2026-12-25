@@ -203,3 +203,53 @@ test("no template holds an emoji", () => {
   );
   assert.deepEqual(emoji, []);
 });
+
+const FESTIVE_OR_JOKE_LOOK = [
+  "app/features/christmas-giveaway/",
+  "app/features/hall-of-fame/ap-chest-looters-page.component.scss",
+];
+
+const MOVEMENT = /^(?:transform|translate|scale|rotate|width|height|left|top)\b/;
+
+function transitions() {
+  return ["app", "scss"]
+    .flatMap((folder) => filesUnder(folder, ".scss"))
+    .filter((file) => !ARTWORK.includes(file))
+    .flatMap((file) =>
+      [...read(file).matchAll(/(?:^|[\s;{])transition:\s*([^;}]+)/gm)]
+        .flatMap(([, value]) => value.split(","))
+        .map((value) => ({ file, value: value.trim().replace(/\s+/g, " ") }))
+    )
+    .filter(({ value }) => value !== "none");
+}
+
+const described = ({ file, value }) => `${file}: ${value}`;
+
+test("a transition names the property it animates", () => {
+  assert.deepEqual(transitions().filter(({ value }) => /^(?:all\b|[\d.]|var\()/.test(value)).map(described), []);
+});
+
+test("a transition takes its duration from the motion tokens, and movement its easing too", () => {
+  const ownDuration = transitions().filter(({ value }) => !/ (?:var\(--dur(?:-fast|-slow)?\)|0s)(?: |$)/.test(value));
+  assert.deepEqual(ownDuration.map(described), []);
+  const ownEasing = transitions().filter(({ value }) => MOVEMENT.test(value) && !value.includes("var(--ease-"));
+  assert.deepEqual(ownEasing.map(described), []);
+});
+
+test("every number is formatted for one locale, not the visitor's", () => {
+  const visitorLocale = filesUnder("app", ".ts").flatMap((file) =>
+    [...read(file).matchAll(/toLocaleString\((?:\)|undefined)|NumberFormat\((?:\)|undefined)/g)].map(([call]) => `${file}: ${call}`)
+  );
+  assert.deepEqual(visitorLocale, []);
+});
+
+test("labels are in sentence case, apart from initials and the festive and joke pages", () => {
+  const capitals = filesUnder("app", ".scss")
+    .filter((file) => !FESTIVE_OR_JOKE_LOOK.some((path) => file.startsWith(path)))
+    .flatMap((file) =>
+      rules(read(file))
+        .filter(({ selector, own }) => /text-transform:\s*uppercase/.test(own) && !/(\.crest|::first-letter)$/.test(selector))
+        .map(({ selector }) => `${file}: ${selector}`)
+    );
+  assert.deepEqual(capitals, []);
+});

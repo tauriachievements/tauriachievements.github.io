@@ -43,18 +43,18 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     label: 'Ladder',
     pages: [
       { label: 'Players', path: '/' },
-      { label: 'Top Gainers', tab: 'Movers', path: '/top-gainers' },
-      { label: 'Played Since Legion', tab: 'Playtime', path: '/played-since-legion' },
+      { label: 'Top gainers', tab: 'Movers', path: '/top-gainers' },
+      { label: 'Played since Legion', tab: 'Playtime', path: '/played-since-legion' },
       { label: 'Compare', path: '/compare' },
-      { label: 'Guild Rankings', tab: 'Guilds', path: '/guilds' }
+      { label: 'Guild rankings', tab: 'Guilds', path: '/guilds' }
     ]
   },
   {
     id: 'achievements',
     label: 'Achievements',
     pages: [
-      { label: 'Rare Achievements', tab: 'Browse', path: '/rare-achievements' },
-      { label: 'New Rare Characters', tab: 'New Discoveries', path: '/new-rare-characters' }
+      { label: 'Rare achievements', tab: 'Browse', path: '/rare-achievements' },
+      { label: 'New rare characters', tab: 'New discoveries', path: '/new-rare-characters' }
     ]
   },
   {
@@ -62,9 +62,9 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     label: 'PvP',
     pages: [
       { label: 'Arena', path: '/arena', characterSection: 'pvp' },
-      { label: 'Arena Statistics', tab: 'Arena Stats', path: '/arena/stats' },
-      { label: 'Battlegrounds', tab: 'BG Activity', path: '/battleground' },
-      { label: 'Rated Battlegrounds', tab: 'Rated BG', path: '/rated-battleground' }
+      { label: 'Arena statistics', tab: 'Arena stats', path: '/arena/stats' },
+      { label: 'Battlegrounds', tab: 'BG activity', path: '/battleground' },
+      { label: 'Rated battlegrounds', tab: 'Rated BG', path: '/rated-battleground' }
     ]
   },
   groupedSection({
@@ -73,23 +73,23 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     groups: [
       {
         id: 'raid-logs-rankings',
-        label: 'Logs & Rankings',
+        label: 'Logs & rankings',
         pages: [
           {
-            label: 'Raid Logs',
+            label: 'Raid logs',
             tab: 'Logs',
             path: '/raid-logs',
             includes: ['/raid-logs/boss', '/raid-logs/log', '/raid-logs/run', '/raid-logs/invalid']
           },
           {
-            label: 'Guild Progression',
+            label: 'Guild progression',
             tab: 'Guilds',
             path: '/raid-logs/guilds',
             includes: ['/raid-logs/guild']
           },
-          { label: 'Fastest Clears', tab: 'Clears', path: '/raid-logs/clears' },
+          { label: 'Fastest clears', tab: 'Clears', path: '/raid-logs/clears' },
           {
-            label: 'Character Rankings',
+            label: 'Character rankings',
             tab: 'Rankings',
             path: '/raid-logs/leaderboard',
             characterSection: 'raids'
@@ -101,40 +101,40 @@ export const NAV_SECTIONS: readonly NavSection[] = [
         label: 'Analytics',
         pages: [
           {
-            label: 'Raid Statistics',
+            label: 'Raid statistics',
             tab: 'Statistics',
             path: '/raid-logs/stats',
             queryParams: { difficulty: 'mythic' }
           },
-          { label: 'Tier List', path: '/raid-logs/tier-list', queryParams: { difficulty: 'mythic' } },
+          { label: 'Tier list', path: '/raid-logs/tier-list', queryParams: { difficulty: 'mythic' } },
           {
-            label: 'Damage & Healing',
+            label: 'Damage & healing',
             tab: 'DPS & HPS',
             path: '/raid-logs/damage-healing',
             queryParams: { difficulty: 'mythic' }
           },
           {
-            label: 'Talent Analytics',
+            label: 'Talent analytics',
             tab: 'Talents',
             path: '/raid-logs/talents',
             queryParams: { difficulty: 'mythic' }
           },
           {
-            label: 'Trinket Analytics',
+            label: 'Trinket analytics',
             tab: 'Trinkets',
             path: '/raid-logs/trinkets',
             queryParams: { difficulty: 'mythic' }
           },
-          { label: 'Trait Analytics', tab: 'Traits', path: '/raid-logs/traits' }
+          { label: 'Trait analytics', tab: 'Traits', path: '/raid-logs/traits' }
         ]
       },
       {
         id: 'raid-races',
-        label: 'Realm First Race',
+        label: 'Realm first race',
         pages: [
-          { label: 'Race to Trial of Valor', tab: 'ToV Race', path: '/trial-of-valor' },
-          { label: 'Race to Emerald Nightmare', tab: 'EN Race', path: '/emerald-nightmare' },
-          { label: 'Realm First History', tab: 'History', path: '/raid-history' }
+          { label: 'Race to Trial of Valor', tab: 'ToV race', path: '/trial-of-valor' },
+          { label: 'Race to Emerald Nightmare', tab: 'EN race', path: '/emerald-nightmare' },
+          { label: 'Realm first history', tab: 'History', path: '/raid-history' }
         ]
       }
     ]
@@ -150,31 +150,31 @@ export const NAV_SECTIONS: readonly NavSection[] = [
         characterSection: 'mythic-plus'
       },
       { label: 'Statistics', tab: 'Activity', path: '/mythic-plus/stats' },
-      { label: 'Tier List', path: '/mythic-plus/tier-list' },
+      { label: 'Tier list', path: '/mythic-plus/tier-list' },
       { label: 'Records', path: '/mythic-plus/records' },
       { label: 'Addon', path: '/legion-key-history-addon' }
     ]
   },
   {
     id: 'realm-stats',
-    label: 'Realm Stats',
+    label: 'Realm stats',
     pages: [
-      { label: 'Realm Stats', path: '/stats' }
+      { label: 'Realm stats', path: '/stats' }
     ]
   },
   {
     id: 'hall-of-fame',
     label: 'Hall of Fame',
     pages: [
-      { label: 'Season Champions', tab: 'Champions', path: '/hall-of-fame' },
-      { label: 'AP Chest Looters', path: '/ap-chest-looters', tag: 'Archive' }
+      { label: 'Season champions', tab: 'Champions', path: '/hall-of-fame' },
+      { label: 'AP chest looters', path: '/ap-chest-looters', tag: 'Archive' }
     ]
   },
   {
     id: 'christmas-giveaway',
     label: 'Giveaway',
     pages: [
-      { label: 'Christmas Giveaway', path: '/christmas-giveaway' }
+      { label: 'Christmas giveaway', path: '/christmas-giveaway' }
     ]
   }
 ];

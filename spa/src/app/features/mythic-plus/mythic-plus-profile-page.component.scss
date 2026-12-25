@@ -211,10 +211,9 @@ button.spec-pill {
   display: inline-block;
   margin-left: 5px;
   color: $gold;
-  font-size: .67rem;
+  font-size: $size-xs;
   font-weight: 700;
   line-height: 1;
-  text-transform: uppercase;
 }
 
 .profile-actions {
@@ -290,7 +289,7 @@ button.spec-pill {
   &:focus-visible { outline: 2px solid $gold; outline-offset: -2px; }
 }
 
-.rank-scope { color: #9a9a9a; font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; grid-area: scope; }
+.rank-scope { color: #9a9a9a; font-size: $size-xs; font-weight: 700; grid-area: scope; }
 .rank-value {
   display: flex;
   min-width: 0;

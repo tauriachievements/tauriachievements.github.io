@@ -461,7 +461,7 @@ describe('MythicPlusPageComponent seasons', () => {
   it('opens a shared performance chart link', async () => {
     const { element } = await open('/mythic-plus?chart=performance');
 
-    expect(element.querySelector('.spec-chart h2')?.textContent).toContain('Spec Performance');
+    expect(element.querySelector('.spec-chart h2')?.textContent).toContain('Spec performance');
     expect(element.querySelector('.spec-chart .view-filter button[aria-pressed="true"]')?.textContent?.trim())
       .toBe('Performance');
   });
@@ -659,7 +659,7 @@ describe('MythicPlusPageComponent guilds', () => {
       .toEqual(['Score', 'Highest key', 'Most runs', 'Runs', 'Players', 'Guilds']);
     expect([...element.querySelectorAll('#mythic-plus-filters [id$="Trigger"]')].map(node => node.id))
       .toEqual(['mythicPlusRealmTrigger']);
-    expect(element.querySelector<HTMLInputElement>('.player-search input')?.placeholder).toBe('Search guild...');
+    expect(element.querySelector<HTMLInputElement>('.player-search input')?.placeholder).toBe('Find a guild');
     expect(texts(element, 'app-mythic-plus-guilds-list .guild-name')).toEqual(['Gone', 'Outlaws', 'Miracle']);
   });
 

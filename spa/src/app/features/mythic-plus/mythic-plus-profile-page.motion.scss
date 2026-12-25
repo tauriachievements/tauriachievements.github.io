@@ -34,7 +34,7 @@
   .profile-crest { animation: mp-fade-in 280ms ease backwards; }
 
   .profile-crest img {
-    transition: scale 420ms var(--ease-spring), translate 420ms var(--ease-spring);
+    transition: scale var(--dur) var(--ease-spring), translate var(--dur) var(--ease-spring);
     animation: mp-crest-in 680ms var(--ease-spring) backwards;
   }
 
@@ -73,7 +73,7 @@
 
 @include motion-safe {
   .teammate { transition: background-color var(--dur-fast) ease; }
-  .teammate-icon { transition: filter var(--dur) ease, scale 380ms var(--ease-spring); }
+  .teammate-icon { transition: filter var(--dur) ease, scale var(--dur) var(--ease-spring); }
 }
 
 @include motion-safe {

@@ -102,7 +102,7 @@
                 tabindex="0"
                 appTapTooltip
                 [class.empty]="!bar.count"
-                [attr.aria-label]="bar.band.label + ' traits: ' + (bar.adjusted === undefined ? 'no kills' : formatRelative(bar.adjusted) + ' of the median over ' + bar.count + ' kills')">
+                [attr.aria-label]="bar.band.label + ' traits: ' + (bar.adjusted === undefined ? 'no kills' : formatRelative(bar.adjusted) + ' of the median over ' + (bar.count | number) + ' kills')">
                 <span class="curve-half up">
                   @if (bar.direction === 'up') {
                     <span class="curve-bar" [style.height.%]="bar.size"></span>
@@ -113,7 +113,7 @@
                     <span class="curve-bar" [style.height.%]="bar.size"></span>
                   }
                 </span>
-                <span class="curve-value">{{ bar.adjusted === undefined ? 'â€“' : formatGain(bar.adjusted - 1) }}</span>
+                <span class="curve-value">{{ bar.adjusted === undefined ? '–' : formatGain(bar.adjusted - 1) }}</span>
                 <span class="curve-label">{{ bar.band.label }}</span>
                 @if (bar.count) {
                   <span class="curve-tip" aria-hidden="true">
@@ -155,9 +155,9 @@
                         class="heat-cell"
                         [class.thin]="cell.count < minCellSamples"
                         [style.background]="relativeColor(cell.average)"
-                        [attr.aria-label]="row.band.label + ' traits, ' + grid().itemLevels[$index].label + ' item level: ' + formatRelative(cell.average) + ' of the median over ' + cell.count + (cell.count === 1 ? ' kill' : ' kills')"
-                        [title]="cell.count + (cell.count === 1 ? ' kill' : ' kills')">
-                        {{ formatRelative(cell.average) }}<small>{{ cell.count }}</small>
+                        [attr.aria-label]="row.band.label + ' traits, ' + grid().itemLevels[$index].label + ' item level: ' + formatRelative(cell.average) + ' of the median over ' + (cell.count | number) + (cell.count === 1 ? ' kill' : ' kills')"
+                        [title]="(cell.count | number) + (cell.count === 1 ? ' kill' : ' kills')">
+                        {{ formatRelative(cell.average) }}<small>{{ cell.count | number }}</small>
                       </td>
                     } @else {
                       <td class="heat-cell blank"></td>
@@ -198,7 +198,7 @@
                   @for (side of [twin.more, twin.fewer]; track side.key; let isMore = $first) {
                     <div class="twin-player" [class.more]="isMore">
                       <a class="twin-name" [style.color]="classColor(side.character.classId)" [routerLink]="characterLink(side.character)" [queryParams]="{ difficulty: side.difficulty.slug }">{{ side.character.name }}</a>
-                      <span class="twin-stats"><b>{{ side.traits }}</b> traits Â· <b>{{ side.itemLevel }}</b> ilvl</span>
+                      <span class="twin-stats"><b>{{ side.traits }}</b> traits · <b>{{ side.itemLevel }}</b> ilvl</span>
                     </div>
                   }
                 </div>

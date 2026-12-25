@@ -52,7 +52,7 @@
 .boss-portrait { @include boss-portrait(48px); }
 .boss-title { display: flex; min-width: 0; flex: 1; flex-direction: column; }
 .boss-title h3 { overflow: hidden; margin: 0; color: #fff; font-size: 1rem; text-overflow: ellipsis; white-space: nowrap; }
-.boss-number { color: $raid-muted; font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; }
+.boss-number { color: $raid-muted; font-size: $size-xs; }
 .boss-kills { color: $raid-muted; font-size: .8rem; white-space: nowrap; }
 .boss-kills strong { color: #fff; font-size: 1rem; }
 
@@ -63,7 +63,7 @@
   margin: 0;
 
   > div { min-width: 0; padding: 8px; border-radius: 5px; background: rgba(255, 255, 255, .03); }
-  dt { color: $raid-muted; font-size: .68rem; text-transform: uppercase; }
+  dt { color: $raid-muted; font-size: $size-xs; }
   dd { display: flex; min-width: 0; flex-direction: column; margin: 2px 0 0; }
   strong { color: #fff; font-variant-numeric: tabular-nums; }
 }

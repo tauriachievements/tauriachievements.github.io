@@ -81,7 +81,7 @@ describe('RaidLogsProgressionPageComponent changes since the last scan', () => {
     expect(rows(element)).toEqual([
       ['Miracle', '3/3', '', '+2', 2],
       ['Outlaws', '1/3', '', '', 0],
-      ['Newcomers', '1/3', 'new', '', 1]
+      ['Newcomers', '1/3', 'New', '', 1]
     ]);
     expect(element.querySelector('.progress-gain')?.getAttribute('title'))
       .toMatch(/^Killed Elerethe and Il'gynoth since the scan of 2[12] Oct, \d\d:\d\d$/);
@@ -461,7 +461,7 @@ describe('RaidLogsProgressionPageComponent guild search', () => {
 
   it('suggests the guilds in the list with their rank and progress, and links each to its page on the difficulty shown', async () => {
     const { harness, element } = await open(indexFile);
-    expect(element.querySelector<HTMLInputElement>('app-search-suggestions input')?.placeholder).toBe('Find a guild…');
+    expect(element.querySelector<HTMLInputElement>('app-search-suggestions input')?.placeholder).toBe('Find a guild');
 
     search(harness, element, 'o');
     expect(suggestions(element)).toEqual([

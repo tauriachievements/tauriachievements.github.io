@@ -98,7 +98,7 @@ $plot-height: 150px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity .12s ease;
+  transition: opacity var(--dur-fast) ease;
   @include shared.tooltip-pop;
 
   strong { color: #fff; font-size: .88rem; }

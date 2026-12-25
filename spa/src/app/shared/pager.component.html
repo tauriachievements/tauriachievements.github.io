@@ -15,6 +15,6 @@
   </div>
   <ng-content />
   @if (count(); as count) {
-    <span class="pager-status">Page {{ page() }} of {{ pages() }} · {{ count }}</span>
+    <span class="pager-status">Page {{ page() | number }} of {{ pages() | number }} · {{ count }}</span>
   }
 </nav>

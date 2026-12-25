@@ -104,7 +104,7 @@
         <tbody>
           @for (character of matchingCharacters(); track `${character.realm}::${character.name}`) {
             <tr [class]="character.faction">
-              <td>{{ character.rank }}</td>
+              <td>{{ character.rank | number }}</td>
               <td>
                 <div class="player-identity">
                   <a

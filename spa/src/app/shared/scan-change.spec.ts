@@ -59,12 +59,14 @@ describe('change labels', () => {
   it('signs a change with a plus or a minus sign', () => {
     expect(signedChange(24)).toBe('+24');
     expect(signedChange(-12)).toBe('−12');
+    expect(signedChange(3485)).toBe('+3,485');
     expect(signedChange(-1_500_000, magnitude => `${magnitude / 1_000_000}M`)).toBe('−1.5M');
   });
 
   it('says how far a rank moved and since when', () => {
     expect(rankChangeLabel(3)).toBe('Climbed 3 ranks since the last scan');
     expect(rankChangeLabel(-1)).toBe('Fell 1 rank since the last scan');
+    expect(rankChangeLabel(1240)).toBe('Climbed 1,240 ranks since the last scan');
     expect(rankChangeLabel(2, 'since Oct 26')).toBe('Climbed 2 ranks since Oct 26');
   });
 

@@ -116,7 +116,7 @@ export class ComparePageComponent implements OnInit {
     }
 
     const value = slot === 'a' ? row.aValue : row.bValue;
-    return value.toLocaleString();
+    return value.toLocaleString('en-US');
   }
 
   isWinner(row: ComparisonRow, slot: SlotId): boolean {

@@ -119,7 +119,7 @@
                         }
                         <span class="strong">{{ row.guild?.name ?? 'Pickup group' }}</span>
                         @if (moved?.isNew) {
-                          <span class="guild-new" [title]="newLabel(current.name)">new</span>
+                          <span class="guild-new" [title]="newLabel(current.name)">New</span>
                         }
                         <span class="muted phone-hidden">{{ row.realm }}</span>
                         @if (row.guild && guildBadge(row.guild); as badge) {

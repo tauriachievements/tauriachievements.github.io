@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, Injector, OnInit, afterNextRender, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DataFileService } from '../../core/data-file.service';
@@ -16,7 +16,7 @@ const OWNERS_PAGE_SIZE = 50;
   selector: 'app-rare-mounts-page',
   templateUrl: './rare-mounts-page.component.html',
   styleUrls: ['./rare-items-page.component.scss', './rare-mounts-page.component.scss'],
-  imports: [DatePipe, PagerComponent, SkeletonComponent],
+  imports: [DecimalPipe, DatePipe, PagerComponent, SkeletonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RareMountsPageComponent implements OnInit {

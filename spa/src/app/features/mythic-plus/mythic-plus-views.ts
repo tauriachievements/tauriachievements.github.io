@@ -82,14 +82,17 @@ export interface RunRow extends RunView {
   rank: number;
 }
 
-export function rankDigits(rows: readonly Pick<RunRow, 'rank' | 'invalid'>[]): number {
+const SEPARATOR_WIDTH = .5;
+
+export function rankWidth(rows: readonly Pick<RunRow, 'rank' | 'invalid'>[]): number {
   let widest = 1;
   for (const row of rows) {
     if (row.invalid === undefined && row.rank > widest) {
       widest = row.rank;
     }
   }
-  return String(widest).length;
+  const digits = String(widest).length;
+  return digits + Math.floor((digits - 1) / 3) * SEPARATOR_WIDTH;
 }
 
 export interface BestRunCell {

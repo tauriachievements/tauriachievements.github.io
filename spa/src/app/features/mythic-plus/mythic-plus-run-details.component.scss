@@ -10,7 +10,7 @@
   text-align: left;
   white-space: normal;
 
-  h3 { margin-bottom: 8px; color: $gold; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+  h3 { margin-bottom: 8px; color: $gold; font-size: $size-xs; }
 }
 
 .details-affixes { grid-row: span 2; }
@@ -112,7 +112,7 @@
   &[data-role='healer'] { border-top-color: #3ecf5e; }
 }
 
-.roster-role { color: #9a9a9a; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.roster-role { color: #9a9a9a; font-size: .75rem; font-weight: 700; }
 
 .roster-identity {
   display: flex;

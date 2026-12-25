@@ -2,7 +2,7 @@
   @if (run(); as current) {
     <a class="back-link" [routerLink]="logLink(current.last)"><span aria-hidden="true">‹</span> Back to the {{ current.last.boss.shortName }} log</a>
   } @else {
-    <a class="back-link" routerLink="/raid-logs"><span aria-hidden="true">‹</span> Back to Raid Logs</a>
+    <a class="back-link" routerLink="/raid-logs"><span aria-hidden="true">‹</span> Back to raid logs</a>
   }
 
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['hero', 'tiles:4', 'rows:7']" loadingText="Reading the full run..." (retry)="reload()" />

@@ -1,3 +1,4 @@
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -57,7 +58,7 @@ interface AchievementDropdownView extends AchievementDropdownDefinition {
 const REALM_FILTER_OPTIONS: ReadonlyArray<FilterDropdownOption<string | undefined>> =
   REALM_OPTIONS.map((option) => ({ value: option.value, label: option.label }));
 const CLASS_FILTER_OPTIONS: ReadonlyArray<FilterDropdownOption<number | undefined>> = [
-  { value: undefined, label: 'All Classes' },
+  { value: undefined, label: 'All classes' },
   ...CLASS_OPTIONS.map((option) => ({
     value: option.id,
     label: option.name,
@@ -72,8 +73,8 @@ const ACHIEVEMENT_DROPDOWN_DEFINITIONS: ReadonlyArray<AchievementDropdownDefinit
     triggerId: 'rareAchievementR1GladiatorsTrigger',
     ariaLabel: 'Choose a Season Gladiator title',
     options: [
-      { value: ALL_GLADIATOR_TITLES_FILTER_VALUE, label: 'All Gladiator Titles' },
-      { value: GLADIATOR_TITLE_COUNT_RANKING_FILTER_VALUE, label: 'Most Rank 1 Gladiator Titles' },
+      { value: ALL_GLADIATOR_TITLES_FILTER_VALUE, label: 'All Gladiator titles' },
+      { value: GLADIATOR_TITLE_COUNT_RANKING_FILTER_VALUE, label: 'Most Rank 1 Gladiator titles' },
       ...R1_GLADIATOR_OPTIONS
     ]
   },
@@ -84,8 +85,8 @@ const ACHIEVEMENT_DROPDOWN_DEFINITIONS: ReadonlyArray<AchievementDropdownDefinit
     triggerId: 'rareAchievementGladiatorMountsTrigger',
     ariaLabel: 'Choose a Gladiator mount',
     options: [
-      { value: ALL_GLADIATOR_MOUNTS_FILTER_VALUE, label: 'All Gladiator Mounts' },
-      { value: GLADIATOR_MOUNT_COUNT_RANKING_FILTER_VALUE, label: 'Most Gladiator Mounts' },
+      { value: ALL_GLADIATOR_MOUNTS_FILTER_VALUE, label: 'All Gladiator mounts' },
+      { value: GLADIATOR_MOUNT_COUNT_RANKING_FILTER_VALUE, label: 'Most Gladiator mounts' },
       ...GLADIATOR_MOUNT_OPTIONS
     ]
   },
@@ -96,7 +97,7 @@ const ACHIEVEMENT_DROPDOWN_DEFINITIONS: ReadonlyArray<AchievementDropdownDefinit
     triggerId: 'rareAchievementRatedBattlegroundHeroesTrigger',
     ariaLabel: 'Choose a Rated Battleground title',
     options: [
-      { value: ALL_RATED_BATTLEGROUND_TITLES_FILTER_VALUE, label: 'All Rated Battleground Titles' },
+      { value: ALL_RATED_BATTLEGROUND_TITLES_FILTER_VALUE, label: 'All Rated Battleground titles' },
       ...RATED_BATTLEGROUND_OPTIONS
     ]
   },
@@ -110,11 +111,11 @@ const ACHIEVEMENT_DROPDOWN_DEFINITIONS: ReadonlyArray<AchievementDropdownDefinit
   }
 ];
 const GROUPED_ACHIEVEMENT_LABELS = new Map<AchievementFilterValue, string>([
-  [ALL_GLADIATOR_TITLES_FILTER_VALUE, 'All Gladiator Titles'],
-  [ALL_GLADIATOR_MOUNTS_FILTER_VALUE, 'All Gladiator Mounts'],
-  [ALL_RATED_BATTLEGROUND_TITLES_FILTER_VALUE, 'All Rated Battleground Titles'],
-  [GLADIATOR_TITLE_COUNT_RANKING_FILTER_VALUE, 'Most Rank 1 Gladiator Titles'],
-  [GLADIATOR_MOUNT_COUNT_RANKING_FILTER_VALUE, 'Most Gladiator Mounts'],
+  [ALL_GLADIATOR_TITLES_FILTER_VALUE, 'All Gladiator titles'],
+  [ALL_GLADIATOR_MOUNTS_FILTER_VALUE, 'All Gladiator mounts'],
+  [ALL_RATED_BATTLEGROUND_TITLES_FILTER_VALUE, 'All Rated Battleground titles'],
+  [GLADIATOR_TITLE_COUNT_RANKING_FILTER_VALUE, 'Most Rank 1 Gladiator titles'],
+  [GLADIATOR_MOUNT_COUNT_RANKING_FILTER_VALUE, 'Most Gladiator mounts'],
   ...ACHIEVEMENT_DROPDOWN_DEFINITIONS.flatMap((dropdown) =>
     dropdown.options.map((option) => [option.value, option.label] as const)
   )
@@ -124,7 +125,7 @@ const GROUPED_ACHIEVEMENT_LABELS = new Map<AchievementFilterValue, string>([
   selector: 'app-rare-achievements-page',
   templateUrl: './rare-achievements-page.component.html',
   styleUrls: ['./rare-achievements-page.component.scss'],
-  imports: [FilterDropdownComponent, SkeletonComponent],
+  imports: [DecimalPipe, FilterDropdownComponent, SkeletonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [FilterDropdownCoordinatorService]
 })
@@ -169,10 +170,10 @@ export class RareAchievementsPageComponent implements OnInit {
       : GROUPED_ACHIEVEMENT_LABELS.get(achievementId) ?? 'Select rare achievement';
   });
   readonly selectedRealmLabel = computed(() =>
-    REALM_FILTER_OPTIONS.find((option) => option.value === this.selectedRealm())?.label ?? 'All Realms'
+    REALM_FILTER_OPTIONS.find((option) => option.value === this.selectedRealm())?.label ?? 'All realms'
   );
   readonly selectedClassLabel = computed(() =>
-    CLASS_FILTER_OPTIONS.find((option) => option.value === this.selectedClassId())?.label ?? 'All Classes'
+    CLASS_FILTER_OPTIONS.find((option) => option.value === this.selectedClassId())?.label ?? 'All classes'
   );
   readonly selectedClassIcon = computed(() =>
     CLASS_OPTIONS.find((option) => option.id === this.selectedClassId())?.icon
@@ -182,7 +183,7 @@ export class RareAchievementsPageComponent implements OnInit {
   readonly metricColumnLabel = computed(() => {
     switch (this.countRankingMetric()) {
       case 'gladiatorTitleCount':
-        return 'R1 Titles';
+        return 'R1 titles';
       case 'gladiatorMountCount':
         return 'Mounts';
       default:

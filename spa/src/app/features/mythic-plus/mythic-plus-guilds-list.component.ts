@@ -49,7 +49,7 @@ export class MythicPlusGuildsListComponent {
   }
 
   runsTitle(row: GuildRow): string {
-    return `${row.timedRuns} of ${row.runs} guild ${row.runs === 1 ? 'run' : 'runs'} in time`;
+    return `${row.timedRuns.toLocaleString('en-US')} of ${row.runs.toLocaleString('en-US')} guild ${row.runs === 1 ? 'run' : 'runs'} in time`;
   }
 
   playedBests(row: GuildRow): BestRunCell[] {

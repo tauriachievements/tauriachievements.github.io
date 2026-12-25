@@ -132,5 +132,5 @@ function collectOwnedAchievementNames(
 }
 
 function pluralize(count: number, singularLabel: string): string {
-  return `${count.toLocaleString()} ${singularLabel}${count === 1 ? '' : 's'}`;
+  return `${count.toLocaleString('en-US')} ${singularLabel}${count === 1 ? '' : 's'}`;
 }

@@ -381,7 +381,7 @@ export function ratedPlayerChanges(
 }
 
 export function formatMetricAmount(amount: number, metric: RatedLeaderboardMetric): string {
-  return metric === 'damage' || metric === 'healing' ? formatCompact(amount) : Math.round(amount).toLocaleString();
+  return metric === 'damage' || metric === 'healing' ? formatCompact(amount) : Math.round(amount).toLocaleString('en-US');
 }
 
 export function formatMetricChange(change: number, metric: RatedLeaderboardMetric): string {
@@ -408,7 +408,7 @@ export function formatUnixDateTime(timestamp: number): string {
 }
 
 export function formatCompact(value: number): string {
-  return new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 }).format(value);
+  return new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(value);
 }
 
 function buildPlayerSummary(

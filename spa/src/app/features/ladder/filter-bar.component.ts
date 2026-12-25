@@ -1,3 +1,4 @@
+import { DecimalPipe } from '@angular/common';
 
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
@@ -29,7 +30,7 @@ interface DropdownConfig {
   selector: 'app-filter-bar',
   templateUrl: './filter-bar.component.html',
   styleUrls: ['./filter-bar.component.scss'],
-  imports: [FilterDropdownComponent, MobileFilterToggleComponent],
+  imports: [DecimalPipe, FilterDropdownComponent, MobileFilterToggleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [FilterDropdownCoordinatorService]
 })
@@ -64,13 +65,13 @@ export class FilterBarComponent {
   private readonly selectedSortLabel = computed(() =>
     this.sortOptions().find((option) => option.value === this.sort())?.label ?? 'Achievements');
   private readonly selectedRealmLabel = computed(() =>
-    this.realmOptions().find((option) => option.value === this.realm())?.label ?? 'All Realms');
+    this.realmOptions().find((option) => option.value === this.realm())?.label ?? 'All realms');
   private readonly selectedFactionLabel = computed(() =>
-    this.factionOptions().find((option) => option.value === this.faction())?.label ?? 'All Factions');
-  private readonly selectedClassLabel = computed(() => this.selectedClassOption()?.name ?? 'All Classes');
+    this.factionOptions().find((option) => option.value === this.faction())?.label ?? 'All factions');
+  private readonly selectedClassLabel = computed(() => this.selectedClassOption()?.name ?? 'All classes');
 
   private readonly classDropdownOptions = computed<ReadonlyArray<FilterDropdownOption<number | undefined>>>(() => [
-    { value: undefined, label: 'All Classes' },
+    { value: undefined, label: 'All classes' },
     ...this.classOptions().map((option) => ({
       value: option.id,
       label: option.name,

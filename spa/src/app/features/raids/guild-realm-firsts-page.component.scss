@@ -61,7 +61,7 @@
   color: #f0f0f0;
   font-weight: 700;
   cursor: pointer;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
 
 .feedback-action:hover {
@@ -213,10 +213,8 @@
   padding: 3px 8px;
   border: 1px solid;
   border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
 }
 
 .realm-cell.is-upcoming .guild-name {
@@ -248,7 +246,7 @@
 .guild-video-link {
   color: #ffdd79;
   text-shadow: 0 0 10px rgba(247, 181, 0, 0.26);
-  transition: color 0.18s ease, text-shadow 0.18s ease, transform 0.18s ease;
+  transition: color var(--dur-fast) ease, text-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
 
 .guild-video-link:hover {
@@ -309,9 +307,7 @@
     padding: 14px 12px 8px;
     color: #d0b46b;
     font-size: 0.78rem;
-    font-weight: 900;
-    letter-spacing: 0;
-    text-transform: uppercase;
+    font-weight: $weight-bold;
   }
 
   .mobile-expansion-heading:first-child {
@@ -406,11 +402,9 @@
 
   .mobile-realm-label {
     color: #d0b46b;
-    font-size: 0.69rem;
-    font-weight: 900;
-    letter-spacing: 0;
+    font-size: $size-xs;
+    font-weight: $weight-bold;
     line-height: 1.1;
-    text-transform: uppercase;
   }
 
   .mobile-guild-name,
@@ -441,10 +435,8 @@
     padding: 3px 8px;
     border: 1px solid;
     border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: $size-xs;
+    font-weight: $weight-bold;
   }
 
   .mobile-realm-result.is-upcoming .mobile-guild-name {
@@ -464,7 +456,7 @@
     margin-block: -7px;
     color: #ffdd79;
     text-shadow: 0 0 10px rgba(247, 181, 0, 0.26);
-    transition: color 0.18s ease, text-shadow 0.18s ease, transform 0.18s ease;
+    transition: color var(--dur-fast) ease, text-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
   }
 
   .mobile-guild-link:hover {

@@ -141,7 +141,7 @@ $other-races: #3a3a3a;
 .race-count { min-width: 2.5rem; color: $text-muted; text-align: right; font-variant-numeric: tabular-nums; }
 
 @include shared.motion-safe {
-  .segment { transition: width 420ms var(--ease-out); }
+  .segment { transition: width var(--dur-slow) var(--ease-out); }
 
   .race-rows[data-reveal='pending'] {
     .race-bar { transform: scaleX(0); }

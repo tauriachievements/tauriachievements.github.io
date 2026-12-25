@@ -121,13 +121,13 @@ describe('RaidLogsLeaderboardPageComponent changes since the last scan', () => {
 
     expect(element.querySelector('table')?.classList.contains('with-changes')).toBe(true);
     expect(rows(element)).toEqual([
-      ['Alpha', '▲1', true, '', '6969', '+3485', true],
-      ['Beta', '▼1', false, '', '4646', '−2323', false],
-      ['Gamma', '', false, 'new', '3484', '', false]
+      ['Alpha', '▲1', true, '', '6,969', '+3,485', true],
+      ['Beta', '▼1', false, '', '4,646', '−2,323', false],
+      ['Gamma', '', false, 'New', '3,484', '', false]
     ]);
     expect(element.querySelector('.rank-move')?.getAttribute('title')).toBe('Climbed 1 rank since the last scan');
     expect(element.querySelector('.rank-move .visually-hidden')?.textContent).toBe(', Climbed 1 rank since the last scan');
-    expect(element.querySelector('.value-change .visually-hidden')?.textContent).toBe(', +3485 score since the last scan');
+    expect(element.querySelector('.value-change .visually-hidden')?.textContent).toBe(', +3,485 score since the last scan');
   });
 
   it('shows plain ranks and scores when there is no earlier scan to compare with', async () => {
@@ -135,9 +135,9 @@ describe('RaidLogsLeaderboardPageComponent changes since the last scan', () => {
 
     expect(element.querySelector('table')?.classList.contains('with-changes')).toBe(false);
     expect(rows(element)).toEqual([
-      ['Alpha', '', false, '', '6969', '', false],
-      ['Beta', '', false, '', '4646', '', false],
-      ['Gamma', '', false, '', '3484', '', false]
+      ['Alpha', '', false, '', '6,969', '', false],
+      ['Beta', '', false, '', '4,646', '', false],
+      ['Gamma', '', false, '', '3,484', '', false]
     ]);
   });
 });
@@ -196,7 +196,7 @@ describe('RaidLogsLeaderboardPageComponent role tabs', () => {
 
     expect(tabs(element).map(tab => tab.textContent?.trim())).toEqual(['DPS', 'Tank', 'Healer']);
     expect(activeTab(element)).toBe('DPS');
-    expect(listed(element)).toEqual([['Alpha', '6969', '/alpha-evermoon/raids?difficulty=mythic&metric=dps']]);
+    expect(listed(element)).toEqual([['Alpha', '6,969', '/alpha-evermoon/raids?difficulty=mythic&metric=dps']]);
   });
 
   it('ranks the tanks on DPS against the best tank, and the healers on HPS against the best healer', async () => {
@@ -208,14 +208,14 @@ describe('RaidLogsLeaderboardPageComponent role tabs', () => {
     expect(location.path()).toBe('/raid-logs/leaderboard?difficulty=mythic&role=tank');
     expect(activeTab(element)).toBe('Tank');
     expect(listed(element)).toEqual([
-      ['Shield', '6969', '/shield-evermoon/raids?difficulty=mythic&metric=dps'],
-      ['Wall', '3484', '/wall-evermoon/raids?difficulty=mythic&metric=dps']
+      ['Shield', '6,969', '/shield-evermoon/raids?difficulty=mythic&metric=dps'],
+      ['Wall', '3,484', '/wall-evermoon/raids?difficulty=mythic&metric=dps']
     ]);
 
     tabs(element)[2].click();
     harness.detectChanges();
     expect(location.path()).toBe('/raid-logs/leaderboard?difficulty=mythic&role=healer');
-    expect(listed(element)).toEqual([['Mender', '6969', '/mender-evermoon/raids?difficulty=mythic&metric=hps']]);
+    expect(listed(element)).toEqual([['Mender', '6,969', '/mender-evermoon/raids?difficulty=mythic&metric=hps']]);
 
     tabs(element)[0].click();
     harness.detectChanges();

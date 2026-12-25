@@ -1,6 +1,6 @@
 <main class="raid-page">
   <a class="back-link" routerLink="/raid-logs/guilds" [queryParams]="{ difficulty: difficulty()?.slug }">
-    <span aria-hidden="true">‹</span> Back to Guild Progression
+    <span aria-hidden="true">‹</span> Back to guild progression
   </a>
 
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['hero', 'tiles:4', 'rows:8']" loadingText="Reading the logs..." (retry)="loadData()" />

@@ -57,7 +57,7 @@
   width: 12px;
   height: 12px;
   stroke-width: 1.6;
-  transition: transform 0.18s ease;
+  transition: transform var(--dur-fast) var(--ease-out);
 
   [aria-expanded="true"] > & {
     transform: rotate(180deg);
