@@ -132,15 +132,26 @@ function rules(scss) {
   return found;
 }
 
-test("every page title uses the shared title style", () => {
+test("every page heading is a visible title or a hidden page name", () => {
   const plain = filesUnder("app/features", ".html")
     .filter((file) => !OWN_TITLE_LOOK.includes(file))
     .flatMap((file) =>
       [...read(file).matchAll(/<h1\b[^>]*>/g)]
-        .filter(([tag]) => !/class="[^"]*\bpage-title\b/.test(tag))
+        .filter(([tag]) => !/class="page-(title|name)"/.test(tag))
         .map(([tag]) => `${file}: ${tag}`)
     );
   assert.deepEqual(plain, []);
+});
+
+test("a visible title names a character, guild, boss or log, never the page", () => {
+  const pageNames = filesUnder("app/features", ".html")
+    .filter((file) => !OWN_TITLE_LOOK.includes(file))
+    .flatMap((file) =>
+      [...read(file).matchAll(/<h1\b[^>]*class="page-title[^>]*>([\s\S]*?)<\/h1>/g)]
+        .filter(([, text]) => !/^\s*(\{\{|<|No Mythic\+ runs|Which )/.test(text))
+        .map(([, text]) => `${file}: ${text.trim()}`)
+    );
+  assert.deepEqual(pageNames, []);
 });
 
 test("table headers are in sentence case", () => {

@@ -1,5 +1,5 @@
 <main class="raid-page">
-  <h1 class="page-title desktop-only">Damage and healing by spec · {{ raid.index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
+  <h1 class="page-name">Damage and healing by spec · {{ raid.index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
 
   <app-load-state [loading]="raid.isLoading()" [error]="raid.loadError()" [skeleton]="['switch:3', 'rows:12', 'rows:6']" loadingText="Reading the logs..." (retry)="raid.load()" />
 

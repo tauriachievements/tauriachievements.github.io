@@ -297,15 +297,11 @@ $raid-down: #ff6b6b;
     gap: 10px 16px;
   }
 
-  .meta-title { display: grid; margin: 0; color: #fff; font-size: 1.15rem; }
-  .meta-title > span { grid-area: 1 / 1; }
-  .title-sizer { visibility: hidden; }
   .filters { display: flex; flex: 1 1 auto; align-items: center; justify-content: flex-end; gap: 8px; }
 }
 
 @mixin analytics-controls-phone {
   .filters { width: 100%; }
-  .meta-title { font-size: 1.05rem; }
 }
 
 @mixin method-note {

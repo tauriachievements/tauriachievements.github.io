@@ -1,5 +1,5 @@
 <main class="tier-list-page">
-  <h1 class="page-title desktop-only">Mythic+ spec tier list@if (season(); as picked) { · {{ picked.name }}}</h1>
+  <h1 class="page-name">Mythic+ spec tier list@if (season(); as picked) { · {{ picked.name }}}</h1>
 
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['switch:3', 'rows:5', 'cards:2']" loadingText="Counting the keystones..." (retry)="loadData()" />
 

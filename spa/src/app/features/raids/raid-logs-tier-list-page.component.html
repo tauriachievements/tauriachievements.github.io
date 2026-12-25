@@ -1,5 +1,5 @@
 <main class="raid-page">
-  <h1 class="page-title desktop-only">Spec tier list · {{ raid.index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
+  <h1 class="page-name">Spec tier list · {{ raid.index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
 
   <app-load-state [loading]="raid.isLoading()" [error]="raid.loadError()" [skeleton]="['switch:3', 'rows:5', 'cards:2']" loadingText="Reading the logs..." (retry)="raid.load()" />
 

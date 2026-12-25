@@ -13,8 +13,6 @@
   color: #e0e0e0;
 }
 
-.page-title { margin-bottom: $space-12; }
-
 .movement-filter-bar {
   display: grid;
   grid-template-columns: auto repeat(3, minmax(180px, 1fr)) auto;

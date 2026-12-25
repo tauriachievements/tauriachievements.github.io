@@ -1,5 +1,5 @@
 <main class="raid-page">
-  <h1 class="page-title desktop-only">Character leaderboard · {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
+  <h1 class="page-name">Character leaderboard · {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
 
   <section class="section" aria-label="Character leaderboard" #rankingsSection>
     @if (index(); as loadedIndex) {

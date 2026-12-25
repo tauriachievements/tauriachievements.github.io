@@ -58,9 +58,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 960px) {
-  .page-title.desktop-only { @include hidden-visually; }
-}
+.page-name { @include hidden-visually; }
 
 :where(app-root img:not([data-loaded])) {
   @include skeleton-bone;

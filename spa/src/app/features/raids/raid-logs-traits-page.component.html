@@ -1,11 +1,11 @@
 ﻿<main class="raid-page">
-  <h1 class="page-title desktop-only">Trait analytics · {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
+  <h1 class="page-name">Trait analytics · {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
 
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['switch:4', 'tiles:4', 'chart', 'rows:8']" loadingText="Reading the traits..." (retry)="loadData()" />
 
   @if (!isLoading() && !loadError() && index()) {
     <div class="controls">
-      <h2 class="meta-title">{{ title() }}</h2>
+      <h2 class="page-name">{{ title() }}</h2>
       <app-raid-difficulty-switch
         [difficulties]="difficultyOptions()"
         [selected]="selectedDifficulty()"
