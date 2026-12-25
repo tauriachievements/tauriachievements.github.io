@@ -33,81 +33,85 @@
   }
 
   @if (newRareCharacterCount() > 0) {
-    <div class="wow-table-scroll">
-      <table class="wow-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Name</th>
-            <th>Race / class</th>
-            <th>Realm</th>
-            <th>Guild</th>
-            <th>Rare finds</th>
-            <th>Achievements</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (character of newRareCharacters(); track `${character.realm}::${character.name}`) {
-            <tr [class]="character.faction">
-              <td>{{ character.rank | number }}</td>
-              <td>
-                <div class="player-identity">
-                  <a
-                    class="player-name player-name--new-rare clickable"
-                    [href]="getArmoryUrl(character.name, character.realm)"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    [title]="getCharacterLinkTitle(character)">
-                    {{ character.name }}
-                  </a>
-                </div>
-              </td>
-              <td>
-                <div class="character-icons">
-                  <img
-                    [src]="character.raceIcon"
-                    [alt]="'Race ' + character.race + '-' + character.gender"
-                    class="icon race-icon"
-                    loading="lazy"
-                    (error)="onImageError($event)" />
-                  <img
-                    [src]="character.classIcon"
-                    [alt]="'Class ' + character.classId"
-                    class="icon class-icon"
-                    loading="lazy"
-                    (error)="onImageError($event)" />
-                </div>
-              </td>
-              <td>{{ character.realm }}</td>
-              <td>
-                @if (character.guild) {
-                  <a
-                    class="guild-name clickable"
-                    [href]="getGuildArmoryUrl(character.guild, character.realm)"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    {{ character.guild }}
-                  </a>
-                }
-              </td>
-              <td>
-                <div class="rare-find-list">
-                  @for (achievementName of character.rareAchievementNames; track $index) {
-                    <span
-                      class="rare-find-chip"
-                      >
-                      {{ achievementName }}
-                    </span>
-                  }
-                </div>
-              </td>
-              <td>
-                <span class="achievement-points">{{ character.achievementPoints | number }}</span>
-              </td>
+    <app-icon-tips [instant]="true">
+      <div class="wow-table-scroll">
+        <table class="wow-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Race / class</th>
+              <th>Realm</th>
+              <th>Guild</th>
+              <th>Rare finds</th>
+              <th>Achievements</th>
             </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            @for (character of newRareCharacters(); track `${character.realm}::${character.name}`) {
+              <tr [class]="character.faction">
+                <td>{{ character.rank | number }}</td>
+                <td>
+                  <div class="player-identity">
+                    <a
+                      class="player-name player-name--new-rare clickable"
+                      [href]="getArmoryUrl(character.name, character.realm)"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-tip="New rare character found"
+                      [attr.data-tip-note]="character.rareAchievementNames.join('\n')"
+                      [attr.aria-label]="getCharacterLinkLabel(character)">
+                      {{ character.name }}
+                    </a>
+                  </div>
+                </td>
+                <td>
+                  <div class="character-icons">
+                    <img
+                      [src]="character.raceIcon"
+                      [alt]="'Race ' + character.race + '-' + character.gender"
+                      class="icon race-icon"
+                      loading="lazy"
+                      (error)="onImageError($event)" />
+                    <img
+                      [src]="character.classIcon"
+                      [alt]="'Class ' + character.classId"
+                      class="icon class-icon"
+                      loading="lazy"
+                      (error)="onImageError($event)" />
+                  </div>
+                </td>
+                <td>{{ character.realm }}</td>
+                <td>
+                  @if (character.guild) {
+                    <a
+                      class="guild-name clickable"
+                      [href]="getGuildArmoryUrl(character.guild, character.realm)"
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      {{ character.guild }}
+                    </a>
+                  }
+                </td>
+                <td>
+                  <div class="rare-find-list">
+                    @for (achievementName of character.rareAchievementNames; track $index) {
+                      <span
+                        class="rare-find-chip"
+                        >
+                        {{ achievementName }}
+                      </span>
+                    }
+                  </div>
+                </td>
+                <td>
+                  <span class="achievement-points">{{ character.achievementPoints | number }}</span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </app-icon-tips>
   }
 </div>

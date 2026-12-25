@@ -545,6 +545,10 @@ decision (ask first).
 - Every talent icon on the Raids pages carries `data-tip-spell` (`app-raid-talent-icons` sets
   it on its icons). A page passes its
   `talentTooltips()` signal to `[spells]`; until the file loads, tooltips show the name only.
+- A `data-tip-note` with line breaks shows one line each. `[instant]="true"` drops the fade, so the
+  tooltip appears at once: the names on Rare Achievements and New rare characters list their
+  achievements that way, like the ladder's own name tooltip. They have no `title`, which the
+  browser shows only after a delay.
 - One element serves every icon, so a table of 25 rows doesn't carry hundreds of hidden
   tooltips.
 - The tooltip is fixed to the viewport, at z-index 2001 over the header, because the tables it
@@ -750,8 +754,8 @@ steps in order, and stop when the table fits:
    width the numbers leave and shortens with an ellipsis: `phone-fluid` on raid tables (the
    `raid-table` mixin), or `@include fluid-cell` in a page's own table. `fluid-identity` adds the
    icon-and-text layout those cells share. The ladder's names carry glow effects an ellipsis
-   would clip, so below 360 px the ladder and Rare Achievements shrink their headers, padding
-   and icon gaps instead.
+   would clip, so below 360 px the ladder and Rare Achievements shrink their padding and icon
+   gaps instead.
 2. **Hide what another column already says.** Use `phone-hidden` (≤640 px) or
    `narrow-phone-hidden` (≤359 px) on the `th` and every `td` of the column. Losses go before
    wins and games; item level goes before DPS.
@@ -768,8 +772,12 @@ steps in order, and stop when the table fits:
 The ladder keeps all twelve columns on a desktop and fits them from 1280 px, with 1,000 rows
 shown and room for a scrollbar: cells have 16 px a side from 1680 px, 8 px from 1500 px and 6 px
 below that, where the text is also a little smaller and a guild name ends in an ellipsis at
-140 px. A metric cell makes room for the daily change in every row, so the numbers line up
-(`--metric-delta-col`), but for the rank change only in the sorted column, the one that shows it.
+140 px. Every total is centred under its header (owner's decision). The daily change sits
+to its right and the rank change, which only the sorted column shows, to its left, both
+absolutely positioned, so neither moves the total. They take no width of their own: the
+`min-width` of each `th` leaves the room, so raise it when a column's changes grow into the next
+one. The sorted column's cells have `is-sorted`: gold marks that column alone, and it is the one
+metric phones keep.
 Between 641 px and about 1240 px it still scrolls sideways.
 
 Past the phone breakpoint a table still has to fit its box. Most pages cap their column's
@@ -909,6 +917,14 @@ button or switch its own colours, border, text or height.
   numbers. Rows that need more grow: these are lowest heights. Set only `padding-inline` on
   cells, or the heights drift apart again. A page that needs a header cell alone (a sticky header, a
   grid with `role="table"`) uses `table-head`.
+- **Faction.** `@include faction-rows` in the table's rule, with the faction (`Alliance`, `Horde`)
+  as the row's class: neutral rows with a 3 px faction-coloured edge on the left. No row is tinted
+  by faction; the style test fails when a page adds a tint.
+- **Special names.** On the ladder and Rare Achievements a player with a rare achievement has a
+  glowing name, brighter on hover (owner's decision): `@include special-names` draws it, from the
+  colours in `$name-tones` (`_tables.scss`). `nameHighlightClasses` (`players/name-highlight.ts`)
+  picks the text tone, line and halo when several apply. A new kind goes in those two places, not
+  in a selector of its own.
 - **Controls.** `app-filter-dropdown`, `filter-reset`, `segmented-switch`, `filter-input` and
   `app-pager`. A page sets their width and order, nothing else.
 - **Labels.** Sentence case for every label, button, table header, menu entry and heading: "Raid

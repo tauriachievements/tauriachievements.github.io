@@ -53,10 +53,8 @@
 .played-table {
   @include data-table;
   @include phone-columns;
+  @include faction-rows;
   margin-bottom: 12px;
-
-  tr.Alliance { background: linear-gradient(90deg, rgba(25, 35, 55, .55) 0%, rgba(15, 25, 45, .68) 100%); }
-  tr.Horde { background: linear-gradient(90deg, rgba(50, 15, 15, .55) 0%, rgba(40, 10, 10, .68) 100%); }
 
   th,
   td {

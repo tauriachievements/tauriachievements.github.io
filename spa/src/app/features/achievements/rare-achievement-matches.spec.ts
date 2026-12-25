@@ -118,10 +118,15 @@ describe('rankMatchingCharacters', () => {
     expect(names({ search: ' MIRA ' })).toEqual(['Sosa']);
   });
 
-  it('marks Scarab Lords', () => {
-    const rows = rankMatchingCharacters([character('Lord', [[PRIDEFUL, null], [SCARAB_LORD, null]])], PRIDEFUL, new Map(), noFilters);
+  it('gives each name the highlight it has on the ladder, and Scarab Lords their own', () => {
+    const characters = [character('One', [[PRIDEFUL, null]]), character('Lord', [[PRIDEFUL, null], [SCARAB_LORD, null]])];
+    const summaries = new Map([[buildRareAchievementCharacterKey('One', 'Tauri'), summary(1)]]);
+    const rows = rankMatchingCharacters(characters, PRIDEFUL, summaries, noFilters);
 
-    expect(rows[0].hasScarabLord).toBe(true);
+    expect(rows.map(row => [row.name, row.nameClasses])).toEqual([
+      ['Lord', 'name-text--scarab-lord name-line--scarab-lord'],
+      ['One', 'name-text--title name-line--title']
+    ]);
   });
 });
 

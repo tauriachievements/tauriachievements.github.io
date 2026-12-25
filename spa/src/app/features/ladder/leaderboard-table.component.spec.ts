@@ -181,7 +181,28 @@ describe('LeaderboardTableComponent row details', () => {
     fixture.componentRef.setInput('currentSort', 'mountCount');
     fixture.detectChanges();
     expect(pills()).toEqual(['+4']);
-    expect(element.querySelector('table')?.classList.contains('sort-mounts')).toBe(true);
+  });
+
+  it('puts every total before its change, so the totals line up', async () => {
+    const fixture = await render([createPlayer({ honorableKillsDelta: 28 })]);
+    const metrics = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.metric-inline')];
+
+    expect(metrics.length).toBe(6);
+    for (const metric of metrics) {
+      expect([...metric.children].map((part) => part.classList[0])).toEqual(['metric-value', 'metric-gain', 'metric-rank']);
+    }
+  });
+
+  it('marks only the column the table is sorted by', async () => {
+    const fixture = await render([createPlayer()]);
+    const element: HTMLElement = fixture.nativeElement;
+    const sorted = (cells: string) =>
+      [...element.querySelectorAll(cells)].flatMap((cell, index) => (cell.classList.contains('is-sorted') ? [index] : []));
+
+    expect([sorted('thead th'), sorted('tbody td')]).toEqual([[5], [5]]);
+    fixture.componentRef.setInput('currentSort', 'ilvl');
+    fixture.detectChanges();
+    expect([sorted('thead th'), sorted('tbody td')]).toEqual([[9], [9]]);
   });
 
   it('toggles from a row tap on phones, but not from links or on wider screens', () => {

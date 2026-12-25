@@ -174,18 +174,8 @@
 .guild-presence-table {
   @include data-table;
   @include phone-columns;
+  @include faction-rows;
 
-  tr.Alliance {
-    background: linear-gradient(90deg, rgba(25, 35, 55, 0.55) 0%, rgba(15, 25, 45, 0.68) 100%);
-  }
-
-  tr.Horde {
-    background: linear-gradient(90deg, rgba(50, 15, 15, 0.55) 0%, rgba(40, 10, 10, 0.68) 100%);
-  }
-
-  tr.Mixed {
-    background: linear-gradient(90deg, rgba(28, 28, 38, 0.55) 0%, rgba(20, 20, 28, 0.72) 100%);
-  }
 
   th,
   td {

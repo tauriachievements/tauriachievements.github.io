@@ -197,6 +197,22 @@ test("Hall of Fame, Compare, Support and the addon page have no gradients, glows
   assert.deepEqual(decorated, []);
 });
 
+test("a row shows its faction with the shared edge, not with a tint of its own", () => {
+  const tinted = filesUnder("app/features", ".scss").flatMap((file) =>
+    rules(read(file))
+      .filter(({ selector, own }) => /tr\.(Alliance|Horde|Mixed)\b/.test(selector) && /background/.test(own))
+      .map(({ selector }) => `${file}: ${selector}`)
+  );
+  assert.deepEqual(tinted, []);
+});
+
+test("one shared rule draws the glow of every name on the ladder and Rare Achievements", () => {
+  const glows = (file) => (read(file).match(/text-shadow:/g) ?? []).length;
+  assert.equal(glows("app/shared/_tables.scss"), 1);
+  assert.equal(glows("app/features/ladder/leaderboard-table.component.scss"), 0);
+  assert.equal(glows("app/features/achievements/rare-achievements-page.component.scss"), 0);
+});
+
 test("no template holds an emoji", () => {
   const emoji = filesUnder("app", ".html").flatMap((file) =>
     [...read(file).matchAll(/\p{Emoji_Presentation}/gu)].map(([symbol]) => `${file}: ${symbol}`)

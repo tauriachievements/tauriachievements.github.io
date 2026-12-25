@@ -37,6 +37,7 @@ import {
   rankMatchingCharacters,
   toAchievementId
 } from './rare-achievement-matches';
+import { IconTipsComponent } from '../../shared/icon-tips.component';
 import { SkeletonComponent } from '../../shared/skeleton.component';
 
 type AchievementDropdownKey = 'r1Gladiators' | 'gladiatorMounts' | 'ratedBattlegroundHeroes' | 'keystoneMasters';
@@ -68,19 +69,19 @@ const CLASS_FILTER_OPTIONS: ReadonlyArray<FilterDropdownOption<number | undefine
 const ACHIEVEMENT_DROPDOWN_DEFINITIONS: ReadonlyArray<AchievementDropdownDefinition> = [
   {
     key: 'r1Gladiators',
-    placeholderLabel: 'Choose Season Gladiator title',
+    placeholderLabel: 'Gladiator titles',
     dropdownId: 'rareAchievementR1Gladiators',
     triggerId: 'rareAchievementR1GladiatorsTrigger',
     ariaLabel: 'Choose a Season Gladiator title',
     options: [
       { value: ALL_GLADIATOR_TITLES_FILTER_VALUE, label: 'All Gladiator titles' },
-      { value: GLADIATOR_TITLE_COUNT_RANKING_FILTER_VALUE, label: 'Most Rank 1 Gladiator titles' },
+      { value: GLADIATOR_TITLE_COUNT_RANKING_FILTER_VALUE, label: 'Most Rank 1 titles' },
       ...R1_GLADIATOR_OPTIONS
     ]
   },
   {
     key: 'gladiatorMounts',
-    placeholderLabel: 'Choose Gladiator mount',
+    placeholderLabel: 'Gladiator mounts',
     dropdownId: 'rareAchievementGladiatorMounts',
     triggerId: 'rareAchievementGladiatorMountsTrigger',
     ariaLabel: 'Choose a Gladiator mount',
@@ -92,18 +93,18 @@ const ACHIEVEMENT_DROPDOWN_DEFINITIONS: ReadonlyArray<AchievementDropdownDefinit
   },
   {
     key: 'ratedBattlegroundHeroes',
-    placeholderLabel: 'Choose Rated Battleground title',
+    placeholderLabel: 'Rated BG titles',
     dropdownId: 'rareAchievementRatedBattlegroundHeroes',
     triggerId: 'rareAchievementRatedBattlegroundHeroesTrigger',
     ariaLabel: 'Choose a Rated Battleground title',
     options: [
-      { value: ALL_RATED_BATTLEGROUND_TITLES_FILTER_VALUE, label: 'All Rated Battleground titles' },
+      { value: ALL_RATED_BATTLEGROUND_TITLES_FILTER_VALUE, label: 'All Rated BG titles' },
       ...RATED_BATTLEGROUND_OPTIONS
     ]
   },
   {
     key: 'keystoneMasters',
-    placeholderLabel: 'Choose Keystone Master achievement',
+    placeholderLabel: 'Keystone Master',
     dropdownId: 'rareAchievementKeystoneMasters',
     triggerId: 'rareAchievementKeystoneMastersTrigger',
     ariaLabel: 'Choose a Keystone Master achievement',
@@ -113,8 +114,8 @@ const ACHIEVEMENT_DROPDOWN_DEFINITIONS: ReadonlyArray<AchievementDropdownDefinit
 const GROUPED_ACHIEVEMENT_LABELS = new Map<AchievementFilterValue, string>([
   [ALL_GLADIATOR_TITLES_FILTER_VALUE, 'All Gladiator titles'],
   [ALL_GLADIATOR_MOUNTS_FILTER_VALUE, 'All Gladiator mounts'],
-  [ALL_RATED_BATTLEGROUND_TITLES_FILTER_VALUE, 'All Rated Battleground titles'],
-  [GLADIATOR_TITLE_COUNT_RANKING_FILTER_VALUE, 'Most Rank 1 Gladiator titles'],
+  [ALL_RATED_BATTLEGROUND_TITLES_FILTER_VALUE, 'All Rated BG titles'],
+  [GLADIATOR_TITLE_COUNT_RANKING_FILTER_VALUE, 'Most Rank 1 titles'],
   [GLADIATOR_MOUNT_COUNT_RANKING_FILTER_VALUE, 'Most Gladiator mounts'],
   ...ACHIEVEMENT_DROPDOWN_DEFINITIONS.flatMap((dropdown) =>
     dropdown.options.map((option) => [option.value, option.label] as const)
@@ -125,7 +126,7 @@ const GROUPED_ACHIEVEMENT_LABELS = new Map<AchievementFilterValue, string>([
   selector: 'app-rare-achievements-page',
   templateUrl: './rare-achievements-page.component.html',
   styleUrls: ['./rare-achievements-page.component.scss'],
-  imports: [DecimalPipe, FilterDropdownComponent, SkeletonComponent],
+  imports: [DecimalPipe, FilterDropdownComponent, IconTipsComponent, SkeletonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [FilterDropdownCoordinatorService]
 })
@@ -281,10 +282,8 @@ export class RareAchievementsPageComponent implements OnInit {
     this.loadRareAchievements();
   }
 
-  getCharacterLinkTitle(character: RareAchievementMatchView): string {
-    return character.rareAchievementSummaryLabel
-      ? character.rareAchievementSummaryLabel
-      : `Open ${character.name} on Tauri armory`;
+  getCharacterLinkLabel(character: RareAchievementMatchView): string {
+    return [character.name, ...(character.rareAchievementSummaryLabel?.split('\n') ?? [])].join(', ');
   }
 
   onImageError(event: Event): void {

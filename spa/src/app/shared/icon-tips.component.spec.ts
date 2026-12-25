@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { IconTipSpell, IconTipsComponent } from './icon-tips.component';
@@ -6,13 +6,14 @@ import { IconTipSpell, IconTipsComponent } from './icon-tips.component';
 @Component({
   imports: [IconTipsComponent],
   template: `
-    <app-icon-tips [spells]="spells">
+    <app-icon-tips [spells]="spells" [instant]="instant()">
       <a class="talent" data-tip="Chi Burst" data-tip-spell="123986"></a>
       <a class="trinket" data-tip="Memento" data-tip-note="Item level 860"></a>
     </app-icon-tips>
   `
 })
 class HostComponent {
+  readonly instant = signal(false);
   spells: ReadonlyMap<number, IconTipSpell> = new Map([
     [123986, { details: '40 yd range · 1 sec cast', description: 'Hurls a torrent of Chi energy.' }]
   ]);
@@ -30,7 +31,7 @@ async function render() {
   await fixture.whenStable();
   const element: HTMLElement = fixture.nativeElement;
   const text = (selector: string) => element.querySelector(selector)!.textContent;
-  return { element, text };
+  return { fixture, element, text };
 }
 
 describe('IconTipsComponent', () => {
@@ -52,5 +53,15 @@ describe('IconTipsComponent', () => {
 
     expect([text('.icon-tip b'), text('.icon-tip-note'), text('.icon-tip-details'), text('.icon-tip-description')])
       .toEqual(['Memento', 'Item level 860', '', '']);
+  });
+
+  it('appears without motion where a page asks for an instant tooltip', async () => {
+    const { fixture, element } = await render();
+    const isInstant = () => element.querySelector('.icon-tip')!.classList.contains('instant');
+
+    expect(isInstant()).toBe(false);
+    fixture.componentInstance.instant.set(true);
+    fixture.detectChanges();
+    expect(isInstant()).toBe(true);
   });
 });

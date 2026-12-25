@@ -8,6 +8,7 @@ import {
   RATED_BATTLEGROUND_HERO_IDS,
   buildRareAchievementSummaryLabel
 } from '../../players/rare-achievement-summary';
+import { NameTone, factionTone, nameHighlightClasses } from '../../players/name-highlight';
 import {
   RareAchievementCharacter,
   RareAchievementOwnership,
@@ -42,9 +43,8 @@ export interface RareAchievementMatchView {
   obtainedAtSortValue: number | undefined;
   gladiatorTitleCount: number;
   gladiatorMountCount: number;
-  ratedBattlegroundHeroCount: number;
-  realmFirstCount: number;
-  hasScarabLord: boolean;
+  nameClasses: string;
+  sigilTone: NameTone | undefined;
   rareAchievementSummaryLabel?: string;
 }
 
@@ -180,11 +180,15 @@ function toMatchingCharacterView(
     obtainedAtSortValue,
     gladiatorTitleCount: rareAchievementSummary?.gladiatorTitleCount ?? 0,
     gladiatorMountCount: rareAchievementSummary?.gladiatorMountCount ?? 0,
-    ratedBattlegroundHeroCount: rareAchievementSummary?.ratedBattlegroundHeroCount ?? 0,
-    realmFirstCount: rareAchievementSummary?.realmFirstCount ?? 0,
-    hasScarabLord: character.achievements.some((ownedAchievement) =>
-      ownedAchievement.id === SCARAB_LORD_ACHIEVEMENT_ID
-    ),
+    nameClasses: nameHighlightClasses({
+      faction,
+      gladiatorTitleCount: rareAchievementSummary?.gladiatorTitleCount ?? 0,
+      gladiatorMountCount: rareAchievementSummary?.gladiatorMountCount ?? 0,
+      ratedBattlegroundHeroCount: rareAchievementSummary?.ratedBattlegroundHeroCount ?? 0,
+      realmFirstCount: rareAchievementSummary?.realmFirstCount ?? 0,
+      hasScarabLord: character.achievements.some((owned) => owned.id === SCARAB_LORD_ACHIEVEMENT_ID)
+    }),
+    sigilTone: rareAchievementSummary?.ratedBattlegroundHeroCount ? factionTone(faction) : undefined,
     rareAchievementSummaryLabel: buildRareAchievementSummaryLabel(rareAchievementSummary)
   };
 }

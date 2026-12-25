@@ -19,6 +19,7 @@
   white-space: normal;
 
   &.shown { @include tooltip-shown; }
+  &.instant { transition: none; }
 
   b { font-weight: $weight-bold; }
 }
@@ -30,6 +31,8 @@
 
   &:empty { display: none; }
 }
+
+.icon-tip-note { white-space: pre-line; }
 
 .icon-tip-description {
   margin-top: $space-4;

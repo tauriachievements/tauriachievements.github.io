@@ -22,6 +22,7 @@ import { Player } from '../../players/character.model';
 import { DataSyncService } from '../../players/data-sync.service';
 import { LadderLastUpdatedService } from '../../players/ladder-last-updated.service';
 import { setPageHeader } from '../../core/page-header';
+import { IconTipsComponent } from '../../shared/icon-tips.component';
 import { SkeletonComponent } from '../../shared/skeleton.component';
 
 interface NewRareCharacterView {
@@ -51,7 +52,7 @@ const KEYSTONE_MASTER_ACHIEVEMENT_IDS: ReadonlySet<number> = new Set([11224]);
   selector: 'app-new-rare-characters-page',
   templateUrl: './new-rare-characters-page.component.html',
   styleUrls: ['./new-rare-characters-page.component.scss'],
-  imports: [DecimalPipe, SkeletonComponent],
+  imports: [DecimalPipe, IconTipsComponent, SkeletonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NewRareCharactersPageComponent implements OnInit {
@@ -105,8 +106,8 @@ export class NewRareCharactersPageComponent implements OnInit {
     this.loadData();
   }
 
-  getCharacterLinkTitle(character: NewRareCharacterView): string {
-    return `New rare character found\n${character.rareAchievementNames.join('\n')}`;
+  getCharacterLinkLabel(character: NewRareCharacterView): string {
+    return [character.name, 'New rare character found', ...character.rareAchievementNames].join(', ');
   }
 
   onImageError(event: Event): void {

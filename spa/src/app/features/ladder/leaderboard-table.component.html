@@ -1,14 +1,5 @@
 <div class="wow-table-scroll">
-  <table
-    class="wow-table"
-    [class]="{
-      'sort-achievements-total': currentSort() === 'achievementsTotal',
-      'sort-honorable-kills': currentSort() === 'honorableKills',
-      'sort-played-time': currentSort() === 'playedTime',
-      'sort-item-level': currentSort() === 'ilvl',
-      'sort-appearances': currentSort() === 'appearanceCount',
-      'sort-mounts': currentSort() === 'mountCount'
-    }">
+  <table class="wow-table">
     <thead>
       <tr>
         <th>#</th>
@@ -16,13 +7,13 @@
         <th>Race / class</th>
         <th>Realm</th>
         <th>Guild</th>
-        <th>Character<br />achievements</th>
-        <th>Account-wide<br />achievements</th>
-        <th>Honorable kills</th>
-        <th>Time played</th>
-        <th>Item level</th>
-        <th>Appearances</th>
-        <th>Mounts</th>
+        <th [class.is-sorted]="currentSort() === 'achievementPoints'">Character<br />achievements</th>
+        <th [class.is-sorted]="currentSort() === 'achievementsTotal'">Account-wide<br />achievements</th>
+        <th [class.is-sorted]="currentSort() === 'honorableKills'">Honorable kills</th>
+        <th [class.is-sorted]="currentSort() === 'playedTime'">Time played</th>
+        <th [class.is-sorted]="currentSort() === 'ilvl'">Item level</th>
+        <th [class.is-sorted]="currentSort() === 'appearanceCount'">Appearances</th>
+        <th [class.is-sorted]="currentSort() === 'mountCount'">Mounts</th>
       </tr>
     </thead>
     <tbody>
@@ -51,13 +42,8 @@
             <div class="player-identity">
               @if (getPlayerLinkTitle(player); as playerLinkTitle) {
                 <a
-                  class="player-name clickable"
-                  [class.player-name--gladiator-title]="player.gladiatorTitleCount > 0"
-                  [class.player-name--gladiator-mount]="player.gladiatorMountCount > 0"
-                  [class.player-name--rbg-hero-alliance]="player.ratedBattlegroundHeroCount > 0 && player.faction === 'Alliance'"
-                  [class.player-name--rbg-hero-horde]="player.ratedBattlegroundHeroCount > 0 && player.faction === 'Horde'"
-                  [class.player-name--realm-first]="player.realmFirstCount > 0"
-                  [class.player-name--new-rare]="player.isNewRareAchievementCharacter"
+                  class="player-name"
+                  [class]="nameHighlightClasses(player)"
                   [href]="getArmoryUrl(player.name, player.realm)"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -70,8 +56,8 @@
                   <span class="tap-area" aria-hidden="true"></span>
                   @if (player.ratedBattlegroundHeroCount > 0) {
                     <span
-                      class="player-name-rbg-sigil"
-                      [class]="player.faction === 'Alliance' ? 'player-name-rbg-sigil--alliance' : 'player-name-rbg-sigil--horde'"
+                      class="name-sigil"
+                      [class]="'name-sigil--' + factionTone(player.faction)"
                       aria-hidden="true">
                       ✦
                     </span>
@@ -101,7 +87,7 @@
           <td>
             @if (player.guild) {
               <a
-                class="guild-name clickable"
+                class="guild-name"
                 [href]="getGuildArmoryUrl(player.guild, player.realm)"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -112,9 +98,10 @@
               </a>
             }
           </td>
-          <td>
+          <td [class.is-sorted]="currentSort() === 'achievementPoints'">
             <span class="metric-inline">
-              <span class="metric-side metric-side-start">
+              <span class="metric-value">{{ player.achievementPoints | number }}</span>
+              <span class="metric-gain">
                 @if (showAchievementDelta(player)) {
                   <span
                     class="metric-delta"
@@ -123,8 +110,7 @@
                   </span>
                 }
               </span>
-              <span class="metric-value gold-text">{{ player.achievementPoints | number }}</span>
-              <span class="metric-side metric-side-end">
+              <span class="metric-rank">
                 @if (showAchievementRank(player)) {
                   <span
                     class="metric-rank-pill"
@@ -136,9 +122,15 @@
               </span>
             </span>
           </td>
-          <td>
+          <td [class.is-sorted]="currentSort() === 'achievementsTotal'">
             <span class="metric-inline">
-              <span class="metric-side metric-side-start">
+              <span
+                class="metric-value"
+                [class.metric-value--missing]="!hasAchievementsTotalValue(player)"
+                [attr.title]="getAchievementsTotalValueTitle(player) || null">
+                {{ formatAchievementsTotal(player) }}
+              </span>
+              <span class="metric-gain">
                 @if (showAchievementsTotalDelta(player)) {
                   <span
                     class="metric-delta"
@@ -147,13 +139,7 @@
                   </span>
                 }
               </span>
-              <span
-                class="metric-value"
-                [class.metric-value--missing]="!hasAchievementsTotalValue(player)"
-                [attr.title]="getAchievementsTotalValueTitle(player) || null">
-                {{ formatAchievementsTotal(player) }}
-              </span>
-              <span class="metric-side metric-side-end">
+              <span class="metric-rank">
                 @if (showAchievementsTotalRank(player)) {
                   <span
                     class="metric-rank-pill"
@@ -165,9 +151,10 @@
               </span>
             </span>
           </td>
-          <td>
+          <td [class.is-sorted]="currentSort() === 'honorableKills'">
             <span class="metric-inline">
-              <span class="metric-side metric-side-start">
+              <span class="metric-value">{{ player.honorableKills | number }}</span>
+              <span class="metric-gain">
                 @if (showHonorableKillDelta(player)) {
                   <span
                     class="metric-delta"
@@ -176,8 +163,7 @@
                   </span>
                 }
               </span>
-              <span class="metric-value">{{ player.honorableKills | number }}</span>
-              <span class="metric-side metric-side-end">
+              <span class="metric-rank">
                 @if (showHonorableKillRank(player)) {
                   <span
                     class="metric-rank-pill"
@@ -189,9 +175,10 @@
               </span>
             </span>
           </td>
-          <td>
+          <td [class.is-sorted]="currentSort() === 'playedTime'">
             <span class="metric-inline">
-              <span class="metric-side metric-side-start">
+              <span class="metric-value">{{ formatPlayedTime(player) }}</span>
+              <span class="metric-gain">
                 @if (showPlayedTimeDelta(player)) {
                   <span
                     class="metric-delta"
@@ -200,8 +187,7 @@
                   </span>
                 }
               </span>
-              <span class="metric-value">{{ formatPlayedTime(player) }}</span>
-              <span class="metric-side metric-side-end">
+              <span class="metric-rank">
                 @if (showPlayedTimeRank(player)) {
                   <span
                     class="metric-rank-pill"
@@ -213,12 +199,13 @@
               </span>
             </span>
           </td>
-          <td>
+          <td [class.is-sorted]="currentSort() === 'ilvl'">
             <span class="metric-value">{{ player.ilvl | number:'1.0-2' }}</span>
           </td>
-          <td>
+          <td [class.is-sorted]="currentSort() === 'appearanceCount'">
             <span class="metric-inline">
-              <span class="metric-side metric-side-start">
+              <span class="metric-value">{{ player.appearanceCount | number }}</span>
+              <span class="metric-gain">
                 @if (showAppearanceDelta(player)) {
                   <span
                     class="metric-delta"
@@ -227,8 +214,7 @@
                   </span>
                 }
               </span>
-              <span class="metric-value">{{ player.appearanceCount | number }}</span>
-              <span class="metric-side metric-side-end">
+              <span class="metric-rank">
                 @if (showAppearanceRank(player)) {
                   <span
                     class="metric-rank-pill"
@@ -240,9 +226,10 @@
               </span>
             </span>
           </td>
-          <td>
+          <td [class.is-sorted]="currentSort() === 'mountCount'">
             <span class="metric-inline">
-              <span class="metric-side metric-side-start">
+              <span class="metric-value" [class.metric-value--missing]="!hasMountCountValue(player)">{{ formatMountCount(player) }}</span>
+              <span class="metric-gain">
                 @if (showMountDelta(player)) {
                   <span
                     class="metric-delta"
@@ -251,8 +238,7 @@
                   </span>
                 }
               </span>
-              <span class="metric-value" [class.metric-value--missing]="!hasMountCountValue(player)">{{ formatMountCount(player) }}</span>
-              <span class="metric-side metric-side-end">
+              <span class="metric-rank">
                 @if (showMountRank(player)) {
                   <span
                     class="metric-rank-pill"
@@ -280,7 +266,7 @@
                   <dd>
                     @if (player.guild) {
                       <a
-                        class="guild-name clickable"
+                        class="guild-name"
                         [href]="getGuildArmoryUrl(player.guild, player.realm)"
                         target="_blank"
                         rel="noopener noreferrer">{{ player.guild }}</a>
