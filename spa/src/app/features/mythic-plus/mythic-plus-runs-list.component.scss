@@ -214,13 +214,7 @@
 
 .run-card-summary .caret { color: #9a9a9a; }
 
-.empty-cards {
-  padding: 48px 16px;
-  border-radius: 4px;
-  background: #1b1b1b;
-  color: #9a9a9a;
-  text-align: center;
-}
+.empty-cards { @include empty-cards; }
 
 .col-completed {
   font-variant-numeric: tabular-nums;

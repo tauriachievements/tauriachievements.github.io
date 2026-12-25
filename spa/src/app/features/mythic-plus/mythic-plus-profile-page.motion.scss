@@ -3,34 +3,16 @@
 .profile-header {
   position: relative;
   isolation: isolate;
-  --crest-centre: 54px 57px;
-
-  &::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(480px circle at var(--crest-centre), color-mix(in srgb, var(--class-color) 13%, transparent), transparent 70%);
-    content: '';
-    pointer-events: none;
-  }
 }
-
-.profile-crest { @include crest-glow(28px, 75%); }
 
 .profile-crest img,
 .profile-identity h1 { view-transition-class: character; }
 
 @media (hover: hover) {
-  .profile-crest:hover {
-    @include crest-glow-lit(1, 1.18);
-
-    img { scale: 1.06; translate: 0 -2px; }
-  }
+  .profile-crest:hover img { scale: 1.06; translate: 0 -2px; }
 }
 
 @include motion-safe {
-  .profile-header::before { animation: mp-fade-in 900ms ease backwards; }
   .profile-crest { animation: mp-fade-in 280ms ease backwards; }
 
   .profile-crest img {
@@ -38,7 +20,6 @@
     animation: mp-crest-in 680ms var(--ease-spring) backwards;
   }
 
-  .profile-crest::before { animation: mp-aura-in 1s var(--ease-out) 300ms backwards; }
   .profile-identity h1 { animation: mp-rise 520ms var(--ease-out) 80ms backwards; }
   .profile-meta { animation: mp-rise 520ms var(--ease-out) 140ms backwards; }
 
@@ -79,9 +60,4 @@
 @include motion-safe {
   .score-chart[data-reveal='pending'] svg { clip-path: inset(-12px 100% -12px -12px); }
   .score-chart[data-reveal='in'] svg { animation: mp-line-draw 1.3s var(--ease-out) backwards; }
-}
-
-@media (max-width: $phone-breakpoint) {
-  .profile-header { --crest-centre: 40px 40px; }
-  .profile-crest::before { inset: -20px; }
 }

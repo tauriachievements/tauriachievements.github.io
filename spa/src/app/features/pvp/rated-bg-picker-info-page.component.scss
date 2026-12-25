@@ -1,4 +1,5 @@
-$gold: #f7b500;
+@use '../../shared/tokens' as *;
+
 $first-team-color: #4a9eff;
 $second-team-color: #e5484d;
 
@@ -47,7 +48,7 @@ $second-team-color: #e5484d;
 code {
   padding: 1px 5px;
   border-radius: 4px;
-  background: #111;
+  background: $surface-raised;
   color: #e0e0e0;
   font-family: Consolas, 'Courier New', monospace;
   font-size: .85em;

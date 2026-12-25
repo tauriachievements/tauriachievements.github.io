@@ -46,7 +46,7 @@ $depleted: #e06666;
   gap: 10px;
   margin: 0;
 
-  div { min-width: 0; padding: 12px 16px; border-radius: 4px; background: #1b1b1b; }
+  div { @include card; min-width: 0; padding: 12px 16px; }
   dt { color: #9a9a9a; font-size: .75rem; }
   dd { margin: 2px 0 0; color: #fff; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 }
@@ -68,7 +68,7 @@ $depleted: #e06666;
 
 .section-heading { min-width: 0; flex: 1 1 320px; }
 .section-filter { width: 220px; flex: none; }
-.section-empty { padding: 32px 16px; border-radius: 4px; background: #1b1b1b; color: #9a9a9a; text-align: center; }
+.section-empty { @include card; padding: 32px 16px; color: #9a9a9a; text-align: center; }
 
 .timer-of { color: #9a9a9a; font-size: .85rem; }
 .timer-delta { color: $timed; font-size: .85rem; font-weight: 700; }
@@ -104,6 +104,7 @@ $depleted: #e06666;
 }
 
 .record-card {
+  @include card;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -111,13 +112,10 @@ $depleted: #e06666;
   flex-direction: column;
   gap: 8px;
   padding: 14px 16px;
-  border-top: 2px solid #2e2716;
-  border-radius: 4px;
-  background: #1b1b1b;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  border-top: 2px solid $gold-surface;
 
-  &.expanded { border-top-color: $gold; background: #24201a; }
-  &.unclaimed { border-top-color: #333; }
+  &.expanded { border-top-color: $gold; background: $gold-surface; }
+  &.unclaimed { border-top-color: $hairline; }
 }
 
 .record-card { @include spotlight-card; }
@@ -194,9 +192,9 @@ $depleted: #e06666;
   gap: 8px;
   margin-top: auto;
   padding: 6px 12px;
-  border: 1px solid #333;
-  border-radius: 4px;
-  background: #111;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-raised;
   color: #bdbdbd;
   font: inherit;
   font-size: .8rem;
@@ -209,20 +207,17 @@ $depleted: #e06666;
 }
 
 .record-details {
+  @include card;
   grid-column: 1 / -1;
   overflow: hidden;
-  border-radius: 4px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
 }
 
 .timeline {
+  @include card;
   position: relative;
   margin: 0;
   padding: 0;
   overflow: hidden;
-  border-radius: 4px;
-  background: #1b1b1b;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
   list-style: none;
 
   &::before {
@@ -272,10 +267,10 @@ $depleted: #e06666;
 
 .first {
   position: relative;
-  border-bottom: 1px solid #141414;
+  border-bottom: 1px solid $hairline;
 
   &:last-child { border-bottom: 0; }
-  &.expanded { background: #24201a; }
+  &.expanded { background: $gold-surface; }
 }
 
 .first-row {
@@ -298,7 +293,7 @@ $depleted: #e06666;
   padding: 3px 8px;
   border: 1px solid rgba(247, 181, 0, .55);
   border-radius: 999px;
-  background: #231d0a;
+  background: $gold-surface;
   color: $gold;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -342,15 +337,13 @@ $depleted: #e06666;
 }
 
 .server-bounty {
+  @include card;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 8px 20px;
   padding: 16px 20px;
-  border: 1px solid rgba(247, 181, 0, .45);
-  border-radius: 6px;
-  background: linear-gradient(135deg, #2a2210, #1b1b1b 60%);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  border-top: 2px solid $gold;
 }
 
 .server-bounty-level {
@@ -390,14 +383,13 @@ $depleted: #e06666;
 }
 
 .bounty-card {
+  @include card;
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 6px;
   padding: 12px 14px;
   border: 1px dashed #3a3a3a;
-  border-radius: 4px;
-  background: #161616;
 }
 
 .bounty-head {
@@ -429,21 +421,19 @@ $depleted: #e06666;
   gap: 2px;
   margin-top: 4px;
   padding-top: 8px;
-  border-top: 1px solid #2a2a2a;
+  border-top: 1px solid $hairline;
 
   p { color: $timed; font-size: .8rem; font-weight: 600; }
 }
 
 .runners {
+  @include card;
   margin: 0;
   padding: 0;
   overflow: hidden;
-  border-radius: 4px;
-  background: #1b1b1b;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
   list-style: none;
 
-  li { border-bottom: 1px solid #141414; }
+  li { border-bottom: 1px solid $hairline; }
   li:last-child { border-bottom: 0; }
 }
 

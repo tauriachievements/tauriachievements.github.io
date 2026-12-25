@@ -6,9 +6,7 @@
 
 .chart-card {
   padding: $space-12 $space-16 $space-8;
-  border-radius: $radius-card;
-  background: $surface-raised;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  @include card;
 }
 
 .chart-header {

@@ -1,6 +1,6 @@
 @use '../../shared/mythic-plus-shared' as *;
 
-:host { display: block; background: #1f1c17; cursor: default; }
+:host { display: block; background: $surface-card; cursor: default; }
 
 .run-details {
   display: grid;
@@ -98,14 +98,13 @@
 .roster-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 .roster-card {
+  @include card-tile;
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 3px;
   padding: 10px 12px;
   border-top: 2px solid #e5484d;
-  border-radius: 4px;
-  background: #292520;
   font-size: .85rem;
 
   &[data-role='tank'] { border-top-color: #6ea8ff; }

@@ -1,3 +1,4 @@
+@use './tables' as *;
 @use './tokens' as *;
 
 :host { display: block; width: 100%; }
@@ -25,10 +26,8 @@
 }
 
 .panel {
+  @include card;
   padding: $space-20 $space-20 $space-24;
-  border-radius: $radius-card;
-  background: $surface-raised;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
 
   h2 {
     display: flex;
@@ -100,7 +99,7 @@
   padding: $space-12;
   border-left: 3px solid $gold;
   border-radius: 0 $radius-control $radius-control 0;
-  background: $surface-card;
+  background: $surface-raised;
 
   figcaption { margin-bottom: $space-8; color: $text-primary; font-size: $size-md; font-weight: $weight-bold; }
 }

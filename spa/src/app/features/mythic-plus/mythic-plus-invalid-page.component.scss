@@ -33,7 +33,7 @@
 
 .reason-count { margin-right: 6px; color: #fff; font-variant-numeric: tabular-nums; font-weight: 700; }
 
-.empty-note { margin: 0; padding: 18px; border-radius: 4px; background: #111; color: #9a9a9a; text-align: center; }
+.empty-note { @include card; margin: 0; padding: 18px; color: #9a9a9a; text-align: center; }
 
 @media (max-width: 640px) {
   .invalid-page { padding-top: 32px; }

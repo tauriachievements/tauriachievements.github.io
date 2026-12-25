@@ -61,14 +61,9 @@
 }
 
 .summary-card {
+  @include card;
   overflow: hidden;
   padding: 14px;
-  border: 1px solid rgba(247, 181, 0, 0.14);
-  border-radius: 14px;
-  background:
-    radial-gradient(circle at 100% 0, rgba(247, 181, 0, 0.09), transparent 44%),
-    linear-gradient(145deg, rgba(42, 24, 27, 0.97), rgba(20, 17, 24, 0.98));
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
 }
 
 .character-groups {
@@ -180,7 +175,7 @@
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, #7d291f, #f7b500);
+    background: $gold;
   }
 }
 
@@ -530,22 +525,19 @@ table {
   }
 
   .mobile-sort {
+    @include card;
     position: sticky;
     top: calc(var(--update-bar-height) + 5px);
     z-index: 60;
     display: block;
     grid-row: 4;
     padding: 9px 10px 10px;
-    border: 1px solid rgba(247, 181, 0, 0.22);
-    border-radius: 10px;
-    background: rgba(25, 20, 24, 0.96);
-    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.42);
-    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .6);
 
     > label {
       display: block;
       margin-bottom: 6px;
-      color: #b48a45;
+      color: $text-muted;
       font-size: $size-xs;
       font-weight: $weight-bold;
     }
@@ -575,9 +567,10 @@ table {
   .mobile-sort select,
   .sort-direction {
     min-height: 38px;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: 7px;
-    color: #f3f3f3;
+    border: 1px solid $hairline;
+    border-radius: $radius-control;
+    background: $surface-raised;
+    color: $text-primary;
     font: inherit;
     font-size: 0.78rem;
     font-weight: 700;
@@ -587,7 +580,6 @@ table {
     width: 100%;
     padding: 0 30px 0 10px;
     appearance: none;
-    background: #30262c;
   }
 
   .sort-direction {
@@ -595,7 +587,6 @@ table {
     align-items: center;
     gap: 6px;
     padding: 0 10px;
-    background: linear-gradient(135deg, #4c291d, #2f2024);
     cursor: pointer;
 
     span {

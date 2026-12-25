@@ -14,7 +14,6 @@ $leader-line: rgba(247, 181, 0, 0.42);
 $leader-fade: 44px;
 $leader-overhang: 12px;
 $phone-leader-overhang: 8px;
-$card: #161616;
 $line: rgba(255, 255, 255, 0.08);
 $row-line: rgba(255, 255, 255, 0.04);
 $muted: #9a9a9a;
@@ -36,20 +35,15 @@ $text: #e0e0e0;
   color: $text;
 }
 
-.picker-card {
-  border: 1px solid $line;
-  border-radius: 6px;
-  background: $card;
-}
+.picker-card { @include card; }
 
 @include visually-hidden;
 
 .stale-link {
+  @include card;
   margin: 0;
   padding: 10px 14px;
-  border: 1px solid rgba(247, 181, 0, 0.3);
-  border-radius: 6px;
-  background: $card;
+  border-color: rgba($gold, .4);
   color: #cfcfcf;
   font-size: 0.85rem;
 }

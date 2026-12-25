@@ -12,16 +12,11 @@
 .raid-page { @include raid-page; }
 
 .run-header {
+  @include card;
   display: flex;
   align-items: center;
   gap: 18px;
   padding: 20px;
-  border: 1px solid $raid-line;
-  border-radius: 10px;
-  background:
-    radial-gradient(circle at 8% 0%, rgba(64, 200, 120, .14), transparent 45%),
-    radial-gradient(circle at 95% 120%, rgba(120, 40, 160, .18), transparent 50%),
-    #101210;
 }
 
 .run-portrait { @include boss-portrait(72px); }
@@ -63,20 +58,18 @@
 }
 
 .boss-kill {
+  @include card;
   display: grid;
   grid-template-columns: 28px 52px minmax(0, 1fr) auto 18px;
   align-items: center;
   gap: 12px;
   min-width: 0;
   padding: 10px 14px;
-  border: 1px solid $raid-line;
-  border-radius: 7px;
-  background: $raid-card;
   color: $raid-text;
   text-decoration: none;
 
   > img { width: 52px; height: 52px; border-radius: 7px; object-fit: cover; }
-  &:hover { border-color: rgba($gold, .42); background: $raid-card-raised; }
+  &:hover { border-color: rgba($gold, .42); background: $surface-raised; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 

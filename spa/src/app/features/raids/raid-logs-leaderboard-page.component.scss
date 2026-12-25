@@ -41,17 +41,15 @@
 
   svg { width: 15px; height: 15px; }
   .info-disc { fill: #bdbdbd; }
-  .info-mark { fill: $raid-card; }
+  .info-mark { fill: $surface-card; }
 
   &:hover .info-disc, &[aria-expanded='true'] .info-disc { fill: $gold; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
 .score-help {
+  @include card;
   padding: 16px 18px 18px;
-  border: 1px solid rgba(247, 181, 0, .3);
-  border-radius: 8px;
-  background: $raid-card;
   color: #cfcfcf;
   font-size: .88rem;
   line-height: 1.55;
@@ -68,9 +66,9 @@
   width: 30px;
   height: 30px;
   flex: none;
-  border: 1px solid #333;
-  border-radius: 6px;
-  background: #111;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-raised;
   color: #bdbdbd;
   font-size: 1.2rem;
   line-height: 1;
@@ -83,9 +81,8 @@
 .help-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px 28px; }
 
 .help-example {
+  @include card-tile;
   padding: 12px 14px;
-  border-radius: 6px;
-  background: $raid-card-raised;
   font-variant-numeric: tabular-nums;
 
   ol { display: grid; gap: 3px; margin: 0 0 10px; padding: 0; list-style: none; }
@@ -107,7 +104,7 @@
   padding: 0;
   list-style: none;
 
-  li { display: flex; min-width: 0; align-items: center; gap: 9px; padding: 5px 8px; border-radius: 5px; background: $raid-card-raised; }
+  li { display: flex; min-width: 0; align-items: center; gap: 9px; padding: 5px 8px; border-radius: $radius-control; background: $surface-raised; }
   img { @include boss-portrait(26px); border-radius: 5px; }
 }
 

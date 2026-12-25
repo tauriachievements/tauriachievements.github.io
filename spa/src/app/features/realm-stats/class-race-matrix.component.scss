@@ -87,9 +87,7 @@ td {
   align-items: center;
   gap: 4px 14px;
   padding: 10px 12px;
-  border: 1px solid #2a2a2a;
-  border-radius: 6px;
-  background: #141414;
+  @include shared.card-tile;
 }
 
 .readout-title {

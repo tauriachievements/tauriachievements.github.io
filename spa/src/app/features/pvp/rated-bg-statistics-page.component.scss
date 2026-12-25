@@ -1,9 +1,6 @@
 @use '../../shared/mythic-plus-shared' as *;
 
-$gold: #f7b500;
-$line: #303030;
 $muted: #999;
-$panel: #191919;
 
 :host { display: block; width: 100%; }
 
@@ -36,21 +33,19 @@ $panel: #191919;
 .eyebrow { margin: 0; color: $gold; font-size: $size-xs; font-weight: $weight-bold; }
 
 .session-total {
+  @include card;
   display: flex;
   flex: none;
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  border: 1px solid rgba(247, 181, 0, .35);
-  border-radius: 10px;
-  background: #2e2716;
 
-  strong { color: #fff; font-size: 1.8rem; line-height: 1; }
-  span { max-width: 104px; color: #c8b980; font-size: .75rem; line-height: 1.25; }
+  strong { color: $gold; font-size: 1.8rem; line-height: 1; }
+  span { max-width: 104px; color: $text-secondary; font-size: .75rem; line-height: 1.25; }
 }
 
 .session-strip,
-.statistics-card { border: 1px solid $line; border-radius: 12px; background: $panel; box-shadow: 0 14px 38px rgba(0, 0, 0, .18); }
+.statistics-card { @include card; }
 
 .session-strip { padding: 18px; }
 
@@ -73,9 +68,9 @@ $panel: #191919;
     gap: 2px;
     min-width: 0;
     padding: 11px 12px;
-    border: 1px solid #373737;
-    border-radius: 8px;
-    background: #111;
+    border: 1px solid $hairline;
+    border-radius: $radius-control;
+    background: $surface-raised;
     color: #bdbdbd;
     font: inherit;
     text-align: left;
@@ -83,7 +78,7 @@ $panel: #191919;
 
     &:hover { border-color: #777; color: #fff; }
     &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
-    &.active { border-color: rgba(247, 181, 0, .65); background: #2e2716; color: #fff; }
+    &.active { border-color: rgba(247, 181, 0, .65); background: $gold-surface; color: #fff; }
   }
 
   strong { font-size: .9rem; }
@@ -96,7 +91,7 @@ $panel: #191919;
 
 .statistics-heading {
   padding: 18px;
-  border-bottom: 1px solid $line;
+  border-bottom: 1px solid $hairline;
 
   h2 { margin: 2px 0 0; color: #fff; font-size: 1.4rem; }
   p { text-align: right; }

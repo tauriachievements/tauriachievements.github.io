@@ -59,9 +59,9 @@ $day-label-overhang: 18px;
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  border: 1px solid #333;
-  border-radius: 6px;
-  background: #111;
+  border: 1px solid shared.$hairline;
+  border-radius: shared.$radius-control;
+  background: shared.$surface-card;
   color: #bdbdbd;
   font-size: .8rem;
   font-weight: 600;
@@ -114,20 +114,18 @@ $day-label-overhang: 18px;
   gap: 10px;
   margin: 0;
 
-  div { padding: 12px 16px; border-radius: 4px; background: #1b1b1b; }
+  div { @include shared.card; padding: 12px 16px; }
   dt { color: #9a9a9a; font-size: .75rem; }
   dd { margin: 2px 0 0; color: #fff; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 }
 
 .chart-card {
+  @include shared.card;
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 10px;
   padding: 12px 16px 14px;
-  border-radius: 4px;
-  background: #1b1b1b;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
 }
 
 .chart-header {
@@ -473,7 +471,7 @@ $day-label-overhang: 18px;
   padding: 2px 7px;
   vertical-align: middle;
   border: 1px solid rgba(247, 181, 0, .45);
-  border-radius: 10px;
+  border-radius: 999px;
   color: $gold;
   font-size: .68rem;
   font-weight: 700;

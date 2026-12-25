@@ -68,13 +68,12 @@ app-icon-tips { display: flex; min-width: 0; flex-direction: column; gap: 16px; 
 }
 
 .tier-label {
+  @include card;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 3px;
   padding: 8px 10px;
-  border-radius: 6px;
-  background: #111;
 }
 
 .tier-level {
@@ -91,14 +90,12 @@ app-icon-tips { display: flex; min-width: 0; flex-direction: column; gap: 16px; 
 .tier-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 
 .talent {
+  @include card;
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 7px;
   padding: 9px 11px;
-  border: 1px solid $raid-line;
-  border-radius: 7px;
-  background: $raid-card;
   color: inherit;
   text-decoration: none;
   transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
@@ -107,9 +104,8 @@ app-icon-tips { display: flex; min-width: 0; flex-direction: column; gap: 16px; 
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 
   &.leader {
-    border-color: rgba(247, 181, 0, .5);
-    background: #1b180e;
-    box-shadow: inset 0 0 18px rgba(247, 181, 0, .06);
+    border-color: rgba($gold, .5);
+    background: $gold-surface;
   }
 
   &.unpicked { opacity: .5; }
@@ -160,7 +156,7 @@ app-icon-tips { display: flex; min-width: 0; flex-direction: column; gap: 16px; 
 .heat-level {
   width: 1%;
   padding: 0 8px;
-  border-right: 1px solid $raid-line;
+  border-right: 1px solid $hairline;
   color: $raid-muted;
   font-size: .72rem;
   font-variant-numeric: tabular-nums;
@@ -178,6 +174,7 @@ app-icon-tips { display: flex; min-width: 0; flex-direction: column; gap: 16px; 
     align-items: baseline;
     justify-content: space-between;
     padding: 4px 2px;
+    border: 0;
     background: none;
   }
 }

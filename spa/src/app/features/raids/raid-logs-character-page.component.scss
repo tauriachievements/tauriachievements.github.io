@@ -12,38 +12,30 @@
 .raid-page { @include raid-page; gap: 12px; --skeleton-hero-height: 86px; }
 
 .character-header {
+  @include class-card;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
   padding: 10px 12px;
-  border: 1px solid $raid-line;
-  border-radius: 10px;
-  background:
-    radial-gradient(circle at 6% 0%, color-mix(in srgb, var(--class-color, #fff) 18%, transparent), transparent 45%),
-    radial-gradient(circle at 95% 120%, rgba(120, 40, 160, .16), transparent 50%),
-    #101210;
 
   .summary { display: flex; flex: 1 1 560px; flex-wrap: wrap; gap: 6px; }
-  .summary > div { flex: 1 1 auto; padding: 5px 10px; border: 1px solid rgba(255, 255, 255, .06); background: rgba(255, 255, 255, .04); }
+  @include summary-tiles-in-card;
+  .summary > div { flex: 1 1 auto; padding: 5px 10px; }
   .summary dt { font-size: .7rem; }
   .summary dd { margin: 0; font-size: 1.05rem; line-height: 1.25; }
   .summary-note { font-size: .72rem; }
 }
 
 .crest {
-  position: relative;
-  isolation: isolate;
   display: grid;
   width: 52px;
   height: 52px;
   flex: none;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, .1);
+  border: 1px solid $hairline;
   border-radius: 50%;
   background: #0b0b0b;
-
-  @include crest-glow(10px);
 
   img { width: 42px; height: 42px; }
 }
@@ -97,7 +89,7 @@ td a.log-link { color: $gold; font-size: .8rem; font-weight: 600; }
   width: 30px;
   height: 30px;
   place-items: center;
-  border: 1px solid $raid-line;
+  border: 1px solid $hairline;
   border-radius: 6px;
   background: #111;
   color: $gold;
@@ -115,8 +107,8 @@ td a.log-link { color: $gold; font-size: .8rem; font-weight: 600; }
 
 tr.opens { cursor: pointer; }
 tr.open > td { border-bottom-color: transparent; }
-tr.boss-detail > td { padding: 4px 16px 16px; background: #121212; white-space: normal; }
-tbody tr.boss-detail:hover td { background: #121212; }
+tr.boss-detail > td { padding: 4px 16px 16px; background: $surface-card; white-space: normal; }
+tbody tr.boss-detail:hover td { background: $surface-card; }
 
 .detail-head {
   display: flex;
@@ -158,7 +150,7 @@ tbody tr.boss-detail:hover td { background: #121212; }
   .raid-page { padding-top: 32px; --skeleton-hero-height: 235px; }
   .boss-cell { gap: 8px; }
   .character-header { gap: 8px 12px; padding: 10px; }
-  .character-header { @include summary-rows; }
+  .character-header { @include summary-rows; .summary { border: 0; background: $surface-raised; } }
   .crest { width: 44px; height: 44px; img { width: 36px; height: 36px; } }
   tr.boss-detail > td { padding: 2px 8px 14px; }
   .phone-detail-row .record-check { gap: 6px; }

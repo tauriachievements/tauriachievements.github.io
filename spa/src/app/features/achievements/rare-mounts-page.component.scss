@@ -9,17 +9,17 @@
   gap: 6px;
   padding: 16px 22px;
 
-  p { margin: 0; color: #aeb5a6; font-size: 0.88rem; line-height: 1.45; }
+  p { margin: 0; color: $text-secondary; font-size: 0.88rem; line-height: 1.45; }
 }
 
-.scan { color: #8d9585; }
-.zone { margin-left: 0.4em; color: #8d9585; font-size: 0.8rem; font-weight: 600; }
+.scan { color: $text-muted; }
+.zone { margin-left: 0.4em; color: $text-muted; font-size: 0.8rem; font-weight: 600; }
 
 .mount-row {
   scroll-margin-top: 8px;
   cursor: pointer;
 
-  &.expanded td { background: rgba(159, 201, 108, 0.08); }
+  &.expanded td { background: $gold-surface; }
   &.expanded .mount-toggle { color: #d7ff9f; }
 }
 
@@ -47,7 +47,7 @@
 }
 
 tbody tr.owners-row,
-tbody tr.owners-row:hover { background: rgba(0, 0, 0, 0.28); }
+tbody tr.owners-row:hover { background: $surface-raised; }
 
 .owners-row > td { padding: 0; }
 

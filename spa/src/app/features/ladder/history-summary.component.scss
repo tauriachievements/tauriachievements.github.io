@@ -7,11 +7,6 @@
 
 .history-summary {
   margin-bottom: 12px;
-  padding: 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(135deg, rgba(30, 30, 35, 0.86), rgba(15, 15, 20, 0.94));
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 }
 
 .history-summary-grid {
@@ -21,11 +16,9 @@
 }
 
 .history-panel {
+  @include card;
   min-width: 0;
   padding: 10px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: linear-gradient(180deg, rgba(17, 20, 29, 0.82), rgba(11, 13, 18, 0.92));
 
   h3 {
     color: $text-primary;
@@ -148,9 +141,5 @@
 @media (max-width: 768px) {
   .history-summary-grid {
     grid-template-columns: 1fr;
-  }
-
-  .history-summary {
-    padding: 16px 14px;
   }
 }

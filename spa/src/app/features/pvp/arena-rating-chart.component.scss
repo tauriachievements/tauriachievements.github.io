@@ -1,3 +1,5 @@
+@use '../../shared/tokens' as *;
+
 :host {
   display: block;
 }
@@ -10,7 +12,7 @@
 .axis {
   position: absolute;
   left: 0;
-  color: #8f8a7d;
+  color: $text-muted;
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
 
@@ -49,7 +51,7 @@ polyline {
   width: 10px;
   height: 10px;
   margin: -5px 0 0 -5px;
-  border: 2px solid #050505;
+  border: 2px solid $surface-card;
   border-radius: 50%;
   background: #4cd964;
   pointer-events: none;
@@ -64,9 +66,9 @@ polyline {
   flex-direction: column;
   gap: 1px;
   padding: 5px 8px;
-  border: 1px solid rgba(247, 181, 0, 0.3);
-  border-radius: 6px;
-  background: #16130d;
+  border: 1px solid $hairline;
+  border-radius: $radius-card;
+  background: $surface-raised;
   color: #e0e0e0;
   font-size: 0.72rem;
   white-space: nowrap;
@@ -75,10 +77,10 @@ polyline {
 
   &.flip { transform: translateX(calc(-100% - 8px)); }
 
-  strong { color: #fff3cf; font-size: 0.9rem; }
+  strong { color: $text-primary; font-size: 0.9rem; }
   .up { color: #4cd964; }
   .down { color: #ff6b5f; }
-  .when { color: #8f8a7d; }
+  .when { color: $text-muted; }
 }
 
 .dates {
@@ -87,7 +89,7 @@ polyline {
   gap: 8px;
   margin-top: 6px;
   padding-left: 44px;
-  color: #8f8a7d;
+  color: $text-muted;
   font-size: 0.72rem;
 }
 

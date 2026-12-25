@@ -5,7 +5,7 @@ $dark-ink: #1a1a17;
 
 :host { display: block; min-width: 0; }
 
-.output-chart { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 6px; background: $raid-card; }
+.output-chart { @include card; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
 
 h3 { margin: 0; color: #fff; font-size: .9rem; }
 .empty-note { margin: 0; padding: 18px 0; color: $raid-muted; text-align: center; }

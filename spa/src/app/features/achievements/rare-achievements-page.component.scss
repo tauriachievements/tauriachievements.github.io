@@ -24,10 +24,8 @@
   flex-direction: column;
   gap: $space-12;
   margin-bottom: $space-12;
+  @include card;
   padding: $space-16;
-  border: 1px solid $hairline;
-  border-radius: $radius-panel;
-  background: $surface-card;
 }
 
 .rare-achievements-filter-row {
@@ -103,10 +101,8 @@
   gap: $space-12;
   min-height: 260px;
   margin-bottom: $space-12;
+  @include card;
   padding: $space-24 $space-20;
-  border: 1px solid $hairline;
-  border-radius: $radius-panel;
-  background: $surface-card;
   text-align: center;
 
   h2 {

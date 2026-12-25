@@ -6,9 +6,6 @@
   display: block;
   width: 100%;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 50% -10%, rgba(74, 101, 37, 0.22), transparent 38rem),
-    #050505;
 }
 
 .rare-items-page {
@@ -20,10 +17,7 @@
 .rare-items-header,
 .results,
 .feedback {
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 14px;
-  background: linear-gradient(145deg, rgba(31, 33, 28, 0.96), rgba(13, 14, 12, 0.98));
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  @include card;
 }
 
 .rare-items-header {
@@ -55,16 +49,16 @@ h2 { margin: 0; color: #f4f7ee; font-size: 1.35rem; }
   justify-content: center;
   min-height: 40px;
   padding: 0 14px;
-  border: 1px solid #77974f;
-  border-radius: 7px;
-  background: #253119;
-  color: #eef5e7;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-raised;
+  color: $text-primary;
   font-size: 0.82rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 
-  &:hover { border-color: #9fc96c; background: #2f3f1f; }
+  &:hover { border-color: $gold; }
   &:focus-visible { outline: 2px solid #9fc96c; outline-offset: 2px; }
 }
 
@@ -75,15 +69,15 @@ h2 { margin: 0; color: #f4f7ee; font-size: 1.35rem; }
   gap: 12px;
   margin-top: 10px;
   padding: 34px;
-  color: #aeb5a6;
+  color: $text-secondary;
   text-align: center;
 
   button {
     padding: 8px 12px;
-    border: 1px solid #77974f;
-    border-radius: 7px;
-    background: #253119;
-    color: #eef5e7;
+    border: 1px solid $hairline;
+    border-radius: $radius-control;
+    background: $surface-raised;
+    color: $text-primary;
     cursor: pointer;
   }
 }
@@ -102,19 +96,19 @@ app-skeleton { margin-top: 10px; }
   justify-content: space-between;
   gap: 18px;
   padding: 20px 22px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid $hairline;
 
   strong {
     flex: none;
     padding: 7px 10px;
     border-radius: 999px;
-    background: rgba(159, 201, 108, 0.12);
+    background: $surface-raised;
     color: #bfe58e;
     font-size: 0.8rem;
   }
 }
 
-.empty { margin: 0; padding: 34px; color: #aeb5a6; text-align: center; }
+.empty { margin: 0; padding: 34px; color: $text-secondary; text-align: center; }
 
 table { @include data-table; table-layout: fixed; }
 th, td { padding-inline: $space-16; text-align: left; }
@@ -123,7 +117,7 @@ td { color: $text-secondary; }
 td.pieces { color: #bfe58e; font-weight: 700; }
 .realm { width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (hover: hover) {
-  tbody tr:hover { background: rgba(159, 201, 108, 0.045); }
+  tbody tr:hover { background: $surface-raised; }
 }
 
 .character {
