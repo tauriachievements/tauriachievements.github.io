@@ -364,6 +364,10 @@ everyone who shows the same number has the same rank, and the places they take a
   its new realm, together with the runs played there
   ([data-pipeline.md](data-pipeline.md#transferred-mythic-characters)). Tests:
   `MythicPlusTransfersTests`, `MythicPlusExportServiceTests` (`ExportAsync_ScoresATransferred…`).
+- A character listed in `MythicPlusRestoredRuns` scores the listed runs the leaderboards no
+  longer name it in, together with its other runs
+  ([data-pipeline.md](data-pipeline.md#restored-mythic-runs)). Tests:
+  `MythicPlusRestoredRunsTests`, `MythicPlusExportServiceTests` (`ExportAsync_ScoresARestored…`).
 - A player's spec in a run listed in `MythicPlusSpecCorrections` is the listed one, whatever
   the leaderboards say, for every spec filter, statistic and invalid-run rule
   ([data-pipeline.md](data-pipeline.md#corrected-mythic-specs)). Tests:
