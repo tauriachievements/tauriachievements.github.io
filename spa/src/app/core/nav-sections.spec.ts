@@ -67,11 +67,7 @@ describe('findNavLocation', () => {
     const paths = NAV_SECTIONS.flatMap((section) => section.pages.map((page) => page.path));
 
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths).toHaveLength(33);
-  });
-
-  it('files the Christmas giveaway under its own section, short as Giveaway in the bar', () => {
-    expect(locate('/christmas-giveaway')).toBe('Giveaway / Christmas giveaway');
+    expect(paths).toHaveLength(32);
   });
 
   it('files the Season champions and the AP chest looters under Hall of Fame', () => {
@@ -82,9 +78,9 @@ describe('findNavLocation', () => {
 });
 
 describe('NAV_SECTIONS order', () => {
-  it('puts the Giveaway last, after Hall of Fame', () => {
+  it('puts Hall of Fame last, after Realm stats', () => {
     expect(NAV_SECTIONS.map((section) => section.label)).toEqual([
-      'Ladder', 'Achievements', 'PvP', 'Raids', 'Mythic+', 'Realm stats', 'Hall of Fame', 'Giveaway'
+      'Ladder', 'Achievements', 'PvP', 'Raids', 'Mythic+', 'Realm stats', 'Hall of Fame'
     ]);
   });
 

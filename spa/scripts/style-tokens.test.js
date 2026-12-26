@@ -12,7 +12,6 @@ const ARTWORK = [
   "app/shared/guild-badge.component.scss",
 ];
 const OWN_LOOK = [
-  "app/features/christmas-giveaway/",
   "app/features/hall-of-fame/ap-chest-looters-page",
   "app/features/raids/raid-race-page",
 ];
@@ -172,13 +171,11 @@ test("no page has grey text darker than the muted text colour", () => {
 });
 
 const OWN_TITLE_LOOK = [
-  "app/features/christmas-giveaway/christmas-giveaway-page.component.html",
   "app/features/hall-of-fame/ap-chest-looters-page.component.html",
   "app/features/hall-of-fame/hall-of-fame-page.component.html",
   "app/features/mythic-plus/legion-key-history-page.component.html",
   "app/features/support/support-page.component.html",
 ];
-const OWN_TABLE_LOOK = ["app/features/christmas-giveaway/"];
 
 function filesUnder(folder, extension) {
   return fs
@@ -262,7 +259,6 @@ test("one shared rule draws every section heading", () => {
 
 test("table headers are in sentence case", () => {
   const uppercase = filesUnder("app", ".scss")
-    .filter((file) => !OWN_TABLE_LOOK.some((folder) => file.startsWith(folder)))
     .flatMap((file) =>
       rules(read(file))
         .filter(({ selector, own }) => /(^|[\s,>])(th|thead|\.table-head)\b/.test(selector) && /text-transform:\s*uppercase/.test(own))
@@ -326,10 +322,7 @@ test("no template holds an emoji", () => {
   assert.deepEqual(emoji, []);
 });
 
-const FESTIVE_OR_JOKE_LOOK = [
-  "app/features/christmas-giveaway/",
-  "app/features/hall-of-fame/ap-chest-looters-page.component.scss",
-];
+const JOKE_LOOK = ["app/features/hall-of-fame/ap-chest-looters-page.component.scss"];
 
 const MOVEMENT = /^(?:transform|translate|scale|rotate|width|height|left|top)\b/;
 
@@ -387,9 +380,9 @@ test("every date is written by the shared date format", () => {
   assert.deepEqual(inTemplates, []);
 });
 
-test("labels are in sentence case, apart from initials and the festive and joke pages", () => {
+test("labels are in sentence case, apart from initials and the joke page", () => {
   const capitals = filesUnder("app", ".scss")
-    .filter((file) => !FESTIVE_OR_JOKE_LOOK.some((path) => file.startsWith(path)))
+    .filter((file) => !JOKE_LOOK.includes(file))
     .flatMap((file) =>
       rules(read(file))
         .filter(({ selector, own }) => /text-transform:\s*uppercase/.test(own) && !/(\.crest|::first-letter)$/.test(selector))
@@ -399,7 +392,6 @@ test("labels are in sentence case, apart from initials and the festive and joke 
 });
 
 const OWN_CARD_LOOK = [
-  "app/features/christmas-giveaway/",
   "app/features/hall-of-fame/",
   "app/features/raids/raid-race-page",
 ];

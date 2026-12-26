@@ -16,9 +16,9 @@ touching motion or layering.
   (`transform`, `translate`, `scale`, a size or a position) takes its easing from the tokens too; a
   colour, shadow or opacity fade uses `ease`. `scripts/style-tokens.test.js` checks all of this.
 - **Loops.** What runs forever: the header's Support button (its pulse and glint stay by the
-  owner's decision), the giveaway badge, the guild badges, the Christmas theme, loading states, the
-  raid race replay hint, the hourglass of a season that hasn't started, and the dot beside "Season
-  in progress" on Hall of Fame. Don't add another without asking. The seal on the Mythic+ records
+  owner's decision), the guild badges, the Christmas theme, loading states, the raid race replay
+  hint, the hourglass of a season that hasn't started, and the dot beside "Season in progress" on
+  Hall of Fame. Don't add another without asking. The seal on the Mythic+ records
   page stands still.
 - **Keyframes:** every one the M+ and Support motion uses is global in `_motion.scss`, with an
   `mp-` prefix (see the first gotcha).
@@ -85,12 +85,6 @@ touching motion or layering.
   `border-color`, so the button never gets a layer of its own and the label keeps LCD text.
   Hovering stops the pulse, plays one sheen and holds a steady halo; keyboard focus stops it so
   the focus ring shows; on /support it doesn't run.
-- **The giveaway badge** ([frontend.md](frontend.md#the-giveaway-badge)) uses the same language:
-  its "Giveaway!" label pulses and glints with `mp-support-pulse` and `mp-support-glint`, on the
-  Support button's timings, and hovering or focusing it stops them the same way. The mount floats
-  3 px up and down every 3.2 s (`mp-giveaway-float`, the `translate` property only), and grows to
-  `scale: 1.06` under a mouse. The badge has its own `view-transition-name`, `giveaway-badge`, so
-  it stays put while the page changes beneath it. Under reduced motion it stands still.
 - **The Mythic+ waiting room's hourglass** (`app-mythic-plus-season-waiting`) turns over every
   3 s: `mp-hourglass-turn` makes two half-turns in its 6 s loop, so it ends where it started and
   loops without a jump. The sand doesn't move.

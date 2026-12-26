@@ -267,8 +267,7 @@ Tooltip quirks, observed 2026-10-22 over the 603 talent spells. The exporter cle
 
 ## Arena ladder (`arena-ladder`)
 
-Code: `ArenaLadderReader` and `ArenaLadderParser` in `Tauri.Core`, used by `ArenaLadderExporter`
-and `ChristmasGiveawayExporter`.
+Code: `ArenaLadderReader` and `ArenaLadderParser` in `Tauri.Core`, used by `ArenaLadderExporter`.
 
 - `params`: a realm `r` and the team size `ts`: 2 or 3 for arenas, 10 for Rated BGs. Without
   `ts` the API answers errorcode 1, "invalid request". Observed 2026-10-25: `ts` 5 returns an

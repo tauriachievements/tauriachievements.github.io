@@ -558,7 +558,7 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   `countsForScore` in `raid-scores.ts`). The owner chose this in Dec 2026: the fight is bugged
   and gives impossible damage logs (the best on Normal is 2.98M DPS, measured Dec 19). It
   is left out of the average for the leaderboard, the character page's score tile, the
-  played-role scores (the character profile, the Christmas Giveaway) and the spec scores
+  played-role scores (the character profile) and the spec scores
   (`scoresBySpec`: Spec Performance, the Tier List, Talent and Trinket Analytics, the Hall of
   Fame's spec champions). Its kills still count everywhere else: the leaderboard's Bosses
   column, item level and spec, the boss page and its rankings, the character page's boss rows,
@@ -1133,8 +1133,10 @@ The owner's choices of 22 December 2026 (issue #392).
 - **Raids:** per difficulty, the bosses the character has a counted kill of. The score and rank
   are on the hardest difficulty with a kill, on the list of the role the character played most
   there (`scoresInPlayedRole`), ranked as the [raid leaderboard](#raid-leaderboard) ranks that
-  list (`scoreCharacters`, `rankScores`), out of everyone on that list. The card shows only
-  the difficulties with a kill, hardest first.
+  list (`scoreCharacters`, `rankScores`), out of everyone on that list. The role played most is
+  the role of the specs with the most counted kills there, across every boss, and the role of
+  the latest kill on a tie (`playedRole`; `leaderboardRole` uses the same count over the tank and
+  damage specs). The card shows only the difficulties with a kill, hardest first.
 - **Mythic+:** the season score and rank as the leaderboard has them (`rankPlayers`; tied
   players share a rank, `playerRanks`), out of every ranked player, and the rank among the
   character's realm. The best key is the highest timed key; a character with no timed key
@@ -1144,7 +1146,8 @@ The owner's choices of 22 December 2026 (issue #392).
   then rating: `sortArenaRows`; the same rating shares a rank, `arenaRanks`), out of every row,
   as on the [arena character page](#arena-character-page). A bracket the character has no ladder row in is left out.
 - **Tests:** `generate-character-summaries.test.js`, `character-summary.spec.ts`,
-  `character-overview-page.component.spec.ts`.
+  `character-overview-page.component.spec.ts`, `raid-scores.spec.ts` (`scoresInPlayedRole`,
+  `playedRole`).
 
 ## Rated battleground leaderboard
 
@@ -1404,41 +1407,6 @@ spec, its arena Gladiators, and the fastest guilds in its raid.
   `raid-tier-list.spec.ts` (`raidTierListOrder`), `arena-games.spec.ts` (`topTitleHolders`),
   `hall-of-fame.spec.ts`,
   `hall-of-fame-page.component.spec.ts`, `scripts/generate-hall-of-fame.test.js`.
-
-## Christmas giveaway
-
-The Christmas Giveaway page, `/christmas-giveaway`: the characters on the hand list
-([data-pipeline.md](data-pipeline.md#christmas-giveaway)), side by side on the five stats the
-giveaway compares.
-
-- **Code:** `sortGiveaway` and `rankGiveaway` in `christmas-giveaway.ts`, `scoresInPlayedRole` and `playedRole`
-  in `raid-scores.ts`, and `scripts/generate-christmas-giveaway.js`.
-- **Ach** and **HK** are the armory's achievement points and honorable kills, as on the ladder.
-- **M+** is the character's [player score](#mythic) on the Mythic+ leaderboard, for the season
-  the data holds, every realm.
-- **Raid** is the character's score on the [raid leaderboard](#raid-leaderboard) on Mythic, on
-  the list of the role they play: the role of the specs they played the most counted Mythic kills
-  as, across every boss, the role of their latest kill on a tie (`playedRole`; `leaderboardRole`
-  uses the same count over the tank and damage specs). Former characters and invalid logs are
-  left out, as on the leaderboard. The cell shows the role's icon.
-- **2v2** is the character's current rating on the 2v2 ladder.
-- No score or rating shows "—" and counts as 0.
-- The table opens sorted by Ach, highest first. Picking a column sorts by it, highest first;
-  picking it again turns it round. A tie goes by name, A–Z, either way. A character the armory
-  doesn't know stays at the end. The sort isn't kept in the URL.
-- **Picking the winner** (`rankGiveaway`): the checkboxes pick 2 to 5 characters, and Rank opens a
-  popup with their stats, their points and the winner.
-  - On each stat the best of the picked characters gets as many points as there are characters (5
-    of 5), the next one point less, down to 1. The most points in total wins.
-  - Characters tied on a stat share the higher [place](#shared-places) and its points, so three of
-    five without a 2v2 rating get 3 points each.
-  - When totals tie for first, the popup names everyone who shares first place. Rows with the same
-    total go by achievement points, then name.
-  - A character the armory doesn't know can't be picked. The picks aren't kept in the URL.
-- **Tests:** `christmas-giveaway.spec.ts`, `christmas-giveaway-page.component.spec.ts`,
-  `raid-scores.spec.ts` (`scoresInPlayedRole`, `playedRole`),
-  `scripts/generate-christmas-giveaway.test.js`,
-  `api/tests/AchievementLadder.Tests/ChristmasGiveawayExportServiceTests.cs`.
 
 ## Rated BG Picker statistics
 
