@@ -898,12 +898,15 @@ nothing in the browser. Adding or changing one is an architectural decision.
   that way. It skips the drawings (the guild badges and the Christmas theme) and also pins the
   4.5:1 contrast of every text colour on every surface.
 - The pages move over one section of the site at a time. `MOVED_SECTIONS` in that test lists the
-  finished ones, so far `features/mythic-plus/`. Their text sizes, weights, corners and colours
-  come from the tokens, and they hold no grey of their own, not even a named one; their spacing
-  may still be literal. The other sections still hold literals: use the tokens in new page
-  styles, and add the folder to `MOVED_SECTIONS` when the last one is gone.
+  finished ones, so far `features/mythic-plus/` and `features/raids/`. Their text sizes, weights,
+  corners and colours come from the tokens, and they hold no grey of their own, not even a named
+  one; their spacing may still be literal. A size that follows its text, such as a symbol's, is in
+  `em`. The other sections still hold literals: use the tokens in new page styles, and add the
+  folder to `MOVED_SECTIONS` when the last one is gone.
+- `OWN_LOOK` lists the pages with a look of their own, which the test skips: the raid race pages.
 - To replace a literal, pick the token by its role, not by the closest value: a dark grey is a
-  surface as a fill, `$hairline` as a border and `$text-muted` as text. A green or red that marks
+  surface as a fill, `$hairline` as a border and `$text-muted` as text. A line inside a chart is
+  `rgba($text-primary, .25)`, because `$hairline` is too faint there. A green or red that marks
   a gain, a timed key or their opposite is `$good` or `$bad`.
 - `_mythic-plus-shared.scss` also names the colours that carry meaning on several pages: item
   quality (`$quality-*`), the week types (`$week-*`) and the roles (`$role-tank`, `$role-healer`,
@@ -928,9 +931,10 @@ that isn't a token, or corners rounder than the shared card's.
   `page-name` too. A raid page's hidden name includes the raid (`Raid logs · The Emerald Nightmare`).
 - **Section.** A section heading is `<h2 class="section-title">`, 16 px (owner's decision), drawn by
   one rule in `scss/styles.scss`. A page may lay it out (a margin, a tag beside it) but not give it
-  a size or colour. The Mythic+ pages, the shared charts and the explainer pages use it; a page in
-  another section takes it over when that section moves to the tokens. A heading inside a section
-  (`h3`) is never larger. The addon page keeps its larger headings, because it is a promo page.
+  a size or colour. The Mythic+ and raid pages, the shared charts and the explainer pages use it; a
+  page in another section takes it over when that section moves to the tokens. A heading inside a
+  section (`h3`) is never larger. The addon page keeps its larger headings, because it is a promo
+  page. An `h2` that names a spec, in its header card, is a `page-title`.
   On Rated Battlegrounds and Battlegrounds a section has one `h2`, in sentence case, with no
   second label. The match count opens Rated Battlegrounds and doesn't come back in a
   tile, the switch or a heading.

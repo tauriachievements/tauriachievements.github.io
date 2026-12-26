@@ -1,3 +1,5 @@
+@use '../../shared/tokens' as *;
+
 .chart-header { align-items: baseline; }
 
 .chart-heading { flex: 1 1 420px; }
@@ -18,21 +20,21 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  color: #9a9a9a;
-  font-size: .85rem;
+  color: $text-muted;
+  font-size: $size-md;
 }
 
 .chart-error {
   flex-direction: column;
-  color: #d6a1a1;
+  color: $bad;
   text-align: center;
 
   button {
     padding: 7px 13px;
-    border: 1px solid #f7b500;
-    border-radius: 5px;
-    background: #231d0a;
-    color: #fff;
+    border: 1px solid $gold;
+    border-radius: $radius-control;
+    background: $gold-surface;
+    color: $text-primary;
     font: inherit;
     cursor: pointer;
   }

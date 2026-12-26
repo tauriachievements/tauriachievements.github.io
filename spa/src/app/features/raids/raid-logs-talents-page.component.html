@@ -135,7 +135,7 @@
             }
             <div class="spec-heading">
               <p class="eyebrow">{{ difficulty()?.name }} · {{ boss()?.name ?? 'All bosses' }}</p>
-              <h2><span [style.color]="specColor()">{{ current.name }}</span> {{ className() }}</h2>
+              <h2 class="page-title"><span [style.color]="specColor()">{{ current.name }}</span> {{ className() }}</h2>
             </div>
             <dl class="summary">
               @for (tile of stats(); track tile.label) {
@@ -161,7 +161,7 @@
 
             <section class="section">
               <div class="section-header">
-                <h2>Talent picks</h2>
+                <h2 class="section-title">Talent picks</h2>
                 <p class="legend">
                   <span class="legend-key everyone" aria-hidden="true"></span> Everyone
                   <span class="legend-key top" aria-hidden="true"></span> Top 10% by {{ metricLabel() }}@if (picks().topPicks < 10) { (only {{ picks().topPicks }})}
@@ -230,7 +230,7 @@
           @if (insights().length) {
             <section class="section">
               <div class="section-header">
-                <h2>What stands out</h2>
+                <h2 class="section-title">What stands out</h2>
               </div>
               <ul class="insights">
                 @for (insight of insights(); track insight.id) {
@@ -251,7 +251,7 @@
 
           <section class="section">
             <div class="section-header">
-              <h2>Most played builds</h2>
+              <h2 class="section-title">Most played builds</h2>
               <p>All seven talents. {{ buildCount() | number }} different {{ buildCount() === 1 ? 'build' : 'builds' }} seen{{ buildCount() > buildRows().length ? '; the ' + buildRows().length + ' most played' : '' }}.</p>
             </div>
             <div class="table-scroll">
@@ -294,7 +294,7 @@
 
           <section class="section">
             <div class="section-header">
-              <h2>Boss by boss</h2>
+              <h2 class="section-title">Boss by boss</h2>
               <p>How often each talent is picked on each boss. <span class="notable-key" aria-hidden="true">▲</span> marks a talent picked {{ notableDifference }} or more points more there than on the other bosses.</p>
             </div>
             <div class="table-scroll">

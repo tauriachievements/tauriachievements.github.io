@@ -11,7 +11,7 @@
   gap: 10px 16px;
 }
 
-.method-note { margin: 8px 0 0; color: $raid-muted; font-size: .78rem; line-height: 1.5; }
+.method-note { margin: 8px 0 0; color: $text-muted; font-size: $size-xs; line-height: 1.5; }
 .method-note a { color: $gold; }
 
 @media (max-width: 640px) {

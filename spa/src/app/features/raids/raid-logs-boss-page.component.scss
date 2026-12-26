@@ -29,21 +29,21 @@
 
 .boss-portrait { @include boss-portrait(48px); }
 .boss-heading { min-width: 0; flex: 1 1 260px; }
-.eyebrow { margin: 0; color: $gold; font-size: $size-xs; font-weight: 700; }
+.eyebrow { margin: 0; color: $gold; font-size: $size-xs; font-weight: $weight-bold; }
 
 .summary { gap: 8px; }
 .summary > div { padding: 6px 12px; }
-.summary dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin: 1px 0 0; font-size: 1.05rem; line-height: 1.25; }
+.summary dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin: 1px 0 0; font-size: $size-lg; line-height: 1.25; }
 .summary-note { display: inline; font-size: $size-xs; }
 
 .character-line { display: flex; min-width: 0; align-items: baseline; gap: 8px; }
 .character-line .character-name { flex: 0 1 auto; min-width: 0; @include truncate; }
-.character-realm { flex: 0 1000 auto; min-width: 0; color: $raid-muted; font-size: .78rem; @include truncate; }
+.character-realm { flex: 0 1000 auto; min-width: 0; color: $text-muted; font-size: $size-xs; @include truncate; }
 
 .guild-cell { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
 .invalid-tag { @include invalid-tag; }
-.realm { font-size: .78rem; }
-td a.log-link { color: $gold; font-size: .8rem; font-weight: 600; }
+.realm { font-size: $size-xs; }
+td a.log-link { color: $gold; font-size: $size-sm; font-weight: $weight-bold; }
 
 @media (min-width: 641px) {
   .filter-slot { width: 168px; }

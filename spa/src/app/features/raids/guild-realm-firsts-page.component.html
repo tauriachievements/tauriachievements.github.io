@@ -7,7 +7,7 @@
 
   @if (!isLoading() && loadError()) {
     <div class="realm-firsts-feedback error">
-      <h2>Could not load raid history</h2>
+      <h2 class="section-title">Could not load raid history</h2>
       <p>{{ loadError() }}</p>
       <button type="button" class="feedback-action" (click)="retryLoad()">Try again</button>
     </div>
@@ -15,7 +15,7 @@
 
   @if (!isLoading() && !loadError() && !hasRows()) {
     <div class="realm-firsts-feedback empty">
-      <h2>No raid history available</h2>
+      <h2 class="section-title">No raid history available</h2>
       <p>The raid history data file is empty.</p>
     </div>
   }
@@ -145,7 +145,7 @@
                     loading="lazy" />
                 </span>
               }
-              <h2 class="mobile-achievement-name">{{ row.name }}</h2>
+              <h2 class="section-title">{{ row.name }}</h2>
             </header>
 
             <div class="mobile-realm-grid">

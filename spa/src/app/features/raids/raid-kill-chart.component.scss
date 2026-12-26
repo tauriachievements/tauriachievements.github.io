@@ -1,7 +1,5 @@
 @use './raid-logs-shared' as *;
 
-$down: #ff9a9a;
-
 :host { --surface: #{$surface-card}; display: block; min-width: 0; }
 :host(.compact) { height: 30px; }
 
@@ -10,15 +8,15 @@ $down: #ff9a9a;
 .plot { position: relative; }
 :host(.compact) .plot { height: 100%; }
 
-.reference { position: absolute; right: 0; left: 0; height: 1px; background: rgba(255, 255, 255, .22); }
+.reference { position: absolute; right: 0; left: 0; height: 1px; background: rgba($text-primary, .25); }
 
 .reference-label {
   position: absolute;
   right: 0;
   margin-bottom: 4px;
-  color: #bdbdbd;
+  color: $text-secondary;
   font-size: $size-xs;
-  font-weight: 700;
+  font-weight: $weight-bold;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 
@@ -41,7 +39,7 @@ svg.line {
 
 :host(.compact) svg.line .stroke { stroke-opacity: .85; stroke-width: 1.5; }
 svg.line .predicted { stroke-dasharray: 4 4; }
-svg.line .trend { fill: none; stroke: #fff; stroke-opacity: .45; stroke-dasharray: 1 5; stroke-linecap: round; stroke-width: 2; }
+svg.line .trend { fill: none; stroke: $text-primary; stroke-opacity: .45; stroke-dasharray: 1 5; stroke-linecap: round; stroke-width: 2; }
 
 .kills {
   position: absolute;
@@ -59,7 +57,7 @@ svg.line .trend { fill: none; stroke: #fff; stroke-opacity: .45; stroke-dasharra
   position: absolute;
   inset: 0;
   display: block;
-  border-radius: 4px;
+  border-radius: $radius-control;
   color: inherit;
   text-decoration: none;
   outline: none;
@@ -89,7 +87,7 @@ svg.line .trend { fill: none; stroke: #fff; stroke-opacity: .45; stroke-dasharra
 .prediction .dot { border: 2px solid; background: var(--surface); }
 :host(.compact) .prediction .dot { width: 7px; height: 7px; border-width: 1.5px; }
 .prediction .kill { cursor: default; }
-.prediction-tick { color: #bdbdbd; }
+.prediction-tick { color: $text-secondary; }
 
 .value-label, .record-label, .off-spec {
   position: absolute;
@@ -104,22 +102,22 @@ svg.line .trend { fill: none; stroke: #fff; stroke-opacity: .45; stroke-dasharra
 .edge-start :is(.value-label, .record-label) { left: calc(50% - 10px); transform: none; }
 .edge-end :is(.value-label, .record-label) { right: calc(50% - 10px); left: auto; transform: none; }
 
-.value-label { bottom: calc(var(--at) + 9px); color: $gold; font-size: $size-xs; font-weight: 700; font-variant-numeric: tabular-nums; }
+.value-label { bottom: calc(var(--at) + 9px); color: $gold; font-size: $size-xs; font-weight: $weight-bold; font-variant-numeric: tabular-nums; }
 
 .record-label {
   bottom: calc(var(--at) + 9px);
-  color: #bdbdbd;
+  color: $text-secondary;
   font-size: $size-xs;
-  font-weight: 800;
+  font-weight: $weight-bold;
 
-  &.up { color: #8ce89b; }
-  &.down { color: $down; }
+  &.up { color: $good; }
+  &.down { color: $bad; }
   &.under { top: calc(100% - var(--at) + 10px); bottom: auto; }
 }
 
 .best .record-label { bottom: calc(var(--at) + 25px); }
 
-.off-spec { bottom: calc(var(--at) - 28px); width: 16px; height: 16px; border-radius: 3px; }
+.off-spec { bottom: calc(var(--at) - 28px); width: 16px; height: 16px; border-radius: $radius-control; }
 
 .tooltip {
   @include tooltip-box;
@@ -132,12 +130,12 @@ svg.line .trend { fill: none; stroke: #fff; stroke-opacity: .45; stroke-dasharra
   flex-direction: column;
   gap: 2px;
   padding: 7px 10px;
-  color: #bdbdbd;
+  color: $text-secondary;
   font-size: $size-xs;
   line-height: 1.4;
   white-space: nowrap;
 
-  strong { color: #fff; font-size: .92rem; }
+  strong { color: $text-primary; font-size: $size-md; }
 
   @include motion-safe { transition: opacity var(--dur-fast) ease; }
 }
@@ -146,12 +144,12 @@ svg.line .trend { fill: none; stroke: #fff; stroke-opacity: .45; stroke-dasharra
 .tooltip-row { display: flex; align-items: center; gap: 6px; }
 .tooltip-key { width: 12px; height: 3px; flex: none; border-radius: 2px; }
 .tooltip-best { color: $gold; font-size: $size-xs; font-weight: $weight-bold; }
-.tooltip-meta { color: $raid-muted; }
+.tooltip-meta { color: $text-muted; }
 
 .kill:focus-visible .tooltip { opacity: 1; visibility: visible; }
 
 @media (hover: hover) {
-  .kill:hover { background: rgba(255, 255, 255, .04); }
+  .kill:hover { background: $surface-raised; }
   .kill:hover .dot { transform: translate(-50%, 50%) scale(1.3); }
   .kill:hover .tooltip { opacity: 1; visibility: visible; }
 }
@@ -174,13 +172,13 @@ svg.line .trend { fill: none; stroke: #fff; stroke-opacity: .45; stroke-dasharra
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: $raid-muted;
+  color: $text-muted;
   font-size: $size-xs;
   line-height: 1.3;
   white-space: nowrap;
   transform: translateX(-50%);
 
-  small { color: #707070; font-size: $size-xs; }
+  small { color: $text-muted; font-size: $size-xs; }
 }
 
 .edge-start .tick { left: calc(50% - 12px); align-items: flex-start; transform: none; }

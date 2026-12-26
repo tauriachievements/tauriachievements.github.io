@@ -21,19 +21,19 @@
   color: inherit;
   text-decoration: none;
 
-  &:hover { border-color: rgba(255, 154, 154, .34); }
+  &:hover { border-color: rgba($bad, .34); }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
 .portrait { @include boss-portrait(34px); }
 .kill { display: flex; min-width: 0; flex-direction: column; }
-.boss { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: #fff; font-weight: 700; }
+.boss { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: $text-primary; font-weight: $weight-bold; }
 .boss-name { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
-.difficulty { font-size: $size-xs; font-weight: 600; }
+.difficulty { font-size: $size-xs; font-weight: $weight-bold; }
 .kill-guild { @include kill-guild; }
-.reason { color: #ff9a9a; font-size: .82rem; line-height: 1.35; }
-.fight-time { color: #fff; font-variant-numeric: tabular-nums; font-weight: 700; }
-.date { color: $raid-muted; font-size: .78rem; text-align: right; }
+.reason { color: $bad; font-size: $size-sm; line-height: 1.35; }
+.fight-time { color: $text-primary; font-variant-numeric: tabular-nums; font-weight: $weight-bold; }
+.date { color: $text-muted; font-size: $size-xs; text-align: right; }
 
 @media (max-width: 640px) {
   .raid-page { padding-top: 32px; }

@@ -11,7 +11,8 @@ const ARTWORK = [
   "app/core/update-bar.christmas.scss",
   "app/shared/guild-badge.component.scss",
 ];
-const MOVED_SECTIONS = ["app/features/mythic-plus"];
+const MOVED_SECTIONS = ["app/features/mythic-plus", "app/features/raids"];
+const OWN_LOOK = ["app/features/raids/raid-race-page"];
 const SURFACES = ["surface-page", "surface-card", "surface-raised", "surface-hover"];
 const TEXT_COLORS = ["text-primary", "text-secondary", "text-muted", "gold", "good", "bad"];
 const MIN_TEXT_CONTRAST = 4.5;
@@ -47,7 +48,11 @@ function sharedStylesheets() {
   );
 }
 
-const movedStylesheets = () => MOVED_SECTIONS.flatMap((folder) => filesUnder(folder, ".scss"));
+const movedFiles = (extension) =>
+  MOVED_SECTIONS
+    .flatMap((folder) => filesUnder(folder, extension))
+    .filter((file) => !OWN_LOOK.some((look) => file.startsWith(look)));
+const movedStylesheets = () => movedFiles(".scss");
 const tokenStylesheets = () => [...sharedStylesheets(), ...movedStylesheets()];
 
 function offences(property, isAllowed, files = tokenStylesheets()) {
@@ -188,20 +193,17 @@ test("a visible title names a character, guild, boss or log, never the page", ()
 const DRAWN_BY_SHARED_STYLES = [
   "app/features/pvp/arena-stats-page.component.html",
   "app/features/pvp/rated-bg-picker-info-page.component.html",
-  "app/features/raids/raid-spec-popularity-chart.component.html",
 ];
 
 test("one shared rule draws the section headings of the shared charts and the moved sections", () => {
   const rule = rules(read("scss/styles.scss")).find(({ selector }) => selector === ".section-title");
   assert.match(rule?.own ?? "", /font-size: \$size-lg;/);
 
-  const ownLook = ["app/shared", ...MOVED_SECTIONS]
-    .flatMap((folder) => filesUnder(folder, ".html"))
-    .concat(DRAWN_BY_SHARED_STYLES)
+  const ownLook = [...filesUnder("app/shared", ".html"), ...movedFiles(".html"), ...DRAWN_BY_SHARED_STYLES]
     .filter((file) => !OWN_TITLE_LOOK.includes(file))
     .flatMap((file) =>
       [...read(file).matchAll(/<h2\b[^>]*>/g)]
-        .filter(([tag]) => !/class="(section-title|page-name|visually-hidden)"/.test(tag))
+        .filter(([tag]) => !/class="(section-title|page-title|page-name|visually-hidden)"/.test(tag))
         .map(([tag]) => `${file}: ${tag}`)
     );
   assert.deepEqual(ownLook, []);

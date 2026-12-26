@@ -20,10 +20,10 @@
 }
 
 .guild-name { display: inline-flex; align-items: center; gap: 8px; }
-tr.pickup .guild-name .strong { color: $pickup-silver; font-weight: 400; }
+tr.pickup .guild-name .strong { color: $pickup-silver; font-weight: $weight-regular; }
 tr.pickup .guild-name { vertical-align: middle; }
 
-.clear-time { color: $gold; font-weight: 700; }
+.clear-time { color: $gold; font-weight: $weight-bold; }
 
 .route-head,
 .route-cell { width: 40%; min-width: 220px; }
@@ -33,8 +33,8 @@ tr.pickup .guild-name { vertical-align: middle; }
   display: block;
   height: 10px;
   overflow: hidden;
-  border-radius: 3px;
-  background: #262626;
+  border-radius: $radius-control;
+  background: $surface-hover;
 }
 
 .route-fight {
@@ -54,7 +54,7 @@ a.route-fight:hover { filter: brightness(1.35); }
 .phone-detail { display: flex; flex-direction: column; gap: 5px; }
 .phone-detail .route { height: 4px; }
 
-.clears-note { margin: 0; color: $raid-muted; font-size: .8rem; }
+.clears-note { margin: 0; color: $text-muted; font-size: $size-sm; }
 
 @media (max-width: 640px) {
   .raid-page { padding-top: 32px; }

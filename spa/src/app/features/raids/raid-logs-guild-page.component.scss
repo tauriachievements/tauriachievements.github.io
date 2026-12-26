@@ -29,9 +29,9 @@
   flex: none;
   place-items: center;
   border-radius: $radius-card;
-  color: #fff;
-  font-size: 1.8rem;
-  font-weight: 700;
+  color: $text-primary;
+  font-size: $size-3xl;
+  font-weight: $weight-bold;
   text-transform: uppercase;
 
   &.faction-0 { background: $alliance; }
@@ -40,7 +40,7 @@
 
 .guild-heading { min-width: 0; flex: 1 1 260px; }
 .guild-heading h1 { margin-block: 2px $space-4; }
-.eyebrow { margin: 0; color: $gold; font-size: $size-xs; font-weight: 700; }
+.eyebrow { margin: 0; color: $gold; font-size: $size-xs; font-weight: $weight-bold; }
 
 .guild-meta {
   display: flex;
@@ -48,16 +48,16 @@
   align-items: center;
   gap: 6px 8px;
   margin: 0;
-  color: #bdbdbd;
-  font-size: .85rem;
+  color: $text-secondary;
+  font-size: $size-md;
 
-  a { margin-left: 6px; color: $gold; font-weight: 600; text-decoration: none; }
+  a { margin-left: 6px; color: $gold; font-weight: $weight-bold; text-decoration: none; }
   a:hover { text-decoration: underline; }
 }
 
 .boss-cell { display: inline-flex; align-items: center; gap: 10px; }
 .boss-cell img { @include boss-portrait(30px); }
-tr.alive td { color: $raid-muted; }
+tr.alive td { color: $text-muted; }
 
 .history {
   display: flex;
@@ -75,10 +75,10 @@ tr.alive td { color: $raid-muted; }
     gap: 12px;
     padding: 7px 12px;
     color: inherit;
-    font-size: .88rem;
+    font-size: $size-md;
     text-decoration: none;
 
-    &:hover { border-color: rgba(247, 181, 0, .4); }
+    &:hover { border-color: rgba($gold, .4); }
     &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
   }
 
@@ -86,19 +86,19 @@ tr.alive td { color: $raid-muted; }
   time { text-align: right; }
 }
 
-.history-boss { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: #fff; font-weight: 700; }
+.history-boss { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: $text-primary; font-weight: $weight-bold; }
 .history-boss-name { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
 .invalid-tag { @include invalid-tag; }
-.history-time { color: #fff; font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; }
+.history-time { color: $text-primary; font-variant-numeric: tabular-nums; font-weight: $weight-bold; text-align: right; }
 .history-players { text-align: right; }
-.muted { color: $raid-muted; }
+.muted { color: $text-muted; }
 
 @media (max-width: 640px) {
   .raid-page { padding-top: 32px; }
   .boss-cell { gap: 8px; }
   .guild-header { padding: 14px; }
   .guild-header app-raid-difficulty-switch { margin-left: 0; }
-  .crest { width: 52px; height: 52px; font-size: 1.4rem; }
+  .crest { width: 52px; height: 52px; font-size: $size-2xl; }
   .history a { grid-template-columns: 30px minmax(0, 1fr) 4.2em 6em; }
   .history-players { display: none; }
 }

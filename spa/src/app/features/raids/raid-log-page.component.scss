@@ -20,13 +20,13 @@ $loadout-breakpoint: 1160px;
 .invalid-note {
   margin: 0;
   padding: 12px 16px;
-  border: 1px solid rgba(255, 154, 154, .34);
+  border: 1px solid rgba($bad, .34);
   border-left-width: 4px;
-  border-radius: 8px;
-  background: rgba(255, 154, 154, .08);
-  font-size: .9rem;
+  border-radius: $radius-card;
+  background: rgba($bad, .08);
+  font-size: $size-md;
 
-  strong { display: block; color: #ff9a9a; font-size: 1rem; }
+  strong { display: block; color: $bad; font-size: $size-lg; }
 }
 
 .log-header {
@@ -46,9 +46,9 @@ $loadout-breakpoint: 1160px;
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: #bdbdbd;
-  font-size: .78rem;
-  font-weight: 700;
+  color: $text-secondary;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
 }
 
 .log-heading h1 {
@@ -64,7 +64,7 @@ $loadout-breakpoint: 1160px;
   .faction { width: 12px; height: 12px; }
 }
 
-.log-meta { margin: 0; color: $raid-muted; font-size: .85rem; }
+.log-meta { margin: 0; color: $text-muted; font-size: $size-md; }
 
 .composition {
   display: flex;
@@ -73,8 +73,8 @@ $loadout-breakpoint: 1160px;
   padding: 0;
   list-style: none;
 
-  li { @include card-tile; padding: 6px 10px; color: #bdbdbd; font-size: .8rem; }
-  strong { color: #fff; }
+  li { @include card-tile; padding: 6px 10px; color: $text-secondary; font-size: $size-sm; }
+  strong { color: $text-primary; }
 }
 
 .view-switch { @include segmented-switch; }
@@ -87,13 +87,13 @@ $loadout-breakpoint: 1160px;
   overflow: hidden;
   height: 24px;
   align-items: center;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, .04);
+  border-radius: $radius-control;
+  background: $surface-raised;
 }
 
 .bar { position: absolute; inset: 0 auto 0 0; opacity: .35; transform-origin: left; }
-.bar-label { position: relative; padding: 0 8px; color: #fff; font-size: .8rem; font-variant-numeric: tabular-nums; font-weight: 600; }
-.bar-label .muted { color: rgba(255, 255, 255, .72); font-weight: 400; }
+.bar-label { position: relative; padding: 0 8px; color: $text-primary; font-size: $size-sm; font-variant-numeric: tabular-nums; font-weight: $weight-bold; }
+.bar-label .muted { color: $text-primary; font-weight: $weight-regular; }
 
 @include motion-safe {
   tbody[data-reveal='pending'] .bar { transform: scaleX(0); }
@@ -115,15 +115,15 @@ $loadout-breakpoint: 1160px;
     align-items: center;
     gap: 10px;
     padding: 8px 10px;
-    font-size: .88rem;
-    font-weight: 600;
+    font-size: $size-md;
+    font-weight: $weight-bold;
     text-decoration: none;
 
-    &:hover { border-color: rgba(247, 181, 0, .4); }
+    &:hover { border-color: rgba($gold, .4); }
     &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
   }
 
-  img { width: 32px; height: 32px; flex: none; border: 1px solid #000; border-radius: 4px; }
+  img { width: 32px; height: 32px; flex: none; border: 1px solid #000; border-radius: $radius-control; }
 }
 
 @media (max-width: $loadout-breakpoint) {

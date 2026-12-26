@@ -28,9 +28,9 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  color: #bdbdbd;
-  font-size: .78rem;
-  font-weight: 700;
+  color: $text-secondary;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
 }
 
 .run-heading h1 {
@@ -46,7 +46,7 @@
   .faction { width: 12px; height: 12px; }
 }
 
-.run-meta { margin: 0; color: $raid-muted; font-size: .85rem; }
+.run-meta { margin: 0; color: $text-muted; font-size: $size-md; }
 
 .boss-kills {
   display: flex;
@@ -65,15 +65,15 @@
   gap: 12px;
   min-width: 0;
   padding: 10px 14px;
-  color: $raid-text;
+  color: $text-primary;
   text-decoration: none;
 
-  > img { width: 52px; height: 52px; border-radius: 7px; object-fit: cover; }
+  > img { width: 52px; height: 52px; border-radius: $radius-control; object-fit: cover; }
   &:hover { border-color: rgba($gold, .42); background: $surface-raised; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
-.kill-position { color: $raid-muted; font-size: .8rem; font-variant-numeric: tabular-nums; text-align: right; }
+.kill-position { color: $text-muted; font-size: $size-sm; font-variant-numeric: tabular-nums; text-align: right; }
 
 .kill-identity {
   display: flex;
@@ -81,8 +81,8 @@
   flex-direction: column;
   gap: 2px;
 
-  strong { color: #fff; font-size: 1rem; overflow-wrap: anywhere; }
-  span { color: $raid-muted; font-size: .76rem; }
+  strong { color: $text-primary; font-size: $size-lg; overflow-wrap: anywhere; }
+  span { color: $text-muted; font-size: $size-xs; }
 }
 
 .kill-stats {
@@ -91,11 +91,11 @@
   gap: 26px;
 
   > span { display: flex; min-width: 68px; flex-direction: column; gap: 2px; }
-  small { color: $raid-muted; font-size: $size-xs; }
-  strong { color: #fff; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  small { color: $text-muted; font-size: $size-xs; }
+  strong { color: $text-primary; font-size: $size-md; font-variant-numeric: tabular-nums; }
 }
 
-.open-log { color: $gold; font-size: 1.35rem; }
+.open-log { color: $gold; font-size: $size-xl; }
 
 @media (max-width: 640px) {
   .raid-page { padding-top: 32px; }
