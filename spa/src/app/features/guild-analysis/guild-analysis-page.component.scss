@@ -1,5 +1,9 @@
 @use '../../shared/mythic-plus-shared' as *;
 
+$legendary-hover: #ffc266;
+$item-tooltip-fill: #070d20;
+$item-tooltip-edge: #8c919d;
+
 :host {
   display: block;
   width: 100%;
@@ -12,7 +16,7 @@
   max-width: 1440px;
   margin: 0 auto;
   padding: 46px 20px 24px;
-  color: #e0e0e0;
+  color: $text-primary;
   font-family: Arial, sans-serif;
 }
 
@@ -28,10 +32,10 @@
   grid-column: 1 / -1;
   margin: 0;
   padding: 12px 16px;
-  border: 1px solid #8a2a2a;
-  border-radius: 6px;
-  background: rgba(138, 42, 42, 0.18);
-  color: #f2c6c6;
+  border: 1px solid rgba($bad, .34);
+  border-radius: $radius-control;
+  background: rgba($bad, .08);
+  color: $bad;
   text-align: center;
 }
 
@@ -95,8 +99,8 @@
 
 .show-more-status {
   margin: 0;
-  color: #a7a7b0;
-  font-size: 0.8rem;
+  color: $text-secondary;
+  font-size: $size-sm;
 }
 
 .show-more-actions {
@@ -107,27 +111,27 @@
 
 .show-more-button {
   min-height: 44px;
-  border: 1px solid rgba(247, 181, 0, 0.35);
-  border-radius: 8px;
-  background: rgba(247, 181, 0, 0.1);
-  color: #ffd700;
+  border: 1px solid rgba($gold, .35);
+  border-radius: $radius-card;
+  background: rgba($gold, .1);
+  color: $gold;
   cursor: pointer;
   font: inherit;
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-size: $size-md;
+  font-weight: $weight-bold;
 
   &:hover,
   &:focus-visible {
-    border-color: #f7b500;
-    background: rgba(247, 181, 0, 0.18);
+    border-color: $gold;
+    background: rgba($gold, .18);
     outline: none;
   }
 }
 
 .show-more-button--all {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
-  color: #d8d8de;
+  border-color: $hairline;
+  background: $surface-raised;
+  color: $text-secondary;
 }
 
 .class-list {
@@ -144,23 +148,23 @@
   img {
     width: 25px;
     height: 25px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 4px;
+    border: 1px solid $hairline;
+    border-radius: $radius-control;
   }
 }
 
 .class-name,
 .class-count {
-  font-size: 0.76rem;
+  font-size: $size-xs;
 }
 
 .class-name {
-  color: #ddd;
+  color: $text-primary;
 }
 
 .class-count {
-  color: #f7b500;
-  font-weight: 800;
+  color: $gold;
+  font-weight: $weight-bold;
 }
 
 .class-bar {
@@ -168,8 +172,8 @@
   height: 3px;
   margin-top: -6px;
   overflow: hidden;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.06);
+  border-radius: $radius-control;
+  background: $surface-hover;
 
   span {
     display: block;
@@ -258,24 +262,24 @@ table {
 }
 
 .row-number {
-  color: #777;
-  font-size: 0.76rem !important;
+  color: $text-muted;
+  font-size: $size-xs;
   font-variant-numeric: tabular-nums;
 }
 
 .player-name {
-  color: var(--player-class-color, #fff);
-  font-weight: 600;
+  color: var(--player-class-color, $text-primary);
+  font-weight: $weight-bold;
   text-decoration: none;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   transition: color var(--dur-fast) ease, text-shadow var(--dur-fast) ease;
 
   &:hover,
   &:focus-visible {
-    color: var(--player-class-color, #fff);
+    color: var(--player-class-color, $text-primary);
     filter: brightness(1.22);
     text-decoration: underline;
-    text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+    text-shadow: 0 0 8px rgba($gold, .5);
     outline: none;
   }
 }
@@ -295,8 +299,8 @@ table {
     display: inline-block;
     width: 22px;
     height: 22px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 3px;
+    border: 1px solid $hairline;
+    border-radius: $radius-control;
     object-fit: contain;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     vertical-align: middle;
@@ -328,7 +332,7 @@ table {
   width: 22px;
   height: 22px;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: $radius-control;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 
   img {
@@ -359,13 +363,13 @@ table {
   left: 50%;
   display: none;
   padding: 4px 8px;
-  border: 1px solid #8c919d;
-  border-radius: 3px;
-  background: #070d20;
+  border: 1px solid $item-tooltip-edge;
+  border-radius: $radius-control;
+  background: $item-tooltip-fill;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 400;
+  color: $text-primary;
+  font-size: $size-xs;
+  font-weight: $weight-regular;
   line-height: 1.3;
   transform: translateX(-50%);
   white-space: nowrap;
@@ -396,10 +400,10 @@ table {
   > img {
     width: 34px;
     height: 34px;
-    border: 2px solid #ff8000;
-    border-radius: 5px;
-    background: #15100b;
-    box-shadow: 0 0 8px rgba(255, 128, 0, 0.34);
+    border: 2px solid $quality-legendary;
+    border-radius: $radius-control;
+    background: $surface-card;
+    box-shadow: 0 0 8px rgba($quality-legendary, .34);
     object-fit: cover;
   }
 
@@ -409,8 +413,8 @@ table {
     outline: none;
 
     > img {
-      border-color: #ffc266;
-      box-shadow: 0 0 13px rgba(255, 128, 0, 0.65);
+      border-color: $legendary-hover;
+      box-shadow: 0 0 13px rgba($quality-legendary, .65);
     }
   }
 }
@@ -421,12 +425,12 @@ table {
   display: none;
   width: min(330px, calc(100vw - 24px));
   padding: 7px 8px;
-  border: 1px solid #8c919d;
-  border-radius: 3px;
-  background: #070d20;
+  border: 1px solid $item-tooltip-edge;
+  border-radius: $radius-control;
+  background: $item-tooltip-fill;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
-  color: #fff;
-  font-size: 0.78rem;
+  color: $text-primary;
+  font-size: $size-xs;
   line-height: 1.35;
   text-align: left;
   white-space: normal;
@@ -443,14 +447,14 @@ table {
 
 .legendary-tooltip-name {
   display: block;
-  color: #ff8000;
-  font-weight: 700;
+  color: $quality-legendary;
+  font-weight: $weight-bold;
 }
 
 .legendary-tooltip-source {
   display: block;
   margin-top: 7px;
-  color: #8d8d96;
+  color: $text-muted;
   font-size: $size-xs;
 }
 
@@ -459,12 +463,12 @@ table {
 }
 
 .no-legendary {
-  color: #777;
+  color: $text-muted;
 }
 
 .empty-roster td {
   padding: 28px 16px;
-  color: #999;
+  color: $text-muted;
   font-style: italic;
   text-align: center !important;
   white-space: normal;
@@ -558,7 +562,7 @@ table {
       top: 50%;
       right: 11px;
       content: "▾";
-      color: #f7b500;
+      color: $gold;
       pointer-events: none;
       transform: translateY(-52%);
     }
@@ -572,8 +576,8 @@ table {
     background: $surface-raised;
     color: $text-primary;
     font: inherit;
-    font-size: 0.78rem;
-    font-weight: 700;
+    font-size: $size-xs;
+    font-weight: $weight-bold;
   }
 
   .mobile-sort select {
@@ -590,15 +594,15 @@ table {
     cursor: pointer;
 
     span {
-      color: #ffd700;
-      font-size: 1rem;
+      color: $gold;
+      font-size: $size-lg;
     }
   }
 
   .mobile-sort select:focus-visible,
   .sort-direction:focus-visible {
-    border-color: #f7b500;
-    outline: 2px solid rgba(247, 181, 0, 0.32);
+    border-color: $gold;
+    outline: 2px solid rgba($gold, .32);
     outline-offset: 1px;
   }
 
@@ -666,23 +670,23 @@ table {
       gap: 8px;
       min-width: 0;
       padding: 9px 11px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
-      font-size: 0.8rem;
+      border-bottom: 1px solid $hairline;
+      font-size: $size-sm;
       text-align: right !important;
       white-space: normal;
 
       &::before {
         content: attr(data-label);
-        color: #8e8e96;
+        color: $text-muted;
         font-size: $size-xs;
-        font-weight: 700;
+        font-weight: $weight-bold;
         text-align: left;
       }
     }
 
     td:nth-child(4),
     td:nth-child(7) {
-      border-right: 1px solid rgba(255, 255, 255, 0.045);
+      border-right: 1px solid $hairline;
     }
 
     .row-number {
@@ -694,7 +698,7 @@ table {
       width: auto;
       padding: 0;
       border: 0;
-      color: #777;
+      color: $text-muted;
       background: transparent;
       line-height: 1.2;
 
@@ -715,7 +719,7 @@ table {
     }
 
     .player-name {
-      font-size: 1rem;
+      font-size: $size-lg;
     }
 
     .icons {

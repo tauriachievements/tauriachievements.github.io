@@ -28,7 +28,7 @@
     @if (summary()) {
       <div class="cards">
         <section class="card raids">
-          <h2>Raids</h2>
+          <h2 class="section-title">Raids</h2>
           @if (raid(); as raid) {
             <p class="context">{{ raid.raid }}</p>
             <ul class="progress">
@@ -49,7 +49,7 @@
         </section>
 
         <section class="card mythic-plus">
-          <h2>Mythic+</h2>
+          <h2 class="section-title">Mythic+</h2>
           @if (mythicPlus(); as mythicPlus) {
             <p class="context">{{ mythicPlus.season }}</p>
             <p class="score">{{ mythicPlus.score | number: '1.0-1' }}</p>
@@ -64,7 +64,7 @@
         </section>
 
         <section class="card pvp">
-          <h2>PvP</h2>
+          <h2 class="section-title">PvP</h2>
           @if (arena().length) {
             <p class="context">Rated arena</p>
             <ul class="brackets">

@@ -10,7 +10,7 @@
   max-width: 1600px;
   margin: 0 auto;
   padding: 46px 20px 24px;
-  color: #e0e0e0;
+  color: $text-primary;
 }
 
 .movement-filter-bar {
@@ -39,11 +39,11 @@
 .movement-comparison-label {
   padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(247, 181, 0, 0.28);
-  background: rgba(247, 181, 0, 0.08);
-  color: #ffe28a;
-  font-size: 0.8rem;
-  font-weight: 700;
+  border: 1px solid rgba($gold, .28);
+  background: rgba($gold, .08);
+  color: $gold;
+  font-size: $size-sm;
+  font-weight: $weight-bold;
   letter-spacing: 0.2px;
   white-space: nowrap;
 }
@@ -56,13 +56,11 @@
 
 .movement-feedback h2 {
   margin-bottom: 8px;
-  color: #fff;
-  font-size: 1.7rem;
 }
 
 .movement-feedback p {
   max-width: 760px;
-  color: #bdc3cf;
+  color: $text-secondary;
   line-height: 1.6;
 }
 
@@ -99,10 +97,6 @@
 
   .movement-feedback {
     padding: 18px 14px;
-  }
-
-  .movement-feedback h2 {
-    font-size: 1.35rem;
   }
 }
 

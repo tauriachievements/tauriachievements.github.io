@@ -14,8 +14,8 @@
 }
 
 .ladder-container {
-  background-color: #050505;
-  color: #e0e0e0;
+  background-color: $surface-page;
+  color: $text-primary;
   font-family: 'Arial', sans-serif;
   padding: 20px;
   padding-top: 46px;
@@ -39,15 +39,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: #d9d9de;
+  color: $text-primary;
 
   &.info {
-    border-color: rgba(247, 181, 0, 0.18);
+    border-color: rgba($gold, .18);
   }
 
   &.warning {
-    border-color: rgba(255, 120, 120, 0.24);
-    color: #f3d4d4;
+    border-color: rgba($bad, .34);
+    color: $bad;
   }
 }
 
@@ -58,7 +58,7 @@
   border-radius: $radius-control;
   background: $surface-raised;
   color: $text-primary;
-  font-weight: 600;
+  font-weight: $weight-bold;
   cursor: pointer;
   transition: border-color var(--dur-fast) ease;
 
@@ -78,24 +78,14 @@
   gap: 12px;
   text-align: center;
 
-  h2 {
-    color: #fff;
-    font-size: 1.2rem;
-    letter-spacing: 0.2px;
-  }
-
   p {
     max-width: 520px;
-    color: #bdbdc6;
+    color: $text-secondary;
     line-height: 1.6;
   }
 
   &.error {
-    border-color: rgba(255, 120, 120, 0.24);
-
-    h2 {
-      color: #ffd2d2;
-    }
+    border-color: rgba($bad, .34);
   }
 }
 

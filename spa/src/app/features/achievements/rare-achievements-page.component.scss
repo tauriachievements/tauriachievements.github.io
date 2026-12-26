@@ -105,19 +105,13 @@
   padding: $space-24 $space-20;
   text-align: center;
 
-  h2 {
-    font-size: $size-xl;
-  }
-
   p {
     max-width: 520px;
     color: $text-secondary;
     line-height: 1.6;
   }
 
-  &.error h2 {
-    color: $bad;
-  }
+  &.error { border-color: rgba($bad, .34); }
 }
 
 .feedback-action {
@@ -309,11 +303,10 @@
   .wow-table th,
   .wow-table td {
     padding-inline: 12px;
-    font-size: 0.78rem;
+    font-size: $size-xs;
   }
 
   .wow-table th {
-    font-size: $size-xs;
     white-space: normal;
   }
 

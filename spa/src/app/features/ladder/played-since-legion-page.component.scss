@@ -9,7 +9,7 @@
   max-width: 1000px;
   margin: 0 auto;
   padding: 46px 20px 24px;
-  color: #e0e0e0;
+  color: $text-primary;
 }
 
 .played-intro {
@@ -17,7 +17,7 @@
 
   p {
     margin: 0;
-    color: #bdbdc6;
+    color: $text-secondary;
     line-height: 1.5;
   }
 }
@@ -68,7 +68,7 @@
 
 .rank {
   width: 1%;
-  color: #aab0bc;
+  color: $text-muted;
   font-variant-numeric: tabular-nums;
 }
 
@@ -85,11 +85,11 @@
   flex: none;
   width: 18px;
   height: 18px;
-  border-radius: 3px;
+  border-radius: $radius-control;
 }
 
 .character-name {
-  font-weight: 700;
+  font-weight: $weight-bold;
   text-decoration: none;
 
   &:hover { text-decoration: underline; }
@@ -100,35 +100,35 @@
 }
 
 .guild-name {
-  color: #d7dce6;
+  color: $text-primary;
   text-decoration: none;
 
-  &:hover { color: #ffd566; }
+  &:hover { color: $gold; }
 }
 
 .identity > .meta {
   display: block;
   margin-top: 3px;
-  color: #aeb4c2;
-  font-size: .78rem;
+  color: $text-muted;
+  font-size: $size-xs;
   @include truncate;
 }
 
 .played {
-  color: #f4f4f7;
-  font-weight: 700;
+  color: $text-primary;
+  font-weight: $weight-bold;
 }
 
 .played-empty {
   margin: 16px 0;
-  color: #9fa6b4;
+  color: $text-muted;
 }
 
 .played-note {
   max-width: 760px;
   margin: 14px 0 0;
-  color: #9fa6b4;
-  font-size: .82rem;
+  color: $text-muted;
+  font-size: $size-sm;
   line-height: 1.55;
 }
 

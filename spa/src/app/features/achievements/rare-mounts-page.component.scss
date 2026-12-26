@@ -1,5 +1,8 @@
 @use '../../shared/mythic-plus-shared' as *;
 
+$rare: #b7df86;
+$rare-hover: #d7ff9f;
+
 @include caret;
 @include details-reveal;
 
@@ -9,18 +12,18 @@
   gap: 6px;
   padding: 16px 22px;
 
-  p { margin: 0; color: $text-secondary; font-size: 0.88rem; line-height: 1.45; }
+  p { margin: 0; color: $text-secondary; font-size: $size-md; line-height: 1.45; }
 }
 
 .scan { color: $text-muted; }
-.zone { margin-left: 0.4em; color: $text-muted; font-size: 0.8rem; font-weight: 600; }
+.zone { margin-left: 0.4em; color: $text-muted; font-size: $size-sm; font-weight: $weight-bold; }
 
 .mount-row {
   scroll-margin-top: 8px;
   cursor: pointer;
 
   &.expanded td { background: $gold-surface; }
-  &.expanded .mount-toggle { color: #d7ff9f; }
+  &.expanded .mount-toggle { color: $rare-hover; }
 }
 
 .mount-toggle {
@@ -31,19 +34,19 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #b7df86;
+  color: $rare;
   font: inherit;
-  font-weight: 700;
+  font-weight: $weight-bold;
   text-align: left;
   cursor: pointer;
 
-  .caret { flex: none; color: #9fc96c; }
+  .caret { flex: none; }
 
-  &:focus-visible { outline: 2px solid #9fc96c; outline-offset: 2px; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
 @media (hover: hover) {
-  .mount-toggle:hover { color: #d7ff9f; text-decoration: underline; }
+  .mount-toggle:hover { color: $rare-hover; text-decoration: underline; }
 }
 
 tbody tr.owners-row,

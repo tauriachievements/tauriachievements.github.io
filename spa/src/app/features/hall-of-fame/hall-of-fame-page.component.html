@@ -39,7 +39,7 @@
 
   @if (season()) {
     <section class="hall-section" aria-labelledby="gladiators-heading">
-      <h2 id="gladiators-heading" class="section-heading">Gladiators</h2>
+      <h2 id="gladiators-heading" class="section-title">Gladiators</h2>
       <div class="title-cards">
         @for (card of arenaCards(); track card.bracket) {
           <article class="title-card" [class]="'title-' + card.slug">
@@ -72,7 +72,7 @@
 
     @for (group of groups(); track group.role) {
       <section class="hall-section" [attr.aria-labelledby]="'role-' + group.role">
-        <h2 [id]="'role-' + group.role" class="section-heading">{{ group.label }}</h2>
+        <h2 [id]="'role-' + group.role" class="section-title">{{ group.label }}</h2>
         <div class="plaques">
           @for (plaque of group.plaques; track plaque.spec.id) {
             <article class="plaque" [style.--class-color]="'var(--class-' + plaque.spec.classId + ')'">
@@ -101,7 +101,7 @@
 
     @if (records(); as records) {
       <section class="hall-section" aria-labelledby="records-heading">
-        <h2 id="records-heading" class="section-heading">Fastest guilds</h2>
+        <h2 id="records-heading" class="section-title">Fastest guilds</h2>
         <p class="section-note">{{ records.raid }} on {{ records.difficulty }}</p>
         <div class="records">
           <article class="record clear-record">

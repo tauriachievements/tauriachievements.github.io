@@ -68,7 +68,7 @@
 
   @if (!isLoading() && loadError()) {
     <div class="ladder-feedback error">
-      <h2>Could not load rare achievement data</h2>
+      <h2 class="section-title">Could not load rare achievement data</h2>
       <p>{{ loadError() }}</p>
       <button type="button" class="feedback-action" (click)="retryLoad()">Try again</button>
     </div>
@@ -76,14 +76,14 @@
 
   @if (showSelectionPrompt()) {
     <div class="ladder-feedback empty">
-      <h2>Select a rare achievement</h2>
+      <h2 class="section-title">Select a rare achievement</h2>
       <p>Choose one from the PvP dropdowns above to list every tracked character who owns it, or switch to one of the count rankings for mounts and rank 1 titles.</p>
     </div>
   }
 
   @if (showEmptyState()) {
     <div class="ladder-feedback empty">
-      <h2>No characters found</h2>
+      <h2 class="section-title">No characters found</h2>
       <p>{{ emptyStateMessage() }}</p>
     </div>
   }

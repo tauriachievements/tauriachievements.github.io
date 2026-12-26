@@ -52,7 +52,7 @@
 
   @if (showErrorState()) {
     <div class="ladder-feedback error">
-      <h2>Could not load ladder data</h2>
+      <h2 class="section-title">Could not load ladder data</h2>
       <p>{{ loadError() }}</p>
       <button type="button" class="feedback-action" (click)="syncData()">Try again</button>
     </div>
@@ -60,7 +60,7 @@
 
   @if (showEmptyState()) {
     <div class="ladder-feedback empty">
-      <h2>{{ emptyStateTitle() }}</h2>
+      <h2 class="section-title">{{ emptyStateTitle() }}</h2>
       <p>{{ emptyStateMessage() }}</p>
       @if (emptyStateHint()) {
         <p>{{ emptyStateHint() }}</p>
