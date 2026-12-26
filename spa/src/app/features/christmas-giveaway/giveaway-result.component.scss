@@ -1,7 +1,6 @@
 @use '../../shared/mythic-plus-shared' as *;
 
 $line: #292929;
-$muted: #999;
 $holly: #c8102e;
 
 dialog {
@@ -73,7 +72,7 @@ td {
 
 th:first-child { @include fluid-cell; }
 
-thead th { color: #888; font-size: .7rem; text-transform: uppercase; }
+thead th { color: $text-muted; font-size: .7rem; text-transform: uppercase; }
 
 tbody th { font-size: .9rem; }
 
@@ -90,9 +89,9 @@ td.total { color: #fff; font-weight: 700; }
   .total { color: $gold; }
 }
 
-.no-value { color: #666; }
+.no-value { color: $text-muted; }
 
-.rule { margin: 14px 0 0; color: $muted; font-size: .76rem; line-height: 1.45; }
+.rule { margin: 14px 0 0; color: $text-muted; font-size: .76rem; line-height: 1.45; }
 
 @media (max-width: $phone-breakpoint) {
   .result { padding: 12px 10px; }

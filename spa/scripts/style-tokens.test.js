@@ -127,6 +127,35 @@ test("a page has no grey of its own, not even a named one", () => {
   assert.deepEqual(greys, []);
 });
 
+const BACKDROP_WORDS = ["app/features/hall-of-fame/ap-chest-looters-page.component.scss: .dungeon-name"];
+
+function isDarkGreyText(value, scss) {
+  const [, name] = value.match(/^\$([\w-]+)$/) ?? [];
+  const color = (name && scss.match(new RegExp(`^\\$${name}:\\s*([^;]+);`, "m"))?.[1]) ?? value;
+  if (color.startsWith("rgba(")) {
+    return true;
+  }
+  const [, hex] = color.match(/^#([0-9a-f]{3,8})$/i) ?? [];
+  if (!hex || !isNearGrey(hex)) {
+    return false;
+  }
+  const full = hex.length < 6 ? [...hex.slice(0, 3)].map((digit) => digit + digit).join("") : hex.slice(0, 6);
+  return luminance(`#${full}`) < luminance(token("text-muted"));
+}
+
+test("no page has grey text darker than the muted text colour", () => {
+  const tooDark = filesUnder("app/features", ".scss").flatMap((file) => {
+    const scss = read(file);
+    return rules(scss).flatMap(({ selector, own }) =>
+      [...own.matchAll(/(?:^|[\s;])color:\s*([^;]+)/g)]
+        .map(([, value]) => value.trim())
+        .filter((value) => isDarkGreyText(value, scss) && !BACKDROP_WORDS.includes(`${file}: ${selector}`))
+        .map((value) => `${file}: ${selector}: ${value}`)
+    );
+  });
+  assert.deepEqual(tooDark, []);
+});
+
 const OWN_TITLE_LOOK = [
   "app/features/christmas-giveaway/christmas-giveaway-page.component.html",
   "app/features/hall-of-fame/ap-chest-looters-page.component.html",
