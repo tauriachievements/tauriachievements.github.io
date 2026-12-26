@@ -64,7 +64,7 @@ describe('talentStats', () => {
 
   it('speaks of the picked boss', () => {
     expect(talentStats(picks, { picks: 0, builds: [] }, ursoc).map(tile => tile.note))
-      .toEqual(['killed Ursoc', 'Mixed', '-', 'best of the Ursoc ranking']);
+      .toEqual(['killed Ursoc', 'Mixed', '–', 'best of the Ursoc ranking']);
   });
 });
 
@@ -156,6 +156,6 @@ describe('talentHeatRows', () => {
       tipNote: '70% of 20 · 20% on the other bosses'
     });
     expect(rows[1].cells[0].notable).toBe(false);
-    expect(rows[0].cells[1]).toMatchObject({ label: '-', thin: true, tipNote: 'Nobody played the spec here' });
+    expect(rows[0].cells[1]).toMatchObject({ label: '–', thin: true, tipNote: 'Nobody played the spec here' });
   });
 });

@@ -31,7 +31,7 @@
           @if (suggestion.rank) {
             <span class="suggestion-rank">#{{ suggestion.rank | number }}</span>
           }
-          <span class="suggestion-value" [style.color]="suggestion.valueColor">{{ suggestion.value }}</span>
+          <span class="suggestion-value" [style.color]="suggestion.valueColor">@if (suggestion.noValueLabel) {<span class="visually-hidden">{{ suggestion.noValueLabel }}</span><span class="no-value" aria-hidden="true">{{ suggestion.value }}</span>} @else {{{ suggestion.value }}}</span>
         </a>
       </li>
     }

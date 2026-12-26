@@ -101,7 +101,6 @@
                 role="listitem"
                 tabindex="0"
                 appTapTooltip
-                [class.empty]="!bar.count"
                 [attr.aria-label]="bar.band.label + ' traits: ' + (bar.adjusted === undefined ? 'no kills' : formatRelative(bar.adjusted) + ' of the median over ' + (bar.count | number) + ' kills')">
                 <span class="curve-half up">
                   @if (bar.direction === 'up') {
@@ -113,7 +112,7 @@
                     <span class="curve-bar" [style.height.%]="bar.size"></span>
                   }
                 </span>
-                <span class="curve-value">{{ bar.adjusted === undefined ? '–' : formatGain(bar.adjusted - 1) }}</span>
+                <span class="curve-value">@if (bar.adjusted !== undefined) {{{ formatGain(bar.adjusted - 1) }}} @else {<span class="no-value">–</span>}</span>
                 <span class="curve-label"><span class="phone-hidden">{{ bar.band.label }}</span><span class="phone-only">{{ shortBandLabel(bar.band) }}</span></span>
                 @if (bar.count) {
                   <span class="curve-tip" aria-hidden="true">

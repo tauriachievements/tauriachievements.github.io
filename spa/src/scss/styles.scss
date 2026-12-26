@@ -69,6 +69,11 @@ b, strong { font-weight: $weight-bold; }
 
 .page-name { @include hidden-visually; }
 
+.no-value {
+  color: $text-muted;
+  font-weight: $weight-regular;
+}
+
 :where(app-root img:not([data-loaded])) {
   @include skeleton-bone;
 }

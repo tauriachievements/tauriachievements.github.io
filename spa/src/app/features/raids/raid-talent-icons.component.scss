@@ -1,5 +1,6 @@
 @use './raid-logs-shared' as *;
 
 @include raid-icons;
+@include visually-hidden;
 
 .icon.empty { border: 1px dashed $hairline; background: none; }

@@ -85,7 +85,7 @@
                     <span class="visually-hidden">, rank </span><span class="dungeon-rank" [title]="entry.rankLabel">#{{ rank.rank | number }}</span>
                   }
                 } @else {
-                  <span class="week-empty" [title]="'No ' + entry.label + ' key yet'">–</span>
+                  <span class="visually-hidden">no key yet</span><span class="no-value" aria-hidden="true" [title]="'No ' + entry.label + ' key yet'">–</span>
                 }
               </span>
             }

@@ -141,7 +141,7 @@
               @for (tile of stats(); track tile.label) {
                 <div>
                   <dt>{{ tile.label }}</dt>
-                  <dd>{{ tile.value }}<span class="summary-note">{{ tile.note }}</span></dd>
+                  <dd>{{ tile.value }}<span class="summary-note"><span [class.no-value]="tile.note === noValue">{{ tile.note }}</span></span></dd>
                 </div>
               }
             </dl>
@@ -334,12 +334,12 @@
                         <td
                           class="heat-cell"
                           [class.selected]="heatBosses()[bossIndex].boss === boss()"
-                          [class.thin]="cell.thin"
+                          [class.thin]="cell.thin && cell.label !== noValue"
                           [class.high]="cell.share >= .5"
                           [style.background-color]="heatColor(cell.share)"
                           [attr.data-tip]="cell.tip"
                           [attr.data-tip-note]="cell.tipNote">
-                          {{ cell.label }}@if (cell.notable) {
+                          <span [class.no-value]="cell.label === noValue">{{ cell.label }}</span>@if (cell.notable) {
                           <span class="notable-mark"><span aria-hidden="true">▲</span><span class="visually-hidden"> picked more here</span></span>
                         }
                       </td>

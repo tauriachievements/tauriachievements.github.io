@@ -85,6 +85,7 @@ import { FilterDropdownComponent } from '../../shared/filter-dropdown.component'
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
 import { LoadStateComponent } from '../../shared/load-state.component';
+import { NO_VALUE } from '../../shared/missing-value';
 import { PagerComponent } from '../../shared/pager.component';
 import { pageCount, pageSlice } from '../../shared/pager';
 import { setPageHeader } from '../../core/page-header';
@@ -383,6 +384,7 @@ export class MythicPlusProfilePageComponent implements OnInit {
   });
 
   readonly upgradeStars = upgradeStars;
+  readonly noValue = NO_VALUE;
   readonly rankChangeLabel = rankChangeLabel;
   readonly scoreChangeLabel = scoreChangeLabel;
 

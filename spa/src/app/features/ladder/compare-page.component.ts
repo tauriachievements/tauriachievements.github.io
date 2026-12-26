@@ -14,6 +14,7 @@ import { DataSyncService } from '../../players/data-sync.service';
 import { LadderLastUpdatedService } from '../../players/ladder-last-updated.service';
 import { setPageHeader } from '../../core/page-header';
 import { SkeletonComponent } from '../../shared/skeleton.component';
+import { NO_VALUE } from '../../shared/missing-value';
 
 type SlotId = 'a' | 'b';
 
@@ -59,6 +60,7 @@ export class ComparePageComponent implements OnInit {
   readonly getClassIconPath = getClassIconPath;
   readonly getRaceIconPath = getRaceIconPath;
   readonly getClassColor = getClassColor;
+  readonly noValue = NO_VALUE;
 
   constructor() {
     setPageHeader(() => ({ lastEdited: this.lastEdited() }));

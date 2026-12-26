@@ -112,7 +112,7 @@
                       @if (weekKey(best, week); as key) {
                         <span class="week-key" [class]="week" [class.over-time]="!key.timed"><span class="visually-hidden">{{ weekLabels[week] }} </span>+{{ key.keyLevel }}@if (!key.timed) {<span class="visually-hidden"> over time</span>}</span>
                       } @else {
-                        <span class="week-key missing" [class]="week"><span class="visually-hidden">No {{ weekLabels[week] }} key</span><span aria-hidden="true">–</span></span>
+                        <span class="week-key missing" [class]="week"><span class="visually-hidden">No {{ weekLabels[week] }} key</span><span class="no-value" aria-hidden="true">–</span></span>
                       }
                     }
                   </span>
@@ -130,7 +130,7 @@
                 }
               </td>
             } @else {
-              <td class="col-top" title="No key timed as a guild">–</td>
+              <td class="col-top" title="No key timed as a guild"><span class="visually-hidden">No key timed as a guild</span><span class="no-value" aria-hidden="true">–</span></td>
             }
             <td class="col-runs" [title]="runsTitle(row)">{{ row.runs | number }}</td>
             <td class="col-score">{{ row.score | number:'1.0-1' }}</td>

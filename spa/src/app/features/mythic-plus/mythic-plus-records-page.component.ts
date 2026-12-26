@@ -7,6 +7,7 @@ import { FilterDropdownComponent } from '../../shared/filter-dropdown.component'
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
 import {
+  formatKeyLevel,
   MythicPlusDungeon,
   MythicPlusIndex,
   MythicPlusRun,
@@ -35,6 +36,7 @@ import { MythicPlusDataService, mythicPlusLoadError } from './mythic-plus-data.s
 import { SpotlightDirective } from '../../shared/motion/spotlight.directive';
 import { injectReplaceUrl } from '../../core/url-state';
 import { LoadStateComponent } from '../../shared/load-state.component';
+import { NO_VALUE } from '../../shared/missing-value';
 import { setPageHeader } from '../../core/page-header';
 import { RunQuality, scoreQuality } from '../../shared/score-quality';
 import { formatClock } from '../../shared/time-format';
@@ -179,6 +181,8 @@ export class MythicPlusRecordsPageComponent implements OnInit {
     }));
   });
 
+  readonly noValue = NO_VALUE;
+  readonly formatKeyLevel = formatKeyLevel;
   readonly summary = computed<SummaryTile[]>(() => {
     const records = this.records();
     const top = records[0]?.run;
@@ -189,7 +193,7 @@ export class MythicPlusRecordsPageComponent implements OnInit {
     return [
       {
         label: 'Highest timed key',
-        value: top ? `+${top.keyLevel}` : '-',
+        value: formatKeyLevel(top?.keyLevel),
         note: top
           ? records.filter(record => record.run?.keyLevel === top.keyLevel).map(record => record.dungeon.shortName).join(', ')
           : 'Nobody yet'
@@ -201,7 +205,7 @@ export class MythicPlusRecordsPageComponent implements OnInit {
       },
       {
         label: "This week's highest key",
-        value: weekBest ? `+${weekBest.keyLevel}` : '-',
+        value: formatKeyLevel(weekBest?.keyLevel),
         note: weekBest ? this.dungeonsById().get(weekBest.dungeon)?.shortName ?? weekBest.dungeon : 'Nothing timed yet'
       }
     ];

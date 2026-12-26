@@ -15,7 +15,7 @@
       @for (tile of summary(); track tile.label; let index = $index) {
         <div>
           <dt>{{ tile.label }}</dt>
-          <dd><span [appCountUp]="tile.value" [countUpDelay]="index * 60"></span><span class="summary-note">{{ tile.note }}</span></dd>
+          <dd><span [appCountUp]="tile.value" [countUpDelay]="index * 60" [class.no-value]="tile.value === noValue"></span><span class="summary-note">{{ tile.note }}</span></dd>
         </div>
       }
     </dl>
@@ -221,7 +221,7 @@
                 <strong>{{ runner.timedPercent }}%</strong> in time
               </span>
               <span class="runner-stat runner-best">
-                <strong>{{ runner.highestTimed ? '+' + runner.highestTimed : '-' }}</strong> highest timed
+                <strong><span [class.no-value]="!runner.highestTimed">{{ formatKeyLevel(runner.highestTimed) }}</span></strong> highest timed
               </span>
             </div>
           </li>

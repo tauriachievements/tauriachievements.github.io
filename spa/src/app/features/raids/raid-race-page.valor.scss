@@ -58,8 +58,7 @@
 :host(.theme-valor) .checkpoint.killed .checkpoint-node { border-color: var(--guild-color); box-shadow: 0 0 0 4px #0c0903, 0 0 15px color-mix(in srgb, var(--guild-color) 48%, transparent); }
 :host(.theme-valor) .checkpoint.realm-first .checkpoint-node { border-color: #ffd45e; box-shadow: 0 0 0 4px #0c0903, 0 0 8px #ffd45e, 0 0 19px rgba(255, 173, 32, .72); }
 :host(.theme-valor) .boss-hover-tooltip { background: #171106; color: #f2e6c9; }
-:host(.theme-valor) .checkpoint time,
-:host(.theme-valor) .checkpoint-waiting { color: #807155; }
+:host(.theme-valor) .checkpoint time { color: #807155; }
 :host(.theme-valor) .checkpoint.killed time { color: var(--guild-color); }
 
 :host(.theme-valor) .boss-card {

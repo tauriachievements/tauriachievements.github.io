@@ -72,6 +72,7 @@ import {
 } from '../../game/wow';
 import { injectQueryParamMap, injectReplaceUrl, parseInteger } from '../../core/url-state';
 import { LoadStateComponent } from '../../shared/load-state.component';
+import { NO_VALUE } from '../../shared/missing-value';
 import { setPageHeader } from '../../core/page-header';
 
 const FEW_CHARACTERS = 10;
@@ -260,6 +261,7 @@ export class RaidLogsTalentsPageComponent {
   readonly spellUrl = spellUrl;
   readonly characterLink = raidCharacterLink;
   readonly logLink = raidLogLink;
+  readonly noValue = NO_VALUE;
   readonly formatShare = formatShare;
   readonly formatPerSecond = formatPerSecond;
   readonly heatColor = heatColor;

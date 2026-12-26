@@ -417,7 +417,7 @@ describe('RaidLogsCharacterPageComponent artifact traits', () => {
   it('shows a dash in the tile when the latest kill has no traits', async () => {
     const { element } = await open('/kael-tauri/raids');
 
-    expect(summaryTile(element, 'Traits')).toEqual({ value: '-', note: 'At the latest kill' });
+    expect(summaryTile(element, 'Traits')).toEqual({ value: '–', note: 'At the latest kill' });
   });
 
   it("shows under a boss how the traits grew from its first kill with traits to its last", async () => {
@@ -587,8 +587,8 @@ describe('RaidLogsCharacterPageComponent with a former character of the name', (
     expect(page.character()?.classId).toBe(8);
     expect(kills(page)).toEqual([[13, 'Fire']]);
     expect(rows(page)[2]).toEqual(['Elerethe', 100 / 500, undefined, 0]);
-    expect(summaryTile(element, 'DPS score')).toEqual({ value: '-', note: 'Earlier character, not ranked' });
-    expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '-', note: 'Earlier character, not ranked' });
+    expect(summaryTile(element, 'DPS score')).toEqual({ value: '–', note: 'Earlier character, not ranked' });
+    expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '–', note: 'Earlier character, not ranked' });
     expect(element.querySelector('.character-meta a')).toBeNull();
     expect(classButtons(element).map(button => button.getAttribute('aria-pressed'))).toEqual(['false', 'true']);
 
@@ -638,7 +638,7 @@ describe('RaidLogsCharacterPageComponent leaderboard score', () => {
 
     metricTabs(element)[1].click();
     harness.detectChanges();
-    expect(summaryTile(element, 'Healer score')).toEqual({ value: '-', note: 'No ranked kill' });
+    expect(summaryTile(element, 'Healer score')).toEqual({ value: '–', note: 'No ranked kill' });
   });
 
   it("shows a healer's score from the Healer list, and a damage dealer's from the DPS list", async () => {
@@ -648,7 +648,7 @@ describe('RaidLogsCharacterPageComponent leaderboard score', () => {
 
     metricTabs(element)[0].click();
     harness.detectChanges();
-    expect(summaryTile(element, 'DPS score')).toEqual({ value: '-', note: 'No ranked kill' });
+    expect(summaryTile(element, 'DPS score')).toEqual({ value: '–', note: 'No ranked kill' });
   });
 });
 

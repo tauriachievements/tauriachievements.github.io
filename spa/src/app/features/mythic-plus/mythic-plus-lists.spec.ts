@@ -566,6 +566,13 @@ describe('MythicPlusGuildsListComponent', () => {
     expect(element.querySelector('.guild-row .col-runs')?.getAttribute('title')).toBe('9 of 12 guild runs in time');
   });
 
+  it('says that a guild has timed no key together', () => {
+    const element = render(false, [{ ...outlaws, topKey: undefined }]);
+
+    expect(texts(element, 'td.col-top')).toEqual(['No key timed as a guild–']);
+    expect(texts(element, 'td.col-top .no-value')).toEqual(['–']);
+  });
+
   it('shows the best Fortified key, then the best Tyrannical key of each dungeon', () => {
     const bothWeeks = {
       ...best,

@@ -38,7 +38,7 @@
       @for (tile of summary(); track tile.label) {
         <div>
           <dt>{{ tile.label }}</dt>
-          <dd>{{ tile.value }}<span class="summary-note">{{ tile.note }}</span></dd>
+          <dd><span [class.no-value]="tile.value === noValue">{{ tile.value }}</span><span class="summary-note">{{ tile.note }}</span></dd>
         </div>
       }
     </dl>

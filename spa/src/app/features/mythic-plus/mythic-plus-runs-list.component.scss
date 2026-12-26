@@ -42,7 +42,6 @@
 }
 
 .col-rank { font-size: $size-lg; font-weight: $weight-bold; }
-.col-rank.unranked, .card-rank.unranked { color: $text-muted; }
 .invalid-tag { @include invalid-tag; }
 .col-dungeon { font-size: $size-sm; font-weight: $weight-bold; }
 .col-level { color: $text-primary; font-size: $size-lg; font-weight: $weight-bold; }

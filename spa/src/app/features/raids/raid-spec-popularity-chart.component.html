@@ -101,7 +101,7 @@
                                 <span class="tooltip-meta">Best: {{ best.character.name }}, {{ best.score | number }}</span>
                               }
                             } @else {
-                              <strong>-</strong>
+                              <strong><span class="no-value">–</span></strong>
                               <span>{{ spec.spec }} {{ group.className }}</span>
                               <span class="tooltip-meta">Nobody played it on {{ selectedDifficultyName() }}</span>
                             }

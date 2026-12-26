@@ -39,7 +39,7 @@
         @for (item of summary(); track item.label; let index = $index) {
           <div>
             <dt>{{ item.label }}</dt>
-            <dd [appCountUp]="item.value" [countUpDelay]="index * 60"></dd>
+            <dd><span [appCountUp]="item.value" [countUpDelay]="index * 60" [class.no-value]="item.value === noValue"></span></dd>
           </div>
         }
       </dl>
@@ -188,10 +188,10 @@
                 <span class="dungeon-value">
                   <b>{{ row.runs | number }}</b>
                   @if (dungeonSplit() === 'result') {
-                    <span>{{ row.timedRate }} timed · best +{{ row.highestTimed || '-' }}</span>
+                    <span>{{ row.timedRate }} timed · best {{ formatKeyLevel(row.highestTimed) }}</span>
                   }
                   @if (dungeonSplit() === 'week') {
-                    <span>best Fort +{{ row.highestFortified || '-' }} · Tyr +{{ row.highestTyrannical || '-' }}</span>
+                    <span>best Fort {{ formatKeyLevel(row.highestFortified) }} · Tyr {{ formatKeyLevel(row.highestTyrannical) }}</span>
                   }
                 </span>
               </li>
@@ -311,7 +311,7 @@
                 <dl class="week-card-stats">
                   <div><dt>Runs</dt><dd>{{ row.runs | number }}</dd></div>
                   <div><dt>Timed</dt><dd>{{ row.timedRate }}</dd></div>
-                  <div><dt>Highest timed</dt><dd>{{ row.highestTimed ? '+' + row.highestTimed : '-' }}</dd></div>
+                  <div><dt>Highest timed</dt><dd><span [class.no-value]="!row.highestTimed">{{ formatKeyLevel(row.highestTimed) }}</span></dd></div>
                   <div><dt>Players</dt><dd>{{ row.players | number }}</dd></div>
                 </dl>
               </li>
@@ -346,10 +346,10 @@
                         <span class="current-tag">This week</span>
                       }
                     </td>
-                    <td class="dates center">{{ row.dates }}</td>
+                    <td class="dates center"><span [class.no-value]="!row.runs">{{ row.dates }}</span></td>
                     <td class="num">{{ row.runs | number }}</td>
                     <td class="num">{{ row.timedRate }}</td>
-                    <td class="num">{{ row.highestTimed ? '+' + row.highestTimed : '-' }}</td>
+                    <td class="num"><span [class.no-value]="!row.highestTimed">{{ formatKeyLevel(row.highestTimed) }}</span></td>
                     <td class="num">{{ row.players | number }}</td>
                   </tr>
                 }

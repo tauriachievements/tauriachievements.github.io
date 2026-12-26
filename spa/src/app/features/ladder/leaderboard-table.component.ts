@@ -7,6 +7,7 @@ import { formatPlayedTime, formatSignedPlayedTime } from './played-time';
 import { LadderPlayerView, LadderSort } from './ladder.types';
 import { factionTone, nameHighlightClasses } from '../../players/name-highlight';
 import { COMPACT_VIEWPORT_QUERY } from '../../shared/compact-viewport';
+import { NO_VALUE } from '../../shared/missing-value';
 
 export interface PlayerDetailMetric {
   label: string;
@@ -36,6 +37,7 @@ export class LeaderboardTableComponent {
   readonly getGuildArmoryUrl = getGuildArmoryUrl;
   readonly factionTone = factionTone;
   readonly nameHighlightClasses = nameHighlightClasses;
+  readonly noValue = NO_VALUE;
 
   playerKey(player: LadderPlayerView): string {
     return `${player.realm}::${player.name}`;
@@ -106,7 +108,7 @@ export class LeaderboardTableComponent {
   }
 
   formatMountCount(player: LadderPlayerView): string {
-    return this.hasMountCountValue(player) ? player.mountCount.toLocaleString('en-US') : '-';
+    return this.hasMountCountValue(player) ? player.mountCount.toLocaleString('en-US') : NO_VALUE;
   }
 
   showMountDelta(player: LadderPlayerView): boolean {
@@ -138,7 +140,7 @@ export class LeaderboardTableComponent {
   }
 
   formatAchievementsTotal(player: LadderPlayerView): string {
-    return this.hasAchievementsTotalValue(player) ? player.achievementsTotal.toLocaleString('en-US') : '-';
+    return this.hasAchievementsTotalValue(player) ? player.achievementsTotal.toLocaleString('en-US') : NO_VALUE;
   }
 
   getAchievementsTotalValueTitle(player: LadderPlayerView): string {

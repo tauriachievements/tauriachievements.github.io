@@ -99,7 +99,6 @@ $below: #5b9cf5;
 
   &:hover, &:focus-visible, &.tooltip-open { background: $surface-raised; }
   &:focus-visible { box-shadow: 0 0 0 2px $gold; }
-  &.empty { opacity: .5; }
 }
 
 .curve-half {

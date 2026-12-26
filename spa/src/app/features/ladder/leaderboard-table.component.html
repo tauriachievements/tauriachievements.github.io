@@ -127,7 +127,7 @@
                 class="metric-value"
                 [class.metric-value--missing]="!hasAchievementsTotalValue(player)"
                 [attr.title]="getAchievementsTotalValueTitle(player) || null">
-                {{ formatAchievementsTotal(player) }}
+                <span [class.no-value]="!hasAchievementsTotalValue(player)">{{ formatAchievementsTotal(player) }}</span>
               </span>
               <span class="metric-gain">
                 @if (showAchievementsTotalDelta(player)) {
@@ -227,7 +227,7 @@
           </td>
           <td [class.is-sorted]="currentSort() === 'mountCount'">
             <span class="metric-inline">
-              <span class="metric-value" [class.metric-value--missing]="!hasMountCountValue(player)">{{ formatMountCount(player) }}</span>
+              <span class="metric-value" [class.metric-value--missing]="!hasMountCountValue(player)"><span [class.no-value]="!hasMountCountValue(player)">{{ formatMountCount(player) }}</span></span>
               <span class="metric-gain">
                 @if (showMountDelta(player)) {
                   <span
@@ -269,14 +269,14 @@
                         [href]="getGuildArmoryUrl(player.guild, player.realm)"
                         target="_blank"
                         rel="noopener noreferrer">{{ player.guild }}</a>
-                    } @else {-}
+                    } @else {<span class="no-value">–</span>}
                   </dd>
                 </div>
                 @for (metric of getDetailMetrics(player); track metric) {
                   <div>
                     <dt>{{ metric.label }}</dt>
                     <dd>
-                      {{ metric.value }}
+                      <span [class.no-value]="metric.value === noValue">{{ metric.value }}</span>
                       @if (metric.delta) {
                         <span class="metric-delta" [class]="metric.deltaClass">{{ metric.delta }}</span>
                       }

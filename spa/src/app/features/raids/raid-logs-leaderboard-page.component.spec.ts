@@ -346,7 +346,7 @@ describe('RaidLogsLeaderboardPageComponent guild links', () => {
     ])).toEqual([
       ['Alpha', '45'],
       ['Beta', '50'],
-      ['Gamma', '-']
+      ['Gamma', '–']
     ]);
   });
 

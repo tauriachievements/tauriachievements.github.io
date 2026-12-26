@@ -2,6 +2,7 @@ import { getClassColor } from '../../game/class-colors';
 import { getClassIconPath } from '../../game/classIconHelper';
 import { CLASS_NAMES, RoleFilter, matchesRoleFilter } from '../../game/wow';
 import { LEGION_SPECS, LegionSpec } from '../../game/wow-specs';
+import { NO_VALUE } from '../missing-value';
 import { SpecChart, SpecChartBar, compareSpecLists } from './spec-popularity';
 
 export type ChartView = 'popularity' | 'performance';
@@ -131,7 +132,7 @@ export function performanceChart<T>(performance: SpecPerformanceSummary<T>): Spe
       className: group.className,
       color: group.color,
       classIcon: getClassIconPath(group.classId),
-      valueLabel: group.count ? group.score.toLocaleString('en-US') : '-',
+      valueLabel: group.count ? group.score.toLocaleString('en-US') : NO_VALUE,
       specs: group.specs.map((spec, index) => ({
         ...spec,
         heightPercent: (spec.score / top) * 100,

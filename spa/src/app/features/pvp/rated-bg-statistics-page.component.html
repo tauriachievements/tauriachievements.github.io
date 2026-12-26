@@ -81,9 +81,9 @@
             <span class="number" role="cell">{{ row.games | number }}</span>
             <span class="number" role="cell">{{ row.wins | number }}</span>
             <span class="number" role="cell">{{ row.losses | number }}</span>
-            <span class="number" role="cell">{{ row.games ? (row.winRate | percent: '1.0-0') : '—' }}</span>
-            <span class="number" role="cell">{{ row.currentMmr !== undefined ? (row.currentMmr | number) : '—' }}</span>
-            <span class="number rating" role="cell">{{ row.currentRating !== undefined ? (row.currentRating | number) : '—' }}</span>
+            <span class="number" role="cell">@if (row.games) {{{ row.winRate | percent: '1.0-0' }}} @else {<span class="no-value">–</span>}</span>
+            <span class="number" role="cell">@if (row.currentMmr !== undefined) {{{ row.currentMmr | number }}} @else {<span class="no-value">–</span>}</span>
+            <span class="number rating" role="cell">@if (row.currentRating !== undefined) {{{ row.currentRating | number }}} @else {<span class="no-value">–</span>}</span>
           </div>
         }
       </div>

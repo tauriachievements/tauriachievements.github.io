@@ -479,3 +479,48 @@ test("no template sets a text size of its own", () => {
   );
   assert.deepEqual(sized, []);
 });
+
+const NO_VALUE_FILE = "app/shared/missing-value.ts";
+const SIGN_PAIR = /(["'`])-\1\s*:\s*(["'`])\+\2|(["'`])\+\3\s*:\s*(["'`])-\4/g;
+const QUOTED_DASH = /(?:\?\?|\|\||[?:=]|\breturn)\s*(["'`])[-–]\1/g;
+const DASH_IN_A_BLOCK = /(?<!\{)\{\s*[-–]\s*\}/g;
+const DASH_IN_A_TAG = /<[\w-]+((?:\s+[^\s"'=<>/]+(?:="[^"]*")?)*)\s*>\s*([-–])\s*</g;
+
+function appMarkup() {
+  return [...filesUnder("app", ".html"), ...filesUnder("app", ".ts")]
+    .filter((file) => !file.endsWith(".spec.ts") && file !== NO_VALUE_FILE)
+    .map((file) => ({ file, text: read(file).replace(SIGN_PAIR, "") }));
+}
+
+test("a missing value is an en dash: NO_VALUE in code, a no-value element in a template", () => {
+  assert.match(read(NO_VALUE_FILE), /NO_VALUE = '–';/);
+  const own = appMarkup().flatMap(({ file, text }) => [
+    ...[...text.matchAll(/—|&[mn]dash;/g), ...text.matchAll(QUOTED_DASH), ...text.matchAll(DASH_IN_A_BLOCK)]
+      .map(([sign]) => `${file}: ${sign.replace(/\s+/g, " ")}`),
+    ...[...text.matchAll(DASH_IN_A_TAG)]
+      .filter(([, attributes, sign]) => sign !== "–" || !/\sclass="[^"]*\bno-value\b/.test(attributes))
+      .map(([tag]) => `${file}: ${tag}`),
+  ]);
+  assert.deepEqual(own, []);
+});
+
+test("raid history leaves a missing winner empty, so the page draws the sign", () => {
+  const { achievements } = JSON.parse(read("RealmFirstAchievements.json"));
+  const typed = achievements.flatMap(({ name, results }) =>
+    Object.entries(results)
+      .filter(([, result]) => /^\s*[-–—]*\s*$/.test(result?.guild ?? "a guild"))
+      .map(([realm]) => `${name}: ${realm}`)
+  );
+  assert.deepEqual(typed, []);
+});
+
+test("one shared rule draws every missing value in the muted text colour", () => {
+  const rule = rules(read("scss/styles.scss")).find(({ selector }) => selector === ".no-value");
+  assert.match(rule?.own ?? "", /color: \$text-muted;/);
+  const restyled = filesUnder("app", ".scss").flatMap((file) =>
+    rules(read(file))
+      .filter(({ selector }) => /\.no-value\b/.test(selector))
+      .map(({ selector }) => `${file}: ${selector}`)
+  );
+  assert.deepEqual(restyled, []);
+});

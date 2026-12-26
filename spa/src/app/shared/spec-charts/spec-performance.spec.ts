@@ -108,7 +108,7 @@ describe('performanceChart', () => {
 
   it("labels a class with its score, or a dash when nobody played it", () => {
     expect(mage).toMatchObject({ classIcon: 'assets/class-icons/8.gif', valueLabel: '3,958' });
-    expect(chart.groups.find(group => group.className === 'Rogue')?.valueLabel).toBe('-');
+    expect(chart.groups.find(group => group.className === 'Rogue')?.valueLabel).toBe('–');
   });
 });
 

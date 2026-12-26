@@ -54,7 +54,7 @@ describe('trinketStats', () => {
 
   it('speaks of the picked boss, and of nothing seen yet', () => {
     const empty: TrinketSummary = { picks: 0, topPicks: 0, characters: 0, trinkets: [] };
-    expect(trinketStats(empty, [], ursoc).map(tile => tile.note)).toEqual(['killed Ursoc', '-', '-', 'best of the Ursoc ranking']);
+    expect(trinketStats(empty, [], ursoc).map(tile => tile.note)).toEqual(['killed Ursoc', '–', '–', 'best of the Ursoc ranking']);
   });
 });
 
@@ -69,7 +69,7 @@ describe('trinketRows', () => {
       [2, 'Horn of Valor', expect.closeTo(.75), '+40', 'up', '68%'],
       [3, 'Infernal Writ', expect.closeTo(.3), '−12', 'down', '30%']
     ]);
-    expect(rows[3]).toMatchObject({ edge: undefined, beats: '-' });
+    expect(rows[3]).toMatchObject({ edge: undefined, beats: '–' });
   });
 
   it('shows no edges below five top players', () => {
@@ -122,6 +122,6 @@ describe('trinketHeatRows', () => {
       tipNote: '60% of 20 · 20% on the other bosses'
     });
     expect(rows[1].cells[0]).toMatchObject({ label: '30%', notable: false });
-    expect(rows[0].cells[1]).toMatchObject({ label: '-', thin: true, tipNote: 'Nobody played the spec here' });
+    expect(rows[0].cells[1]).toMatchObject({ label: '–', thin: true, tipNote: 'Nobody played the spec here' });
   });
 });

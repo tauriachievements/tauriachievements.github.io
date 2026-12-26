@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { of, switchMap, tap } from 'rxjs';
 import {
+  formatKeyLevel,
   MythicPlusAffix,
   MythicPlusIndex,
   MythicPlusRun,
@@ -44,6 +45,7 @@ import { TapTooltipDirective } from '../../shared/tap-tooltip.directive';
 import { Role } from '../../game/wow';
 import { injectReplaceUrl } from '../../core/url-state';
 import { LoadStateComponent } from '../../shared/load-state.component';
+import { NO_VALUE } from '../../shared/missing-value';
 import { setPageHeader } from '../../core/page-header';
 
 type StatsPeriod = 'season' | 'week';
@@ -188,9 +190,9 @@ export class MythicPlusStatsPageComponent implements OnInit {
     const days = this.days().length;
     return [
       { label: 'Runs', value: runs.length.toLocaleString('en-GB') },
-      { label: 'Runs per day', value: days ? Math.round(runs.length / days).toLocaleString('en-GB') : '-' },
+      { label: 'Runs per day', value: days ? Math.round(runs.length / days).toLocaleString('en-GB') : NO_VALUE },
       { label: 'Finished in time', value: formatPercent(timed, runs.length) },
-      { label: 'Highest timed key', value: highestTimed ? `+${highestTimed}` : '-' },
+      { label: 'Highest timed key', value: formatKeyLevel(highestTimed) },
       { label: 'Players', value: players.size.toLocaleString('en-GB') }
     ];
   });
@@ -278,6 +280,8 @@ export class MythicPlusStatsPageComponent implements OnInit {
     }));
   });
 
+  readonly noValue = NO_VALUE;
+  readonly formatKeyLevel = formatKeyLevel;
   readonly weekRows = computed(() => {
     const day = (at: number) => dateLabel(at, 'weekday');
     const weekEnd = (at: number) => {
@@ -291,7 +295,7 @@ export class MythicPlusStatsPageComponent implements OnInit {
       return {
         ...row,
         affixes: this.affixList(row.week.affixes),
-        dates: row.runs ? `${day(row.firstRun)} - ${day(lastDay)}` : '-',
+        dates: row.runs ? `${day(row.firstRun)} - ${day(lastDay)}` : NO_VALUE,
         timedRate: formatPercent(row.timed, row.runs),
         current
       };
