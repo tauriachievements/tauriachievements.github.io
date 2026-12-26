@@ -31,10 +31,10 @@ $second-team-color: #e5484d;
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: #2e2716;
+      background: $gold-surface;
       color: $gold;
       font-size: $size-xs;
-      font-weight: 700;
+      font-weight: $weight-bold;
     }
   }
 }
@@ -42,14 +42,14 @@ $second-team-color: #e5484d;
 .mini-table {
   .team-1 { color: $first-team-color; }
   .team-2 { color: $second-team-color; }
-  .empty { color: #777; }
+  .empty { color: $text-muted; }
 }
 
 code {
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: $radius-control;
   background: $surface-raised;
-  color: #e0e0e0;
+  color: $text-primary;
   font-family: Consolas, 'Courier New', monospace;
   font-size: .85em;
 }

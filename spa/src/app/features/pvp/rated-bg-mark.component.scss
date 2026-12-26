@@ -1,3 +1,7 @@
+@use '../../shared/tokens' as *;
+
+$back-from-bench: #3fb68b;
+
 :host {
   display: inline-flex;
   flex: none;
@@ -11,6 +15,6 @@ svg {
   fill: currentColor;
 }
 
-:host(.leader) { color: #f7b500; }
-:host(.benched) { color: #b5b5b5; }
-:host(.back-from-bench) { color: #3fb68b; }
+:host(.leader) { color: $gold; }
+:host(.benched) { color: $text-secondary; }
+:host(.back-from-bench) { color: $back-from-bench; }

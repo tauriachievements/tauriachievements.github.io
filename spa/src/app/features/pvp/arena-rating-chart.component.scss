@@ -23,10 +23,10 @@
 .plot {
   position: relative;
   height: 180px;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 1px solid $hairline;
+  border-bottom: 1px solid $hairline;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 100% 25%;
+    linear-gradient($hairline 1px, transparent 1px) 0 0 / 100% 25%;
   touch-action: pan-y;
   cursor: crosshair;
 }
@@ -41,7 +41,7 @@ svg {
 
 polyline {
   fill: none;
-  stroke: #f7b500;
+  stroke: $gold;
   stroke-width: 2;
   stroke-linejoin: round;
 }
@@ -53,10 +53,10 @@ polyline {
   margin: -5px 0 0 -5px;
   border: 2px solid $surface-card;
   border-radius: 50%;
-  background: #4cd964;
+  background: $good;
   pointer-events: none;
 
-  &.loss { background: #ff6b5f; }
+  &.loss { background: $bad; }
 }
 
 .readout {
@@ -69,7 +69,7 @@ polyline {
   border: 1px solid $hairline;
   border-radius: $radius-card;
   background: $surface-raised;
-  color: #e0e0e0;
+  color: $text-primary;
   font-size: $size-xs;
   white-space: nowrap;
   transform: translateX(8px);
@@ -77,9 +77,9 @@ polyline {
 
   &.flip { transform: translateX(calc(-100% - 8px)); }
 
-  strong { color: $text-primary; font-size: 0.9rem; }
-  .up { color: #4cd964; }
-  .down { color: #ff6b5f; }
+  strong { color: $text-primary; font-size: $size-md; }
+  .up { color: $good; }
+  .down { color: $bad; }
   .when { color: $text-muted; }
 }
 

@@ -898,8 +898,8 @@ nothing in the browser. Adding or changing one is an architectural decision.
   that way. It skips the drawings (the guild badges and the Christmas theme) and also pins the
   4.5:1 contrast of every text colour on every surface.
 - The pages move over one section of the site at a time. `MOVED_SECTIONS` in that test lists the
-  finished ones, so far `features/mythic-plus/` and `features/raids/`. Their text sizes, weights,
-  corners and colours come from the tokens, and they hold no grey of their own, not even a named
+  finished ones, so far `features/mythic-plus/`, `features/pvp/` and `features/raids/`. Their text
+  sizes, weights, corners and colours come from the tokens, and they hold no grey of their own, not even a named
   one; their spacing may still be literal. A size that follows its text, such as a symbol's, is in
   `em`. The other sections still hold literals: use the tokens in new page styles, and add the
   folder to `MOVED_SECTIONS` when the last one is gone.
@@ -931,10 +931,11 @@ that isn't a token, or corners rounder than the shared card's.
   `page-name` too. A raid page's hidden name includes the raid (`Raid logs · The Emerald Nightmare`).
 - **Section.** A section heading is `<h2 class="section-title">`, 16 px (owner's decision), drawn by
   one rule in `scss/styles.scss`. A page may lay it out (a margin, a tag beside it) but not give it
-  a size or colour. The Mythic+ and raid pages, the shared charts and the explainer pages use it; a
+  a size or colour. The Mythic+, raid and PvP pages, the shared charts and the explainer pages use it; a
   page in another section takes it over when that section moves to the tokens. A heading inside a
   section (`h3`) is never larger. The addon page keeps its larger headings, because it is a promo
-  page. An `h2` that names a spec, in its header card, is a `page-title`.
+  page. An `h2` that names a spec or a player, in its header card or in a dialog, is a
+  `page-title`.
   On Rated Battlegrounds and Battlegrounds a section has one `h2`, in sentence case, with no
   second label. The match count opens Rated Battlegrounds and doesn't come back in a
   tile, the switch or a heading.

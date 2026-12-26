@@ -1,7 +1,5 @@
 @use '../../shared/mythic-plus-shared' as *;
 
-$muted: #999;
-
 :host { display: block; width: 100%; }
 
 @include back-link;
@@ -28,7 +26,7 @@ $muted: #999;
 
 .intro,
 .session-heading p,
-.statistics-heading p { margin: 0; color: $muted; font-size: .9rem; }
+.statistics-heading p { margin: 0; color: $text-muted; font-size: $size-md; }
 
 .eyebrow { margin: 0; color: $gold; font-size: $size-xs; font-weight: $weight-bold; }
 
@@ -40,8 +38,8 @@ $muted: #999;
   gap: 10px;
   padding: 10px 14px;
 
-  strong { color: $gold; font-size: 1.8rem; line-height: 1; }
-  span { max-width: 104px; color: $text-secondary; font-size: .75rem; line-height: 1.25; }
+  strong { color: $gold; font-size: $size-3xl; line-height: 1; }
+  span { max-width: 104px; color: $text-secondary; font-size: $size-xs; line-height: 1.25; }
 }
 
 .session-strip,
@@ -52,11 +50,9 @@ $muted: #999;
 .session-heading {
   align-items: baseline;
   margin-bottom: 14px;
-
-  h2 { margin: 2px 0 0; color: #eee; font-size: 1.1rem; }
 }
 
-.file-name { color: #c6c6c6; font-family: Consolas, 'Courier New', monospace; }
+.file-name { color: $text-secondary; font-family: Consolas, 'Courier New', monospace; }
 
 .session-options {
   display: grid;
@@ -71,20 +67,20 @@ $muted: #999;
     border: 1px solid $hairline;
     border-radius: $radius-control;
     background: $surface-raised;
-    color: #bdbdbd;
+    color: $text-secondary;
     font: inherit;
     text-align: left;
     cursor: pointer;
 
-    &:hover { border-color: #777; color: #fff; }
+    &:hover { border-color: rgba($gold, .45); color: $text-primary; }
     &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
-    &.active { border-color: rgba(247, 181, 0, .65); background: $gold-surface; color: #fff; }
+    &.active { border-color: rgba($gold, .65); background: $gold-surface; color: $text-primary; }
   }
 
-  strong { font-size: .9rem; }
-  span { color: inherit; font-size: .75rem; }
-  small { overflow: hidden; color: #777; font-size: $size-xs; text-overflow: ellipsis; white-space: nowrap; }
-  .active small { color: #b5a66e; }
+  strong { font-size: $size-md; }
+  span { color: inherit; font-size: $size-xs; }
+  small { overflow: hidden; color: $text-muted; font-size: $size-xs; text-overflow: ellipsis; white-space: nowrap; }
+  .active small { color: $text-secondary; }
 }
 
 .statistics-card { overflow: hidden; }
@@ -93,7 +89,6 @@ $muted: #999;
   padding: 18px;
   border-bottom: 1px solid $hairline;
 
-  h2 { margin: 2px 0 0; color: #fff; font-size: 1.4rem; }
   p { text-align: right; }
 }
 
@@ -144,14 +139,14 @@ $muted: #999;
   position: absolute;
   right: 100%;
   margin-right: 3px;
-  font-size: .55rem;
+  font-size: .7em;
   visibility: hidden;
 }
 
 .is-active .sort-arrow { visibility: visible; }
 
 @media (hover: hover) {
-  .sort-button:not(.is-active):hover { color: #f5f2ea; }
+  .sort-button:not(.is-active):hover { color: $text-primary; }
   .sort-button:hover .sort-arrow { visibility: visible; }
 }
 
@@ -161,12 +156,12 @@ $muted: #999;
 
   strong,
   span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  strong { font-size: .9rem; }
-  span { color: $muted; font-size: $size-xs; }
+  strong { font-size: $size-md; }
+  span { color: $text-muted; font-size: $size-xs; }
 }
 
-.number { color: #d8d8d8; font-size: .86rem; font-variant-numeric: tabular-nums; text-align: right; }
-.rating { color: $gold; font-weight: 700; }
+.number { color: $text-primary; font-size: $size-md; font-variant-numeric: tabular-nums; text-align: right; }
+.rating { color: $gold; font-weight: $weight-bold; }
 
 @media (max-width: 720px) {
   .session-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -176,19 +171,19 @@ $muted: #999;
 @media (max-width: $phone-breakpoint) {
   .statistics-page { gap: 12px; width: calc(100% - 20px); padding-top: 28px; }
   .page-heading { align-items: center; }
-  .intro { font-size: .8rem; }
+  .intro { font-size: $size-sm; }
   .session-total { padding: 8px 10px; }
-  .session-total strong { font-size: 1.4rem; }
+  .session-total strong { font-size: $size-2xl; }
   .session-total span { max-width: 82px; }
   .session-strip { padding: 12px; }
   .session-options button { align-content: start; padding: 9px 10px; }
   .session-options small { white-space: normal; }
   .statistics-heading { display: block; padding: 14px 10px; }
-  .statistics-heading p { margin-top: 5px; font-size: .76rem; text-align: left; }
+  .statistics-heading p { margin-top: 5px; font-size: $size-xs; text-align: left; }
   .statistics-row { grid-template-columns: minmax(0, 1fr) 38px 20px 20px 34px 36px 40px; gap: 4px; padding-inline: 10px; }
   .table-head { font-size: $size-xs; }
-  .number { font-size: .75rem; }
-  .player strong { font-size: .82rem; }
+  .number { font-size: $size-xs; }
+  .player strong { font-size: $size-sm; }
 }
 
 @media (max-width: 350px) {

@@ -27,7 +27,7 @@
   aspect-ratio: 1;
   min-width: 0;
   border-radius: 2px;
-  background: rgba(247, 181, 0, var(--level));
+  background: rgba($gold, var(--level));
 
-  &.empty { background: rgba(255, 255, 255, 0.04); }
+  &.empty { background: $surface-raised; }
 }
