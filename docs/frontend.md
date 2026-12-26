@@ -965,7 +965,8 @@ that isn't a token, or corners rounder than the shared card's.
   glowing name, brighter on hover (owner's decision): `@include special-names` draws it, from the
   colours in `$name-tones` (`_tables.scss`). `nameHighlightClasses` (`players/name-highlight.ts`)
   picks the text tone, line and halo when several apply. A new kind goes in those two places, not
-  in a selector of its own.
+  in a selector of its own. Every other name on the ladder has its class colour, without a glow
+  (`plainNameColor`, same file).
 - **Controls.** `app-filter-dropdown`, `filter-reset`, `segmented-switch`, `filter-input` and
   `app-pager`. A page sets their width and order, nothing else.
 - **Labels.** Sentence case for every label, button, table header, menu entry and heading: "Raid

@@ -1,3 +1,4 @@
+import { getClassColor } from '../game/class-colors';
 import { RareAchievementSummary } from './rare-achievements.types';
 
 export interface HighlightedPlayer extends Omit<RareAchievementSummary, 'achievementNames'> {
@@ -21,6 +22,10 @@ export function nameHighlightClasses(player: HighlightedPlayer): string {
     line && `name-line--${line}`,
     player.ratedBattlegroundHeroCount > 0 && `name-halo--${factionTone(player.faction)}`
   ].filter(Boolean).join(' ');
+}
+
+export function plainNameColor(player: HighlightedPlayer & { class: number }): string | undefined {
+  return nameHighlightClasses(player) ? undefined : getClassColor(player.class);
 }
 
 function textTone(player: HighlightedPlayer): NameTone | undefined {

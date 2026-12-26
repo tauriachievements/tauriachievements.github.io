@@ -43,6 +43,7 @@
                 <a
                   class="player-name"
                   [class]="nameHighlightClasses(player)"
+                  [style.color]="plainNameColor(player)"
                   [href]="getArmoryUrl(player.name, player.realm)"
                   target="_blank"
                   rel="noopener noreferrer"

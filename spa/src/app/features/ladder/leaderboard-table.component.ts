@@ -5,7 +5,7 @@ import { getClassIconPath } from '../../game/classIconHelper';
 import { formatCharacterAge } from './character-age';
 import { formatPlayedTime, formatSignedPlayedTime } from './played-time';
 import { LadderPlayerView, LadderSort } from './ladder.types';
-import { factionTone, nameHighlightClasses } from '../../players/name-highlight';
+import { factionTone, nameHighlightClasses, plainNameColor } from '../../players/name-highlight';
 import { COMPACT_VIEWPORT_QUERY } from '../../shared/compact-viewport';
 import { NO_VALUE } from '../../shared/missing-value';
 
@@ -37,6 +37,7 @@ export class LeaderboardTableComponent {
   readonly getGuildArmoryUrl = getGuildArmoryUrl;
   readonly factionTone = factionTone;
   readonly nameHighlightClasses = nameHighlightClasses;
+  readonly plainNameColor = plainNameColor;
   readonly noValue = NO_VALUE;
 
   playerKey(player: LadderPlayerView): string {
