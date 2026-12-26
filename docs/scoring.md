@@ -105,6 +105,18 @@ everyone who shows the same number has the same rank, and the places they take a
   would put it at the top.
 - A character is left out when its time since launch is 0 or less (the name changed hands) or
   more than the time between the two scans.
+- A name can pass to an older character of the same class (a rename or a transfer onto it), whose
+  whole /played would then count. So the build also reads about one scan a week since launch
+  (`selectWeeklyScans`) and leaves a character out (`withoutChangedNames`) when, between two of
+  its scans, its played time grew more than the time between their commits plus two days (a scan is
+  read before its commit), or when a scan has a Level 10 date more than a day from the current one.
+  One day off is the same character: the API's date moves by a day at times. A scan with the name
+  on another class, or with less played time than an earlier scan, is someone who held the name for
+  a while, and is skipped. A character without a launch row needs no check: it was made after
+  launch. On 2026-12-26 this left out 11 of the top 1,000, six of them in the top seven.
+- What the check can't see: a new holder whose extra time fits in the time between two scans and
+  whose Level 10 date no scan contradicts. The old name isn't looked up, so a left-out character
+  isn't listed with its real time.
 - Most time first, then the player key (`realm::name`). The same time to the minute, as the page
   shows it, shares a place ([Shared places](#shared-places)). The file keeps the top 1,000.
 - A realm or class filter numbers the characters again inside it; a name or guild search only
@@ -114,7 +126,8 @@ everyone who shows the same number has the same rank, and the places they take a
 - Each character counts on its own: the API doesn't link characters to accounts. /played counts
   time logged in, AFK included.
 - **Tests:** `scripts/generate-played-since-legion.test.js`, `scripts/load-player-snapshots.test.js`
-  (`selectLastScanBefore`), `played-since-legion.spec.ts`.
+  (`selectLastScanBefore`, `selectWeeklyScans`), `scripts/player-data-utils.test.js`
+  (`parsePlayersNamed`), `played-since-legion.spec.ts`.
 
 ## Realm Stats
 

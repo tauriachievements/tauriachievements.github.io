@@ -4,6 +4,7 @@ const {
   buildPreviousCharacterLookup,
   parseGitHistoryOutput,
   parsePlayersCsv,
+  parsePlayersNamed,
   toEpochDay,
 } = require("./player-data-utils");
 
@@ -185,4 +186,23 @@ test("without the earlier scan's date or Level10Date column only the class is co
   assert.equal(buildPreviousCharacterLookup([belowLevel10], undefined)(old), belowLevel10);
   assert.equal(findPrevious(legacy, old), legacy);
   assert.equal(findPrevious(legacy, character({ playerClass: 5 })), undefined);
+});
+
+
+test("reads only the rows of the names asked for", () => {
+  const csv = [
+    '"Name","Class","Realm","PlayedTime"',
+    '"Vemos",3,"Evermoon",3600',
+    '"Vemosx",3,"Evermoon",60',
+    '"Cräzor",4,"Evermoon",7200',
+    '"Vemos",1,"Tauri",120',
+  ].join("\r\n");
+
+  const players = parsePlayersNamed(csv, new Set(["Vemos", "Cräzor"]));
+
+  assert.deepEqual(players.map((player) => [player.name, player.realm, player.playedTime]), [
+    ["Vemos", "Evermoon", 3600],
+    ["Cräzor", "Evermoon", 7200],
+    ["Vemos", "Tauri", 120],
+  ]);
 });
