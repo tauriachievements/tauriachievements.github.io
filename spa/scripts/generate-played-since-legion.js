@@ -10,17 +10,23 @@ const outputPath = path.join(outputDir, "played-since-legion.snapshot.json");
 const PLAYED_SINCE_LEGION_LIMIT = 1000;
 const MS_PER_SECOND = 1000;
 const MS_PER_DAY = 24 * 60 * 60 * MS_PER_SECOND;
+const SCAN_LAG_SECONDS = 2 * 24 * 60 * 60;
+const LEVEL_10_DAY_TOLERANCE = 1;
+const CHECKED_PER_LISTED = 2;
 
 function buildPlayedSinceLegion(
-  { currentPlayers, currentTimestamp, launchPlayers, launchScanTimestamp },
+  { currentPlayers, currentTimestamp, launchPlayers, launchScanTimestamp, readScansSinceLaunch },
   limit = PLAYED_SINCE_LEGION_LIMIT
 ) {
+  const ranked = rankPlayedSinceLaunchScan(currentPlayers, currentTimestamp, launchPlayers, launchScanTimestamp)
+    .slice(0, limit * CHECKED_PER_LISTED);
+
   return {
     v: 1,
     launch: LEGION_LAUNCH,
     launchScan: launchScanTimestamp ?? null,
     generatedAt: currentTimestamp ?? null,
-    players: rankPlayedSinceLaunchScan(currentPlayers, currentTimestamp, launchPlayers, launchScanTimestamp)
+    players: withoutChangedNames(ranked, { currentTimestamp, launchScanTimestamp, readScansSinceLaunch })
       .slice(0, limit)
       .map(({ player, played }) => ({
         name: player.name,
@@ -54,13 +60,55 @@ function rankPlayedSinceLaunchScan(currentPlayers, currentTimestamp, launchPlaye
 
     const played = player.playedTime - (launchRow?.playedTime ?? 0);
     if (played > 0 && played <= longestPossible) {
-      ranked.push({ player, played, key: getPlayerKey(player) });
+      ranked.push({ player, launchRow, played, key: getPlayerKey(player) });
     }
   }
 
   return ranked.sort((left, right) =>
     right.played - left.played || (left.key < right.key ? -1 : left.key > right.key ? 1 : 0)
   );
+}
+
+function withoutChangedNames(ranked, { currentTimestamp, launchScanTimestamp, readScansSinceLaunch }) {
+  const entries = ranked.filter((entry) => entry.launchRow);
+  if (entries.length === 0) {
+    return ranked;
+  }
+
+  const lastSeen = new Map(
+    entries.map(({ key, launchRow }) => [key, { time: Date.parse(launchScanTimestamp), playedTime: launchRow.playedTime }])
+  );
+  const changed = new Set();
+
+  const check = (timestamp, rowsByKey) => {
+    const time = Date.parse(timestamp);
+    for (const { key, player } of entries) {
+      const row = rowsByKey.get(key);
+      const previous = lastSeen.get(key);
+      if (!row || row.playerClass !== player.playerClass || row.playedTime < previous.playedTime) {
+        continue;
+      }
+
+      const longestPossible = (time - previous.time) / MS_PER_SECOND + SCAN_LAG_SECONDS;
+      if (row.playedTime - previous.playedTime > longestPossible || hasOtherLevel10Day(row, player)) {
+        changed.add(key);
+      }
+      lastSeen.set(key, { time, playedTime: row.playedTime });
+    }
+  };
+
+  for (const { timestamp, players } of readScansSinceLaunch(new Set(entries.map(({ player }) => player.name)))) {
+    check(timestamp, new Map(players.map((player) => [getPlayerKey(player), player])));
+  }
+  check(currentTimestamp, new Map(entries.map(({ key, player }) => [key, player])));
+
+  return ranked.filter(({ key }) => !changed.has(key));
+}
+
+function hasOtherLevel10Day(row, player) {
+  return row.level10Day > 0
+    && player.level10Day > 0
+    && Math.abs(row.level10Day - player.level10Day) > LEVEL_10_DAY_TOLERANCE;
 }
 
 function generatePlayedSinceLegionSnapshot(snapshots) {

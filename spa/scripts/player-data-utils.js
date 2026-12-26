@@ -191,6 +191,13 @@ function parsePlayersCsv(csvText) {
   return players;
 }
 
+function parsePlayersNamed(csvText, names) {
+  const [header, ...lines] = csvText.split(/\r?\n/);
+  const wanted = lines.filter((line) => names.has(line.slice(1, line.indexOf('"', 1))));
+
+  return parsePlayersCsv([header, ...wanted].join("\n"));
+}
+
 function readTextIfExists(filePath) {
   if (!fs.existsSync(filePath)) {
     return undefined;
@@ -268,6 +275,7 @@ module.exports = {
   toEpochDay,
   parseGitHistoryOutput,
   parsePlayersCsv,
+  parsePlayersNamed,
   readGitFile,
   readPlayersCsvHistory,
   readTextIfExists,

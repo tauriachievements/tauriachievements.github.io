@@ -958,7 +958,9 @@ regenerated on every build:
   baseline is the last Players.csv scan committed before the Legion launch (`LEGION_LAUNCH` in
   `load-player-snapshots.js`, 2026-07-15 09:00 server time), read from git history like the
   previous day's scan; that's the Jul 14 2026 19:18 scan, the second one with a PlayedTime
-  column. Reading it adds about 1.5 s to the build. The rules are in
+  column. Reading it adds about 1.5 s to the build. The build also reads about one scan a week
+  since then, only the rows of the characters it checks, to leave out names that changed hands:
+  about 5 s for 21 scans on 2026-12-26. The rules are in
   [scoring.md](scoring.md#played-since-legion). `generate-battleground-snapshot.js` keeps its own
   `LEGION_START` in the collector's server-time form, so a change to the launch moment changes
   both.

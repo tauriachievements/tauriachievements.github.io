@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const {
   parsePlayersCsv,
+  parsePlayersNamed,
   readGitFile,
   readPlayersCsvHistory,
   readTextIfExists,
@@ -10,6 +11,7 @@ const {
 const SOURCE_PATH = path.join(__dirname, "..", "src", "Players.csv");
 const LAST_UPDATED_PATH = path.join(__dirname, "..", "src", "lastUpdated.txt");
 const SNAPSHOT_DAY_LIMIT = 21;
+const MS_PER_WEEK = 7 * 24 * 60 * 60 * 1000;
 const LEGION_LAUNCH = "2026-07-15T07:00:00.000Z";
 
 function loadPlayerSnapshots() {
@@ -45,7 +47,15 @@ function loadPlayerSnapshots() {
     snapshotTimestamps,
     launchPlayers,
     launchScanTimestamp: launchScan?.timestamp,
+    readScansSinceLaunch: (names) =>
+      launchScan ? readScans(selectWeeklyScans(history, launchScan.timestamp, currentTimestamp), names) : [],
   };
+}
+
+function* readScans(scans, names) {
+  for (const { sha, filePath, timestamp } of scans) {
+    yield { timestamp, players: parsePlayersNamed(readGitFile(sha, filePath), names) };
+  }
 }
 
 function selectEarlierDailyScans(history, currentDayKey) {
@@ -109,10 +119,36 @@ function toDayKey(timestamp) {
 function selectLastScanBefore(history, timestamp) {
   const limit = new Date(timestamp).getTime();
 
-  return history
-    .map((entry) => ({ sha: entry.sha, filePath: entry.filePath, timestamp: normalizeTimestamp(entry.commitTimestamp) }))
-    .filter((scan) => scan.timestamp && new Date(scan.timestamp).getTime() < limit)
-    .sort((left, right) => new Date(right.timestamp).getTime() - new Date(left.timestamp).getTime())[0];
+  return toScansNewestFirst(history).find((scan) => Date.parse(scan.timestamp) < limit);
 }
 
-module.exports = { LEGION_LAUNCH, loadPlayerSnapshots, selectEarlierDailyScans, selectLastScanBefore };
+function selectWeeklyScans(history, after, before) {
+  const end = Date.parse(before);
+  const selected = [];
+  let lastTime = Date.parse(after);
+
+  for (const scan of toScansNewestFirst(history).reverse()) {
+    const time = Date.parse(scan.timestamp);
+    if (time >= lastTime + MS_PER_WEEK && time < end) {
+      selected.push(scan);
+      lastTime = time;
+    }
+  }
+
+  return selected;
+}
+
+function toScansNewestFirst(history) {
+  return history
+    .map((entry) => ({ sha: entry.sha, filePath: entry.filePath, timestamp: normalizeTimestamp(entry.commitTimestamp) }))
+    .filter((scan) => scan.timestamp)
+    .sort((left, right) => Date.parse(right.timestamp) - Date.parse(left.timestamp));
+}
+
+module.exports = {
+  LEGION_LAUNCH,
+  loadPlayerSnapshots,
+  selectEarlierDailyScans,
+  selectLastScanBefore,
+  selectWeeklyScans,
+};

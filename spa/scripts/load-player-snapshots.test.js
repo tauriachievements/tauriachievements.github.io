@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { selectEarlierDailyScans, selectLastScanBefore } = require("./load-player-snapshots");
+const { selectEarlierDailyScans, selectLastScanBefore, selectWeeklyScans } = require("./load-player-snapshots");
 
 function commit(sha, commitTimestamp) {
   return { sha, commitTimestamp, filePath: "spa/src/Players.csv" };
@@ -43,6 +43,24 @@ test("takes the last scan committed before a moment", () => {
     filePath: "spa/src/Players.csv",
     timestamp: "2026-07-14T17:18:23.000Z",
   });
+});
+
+test("takes about one scan a week between two moments, oldest first", () => {
+  const history = [
+    commit("current", "2026-08-06T02:00:00Z"),
+    commit("day-22", "2026-08-05T18:00:00Z"),
+    commit("day-15", "2026-07-29T18:00:00Z"),
+    commit("day-9", "2026-07-23T18:00:00Z"),
+    commit("day-8", "2026-07-22T18:00:00Z"),
+    commit("day-6", "2026-07-20T18:00:00Z"),
+    commit("launch-eve", "2026-07-14T17:18:23Z"),
+    commit("before", "2026-07-01T18:00:00Z"),
+  ];
+
+  const scans = selectWeeklyScans(history, "2026-07-14T17:18:23.000Z", "2026-08-06T02:00:00.000Z");
+
+  assert.deepEqual(scans.map((scan) => scan.sha), ["day-8", "day-15", "day-22"]);
+  assert.equal(scans[0].timestamp, "2026-07-22T18:00:00.000Z");
 });
 
 test("finds no scan when every scan is later than the moment", () => {

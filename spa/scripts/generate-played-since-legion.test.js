@@ -33,11 +33,21 @@ function currentRow(name, playedHours, extra = {}) {
   };
 }
 
-function build(currentPlayers, launchPlayers, limit) {
+function build(currentPlayers, launchPlayers, limit, scansSinceLaunch = []) {
   return buildPlayedSinceLegion(
-    { currentPlayers, currentTimestamp: CURRENT_SCAN, launchPlayers, launchScanTimestamp: LAUNCH_SCAN },
+    {
+      currentPlayers,
+      currentTimestamp: CURRENT_SCAN,
+      launchPlayers,
+      launchScanTimestamp: LAUNCH_SCAN,
+      readScansSinceLaunch: () => scansSinceLaunch,
+    },
     limit
   );
+}
+
+function scan(timestamp, ...players) {
+  return { timestamp, players };
 }
 
 test("ranks the played time each character gained since the launch scan, most first", () => {
@@ -139,6 +149,89 @@ test("breaks a tie by realm and name and keeps only the top of the list", () => 
     "Evermoon::Bravo",
     "Tauri::Alpha",
   ]);
+});
+
+test("leaves out a character whose played time grew faster than the clock between two scans", () => {
+  const launch = [launchRow("Swapped", 34), launchRow("Steady", 34)];
+  const current = [currentRow("Swapped", 2900), currentRow("Steady", 1000)];
+  const scans = [
+    scan("2026-08-01T00:00:00Z", launchRow("Swapped", 60), launchRow("Steady", 300)),
+    scan("2026-08-08T00:00:00Z", launchRow("Swapped", 2850), launchRow("Steady", 460)),
+  ];
+
+  const { players } = build(current, launch, undefined, scans);
+
+  assert.deepEqual(players.map((player) => player.name), ["Steady"]);
+});
+
+test("catches a jump between the last checked scan and the current one", () => {
+  const launch = [launchRow("Swapped", 34)];
+  const scans = [scan("2026-11-08T00:00:00Z", launchRow("Swapped", 60))];
+
+  assert.deepEqual(build([currentRow("Swapped", 2000)], launch, undefined, scans).players, []);
+});
+
+test("allows two days more than the time between two commits, because a scan is read before its commit", () => {
+  const launch = [launchRow("JustInside", 0), launchRow("JustOutside", 0)];
+  const scans = [
+    scan("2026-08-01T00:00:00Z", launchRow("JustInside", 100), launchRow("JustOutside", 100)),
+    scan("2026-08-08T00:00:00Z", launchRow("JustInside", 100 + 168 + 48), launchRow("JustOutside", 100 + 168 + 49)),
+  ];
+
+  const { players } = build([currentRow("JustInside", 400), currentRow("JustOutside", 400)], launch, undefined, scans);
+
+  assert.deepEqual(players.map((player) => player.name), ["JustInside"]);
+});
+
+test("leaves out a character whose level 10 date changed by more than a day since launch", () => {
+  const level10On = (date) => ({ level10Day: toEpochDay(date), hasLevel10Date: true });
+  const names = ["Swapped", "ShiftedADay", "DateUnknown"];
+  const launch = names.map((name) => launchRow(name, 100));
+  const current = names.map((name) => currentRow(name, 500, level10On("2018-12-28")));
+  const scans = [
+    scan(
+      "2026-10-10T00:00:00Z",
+      launchRow("Swapped", 200, level10On("2024-03-10")),
+      launchRow("ShiftedADay", 200, level10On("2018-12-27")),
+      launchRow("DateUnknown", 200, level10On(""))
+    ),
+  ];
+
+  const { players } = build(current, launch, undefined, scans);
+
+  assert.deepEqual(players.map((player) => player.name), ["DateUnknown", "ShiftedADay"]);
+});
+
+test("keeps a character whose name someone else held for a while", () => {
+  const launch = [launchRow("OtherClass", 6000), launchRow("SameClass", 6000)];
+  const current = [currentRow("OtherClass", 6500), currentRow("SameClass", 6400)];
+  const scans = [
+    scan("2026-08-21T00:00:00Z", launchRow("OtherClass", 1, { playerClass: 12 }), launchRow("SameClass", 1)),
+    scan("2026-08-28T00:00:00Z", launchRow("OtherClass", 6200), launchRow("SameClass", 6200)),
+  ];
+
+  const { players } = build(current, launch, undefined, scans);
+
+  assert.deepEqual(players.map((player) => player.name), ["OtherClass", "SameClass"]);
+});
+
+test("counts a character made after launch in full, whoever held the name before", () => {
+  const current = [currentRow("Newcomer", 900, { level10Day: toEpochDay("2026-08-18") })];
+  const scans = [scan("2026-08-01T00:00:00Z", launchRow("Newcomer", 2))];
+
+  const { players } = build(current, [launchRow("Someone", 1)], undefined, scans);
+
+  assert.deepEqual(players.map((player) => player.name), ["Newcomer"]);
+});
+
+test("fills the places of the characters it leaves out", () => {
+  const launch = ["Swapped", "First", "Second"].map((name) => launchRow(name, 0));
+  const current = [currentRow("Swapped", 2800), currentRow("First", 100), currentRow("Second", 50)];
+  const scans = [scan("2026-11-08T00:00:00Z", ...launch)];
+
+  const { players } = build(current, launch, 2, scans);
+
+  assert.deepEqual(players.map((player) => player.name), ["First", "Second"]);
 });
 
 test("lists nobody when the launch scan has no played time", () => {
