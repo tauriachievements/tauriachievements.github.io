@@ -885,7 +885,7 @@ nothing in the browser. Adding or changing one is an architectural decision.
 | Accent | `$gold`, `$gold-surface` | the selection and the key number; the fill behind a selected item |
 | Meaning | `$good`, `$bad`, `$alliance`, `$horde` | gains and losses; the faction colours are fills, not text: they fall under 4.5:1 |
 | Type | `$size-xs` 12 px, `$size-sm` 13, `$size-md` 14, `$size-lg` 16, `$size-xl` 20, `$size-2xl` 24, `$size-3xl` 32 | labels and tags; buttons and captions; dropdowns and table rows; body, card names and section headings; figures in a tile or header; page titles and key figures; large figures |
-| Weight | `$weight-regular`, `$weight-bold` | Arial has no 500 or 600, and 800 or more draws as Arial Black on Windows |
+| Weight | `$weight-regular`, `$weight-bold` | Arial has no 500 or 600, and 800 or more draws as Arial Black on Windows. A figure that should stand out more gets a bigger size, not more weight |
 | Spacing | `$space-4`, `-8`, `-12`, `-16`, `-20`, `-24`, `-32`, `-48` | padding, margin and gap; a nudge of 1 or 2 px stays a literal |
 | Radius | `$radius-control` 4 px, `$radius-card` 8, `$radius-panel` 12 | buttons, inputs, tags and icons; cards, tables, menus and tooltips; large panels and dialogs |
 
@@ -906,6 +906,10 @@ nothing in the browser. Adding or changing one is an architectural decision.
   colour: it falls under 4.5:1. Text that should look quieter than its neighbours gets
   `$weight-regular` or a smaller size. The style test checks each `color`, and leaves out only the
   dungeon names in AP Chest Looters' backdrop. It doesn't see text dimmed with `opacity`.
+- Nothing outside `OWN_LOOK` and the guild badges is heavier than `$weight-bold`; the style test
+  checks each weight, named ones included. A `<b>` or `<strong>` is `$weight-bold` through a rule
+  in `scss/styles.scss`, because the browser's own `bolder` makes one inside bold text 900, which
+  Windows draws in Arial Black.
 - To replace a literal, pick the token by its role, not by the closest value: a dark grey is a
   surface as a fill, `$hairline` as a border and `$text-muted` as text. A line inside a chart is
   `rgba($text-primary, .25)`, because `$hairline` is too faint there. A green or red that marks

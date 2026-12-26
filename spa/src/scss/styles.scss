@@ -50,6 +50,8 @@ body {
   inset: -9px -4px;
 }
 
+b, strong { font-weight: $weight-bold; }
+
 .page-title {
   color: $text-primary;
   font-size: $size-2xl;
