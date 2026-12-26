@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-25 03:52:05 CET",
+  "timestamp": "2026-12-26 03:58:01 CET",
   "guild": {
     "name": "Final State",
     "realm": "Evermoon",
@@ -28,20 +28,30 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Retribution",
-      "playedTime": 218140,
-      "achievementPoints": 2020,
+      "playedTime": 226829,
+      "achievementPoints": 2070,
       "artifactWeapon": "Ashbringer",
       "artifactRelics": 2,
-      "artifactTraits": 10,
+      "artifactTraits": 19,
       "artifacts": [
         {
           "specialization": "Retribution",
           "name": "Ashbringer",
-          "traits": 10
+          "traits": 19
+        },
+        {
+          "specialization": "Holy",
+          "name": "The Silver Hand",
+          "traits": 1
+        },
+        {
+          "specialization": "Protection",
+          "name": "Truthguard",
+          "traits": 1
         }
       ],
-      "artifactKnowledge": 19,
-      "itemLevel": 815.63,
+      "artifactKnowledge": 20,
+      "itemLevel": 825.31,
       "legendaries": []
     },
     {
@@ -52,7 +62,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Havoc",
-      "playedTime": 27787,
+      "playedTime": 28774,
       "achievementPoints": 240,
       "artifactWeapon": "Twinblades of the Deceiver",
       "artifactRelics": 2,
@@ -76,7 +86,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Frost",
-      "playedTime": 650215,
+      "playedTime": 654716,
       "achievementPoints": 2850,
       "artifactWeapon": "Blades of the Fallen Prince",
       "artifactRelics": 2,
@@ -94,7 +104,7 @@
         }
       ],
       "artifactKnowledge": 6,
-      "itemLevel": 804.69,
+      "itemLevel": 806.75,
       "legendaries": []
     },
     {
@@ -105,7 +115,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Feral",
-      "playedTime": 165058,
+      "playedTime": 165084,
       "achievementPoints": 600,
       "artifactWeapon": "Fangs of Ashamane",
       "artifactRelics": 2,
@@ -134,7 +144,7 @@
       "guildRank": 1,
       "guildRankName": "Officer",
       "specialization": "Marksmanship",
-      "playedTime": 1349326,
+      "playedTime": 1349644,
       "achievementPoints": 3720,
       "artifactWeapon": "Thas\u0027dorah, Legacy of the Windrunners",
       "artifactRelics": 3,
@@ -176,7 +186,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Frost",
-      "playedTime": 509730,
+      "playedTime": 509901,
       "achievementPoints": 1905,
       "artifactWeapon": "Ebonchill",
       "artifactRelics": 3,
@@ -212,7 +222,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Windwalker",
-      "playedTime": 173701,
+      "playedTime": 174978,
       "achievementPoints": 475,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 3,
@@ -253,7 +263,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Enhancement",
-      "playedTime": 339218,
+      "playedTime": 339591,
       "achievementPoints": 1525,
       "artifactWeapon": "Doomhammer",
       "artifactRelics": 1,
@@ -271,7 +281,7 @@
         }
       ],
       "artifactKnowledge": 9,
-      "itemLevel": 793.94,
+      "itemLevel": 796.06,
       "legendaries": []
     },
     {
@@ -282,7 +292,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Arms",
-      "playedTime": 271194,
+      "playedTime": 271223,
       "achievementPoints": 1475,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 3,
