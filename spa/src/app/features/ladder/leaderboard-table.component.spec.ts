@@ -59,6 +59,20 @@ async function render(players: LadderPlayerView[]) {
   return fixture;
 }
 
+describe('LeaderboardTableComponent names', () => {
+  it('draws a plain name in its class colour and leaves a glowing one to its tone', async () => {
+    const fixture = await render([
+      createPlayer({ level10Day: 15000 }),
+      createPlayer({ name: 'Spuky', rank: 2, level10Day: 15000, gladiatorTitleCount: 1 })
+    ]);
+    const [plain, glowing] = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('.player-name');
+
+    expect(plain.style.color).toBe('rgb(255, 125, 10)');
+    expect(glowing.style.color).toBe('');
+    expect(glowing.classList).toContain('name-text--title');
+  });
+});
+
 describe('LeaderboardTableComponent row details', () => {
   afterEach(() => vi.unstubAllGlobals());
 

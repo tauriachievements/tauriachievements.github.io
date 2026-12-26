@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { HighlightedPlayer, nameHighlightClasses } from './name-highlight';
+import { CLASS_COLORS } from '../game/class-colors';
+import { HighlightedPlayer, nameHighlightClasses, plainNameColor } from './name-highlight';
 
 function player(overrides: Partial<HighlightedPlayer> = {}): HighlightedPlayer {
   return {
@@ -12,6 +13,32 @@ function player(overrides: Partial<HighlightedPlayer> = {}): HighlightedPlayer {
     ...overrides
   };
 }
+
+describe('plainNameColor', () => {
+  it('gives a player without a rare achievement their class colour', () => {
+    expect(plainNameColor({ ...player(), class: 11 })).toBe(CLASS_COLORS[11]);
+    expect(plainNameColor({ ...player({ faction: 'Horde' }), class: 8 })).toBe(CLASS_COLORS[8]);
+  });
+
+  it('leaves a glowing name to its own tone', () => {
+    const glowing: Partial<HighlightedPlayer>[] = [
+      { gladiatorTitleCount: 1 },
+      { gladiatorMountCount: 1 },
+      { ratedBattlegroundHeroCount: 1 },
+      { realmFirstCount: 1 },
+      { isNewRareAchievementCharacter: true },
+      { hasScarabLord: true }
+    ];
+
+    for (const overrides of glowing) {
+      expect(plainNameColor({ ...player(overrides), class: 11 }), JSON.stringify(overrides)).toBeUndefined();
+    }
+  });
+
+  it('has no colour for an unknown class', () => {
+    expect(plainNameColor({ ...player(), class: 99 })).toBeUndefined();
+  });
+});
 
 describe('nameHighlightClasses', () => {
   it('leaves a player without a rare achievement plain', () => {
