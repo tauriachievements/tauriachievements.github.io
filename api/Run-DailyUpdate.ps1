@@ -4,8 +4,8 @@
 
 .DESCRIPTION
     Builds the solution once, then runs each job in order and stops at the first failure
-    (MythicPlus, RaidLogGuilds, GuildAnalysis and ChristmasGiveaway only warn; a failed
-    MythicPlus or ChristmasGiveaway is left out of the commit):
+    (MythicPlus, RaidLogGuilds and GuildAnalysis only warn; a failed MythicPlus is left
+    out of the commit):
       MythicPlus       MythicPlusExporter       -> spa/src/mythic-plus-data (the /mythic-plus leaderboards)
       RaidLogs         RaidLogExporter          -> spa/src/raid-log-data (the /raid-logs pages)
       MythicPlusNames  MythicPlusGuildAndCharScan -> new guilds, guildless characters from M+ runs
@@ -18,7 +18,6 @@
       MissingPlayers   MissingPlayerFinder      -> backfills skipped characters in rounds
       RaidLogGuilds    RaidLogExporter          -> spa/src/raid-log-data again, with the guilds of the new Players.csv
       GuildAnalysis    GuildAnalysisExporter    -> spa/src/guild-analysis (the guild pages, one scan per guild)
-      ChristmasGiveaway ChristmasGiveawayExporter -> spa/src/christmas-giveaway.json (the /christmas-giveaway page)
       Publish          one "sync data" commit with every data file, then push
 
     Before publishing it compares the Players.csv row count with the last commit and refuses
@@ -33,7 +32,7 @@
     .\Run-DailyUpdate.ps1 -NoPush             # commit locally, push yourself
 #>
 param(
-    [ValidateSet('MythicPlus', 'RaidLogs', 'MythicPlusNames', 'RaidLogNames', 'RealmFirst', 'Battlegrounds', 'ArenaLadder', 'GuildCharacters', 'Ladder', 'MissingPlayers', 'RaidLogGuilds', 'GuildAnalysis', 'ChristmasGiveaway', 'Publish')]
+    [ValidateSet('MythicPlus', 'RaidLogs', 'MythicPlusNames', 'RaidLogNames', 'RealmFirst', 'Battlegrounds', 'ArenaLadder', 'GuildCharacters', 'Ladder', 'MissingPlayers', 'RaidLogGuilds', 'GuildAnalysis', 'Publish')]
     [string]$From = 'MythicPlus',
 
     [switch]$NoPush,
@@ -80,8 +79,7 @@ $steps = @(
     @{ Name = 'Ladder'; Project = 'AchievementLadder' },
     @{ Name = 'MissingPlayers'; Project = 'MissingPlayerFinder' },
     @{ Name = 'RaidLogGuilds'; Project = 'RaidLogExporter'; OnFailure = @{ RefreshWith = 'Run-RaidLogs.cmd' } },
-    @{ Name = 'GuildAnalysis'; Project = 'GuildAnalysisExporter'; Guilds = $guildAnalysisGuilds },
-    @{ Name = 'ChristmasGiveaway'; Project = 'ChristmasGiveawayExporter'; OnFailure = @{ LeaveOut = 'spa/src/christmas-giveaway.json'; RefreshWith = 'Run-ChristmasGiveaway.cmd' } }
+    @{ Name = 'GuildAnalysis'; Project = 'GuildAnalysisExporter'; Guilds = $guildAnalysisGuilds }
 )
 
 $publishPaths = @(
@@ -99,7 +97,6 @@ $publishPaths = @(
     'spa/src/arena-ladder-3v3.json',
     'spa/src/mythic-plus-data',
     'spa/src/raid-log-data',
-    'spa/src/christmas-giveaway.json',
     $guildAnalysisRepoPath,
     'api/AchievementLadder/Data/Guilds/tauri-guilds.txt',
     'api/AchievementLadder/Data/Guilds/evermoon-guilds.txt',

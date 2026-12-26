@@ -1,7 +1,6 @@
 const { generateArenaCharacters } = require("./generate-arena-characters");
 const { generateCharacterSummaries } = require("./generate-character-summaries");
 const { generateBattlegroundSnapshots } = require("./generate-battleground-snapshot");
-const { generateChristmasGiveaway } = require("./generate-christmas-giveaway");
 const { generateDataManifest } = require("./generate-data-manifest");
 const { generateGuildRankingsSnapshot } = require("./generate-guild-rankings");
 const { generateHallOfFame } = require("./generate-hall-of-fame");
@@ -27,7 +26,6 @@ generateArenaCharacters();
 Promise.all([
   generateHallOfFame(),
   generateRaidTraits(),
-  generateChristmasGiveaway(),
   generateCharacterSummaries(snapshots.currentPlayers),
 ])
   .then(() => generateDataManifest())

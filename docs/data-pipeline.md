@@ -27,7 +27,6 @@ Tauri API ──► api/ console apps ──► spa/src/ data files ──► co
 | `rated-bg-roster.json` | `RatedBgRosterExporter`, from `Run-RatedBgRoster.cmd` only ([below](#rated-bg-roster)) | `sync rated bg roster data` | the unlisted Rated BG Picker |
 | `rated-bg-ladder.json` | `ArenaLadderExporter --include-rated-bg`, from `Run-RatedBgStatistics.cmd` only ([below](#rated-bg-statistics)) | `sync rated bg statistics data` | Rated BG Picker Statistics |
 | `rated-bg-sessions.json` | kept by hand ([below](#rated-bg-statistics)) | feature commits, or `sync rated bg statistics data` | Rated BG Picker Statistics |
-| `christmas-giveaway.json` | `ChristmasGiveawayExporter`, in the daily update and from `Run-ChristmasGiveaway.cmd` ([below](#christmas-giveaway)) | `sync data`, or `sync christmas giveaway data` | `prepare-app.js`, for the Christmas Giveaway page |
 | `arena-ladder-2v2.json`, `arena-ladder-3v3.json` | `ArenaLadderExporter` | `sync data`, `sync arena data` from `Run-Arena.cmd`, or the `Run-QuickUpdate.cmd` commit ([below](#the-daily-update)) | Arena, Arena Statistics and arena character pages |
 | `arena-matches.json` (not deployed) | `BattlegroundCollector` ([below](#arena-match-archive)) | as the battleground files | `prepare-app.js`, which splits it into the arena character files |
 | `mythic-plus-data/` | `MythicPlusExporter` | `sync data`, `sync mythic plus data` from `Run-MythicPlus.cmd`, or the `Run-QuickUpdate.cmd` commit | `/mythic-plus/*` |
@@ -43,10 +42,9 @@ new guilds and guildless characters to the realm lists;
 `valid-realm-first-characters.txt`. `sync data` commits these lists too. The scans only append,
 and skip a name already listed, ignoring case. `guildless-characters.txt` holds one
 `Name-[EN] Evermoon` line per character, always with the API realm name, whatever spelling the
-source used (`GuildListFiles`). Five files there are kept
+source used (`GuildListFiles`). Four files there are kept
 by hand: `invalid-raid-logs.txt`, the raid kills that don't count ([below](#invalid-raid-logs)),
 `rated-bg-players.txt`, the Rated BG Picker's players ([below](#rated-bg-roster)),
-`christmas-giveaway.txt`, the Christmas Giveaway's characters ([below](#christmas-giveaway)),
 `rare-items.txt`, the rare items that aren't elite PvP pieces, as `Name - ID` lines, and
 `rare-mounts.txt`, the mounts of the Rare mounts page ([below](#rare-mounts)).
 AchievementLadder looks for those items and every piece in `spa/src/elite-pvp-items.json` in each
@@ -72,8 +70,7 @@ steps in order. The step names are the values `-From` accepts.
 10. `MissingPlayers`: MissingPlayerFinder
 11. `RaidLogGuilds`: RaidLogExporter again, now with the new Players.csv
 12. `GuildAnalysis`: GuildAnalysisExporter, once for each guild in `$guildAnalysisGuilds`
-13. `ChristmasGiveaway`: ChristmasGiveawayExporter
-14. `Publish`: one `sync data` commit of the paths in `$publishPaths`, then a push
+13. `Publish`: one `sync data` commit of the paths in `$publishPaths`, then a push
 
 So a night's run is one commit and one Pages deploy, the guild pages included.
 
@@ -95,9 +92,7 @@ So a night's run is one commit and one Pages deploy, the guild pages included.
   group and its players under the old guild until the next raid log export. A run that
   finds no new kill keeps the `newLogs` of the first one. When it fails, the files from
   `RaidLogs` go out as they are, and the log names `Run-RaidLogs.cmd`.
-- `MythicPlus`, `RaidLogGuilds`, `GuildAnalysis` and `ChristmasGiveaway` are the steps that don't stop the run.
-  A failed ChristmasGiveaway leaves `spa/src/christmas-giveaway.json` out of the night's commit
-  and names `Run-ChristmasGiveaway.cmd`, the same way MythicPlus does below.
+- `MythicPlus`, `RaidLogGuilds` and `GuildAnalysis` are the steps that don't stop the run.
 - When MythicPlus fails
   for any reason (a leaderboard that never answered, the shrink check, a crash), the log says
   so in yellow, `spa/src/mythic-plus-data` is left out of the night's commit so the site keeps
@@ -129,9 +124,6 @@ So a night's run is one commit and one Pages deploy, the guild pages included.
   (`QuickUpdate --raid-logs`, followed by RaidLogExporter's `--realm`, `--full` or
   `--allow-shrink`), so it prints the quick update's raid lines rather than the exporter's
   full table.
-- `Run-ChristmasGiveaway.cmd` refreshes the Christmas Giveaway's characters after an edit to
-  `christmas-giveaway.txt` and commits them as `sync christmas giveaway data`
-  ([below](#christmas-giveaway)). The daily update refreshes them too.
 - `Run-RatedBgRoster.cmd` refreshes the Rated BG Picker's players ([below](#rated-bg-roster)).
   It isn't a step of the daily update, so the roster changes only when you run it.
 - `Run-RatedBgStatistics.cmd` refreshes the Rated BG match archive, `ts=10` ladder and roster,
@@ -741,47 +733,6 @@ other publishing cmd files, it requires `main` level with `origin/main`, writes 
 commits nothing, pushes the data commit, and leaves GitHub Pages to deploy it. The normal daily
 update still exports only the 2v2 and 3v3 ladders.
 
-## Christmas giveaway
-
-The Christmas Giveaway page (`/christmas-giveaway`) compares the characters drawn for the
-giveaway on five stats. Who goes on the list is kept by hand in
-`api/AchievementLadder/Data/christmas-giveaway.txt`: one `Name-Realm` per line, the realm
-`Evermoon`, `Tauri` or `WoD` in any case. Blank lines and lines starting with `#` are skipped.
-A bad line, a character listed twice or an empty list stops the export before any request.
-
-`ChristmasGiveawayExporter` reads the list and asks the API for:
-
-- each character's achievement points and honorable kills, from `character-achievements`
-  through `CharacterScanner` (the figures the ladder shows);
-- the 2v2 ladder, once, through `ArenaLadderReader` in `Tauri.Core` (shared with
-  `ArenaLadderExporter`). A character's rating is their current `personal_rating`, matched by
-  realm and name (any case). A character off the ladder has none.
-
-It writes `spa/src/christmas-giveaway.json` in list order:
-
-```json
-{"version":1,"generatedAt":"2026-12-16T19:20:20Z","characters":[
-{"name":"Xyhop","realm":"Evermoon","class":5,"race":9,"gender":1,"guild":"Competence Optional","achievementPoints":20680,"honorableKills":77912,"rating2v2":1177},
-{"name":"Ghost","realm":"Evermoon","notFound":true}]}
-```
-
-`rating2v2` is left out without a rating. A character the armory doesn't know is written with
-`notFound` and named at the end of the run. A character that fails to load for any other reason,
-or a 2v2 ladder that fails or comes back empty, stops the run, and nothing is written.
-
-The file isn't deployed. On every build `scripts/generate-christmas-giveaway.js` adds each
-character's Mythic+ score (their row of `scores` in `mythic-plus-data/index.json`) and their
-Mythic raid score in the role they play (`scoresInPlayedRole` in `raid-scores.ts`), and writes
-`assets/data/christmas-giveaway.snapshot.json`:
-`{ version, generatedAt, raid?: { name, difficulty }, characters }`, each character
-`{ name, realm, classId, guild, achievementPoints, honorableKills, mythicPlusScore?, raidScore?, raidRole?, rating2v2? }`
-or `{ name, realm, notFound: true }`. `generatedAt` is the newest of the three exports, and
-`raid` is left out while the raid has no Mythic difficulty. Characters are matched by realm and
-name in any case. The page downloads under 1 kB (382 bytes gzipped for three characters on
-16 December 2026). Who counts is in [scoring.md](scoring.md#christmas-giveaway).
-
-After the giveaway, take the `ChristmasGiveaway` step out of `Run-DailyUpdate.ps1`.
-
 ## Rare item findings
 
 `spa/src/RareItemFindings.json` holds what each of the last 7 AchievementLadder scans found
@@ -1005,8 +956,6 @@ regenerated on every build:
   Heroic files alone are 6.3 MB gzipped.
 - `hall-of-fame.snapshot.json`: every season's champions for the Season Champions page, worked out
   with the site's own Mythic+, raid and arena code ([below](#hall-of-fame)).
-- `christmas-giveaway.snapshot.json`: the Christmas Giveaway page's characters, with their Mythic+
-  and raid scores added ([below](#christmas-giveaway)).
 - `arena-characters/<key>.json`: one file per character in `arena-matches.json`, for the
   arena character page (`scripts/generate-arena-characters.js`). `<key>` is the FNV-1a hash
   of `realm/name in lower case` as 8 hex digits (`arenaCharacterKey`, the same in
@@ -1096,7 +1045,7 @@ compiling drops it. That's why the raid tier list image's header (`raidImageInfo
 `raid-display.ts` and through it the router) sits in `raid-tier-list-image.ts`, apart from
 `raid-tier-list.ts`. Over the real data the step takes about a second. Reading every Mythic boss
 file's counted kills (invalid logs left out) is `readCountedBossKills` in
-`scripts/raid-log-files.js`, which the Christmas Giveaway's script shares.
+`scripts/raid-log-files.js`, which the character summaries' script shares.
 
 **The live season and sealed seasons.** The season the data files hold is live: its champions
 follow every deploy. A sealed season is a committed file, `spa/src/hall-of-fame-seasons/<id>.json`:

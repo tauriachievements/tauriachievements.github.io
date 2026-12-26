@@ -11,14 +11,14 @@ folders:
 
 | Folder | Holds |
 |---|---|
-| `core/` | what the whole app runs on: the header (`update-bar`, `nav-sections.ts`, `page-header.ts`), the back-to-top button, the Christmas theme (`christmas.ts`, `app-snowfall`; [below](#the-christmas-theme)), the giveaway badge (`giveaway.ts`, `app-giveaway-badge`; [below](#the-giveaway-badge)), `url-state.ts`, `page-links.ts` (links into one feature's pages from another's), `DataFileService`, `ObservableCache`, `time-zone-label.ts`, `image-placeholders.ts` |
+| `core/` | what the whole app runs on: the header (`update-bar`, `nav-sections.ts`, `page-header.ts`), the back-to-top button, the Christmas theme (`christmas.ts`, `app-snowfall`; [below](#the-christmas-theme)), `url-state.ts`, `page-links.ts` (links into one feature's pages from another's), `DataFileService`, `ObservableCache`, `time-zone-label.ts`, `image-placeholders.ts` |
 | `shared/` | building blocks any page may use: the filter dropdown, the role filter, the mobile filter toggle, `app-load-state`, `app-skeleton` with `skeleton.ts` and `_skeleton.scss`, `app-pager` and `pager.ts`, `app-search-suggestions` and `search-suggestions.ts`, `app-guild-badge` and `guild-badge.ts`, `fnv1a.ts` (`fnv1a`, `characterHash`: the hash that names a character's file), `app-icon-tips`, `appTapTooltip`, `compact-viewport.ts`, `time-format.ts`, `missing-value.ts`, `score-quality.ts`, `scan-change.ts`, `places.ts`, `_tokens.scss` ([below](#shared-values)), `_mythic-plus-shared.scss`, `explainer-page.scss` |
 | `shared/spec-charts/` | the spec and race charts the Mythic+, Raids and Arena statistics share: `spec-popularity.ts`, `spec-performance.ts`, `race-popularity.ts`, `app-race-by-spec`, `app-spec-popularity-chart` (a popularity chart's bars, axis, tooltips and class labels), and `spec-chart.scss`, the chart card's look (frame, header, switches, Reset, the base tooltip) every spec chart lists first in its `styleUrls`. The bars' look is `spec-popularity-chart.component.scss`. The Mythic+ and Raids charts still draw their own bars, so they list it second |
 | `shared/tier-list/` | the spec tier lists the Raids and Mythic+ Tier List pages share: `tier-list.ts` (the tiers and how a role's list is built, [scoring.md](scoring.md#spec-tier-lists)), `app-spec-tier-list` (the tables), `app-tier-list-download` and `tier-list-image.ts` (the PNG) |
 | `shared/motion/` | the motion directives and their helpers (`motion.ts`, `count-up.ts`, `decode-text.ts`) |
 | `game/` | the game's own tables and links: `wow.ts`, `wow-specs.ts`, `class-colors.ts`, `armory.ts`, the class and race icon helpers, and the asset paths in `classIconHelper.ts` (class icons, class crests, spec art) |
 | `players/` | the ladder's data, `Players.csv` and `RareAchievements.json`: the `Character` model, `DataSyncService`, `LadderLastUpdatedService`, the rare-achievement service, groups and summaries, the realm, faction and class filter options, and the player test fixture. The Ladder, Achievements and Realm Stats pages read it |
-| `features/<area>/` | one folder per menu section (`ladder`, `achievements`, `pvp`, `raids`, `mythic-plus`, `realm-stats`, `hall-of-fame`, `christmas-giveaway`), plus `character` (a character's overview, [below](#character-profiles)), `guild-analysis` (the unlisted guild pages) and `support`. A feature holds its pages, their pure logic and specs, its child components, its data service and its SCSS partial |
+| `features/<area>/` | one folder per menu section (`ladder`, `achievements`, `pvp`, `raids`, `mythic-plus`, `realm-stats`, `hall-of-fame`), plus `character` (a character's overview, [below](#character-profiles)), `guild-analysis` (the unlisted guild pages) and `support`. A feature holds its pages, their pure logic and specs, its child components, its data service and its SCSS partial |
 
 Imports point down, never across:
 
@@ -66,10 +66,6 @@ backdrops: the two dungeons' art at 1672 × 941, saved as WebP at quality 85 (ab
 130 kB). A CSS background in a lazy page only starts downloading once the page renders, so the
 backdrop is as late as its file is large; keep it small. At the page's 3 px blur under its dark
 shade, the visual check finds no difference between quality 85 and a lossless copy.
-
-`giveaway-mount.webp` is the [giveaway badge](#the-giveaway-badge)'s mount: the owner's
-transparent PNG, trimmed to the mount and resized to 160 × 149 (sharp on high-density screens at
-the 64 px it shows at), saved as WebP at quality 85 with its transparency (11 kB).
 
 `race-icons/<race>-<gender>.webp` (built by `getRaceIconPath`) are the race portraits, 72 × 72
 (sharp on high-density screens at the 16 to 20 px they show at). They are the site's old
@@ -507,7 +503,6 @@ decision (ask first).
 | `app-mythic-plus-season-switch` | the season dropdown and the This week toggle of the Mythic+ leaderboard, Stats and guild pages ([Mythic+ seasons](#mythic-seasons)): `<app-mythic-plus-season-switch [seasons]="seasons()" [selected]="season()" [week]="period() === 'week'" [weekReady]="!!affixWeek()" (seasonChange)="pickSeason($event)" (weekChange)="setPeriod($event ? 'week' : 'season')" />`. Its host is `display: contents`, so the dropdown and the toggle are items of the page's period bar and wrap with the affixes and links on phones. The toggle is disabled until there is an affix week, and off and disabled for a season that hasn't started; `[weekToggle]="false"` leaves it out (the Tier List). The page lists `FilterDropdownCoordinatorService` in its `providers` |
 | `app-mythic-plus-season-waiting` | what those pages show for a season that hasn't started, in place of their data: the season's name, a queue card whose time in queue counts up every second, and Leave queue, which emits the exported season's id: `<app-mythic-plus-season-waiting [season]="upcoming" [current]="seasons()[0]" (leave)="pickSeason($event)" />` |
 | `app-back-to-top-button` | the floating back-to-top button |
-| `app-giveaway-badge` | the "Giveaway!" mount in the bottom-left corner, a link to the Discord invite ([below](#the-giveaway-badge)) |
 | `app-pager` (`pager.component`) | every list split into pages: « First, ‹ Prev, Next ›, Last ». `<app-pager [page]="currentPage()" [pages]="pages()" [count]="(total() \| number) + ' characters'" [scrollTarget]="listSection" (pageChange)="goToPage($event)" />`. With `count`, it shows "Page 3 of 41 · 2,034 characters" after the buttons, and anything inside it (the M+ dungeon timer) sits there too. It emits only a page in range that differs from the current one, and the page writes it to `?page=`. Given a `scrollTarget`, the pager under a list scrolls back to the list's top after a change; give that element a `scroll-margin-top` that clears the header. `pageCount` and `pageSlice` (`pager.ts`) do the page maths. The Mythic+ leaderboard, a Mythic+ character page's runs (25 a page), the Raids Rankings, Guilds and boss pages, a Raids guild or character page's kill history, Arena, Rated Battlegrounds, Played Since Legion and Rare Items use it. The Rare mounts page pages the owners of its one open mount, 50 a page, under the mount's row: which mount is open isn't in the URL (like an opened Mythic+ run's details), so its page isn't either, and opening a mount starts on page 1. On Arena a page that opens inside a title's players repeats that title's heading (`arenaGroupHeadings`). The kill history's pages hold whole raid weeks, so they differ in length: `killWeekPage` (`raid-kill-weeks.ts`) cuts them, not `pageSlice` ([scoring.md](scoring.md#raid-guild-progression-and-kill-speed)). A list that grows in place ("Show 50 more") isn't a pager |
 | `app-search-suggestions` (`search-suggestions.component`) | a search box that suggests as you type and opens the page you pick: the Mythic+ character page's header search (inside `app-mythic-plus-character-search`) and the Raids Guilds page's guild search. `<app-search-suggestions label="Find a guild" listLabel="Matching guilds" noMatchText="No guild by that name in this list." [suggestions]="guildSuggestions()" [ready]="pickupsReady()" [(query)]="guildQuery" />`. The page works out the suggestions from `query`, each a `SearchSuggestion` (`search-suggestions.ts`): its link and query parameters, then the row's cells, which are an `icon` image or a `mark` colour square, the `name` (in `color`), a grey `detail`, an optional `#rank`, and the `value` (in `valueColor`). A missing value is `NO_VALUE` with a `noValueLabel` that is read out in its place. Enter opens the top suggestion, Escape empties the box, and so does a pick. It shows `noMatchText` only while `ready` is true, so a list still loading never reads as "no match". The page sizes its host: 300 px in the Mythic+ header; on Guilds, whatever the toolbar row leaves after Weekly (about 170 px at full page width), or the next line when less than 160 px is left; the full row on phones. The list is as wide as the box, or as wide as `--search-suggestions-width` when that's wider, and then grows leftward from the box's right edge: Guilds sets 360 px above the phone breakpoint, so long guild names fit, and 0 on phones |
 | `appBottomBar` (`core/bottom-bar.directive.ts`) | a bar fixed to the bottom of the screen. It publishes its height as `--bottom-bar-height`, so on phones the page end and the back-to-top button stay above it ([below](#the-app-shell-and-the-header-height-contract)) |
@@ -566,9 +561,8 @@ decision (ask first).
 ## The app shell and the header-height contract
 
 - `AppComponent` is the shell: the header (`app-update-bar`), the `router-outlet`, the
-  back-to-top button, the giveaway badge while a giveaway runs and, in the Christmas season, the
-  snow (`app-snowfall`). Pages don't render any of them; the header's, the button's and the
-  badge's hosts are `display: contents`.
+  back-to-top button and, in the Christmas season, the snow (`app-snowfall`). Pages don't render
+  any of them; the header's and the button's hosts are `display: contents`.
 - A page shows its timestamp with `setPageHeader()` (`page-header.ts`), called in its
   constructor:
 
@@ -598,10 +592,7 @@ decision (ask first).
   pixel value.
 - The bottom of the screen has a contract too. On phones an `::after` on the routed page's host
   (`app-root > router-outlet + *::after` in `styles.scss`) ends every page with 72 px plus
-  `--bottom-bar-height`, so the last row clears the back-to-top button, the giveaway badge and
-  any bottom bar. While the giveaway badge shows, the shell has the class `has-giveaway`, and
-  above 640 px the same `::after` ends every page with 104 px, so the badge never covers a
-  page's last controls (a pager's « First) at the end of the page.
+  `--bottom-bar-height`, so the last row clears the back-to-top button and any bottom bar.
 - A bar fixed to the bottom of the screen takes `appBottomBar`. It sets `--bottom-bar-height` on
   the document to its height plus the gap below it, and removes it when the bar goes. On phones
   the back-to-top button sits that much higher. No page has a bottom bar at the moment; on
@@ -611,10 +602,9 @@ decision (ask first).
 - The bar fits every section's label beside the timestamp, Support and Discord from 961 px up.
   Below 1340 px the timestamp drops "Last updated:", the year and the time zone (`16 Dec, 20:20`),
   and below 1024 px the section links narrow from 14 to 12 px a side. A section's `label` is what
-  the bar shows, so a long page name gets a short section label: the Christmas Giveaway page sits
-  in a section labelled "Giveaway", while the menu button and the drawer show the page's own
-  label. Check 961, 1024 and 1339 px after adding a section: the nav is centred, so every label
-  added takes half its width from each side.
+  the bar shows, so a long page name gets a short section label, while the menu button and the
+  drawer show the page's own label. Check 961, 1024 and 1339 px after adding a section: the nav
+  is centred, so every label added takes half its width from each side.
 - At ≤960 px the sections give way to a menu button that opens a `<dialog>` drawer. Support and
   Discord stay in the header at every width, Discord as just its logo from 1499 px down, so a
   phone's bar reads: menu button and page name, the timestamp, Support, the Discord logo. The
@@ -662,30 +652,6 @@ on and off by itself, every year, with no deploy.
 - The visual and phone layout checks fix the clock on 22 October, outside the season. The
   `state-christmas-*` entries in `e2e/visual-pages.ts` open pages on Christmas Eve (`date`)
   instead.
-
-## The giveaway badge
-
-A small mount with a "Giveaway!" label above it sits in the bottom-left corner of every page that
-has the header, so visitors notice the Discord giveaway. It's a link to `DISCORD_INVITE_URL`
-(`nav-sections.ts`), the header's "Join Discord" invite, and opens it in a new tab.
-
-- `isGiveawayRunning(date)` (`core/giveaway.ts`) is true until `GIVEAWAY_ENDS_AT`:
-  26 December 2026, 19:00 Budapest time (18:00 UTC), the same moment for every reader. The
-  shell reads it once, when it's created, so a tab left open past the end keeps the badge until
-  it reloads.
-- The shell renders `app-giveaway-badge` only where the header shows (`header: false` pages
-  have no badge), and sets `has-giveaway` on itself for the page-end room
-  ([above](#the-app-shell-and-the-header-height-contract)).
-- It's fixed at the back-to-top button's offsets, mirrored to the left (22 px, 14 px on phones,
-  plus `--bottom-bar-height`), at the same z-index 650: under the header's menus, modals and
-  tooltips (1000 and up). The mount is 64 px wide, 46 px on phones; the whole badge is 74 px
-  tall, 56 px on phones, which fits inside the phones' 72 px page end.
-- Its accessible name is "Giveaway! Join our Discord server"; the image is decorative
-  (`alt=""`).
-- The image is `assets/giveaway-mount.webp` ([assets](#where-things-go)). For another
-  giveaway, change `GIVEAWAY_ENDS_AT` and the image; when there's none planned, the component,
-  `giveaway.ts`, the `has-giveaway` rule and this section can go.
-- How it moves: [motion-and-rendering.md](motion-and-rendering.md).
 
 ## Mobile
 
@@ -901,8 +867,7 @@ nothing in the browser. Adding or changing one is an architectural decision.
 - A page takes its text sizes, weights, corners and colours from the tokens, and holds no grey of
   its own, not even a named one. Its spacing may still be literal; in `core/` and `shared/` it
   may not. A size that follows its text, such as a symbol's, is in `em`.
-- `OWN_LOOK` lists the pages with a look of their own: AP Chest Looters, the Christmas giveaway
-  and the raid race pages.
+- `OWN_LOOK` lists the pages with a look of their own: AP Chest Looters and the raid race pages.
 - No page, those included, has grey text darker than `$text-muted`, or text in a translucent
   colour: it falls under 4.5:1. Text that should look quieter than its neighbours gets
   `$weight-regular` or a smaller size. The style test checks each `color`, and leaves out only the
@@ -955,7 +920,7 @@ that isn't a token, or corners rounder than the shared card's.
   a spec's card, is `@include class-card`: the same card with a 2 px line on top in
   `--class-color`, and no glow (owner's decision). Colour on a card says something: a class, a
   role, a win or loss, a warning, the selected item (`$gold-surface`). Hall of Fame, AP Chest
-  Looters, the Christmas giveaway and the raid race pages keep their own cards. A gradient that
+  Looters and the raid race pages keep their own cards. A gradient that
   draws something else (a timer, a chart's grid) is listed in `DRAWN_WITH_A_GRADIENT` in the
   style test.
 - **Faction.** `@include faction-rows` in the table's rule, with the faction (`Alliance`, `Horde`)
@@ -976,8 +941,8 @@ that isn't a token, or corners rounder than the shared card's.
   included. Where 12 px doesn't fit on a phone, show less: a shorter label, fewer columns, or no
   unit. Only symbols may be smaller: stars, sort and movement arrows, the ▲ mark and a name's
   sigil. `scripts/style-tokens.test.js` finds them by the end of their selector (`SYMBOL`), and
-  fails on any other size under 12 px and on a font size set in a template. AP Chest Looters, the
-  Christmas giveaway and the raid race pages are left out.
+  fails on any other size under 12 px and on a font size set in a template. AP Chest Looters and the
+  raid race pages are left out.
 - **Wording.** A filter that is off reads "All …" ("All realms"), and the same filter has the same
   words on every page. A search box says what it finds, without dots: "Find a character", "Find a
   guild", or "Name or guild" where it searches both, because the longer wording is cut off beside
@@ -1021,7 +986,7 @@ phones), and Compare a hidden `page-name`. All four are drawn with the shared va
 `scripts/style-tokens.test.js` fails when decoration comes back to these four, or when any
 template holds an emoji. Players' quotes on Support keep theirs, because they live in `support.ts`.
 
-AP Chest Looters keeps its joke look and the Christmas giveaway its festive one. The raid race pages have no `h1`, because their banner names the race. The
+AP Chest Looters keeps its joke look. The raid race pages have no `h1`, because their banner names the race. The
 small `.mini-table` on the explainer pages is an example in running text, so its rows stay low.
 
 ## Template and test gotchas
