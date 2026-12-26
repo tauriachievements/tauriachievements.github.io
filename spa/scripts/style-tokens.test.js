@@ -81,7 +81,22 @@ test("the shared and page stylesheets take text sizes and weights from the token
   const isRelative = (value) => /^[\d.]+em$/.test(value) || value === "inherit";
   const isToken = (value) => /^\$size-[\w]+$/.test(value) || /^clamp\(\$size-[^;]+, \$size-\w+\)$/.test(value);
   assert.deepEqual(offences("font-size", (value) => isToken(value) || isRelative(value)), []);
-  assert.deepEqual(offences("font-weight", (value) => value.startsWith("$weight-") || value === "inherit"), []);
+  assert.deepEqual(offences("font-weight", (value) => /^(?:\$weight-(?:regular|bold)|inherit)$/.test(value)), []);
+});
+
+const HEAVIEST_WEIGHT = 700;
+
+test("no text is heavier than bold, which Windows draws in Arial Black", () => {
+  assert.ok(Number(token("weight-bold")) <= HEAVIEST_WEIGHT);
+  const isTooHeavy = (value) => /\bbolder\b/.test(value)
+    || [...value.matchAll(/(?<![\w.#$-])(\d{3,4})(?![\w.%])/g)].some(([, weight]) => Number(weight) > HEAVIEST_WEIGHT);
+  const files = [...filesUnder("scss", ".scss"), ...tokenStylesheets()];
+  assert.deepEqual(offences("(?:font|font-weight|\\$[\\w-]*weight[\\w-]*)", (value) => !isTooHeavy(value), files), []);
+});
+
+test("bold text inside bold text stays bold, where the browser would make it black", () => {
+  const rule = rules(read("scss/styles.scss")).find(({ selector }) => selector === "b, strong");
+  assert.match(rule?.own ?? "", /font-weight: \$weight-bold;/);
 });
 
 test("the shared and page stylesheets take corner radii from the tokens, apart from pills, circles and hairline corners", () => {
