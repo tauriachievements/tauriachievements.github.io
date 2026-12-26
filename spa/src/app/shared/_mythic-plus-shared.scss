@@ -473,12 +473,11 @@ $week-tyrannical-over-time: #998572;
     padding: 2px 0;
     font-weight: $weight-bold;
 
-    &.over-time, &.missing { font-weight: $weight-regular; }
+    &.over-time { font-weight: $weight-regular; }
     &.fortified { color: $week-fortified; }
     &.tyrannical { color: $week-tyrannical; }
     &.fortified.over-time:not(.raised-score) { color: $week-fortified-over-time; }
     &.tyrannical.over-time:not(.raised-score) { color: $week-tyrannical-over-time; }
-    &.missing { color: $text-muted; }
   }
 }
 

@@ -49,7 +49,7 @@ everyone who shows the same number has the same rank, and the places they take a
 - Each ranking compares numeric fields from highest to lowest: achievement points, then
   honorable kills; or honorable kills, then achievement points; or achievements, played time,
   appearances, item level or mounts, then achievement points and honorable kills.
-- A character whose scan has no mount count (-1, shown as "-") sorts after every character
+- A character whose scan has no mount count (-1, shown as a dash) sorts after every character
   with one under Mounts, and has no mounts rank to move from or to.
 - What's still tied falls back to the achievement-point order, which ends on the player key
   (`realm::name`). That's only correct because every ranking also compares achievement points

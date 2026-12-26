@@ -110,7 +110,7 @@
                 class="result-cell result-cell--a"
                 [class.win]="isWinner(row, 'a')"
                 [style.color]="row.kind === 'info' ? row.aColor : null">
-                {{ displayValue(row, 'a') }}
+                <span [class.no-value]="displayValue(row, 'a') === noValue">{{ displayValue(row, 'a') }}</span>
               </div>
               <div class="result-label">
                 <span>{{ row.label }}</span>
@@ -124,7 +124,7 @@
                 class="result-cell result-cell--b"
                 [class.win]="isWinner(row, 'b')"
                 [style.color]="row.kind === 'info' ? row.bColor : null">
-                {{ displayValue(row, 'b') }}
+                <span [class.no-value]="displayValue(row, 'b') === noValue">{{ displayValue(row, 'b') }}</span>
               </div>
             </div>
           }

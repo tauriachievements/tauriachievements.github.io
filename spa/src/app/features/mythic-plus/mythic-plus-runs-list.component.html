@@ -13,7 +13,7 @@
             [attr.aria-controls]="'run-details-' + row.id"
             (click)="toggleRun.emit(row.id)">
             @if (row.invalid) {
-              <span class="card-rank unranked" aria-hidden="true">–</span>
+              <span class="card-rank" aria-hidden="true"><span class="no-value">–</span></span>
             } @else {
               <span class="card-rank" [style.color]="row.color"><span class="visually-hidden">Rank </span>{{ row.rank | number }}</span>
             }
@@ -139,7 +139,7 @@
               </button>
             </td>
             @if (row.invalid) {
-              <td class="col-rank unranked"><span aria-hidden="true">–</span><span class="visually-hidden">Not ranked</span></td>
+              <td class="col-rank"><span class="no-value" aria-hidden="true">–</span><span class="visually-hidden">Not ranked</span></td>
             } @else {
               <td class="col-rank" [style.color]="row.color">{{ row.rank | number }}</td>
             }

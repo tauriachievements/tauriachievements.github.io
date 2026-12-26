@@ -15,7 +15,7 @@ describe('parseCountText', () => {
   });
 
   it('has nothing to count in a dash', () => {
-    expect(parseCountText('-')).toBeUndefined();
+    expect(parseCountText('–')).toBeUndefined();
   });
 });
 

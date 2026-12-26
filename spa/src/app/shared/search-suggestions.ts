@@ -12,6 +12,7 @@ export interface SearchSuggestion {
   detail: string;
   rank?: number;
   value: string;
+  noValueLabel?: string;
   valueColor?: string;
 }
 

@@ -856,7 +856,7 @@ One item or character per line, LF, characters by name, then realm. Bump `versio
   ([above](#rare-item-findings)).
 - `RareMounts.json` isn't committed until the first daily update that writes it. Until then
   the page gets a 404 and says the mounts appear after the next nightly scan, and the ladder
-  shows "-" for every mount count.
+  shows a dash for every mount count.
 
 ## Elite PvP items
 
@@ -941,7 +941,7 @@ regenerated on every build:
   and value changes since the previous day's scan. `realm` and `faction` are indexes into the
   file's own lists, played time is in whole minutes (the app works in seconds), and a "Level 10"
   date is days since 1970-01-01 (0 when unknown). `mountCount` is -1 in a scan without the
-  `MountCount` column (the ladder shows "-"), and its change and rank change are 0 unless both
+  `MountCount` column (the ladder shows a dash), and its change and rank change are 0 unless both
   scans have it. `readPlayerSnapshot` reads rows by column
   name, never by position, so a column the build adds, drops or moves can't land in the wrong
   field; a column it expects but the file lacks reads as 0 or `''` and is reported once.

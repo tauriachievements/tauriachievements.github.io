@@ -6,6 +6,7 @@ import { RaidBoss, RaidKill, RaidCharacter } from './raid-logs.types';
 import { characterKey } from './raid-logs';
 import { RankedGuild } from './raid-progression';
 import { raidGuildLink } from '../../core/page-links';
+import { NO_VALUE } from '../../shared/missing-value';
 
 export const FACTION_FILTERS: ReadonlyArray<{ slug: string; id: number; label: string }> = [
   { slug: 'horde', id: 1, label: 'Horde' },
@@ -98,8 +99,9 @@ export function guildSuggestion(row: RankedGuild, difficulty: string): SearchSug
     mark: FACTION_COLORS[row.faction],
     detail: row.realm,
     rank: row.rank,
-    value: row.kills ? `${row.killed}/${row.firsts.length}` : '—',
-    valueColor: DIFFICULTY_COLORS[difficulty]
+    ...(row.kills
+      ? { value: `${row.killed}/${row.firsts.length}`, valueColor: DIFFICULTY_COLORS[difficulty] }
+      : { value: NO_VALUE, noValueLabel: 'No kills' })
   };
 }
 

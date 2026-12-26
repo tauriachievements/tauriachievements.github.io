@@ -85,7 +85,7 @@ describe('ChristmasGiveawayPageComponent', () => {
     const { element } = await open();
     const nap = Array.from(element.querySelectorAll<HTMLElement>('tbody tr')).find(row => row.textContent?.includes('Nap'))!;
 
-    expect(texts(nap, 'td.number').slice(3)).toEqual(['—', '—']);
+    expect(texts(nap, 'td.number').slice(3)).toEqual(['–', '–']);
     expect(element.querySelector('tbody tr:first-child .raid-role')?.getAttribute('title')).toBe('Healer');
   });
 

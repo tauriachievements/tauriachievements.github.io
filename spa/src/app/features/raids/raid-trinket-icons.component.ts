@@ -19,7 +19,7 @@ import { RaidTrinket } from './raid-logs.types';
         <img [src]="icon(trinket.icon, 'medium')" [srcset]="iconSrcset(trinket.icon)" sizes="22px" width="22" height="22" alt="" loading="lazy" />
       </a>
     } @empty {
-      <span class="none">-</span>
+      <span class="visually-hidden">No trinkets recorded</span><span class="no-value" aria-hidden="true">–</span>
     }
   `,
   styleUrl: './raid-trinket-icons.component.scss',

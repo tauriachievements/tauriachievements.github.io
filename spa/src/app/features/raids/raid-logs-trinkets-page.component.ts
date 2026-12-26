@@ -12,6 +12,7 @@ import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-c
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
 import { IconTipsComponent } from '../../shared/icon-tips.component';
 import { LoadStateComponent } from '../../shared/load-state.component';
+import { NO_VALUE } from '../../shared/missing-value';
 import { RaidDifficultySwitchComponent } from './raid-difficulty-switch.component';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { RaidDifficulty, RaidKillDetails, RaidLogsIndex } from './raid-logs.types';
@@ -194,6 +195,7 @@ export class RaidLogsTrinketsPageComponent {
   readonly itemUrl = itemUrl;
   readonly characterLink = raidCharacterLink;
   readonly logLink = raidLogLink;
+  readonly noValue = NO_VALUE;
   readonly formatShare = formatShare;
   readonly formatPerSecond = formatPerSecond;
   readonly heatColor = heatColor;

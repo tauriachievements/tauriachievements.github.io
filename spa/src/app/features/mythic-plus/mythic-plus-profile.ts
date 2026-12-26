@@ -1,6 +1,7 @@
 import { formatNumber } from '@angular/common';
 import { countTicks, dungeonTimers, isTimed, localDay } from './mythic-plus-activity';
 import {
+  formatKeyLevel,
   MythicPlusDungeon,
   MythicPlusIndex,
   MythicPlusMember,
@@ -313,7 +314,7 @@ export function runSummary(
   return [
     { label: 'Runs', value: runs.length.toLocaleString('en-GB') },
     { label: 'In time', value: `${Math.round(percentOf(timed.length, runs.length))}%` },
-    { label: 'Highest timed key', value: highest ? `+${highest}` : '-' }
+    { label: 'Highest timed key', value: formatKeyLevel(highest) }
   ];
 }
 

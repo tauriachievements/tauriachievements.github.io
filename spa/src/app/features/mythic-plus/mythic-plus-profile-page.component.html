@@ -61,7 +61,7 @@
           @for (item of summary(); track item.label; let index = $index) {
             <div>
               <dt>{{ item.label }}</dt>
-              <dd [appCountUp]="item.value" [countUpDelay]="200 + index * 60"></dd>
+              <dd><span [appCountUp]="item.value" [countUpDelay]="200 + index * 60" [class.no-value]="item.value === noValue"></span></dd>
             </div>
           }
         </dl>

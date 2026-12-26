@@ -1,4 +1,5 @@
 import { CLASS_NAMES } from '../../game/wow';
+import { NO_VALUE } from '../../shared/missing-value';
 import { RaidBoss, RaidSpec } from './raid-logs.types';
 import { EDGE_MIN_TOP_PICKS, EDGE_POINTS, NOTABLE_MIN_PICKS, formatPoints, formatShare } from './raid-analytics';
 import {
@@ -84,12 +85,12 @@ export function trinketStats(summary: TrinketSummary, pairs: readonly TrinketPai
     {
       label: 'Trinkets seen',
       value: summary.trinkets.length.toLocaleString('en-US'),
-      note: summary.trinkets[0] ? `most worn: ${formatShare(summary.trinkets[0].share)}` : '-'
+      note: summary.trinkets[0] ? `most worn: ${formatShare(summary.trinkets[0].share)}` : NO_VALUE
     },
     {
       label: 'Pairs seen',
       value: pairs.length.toLocaleString('en-US'),
-      note: pairs[0] ? `most worn: ${formatShare(pairs[0].share)}` : '-'
+      note: pairs[0] ? `most worn: ${formatShare(pairs[0].share)}` : NO_VALUE
     },
     {
       label: 'Top 10%',
@@ -109,7 +110,7 @@ export function trinketRows(summary: TrinketSummary): TrinketRow[] {
       ...use,
       rank: index + 1,
       meter: most ? use.share / most : 0,
-      beats: use.standing === undefined ? '-' : formatShare(use.standing),
+      beats: use.standing === undefined ? NO_VALUE : formatShare(use.standing),
       edge: isEdge ? formatPoints(difference) : undefined,
       edgeTone: isEdge ? (difference > 0 ? 'up' : 'down') : undefined
     };
@@ -208,7 +209,7 @@ export function trinketHeatRows(shares: readonly BossTrinketShares[], names: rea
         const elsewhere = entry.elsewhere[index] ?? 0;
         return {
           share,
-          label: entry.picks ? formatShare(share) : '-',
+          label: entry.picks ? formatShare(share) : NO_VALUE,
           notable: notable[bossIndex].has(index),
           thin: entry.picks < NOTABLE_MIN_PICKS,
           tip: `${use.item.name} on ${entry.boss.shortName}`,

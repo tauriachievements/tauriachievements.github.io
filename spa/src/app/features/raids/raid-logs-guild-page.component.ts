@@ -18,6 +18,7 @@ import { raidLogLink } from '../../core/page-links';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { injectReplaceUrl, parsePage } from '../../core/url-state';
 import { LoadStateComponent } from '../../shared/load-state.component';
+import { NO_VALUE } from '../../shared/missing-value';
 import { PagerComponent } from '../../shared/pager.component';
 import { setPageHeader } from '../../core/page-header';
 import { realmSlug } from '../../game/wow';
@@ -147,13 +148,13 @@ export class RaidLogsGuildPageComponent {
       },
       {
         label: 'Rank',
-        value: progress ? `#${progress.row.rank}` : '-',
+        value: progress ? `#${progress.row.rank}` : NO_VALUE,
         note: progress ? `of ${progress.of} guilds` : ''
       },
       { label: 'Kills', value: kills.length.toLocaleString('en-US'), note: `${this.guildKills().length.toLocaleString('en-US')} on all difficulties` },
       {
         label: 'Latest kill',
-        value: kills.length ? formatAgo(latestKills(kills)[0].killedAt, this.now()) : '-',
+        value: kills.length ? formatAgo(latestKills(kills)[0].killedAt, this.now()) : NO_VALUE,
         note: kills.length ? latestKills(kills)[0].boss.shortName : ''
       }
     ];
@@ -165,6 +166,7 @@ export class RaidLogsGuildPageComponent {
   });
 
   readonly logLink = raidLogLink;
+  readonly noValue = NO_VALUE;
   readonly bossLink = raidBossLink;
   readonly formatFightTime = formatFightTime;
 

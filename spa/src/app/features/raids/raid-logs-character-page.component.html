@@ -49,7 +49,7 @@
         @for (tile of summary(); track tile.label) {
           <div>
             <dt>{{ tile.label }}</dt>
-            <dd>{{ tile.value }}<span class="summary-note">{{ tile.note }}</span></dd>
+            <dd><span [class.no-value]="tile.value === noValue">{{ tile.value }}</span><span class="summary-note">{{ tile.note }}</span></dd>
           </div>
         }
       </dl>
@@ -260,7 +260,7 @@
                         }
                       </td>
                       <td class="center phone-hidden">{{ entry.member.spec?.name }}</td>
-                      <td class="traits-cell num center phone-hidden" [class.muted]="entry.member.traits === undefined">{{ entry.member.traits ?? '–' }}</td>
+                      <td class="traits-cell num center phone-hidden">@if (entry.member.traits !== undefined) {{{ entry.member.traits }}} @else {<span class="no-value">–</span>}</td>
                       <td class="num center" [class.strong]="metric() === 'dps'">{{ formatPerSecond(entry.member.dps) }}</td>
                       <td class="num center" [class.strong]="metric() === 'hps'">{{ formatPerSecond(entry.member.hps) }}</td>
                       <td class="num center phone-hidden">{{ formatFightTime(entry.kill.fightMs) }}</td>

@@ -248,9 +248,9 @@ describe('RaidLogsProgressionPageComponent Weekly', () => {
     expect(location.path()).toBe('/raid-logs/guilds?difficulty=mythic&period=week');
     expect(headings(element)).toEqual(['#', 'Guild', 'Last week', 'This week']);
     expect(weekRows(element)).toEqual([
-      ['1', 'Outlaws', '—', '2/3'],
+      ['1', 'Outlaws', 'No kills–', '2/3'],
       ['2', 'Miracle', '2/3', '1/3'],
-      ['3', 'Newcomers', '1/3', '—']
+      ['3', 'Newcomers', '1/3', 'No kills–']
     ]);
     const miracleCells = [...element.querySelectorAll('tbody tr')[1].querySelectorAll('td.progress-cell')];
     expect(miracleCells.map(cell => cell.querySelectorAll('.pip.down').length)).toEqual([2, 1]);
@@ -295,8 +295,8 @@ describe('RaidLogsProgressionPageComponent Weekly', () => {
 
     expect(pressedPeriod(element)).toEqual(['Weekly']);
     expect(weekRows(element)).toEqual([
-      ['1', 'Outlaws', '2/3', '—'],
-      ['2', 'Miracle', '1/3', '—']
+      ['1', 'Outlaws', '2/3', 'No kills–'],
+      ['2', 'Miracle', '1/3', 'No kills–']
     ]);
   });
 
@@ -312,9 +312,9 @@ describe('RaidLogsProgressionPageComponent Weekly', () => {
     const { element } = await open(pickupFile, '/raid-logs/guilds?groups=all&period=week', pickupBossFiles);
 
     expect(weekRows(element)).toEqual([
-      ['1', 'Pickup group', '2/3', '—'],
-      ['2', 'Miracle', '1/3', '—'],
-      ['3', 'Pickup group', '1/3', '—']
+      ['1', 'Pickup group', '2/3', 'No kills–'],
+      ['2', 'Miracle', '1/3', 'No kills–'],
+      ['3', 'Pickup group', '1/3', 'No kills–']
     ]);
     expect([...element.querySelectorAll('tbody .guild-name')].map(link => link.getAttribute('href'))).toEqual([
       '/raid-logs/log/tauri/21',
@@ -476,7 +476,7 @@ describe('RaidLogsProgressionPageComponent guild search', () => {
     expect(suggestions(week.element)).toEqual([['Miracle', '#2', '1/3', '/raid-logs/guild/evermoon/Miracle?difficulty=mythic']]);
 
     search(week.harness, week.element, 'new');
-    expect(suggestions(week.element)).toEqual([['Newcomers', '#3', '—', '/raid-logs/guild/evermoon/Newcomers?difficulty=mythic']]);
+    expect(suggestions(week.element)).toEqual([['Newcomers', '#3', 'No kills–', '/raid-logs/guild/evermoon/Newcomers?difficulty=mythic']]);
 
     TestBed.resetTestingModule();
     vi.setSystemTime(new Date('2026-11-05T12:00:00Z'));

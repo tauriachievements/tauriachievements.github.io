@@ -1,6 +1,7 @@
 import { CLASS_NAMES } from '../../game/wow';
 import { RankedLadderPlayer } from './ladder.service';
 import { getClassColor } from '../../game/class-colors';
+import { NO_VALUE } from '../../shared/missing-value';
 
 export type ComparisonOutcome = 'a' | 'b' | 'tie';
 
@@ -52,7 +53,7 @@ export function buildPlayerComparison(a: RankedLadderPlayer, b: RankedLadderPlay
       getClassColor(b.class)
     ),
     infoRow('Realm', a.realm, b.realm),
-    infoRow('Guild', a.guild || '—', b.guild || '—'),
+    infoRow('Guild', a.guild || NO_VALUE, b.guild || NO_VALUE),
     infoRow('Faction', a.faction, b.faction)
   ];
 

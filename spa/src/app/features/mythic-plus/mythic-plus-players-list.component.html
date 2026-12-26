@@ -211,7 +211,7 @@
                       @if (weekKey(best, week); as key) {
                         <span class="week-key" [class]="week" [class.over-time]="!key.timed" [class.raised-score]="key.raisedScore"><span class="visually-hidden">{{ weekLabels[week] }} </span>+{{ key.keyLevel }}@if (!key.timed) {<span class="visually-hidden"> over time</span>}@if (key.raisedScore) {<span class="visually-hidden">, {{ raisedLabel(key) }}</span>}</span>
                       } @else {
-                        <span class="week-key missing" [class]="week"><span class="visually-hidden">No {{ weekLabels[week] }} key</span><span aria-hidden="true">–</span></span>
+                        <span class="week-key missing" [class]="week"><span class="visually-hidden">No {{ weekLabels[week] }} key</span><span class="no-value" aria-hidden="true">–</span></span>
                       }
                     }
                   </span>

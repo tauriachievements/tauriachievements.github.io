@@ -76,7 +76,7 @@
       } @else {
         <div class="tile">
           <dt>Rating</dt>
-          <dd>{{ history().length ? (history()[history().length - 1].rating | number) : '-' }}</dd>
+          <dd>@if (history().at(-1); as latest) {{{ latest.rating | number }}} @else {<span class="no-value">–</span>}</dd>
           <span class="sub">not on the {{ bracket() }} ladder</span>
         </div>
         <div class="tile">

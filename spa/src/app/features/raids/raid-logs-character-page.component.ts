@@ -53,6 +53,7 @@ import { CLASS_NAMES, ROLE_FILTER_ICONS, ROLE_FILTER_LABELS, realmSlug } from '.
 import { injectReplaceUrl, parseInteger, parsePage } from '../../core/url-state';
 import { PagerComponent } from '../../shared/pager.component';
 import { LoadStateComponent } from '../../shared/load-state.component';
+import { NO_VALUE } from '../../shared/missing-value';
 import { setPageHeader } from '../../core/page-header';
 
 interface Appearance {
@@ -330,21 +331,21 @@ export class RaidLogsCharacterPageComponent {
       { label: 'Bosses killed', value: `${killed.length}/${rows.length}`, note: `${this.appearances().length} kills` },
       {
         label: `${ROLE_FILTER_LABELS[this.scoreRole()]} score`,
-        value: score ? score.score.toLocaleString('en-US') : '-',
+        value: score ? score.score.toLocaleString('en-US') : NO_VALUE,
         note: score
           ? `#${score.rank.toLocaleString('en-US')} of ${this.scores().length.toLocaleString('en-US')} ${byClass ? 'among all players' : 'on the leaderboard'}`
           : unranked
       },
       {
         label: `Best ${this.metric() === 'hps' ? 'healing' : 'damage'} rank`,
-        value: bestRank ? `#${bestRank.rank?.toLocaleString('en-US')}` : '-',
+        value: bestRank ? `#${bestRank.rank?.toLocaleString('en-US')}` : NO_VALUE,
         note: bestRank
           ? `${bestRank.boss.shortName}, of ${bestRank.ranked.toLocaleString('en-US')}${narrowed ? ` ${this.comparedPlural()}` : ''}`
           : unranked
       },
-      { label: 'Main spec', value: spec?.name ?? '-', note: spec ? CLASS_NAMES[spec.classId] ?? '' : '' },
-      { label: 'Item level', value: latest ? String(latest.member.itemLevel) : '-', note: 'At the latest kill' },
-      { label: 'Traits', value: latest?.member.traits === undefined ? '-' : String(latest.member.traits), note: 'At the latest kill' }
+      { label: 'Main spec', value: spec?.name ?? NO_VALUE, note: spec ? CLASS_NAMES[spec.classId] ?? '' : '' },
+      { label: 'Item level', value: latest ? String(latest.member.itemLevel) : NO_VALUE, note: 'At the latest kill' },
+      { label: 'Traits', value: latest?.member.traits === undefined ? NO_VALUE : String(latest.member.traits), note: 'At the latest kill' }
     ];
   });
 
@@ -354,6 +355,7 @@ export class RaidLogsCharacterPageComponent {
   });
 
   readonly logLink = raidLogLink;
+  readonly noValue = NO_VALUE;
   readonly bossLink = raidBossLink;
   readonly guildLink = raidGuildLink;
   readonly classIcon = getClassIconPath;

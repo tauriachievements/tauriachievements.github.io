@@ -75,6 +75,7 @@ import { RoleFilterComponent } from '../../shared/role-filter.component';
 import { parseSpecName, specFilterOptions } from '../../game/wow-specs';
 import { injectReplaceUrl } from '../../core/url-state';
 import { LoadStateComponent } from '../../shared/load-state.component';
+import { NO_VALUE } from '../../shared/missing-value';
 import { setPageHeader } from '../../core/page-header';
 import { mythicPlusProfileLink } from '../../core/page-links';
 
@@ -321,6 +322,7 @@ export class MythicPlusGuildPageComponent implements OnInit {
     spec: this.specFilter()
   }));
 
+  readonly noValue = NO_VALUE;
   readonly summary = computed<SummaryTile[]>(() => {
     const guild = this.guild();
     if (!guild) {
@@ -339,7 +341,7 @@ export class MythicPlusGuildPageComponent implements OnInit {
       },
       {
         label: 'Best score',
-        value: best ? best.player.score.toLocaleString('en-GB', { maximumFractionDigits: 1 }) : '-',
+        value: best ? best.player.score.toLocaleString('en-GB', { maximumFractionDigits: 1 }) : NO_VALUE,
         note: best ? best.player.member.name : '',
         color: best && scoreColor(best.player.score, this.scoreColors().tiers),
         link: best && mythicPlusProfileLink(best.player.member)

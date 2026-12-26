@@ -98,7 +98,10 @@ describe('guildSuggestion', () => {
   });
 
   it('shows a dash for a guild with no kill in the period, as the Weekly table does', () => {
-    expect(guildSuggestion({ ...guild(0), killed: 0, kills: 0 }, 'mythic').value).toBe('—');
+    const idle = guildSuggestion({ ...guild(0), killed: 0, kills: 0 }, 'mythic');
+
+    expect(idle).toMatchObject({ value: '–', noValueLabel: 'No kills' });
+    expect(idle.valueColor).toBeUndefined();
   });
 });
 

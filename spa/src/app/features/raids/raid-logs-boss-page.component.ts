@@ -49,6 +49,7 @@ import { RaidLogsDataService } from './raid-logs-data.service';
 import { REALM_FILTER_OPTIONS, RoleFilter } from '../../game/wow';
 import { injectReplaceUrl, parseInteger, parsePage } from '../../core/url-state';
 import { LoadStateComponent } from '../../shared/load-state.component';
+import { NO_VALUE } from '../../shared/missing-value';
 import { PagerComponent } from '../../shared/pager.component';
 import { pageCount, pageSlice } from '../../shared/pager';
 import { SkeletonBlock } from '../../shared/skeleton';
@@ -230,12 +231,12 @@ export class RaidLogsBossPageComponent {
       { label: 'Kills', value: kills.length.toLocaleString('en-US'), note: `${new Set(kills.flatMap(kill => kill.members.map(member => member.character))).size.toLocaleString('en-US')} characters` },
       {
         label: 'First kill',
-        value: first ? dateLabel(first.killedAt, 'day') : '-',
+        value: first ? dateLabel(first.killedAt, 'day') : NO_VALUE,
         note: first ? first.guild?.name || 'Pickup group' : 'Nobody yet'
       },
-      { label: 'Fastest kill', value: fastest ? formatFightTime(fastest.fightMs) : '-', note: fastest ? fastest.guild?.name || 'Pickup group' : '-' },
-      { label: 'Top DPS', value: dps ? formatPerSecond(dps.value) : '-', note: dps ? dps.member.character.name : '-' },
-      { label: 'Top HPS', value: hps ? formatPerSecond(hps.value) : '-', note: hps ? hps.member.character.name : '-' }
+      { label: 'Fastest kill', value: fastest ? formatFightTime(fastest.fightMs) : NO_VALUE, note: fastest ? fastest.guild?.name || 'Pickup group' : NO_VALUE },
+      { label: 'Top DPS', value: dps ? formatPerSecond(dps.value) : NO_VALUE, note: dps ? dps.member.character.name : NO_VALUE },
+      { label: 'Top HPS', value: hps ? formatPerSecond(hps.value) : NO_VALUE, note: hps ? hps.member.character.name : NO_VALUE }
     ];
   });
 
@@ -251,6 +252,7 @@ export class RaidLogsBossPageComponent {
   readonly realmOptions = REALM_FILTER_OPTIONS;
 
   readonly logLink = raidLogLink;
+  readonly noValue = NO_VALUE;
   readonly guildLink = raidGuildLink;
   readonly guildBadge = guildBadge;
   readonly characterLink = raidCharacterLink;

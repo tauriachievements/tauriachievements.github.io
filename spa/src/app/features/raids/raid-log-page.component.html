@@ -116,7 +116,7 @@
                 </td>
                 <td class="num center strong">{{ formatPerSecond(row.perSecond) }}</td>
                 <td class="num center phone-hidden">{{ row.member.itemLevel }}</td>
-                <td class="num center phone-hidden" [class.muted]="row.member.traits === undefined">{{ row.member.traits ?? '–' }}</td>
+                <td class="num center phone-hidden">@if (row.member.traits !== undefined) {{{ row.member.traits }}} @else {<span class="no-value">–</span>}</td>
                 <td class="narrow-hidden"><app-raid-talent-icons [talents]="row.talents" /></td>
                 <td class="narrow-hidden"><app-raid-trinket-icons [trinkets]="row.member.trinkets" /></td>
               </tr>

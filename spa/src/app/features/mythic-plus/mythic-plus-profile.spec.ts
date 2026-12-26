@@ -428,7 +428,7 @@ describe('runSummary', () => {
   });
 
   it('shows a dash for the highest key when nothing was timed', () => {
-    expect(runSummary([], dungeons).map(stat => stat.value)).toEqual(['0', '0%', '-']);
+    expect(runSummary([], dungeons).map(stat => stat.value)).toEqual(['0', '0%', '–']);
   });
 });
 

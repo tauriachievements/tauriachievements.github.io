@@ -147,7 +147,7 @@ describe('LeaderboardTableComponent row details', () => {
       .getDetailMetrics(createPlayer({ achievementsTotal: -1, achievementsTotalDelta: 5 }))
       .find((item) => item.label === 'Account-wide achievements');
 
-    expect(metric).toEqual({ label: 'Account-wide achievements', value: '-' });
+    expect(metric).toEqual({ label: 'Account-wide achievements', value: '–' });
   });
 
   it('shows no mount count or change before a scan has counted mounts', () => {
@@ -156,10 +156,10 @@ describe('LeaderboardTableComponent row details', () => {
       .getDetailMetrics(createPlayer({ mountCount: -1, mountCountDelta: 5 }))
       .find((item) => item.label === 'Mounts');
 
-    expect(metric).toEqual({ label: 'Mounts', value: '-' });
+    expect(metric).toEqual({ label: 'Mounts', value: '–' });
   });
 
-  it('shows the mount count in its own column after Appearances, with a "-" when it is unknown', async () => {
+  it('shows the mount count in its own column after Appearances, with a dash when it is unknown', async () => {
     const fixture = await render([createPlayer(), createPlayer({ name: 'Walker', rank: 2, mountCount: -1, mountCountDelta: 0 })]);
     const element: HTMLElement = fixture.nativeElement;
     const headers = [...element.querySelectorAll('thead th')].map((th) => th.textContent?.trim());
@@ -169,7 +169,7 @@ describe('LeaderboardTableComponent row details', () => {
     expect(headers.at(-1)).toBe('Mounts');
     expect(mountCell(0).querySelector('.metric-value')?.textContent?.trim()).toBe('281');
     expect(mountCell(0).querySelector('.metric-delta')?.textContent?.trim()).toBe('+2');
-    expect(mountCell(1).querySelector('.metric-value')?.textContent?.trim()).toBe('-');
+    expect(mountCell(1).querySelector('.metric-value')?.textContent?.trim()).toBe('–');
   });
 
   it('shows the mount rank change only while sorted by mounts', async () => {

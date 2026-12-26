@@ -1,4 +1,5 @@
 import { CLASS_NAMES } from '../../game/wow';
+import { NO_VALUE } from '../../shared/missing-value';
 import { RaidBoss, RaidSpec, RaidTalent } from './raid-logs.types';
 import {
   BossTalentShares,
@@ -99,7 +100,7 @@ export function talentStats(picks: TalentPicks, builds: BuildSummary, boss: Raid
     {
       label: 'Builds seen',
       value: builds.builds.length.toLocaleString('en-US'),
-      note: builds.builds[0] ? `most played: ${formatShare(builds.builds[0].share)}` : '-'
+      note: builds.builds[0] ? `most played: ${formatShare(builds.builds[0].share)}` : NO_VALUE
     },
     {
       label: 'Top 10%',
@@ -257,7 +258,7 @@ export function talentHeatRows(shares: readonly BossTalentShares[], tiers: Talen
       const elsewhere = entry.elsewhere[tier]?.[column] ?? 0;
       return {
         share,
-        label: entry.picks ? formatShare(share) : '-',
+        label: entry.picks ? formatShare(share) : NO_VALUE,
         notable: notable[bossIndex].has(`${tier}|${column}`),
         thin: entry.picks < NOTABLE_MIN_PICKS,
         tip: `${talent?.name ?? 'Unknown talent'} on ${entry.boss.shortName}`,

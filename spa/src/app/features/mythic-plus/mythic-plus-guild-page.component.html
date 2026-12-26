@@ -25,7 +25,7 @@
               <div>
                 <dt>{{ tile.label }}</dt>
                 <dd>
-                  <span class="summary-value" [style.color]="tile.color">{{ tile.value }}</span>
+                  <span class="summary-value" [style.color]="tile.color"><span [class.no-value]="tile.value === noValue">{{ tile.value }}</span></span>
                   @if (tile.link) {
                     <a class="summary-note" [routerLink]="tile.link">{{ tile.note }}</a>
                   } @else {

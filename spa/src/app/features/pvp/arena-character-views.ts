@@ -2,6 +2,7 @@ import { getClassColor } from '../../game/class-colors';
 import { getClassIconPath } from '../../game/classIconHelper';
 import { CLASS_NAMES } from '../../game/wow';
 import { specById } from '../../game/wow-specs';
+import { NO_VALUE } from '../../shared/missing-value';
 import { pageCount, pageSlice } from '../../shared/pager';
 import { signedChange } from '../../shared/scan-change';
 import { formatClock } from '../../shared/time-format';
@@ -37,7 +38,7 @@ export function formatCompact(value: number): string {
 
 export function streakLabel(streak: { readonly won: boolean; readonly length: number } | undefined): string {
   if (!streak) {
-    return '-';
+    return NO_VALUE;
   }
   const noun = streak.won ? (streak.length === 1 ? 'win' : 'wins') : (streak.length === 1 ? 'loss' : 'losses');
   return `${streak.length} ${noun}`;

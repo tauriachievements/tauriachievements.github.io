@@ -9,6 +9,7 @@ import {
   currentAffixWeek,
   currentPlayers,
   exportedAt,
+  formatKeyLevel,
   formatTimerDelta,
   hasScanChanges,
   invalidRunCount,
@@ -39,6 +40,7 @@ import {
   WeekType
 } from './mythic-plus';
 import { CLASS_FILTER_OPTIONS, Role } from '../../game/wow';
+import { NO_VALUE } from '../../shared/missing-value';
 import { memberFilter } from './mythic-plus-leaderboard';
 
 describe('upgradeStars', () => {
@@ -269,6 +271,17 @@ describe('currentPlayers', () => {
     expect(currentPlayers({ players: [alpha, beta, gamma], scores: [[100, 1000], [], [90, 2000, 0, 0]] })).toEqual([alpha, gamma]);
     expect(currentPlayers({ players: [alpha] })).toEqual([alpha]);
     expect(currentPlayers(undefined)).toEqual([]);
+  });
+});
+
+describe('formatKeyLevel', () => {
+  it('writes a key level with its plus', () => {
+    expect(formatKeyLevel(17)).toBe('+17');
+  });
+
+  it('writes the missing value sign, without a plus, when there is no key', () => {
+    expect(formatKeyLevel(0)).toBe(NO_VALUE);
+    expect(formatKeyLevel(undefined)).toBe(NO_VALUE);
   });
 });
 

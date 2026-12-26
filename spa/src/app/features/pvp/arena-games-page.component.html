@@ -129,13 +129,13 @@
                     <tr class="tier-season-gladiator">
                       <th scope="row">
                         <span class="title-name">Season Gladiator</span>
-                        <span class="share-inline">top —</span>
+                        <span class="share-inline">top <span class="no-value">–</span></span>
                       </th>
-                      <td class="share empty">—</td>
-                      <td class="empty">—</td>
-                      <td class="empty">—</td>
-                      <td class="empty">—</td>
-                      <td class="empty">—</td>
+                      <td class="share"><span class="no-value">–</span></td>
+                      <td><span class="no-value">–</span></td>
+                      <td><span class="no-value">–</span></td>
+                      <td><span class="no-value">–</span></td>
+                      <td><span class="no-value">–</span></td>
                     </tr>
                   }
                   @for (cutoff of cutoffs(); track cutoff) {
@@ -154,8 +154,12 @@
                         <span class="exact-inline">from {{ exactSpots(cutoff) | number: '1.0-3' }}</span>
                       </td>
                       <td>{{ holders(cutoff) | number }}</td>
-                      <td [class.cutoff]="cutoff.rating !== undefined" [class.empty]="cutoff.rating === undefined">
-                        {{ cutoff.rating !== undefined ? (cutoff.rating | number) + '+' : '—' }}
+                      <td [class.cutoff]="cutoff.rating !== undefined">
+                        @if (cutoff.rating !== undefined) {
+                          {{ cutoff.rating | number }}+
+                        } @else {
+                          <span class="no-value">–</span>
+                        }
                       </td>
                     </tr>
                   }

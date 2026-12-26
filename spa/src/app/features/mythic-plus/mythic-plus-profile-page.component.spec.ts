@@ -369,7 +369,7 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(pills().map(pill => pill.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
     expect(element.querySelector('.profile-score-value')?.textContent).toBe('60');
     expect(element.querySelector('.profile-score-label')?.textContent?.trim()).toMatch(/^Mistweaver score/);
-    expect(page.summary().map(item => item.value)).toEqual(['1', '0%', '-']);
+    expect(page.summary().map(item => item.value)).toEqual(['1', '0%', '–']);
     expect(page.ranks().map(tile => [tile.scope, tile.label, tile.rank, tile.total])).toEqual([
       ['Overall', 'All realms', 1, 6], ['Realm', 'Evermoon', 1, 4], ['Guild', 'The Echoes', 1, 1], ['Class', 'Monk', 1, 2],
       ['Spec', 'Mistweaver Monk', 1, 1], ['Role', 'Healer', 2, 2]

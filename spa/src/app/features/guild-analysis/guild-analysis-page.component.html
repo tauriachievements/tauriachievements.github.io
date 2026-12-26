@@ -156,8 +156,8 @@
                 <img [src]="raceIcon(player)" [alt]="'Race ' + player.race" />
                 <img [src]="getClassIconPath(player.class)" [alt]="'Class ' + player.class" />
               </td>
-              <td data-label="Rank">{{ player.guildRankName || '—' }}</td>
-              <td data-label="Spec">{{ player.specialization || '—' }}</td>
+              <td data-label="Rank">@if (player.guildRankName) {{{ player.guildRankName }}} @else {<span class="no-value">–</span>}</td>
+              <td data-label="Spec">@if (player.specialization) {{{ player.specialization }}} @else {<span class="no-value">–</span>}</td>
               <td class="traits-cell" data-label="Traits">
                 @if (specTraits(player).length) {
                   <ul class="spec-traits">
@@ -183,9 +183,11 @@
                       }
                     }
                   </ul>
-                } @else {—}
+                } @else {
+                  <span class="no-value">–</span>
+                }
               </td>
-              <td data-label="AK" title="Artifact Knowledge">{{ player.artifactKnowledge ?? '—' }}</td>
+              <td data-label="AK" title="Artifact Knowledge">@if (player.artifactKnowledge != null) {{{ player.artifactKnowledge }}} @else {<span class="no-value">–</span>}</td>
               <td data-label="Ilvl">{{ player.itemLevel | number:'1.2-2' }}</td>
               <td class="legendary-cell" data-label="Legendaries">
                 @if (player.legendaries?.length) {
@@ -213,7 +215,7 @@
                     </a>
                   }
                 } @else {
-                  <span class="no-legendary">&mdash;</span>
+                  <span class="no-value">–</span>
                 }
               </td>
             </tr>

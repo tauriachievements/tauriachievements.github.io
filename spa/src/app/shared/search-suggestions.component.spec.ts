@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { describe, expect, it, vi } from 'vitest';
+import { NO_VALUE } from './missing-value';
 import { SearchSuggestion } from './search-suggestions';
 import { SearchSuggestionsComponent } from './search-suggestions.component';
 
@@ -106,6 +107,16 @@ describe('SearchSuggestionsComponent', () => {
     expect(row.querySelector('.suggestion-rank')).toBeNull();
     expect(row.querySelector<HTMLElement>('.suggestion-name')?.style.color).toBe('rgb(255, 245, 105)');
     expect(row.querySelector('.suggestion-value')?.textContent).toBe('1,064.5');
+  });
+
+  it('reads out what a missing value stands for', async () => {
+    const { type, links } = await renderSearch();
+    type('mi', [{ ...miracle, value: NO_VALUE, noValueLabel: 'No kills', valueColor: undefined }]);
+    const value = links()[0].querySelector('.suggestion-value');
+
+    expect(value?.querySelector('.visually-hidden')?.textContent).toBe('No kills');
+    expect(value?.querySelector('.no-value')?.textContent).toBe(NO_VALUE);
+    expect(value?.querySelector('.no-value')?.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('opens the first suggestion on Enter and empties the box', async () => {

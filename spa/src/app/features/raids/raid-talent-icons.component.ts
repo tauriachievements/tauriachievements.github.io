@@ -21,7 +21,7 @@ import { RaidTalent } from './raid-logs.types';
         <span class="icon empty" data-tip="No talent picked"></span>
       }
     } @empty {
-      <span class="none">-</span>
+      <span class="visually-hidden">No talents recorded</span><span class="no-value" aria-hidden="true">–</span>
     }
   `,
   styleUrl: './raid-talent-icons.component.scss',

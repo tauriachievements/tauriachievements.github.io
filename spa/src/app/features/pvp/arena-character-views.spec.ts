@@ -165,7 +165,7 @@ describe('streakLabel', () => {
   it('names a run of wins or losses', () => {
     expect(streakLabel({ won: true, length: 3 })).toBe('3 wins');
     expect(streakLabel({ won: false, length: 1 })).toBe('1 loss');
-    expect(streakLabel(undefined)).toBe('-');
+    expect(streakLabel(undefined)).toBe('–');
   });
 });
 

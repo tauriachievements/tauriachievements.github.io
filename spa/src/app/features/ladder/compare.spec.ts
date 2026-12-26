@@ -128,13 +128,13 @@ describe('buildPlayerComparison', () => {
     }
   });
 
-  it('shows an em dash for a missing guild', () => {
+  it('shows a dash for a missing guild', () => {
     const result = buildPlayerComparison(ranked({ guild: '' }), ranked({ guild: 'Outlaws' }));
     const guild = result.rows.find((row) => row.label === 'Guild');
 
     expect(guild?.kind).toBe('info');
     if (guild?.kind === 'info') {
-      expect(guild.aText).toBe('—');
+      expect(guild.aText).toBe('–');
     }
   });
 });

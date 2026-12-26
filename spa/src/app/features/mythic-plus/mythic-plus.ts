@@ -1,6 +1,7 @@
 import { DamageRange, Role } from '../../game/wow';
 import { LEGION_SPECS, LegionSpec, specFor } from '../../game/wow-specs';
 import { formatClock } from '../../shared/time-format';
+import { NO_VALUE } from '../../shared/missing-value';
 import { foldName } from '../../shared/search-suggestions';
 import { scoreColor, scoreTiers } from '../../shared/score-quality';
 import { sharedPlaces } from '../../shared/places';
@@ -342,6 +343,10 @@ export function upgradeCutoffs(timerSeconds: number): Array<UpgradeCutoff & { se
     ...cutoff,
     seconds: Math.floor((timerSeconds * cutoff.percent) / 100)
   }));
+}
+
+export function formatKeyLevel(level: number | undefined): string {
+  return level ? `+${level}` : NO_VALUE;
 }
 
 export function formatTimerDelta(clearTimeSeconds: number, timerSeconds: number): string {

@@ -16,6 +16,7 @@ import { getRaceIconPath } from '../../game/raceIconHelper';
 import { CLASS_NAMES, RACE_NAMES, realmFromSlug } from '../../game/wow';
 import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { GlideDirective } from '../../shared/motion/glide.directive';
+import { NO_VALUE } from '../../shared/missing-value';
 import { SkeletonComponent } from '../../shared/skeleton.component';
 import { rankChangeLabel, signedChange, valueChangeLabel } from '../../shared/scan-change';
 import { ArenaActivityHeatmapComponent } from './arena-activity-heatmap.component';
@@ -248,11 +249,11 @@ export class ArenaCharacterPageComponent implements OnInit {
   }
 
   dayLabel(day: number | undefined): string {
-    return day === undefined ? '-' : `${this.days[day]}s`;
+    return day === undefined ? NO_VALUE : `${this.days[day]}s`;
   }
 
   hourLabel(hour: number | undefined): string {
-    return hour === undefined ? '-' : `${String(hour).padStart(2, '0')}:00`;
+    return hour === undefined ? NO_VALUE : `${String(hour).padStart(2, '0')}:00`;
   }
 
   colorOf(classId: number): string {

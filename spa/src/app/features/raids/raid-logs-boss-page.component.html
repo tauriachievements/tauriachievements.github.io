@@ -41,7 +41,7 @@
       @for (tile of summary(); track tile.label) {
         <div>
           <dt>{{ tile.label }}</dt>
-          <dd>{{ tile.value }}<span class="summary-note">{{ tile.note }}</span></dd>
+          <dd><span [class.no-value]="tile.value === noValue">{{ tile.value }}</span><span class="summary-note"><span [class.no-value]="tile.note === noValue">{{ tile.note }}</span></span></dd>
         </div>
       }
     </dl>
@@ -148,7 +148,7 @@
                   </td>
                   <td class="num center strong">{{ formatPerSecond(entry.value) }}</td>
                   <td class="num center narrow-hidden">{{ entry.member.itemLevel }}</td>
-                  <td class="num center tablet-hidden" [class.muted]="entry.member.traits === undefined">{{ entry.member.traits ?? '–' }}</td>
+                  <td class="num center tablet-hidden">@if (entry.member.traits !== undefined) {{{ entry.member.traits }}} @else {<span class="no-value">–</span>}</td>
                   <td class="num center strong"><a [routerLink]="logLink(entry.kill)">{{ formatFightTime(entry.kill.fightMs) }}</a></td>
                   <td class="center narrow-hidden muted">
                     @if (entry.kill.guild?.name) {
@@ -216,7 +216,7 @@
                   <td class="num center strong"><a [routerLink]="logLink(row.kill)">{{ formatFightTime(row.kill.fightMs) }}</a></td>
                   <td class="num center phone-hidden">{{ row.kill.members.length }}</td>
                   <td class="num center phone-hidden">{{ row.itemLevel | number:'1.1-1' }}</td>
-                  <td class="num center phone-hidden" [class.muted]="row.traits === undefined">@if (row.traits !== undefined) {{{ row.traits | number:'1.1-1' }}} @else {–}</td>
+                  <td class="num center phone-hidden">@if (row.traits !== undefined) {{{ row.traits | number:'1.1-1' }}} @else {<span class="no-value">–</span>}</td>
                   <td class="num center phone-hidden">{{ row.kill.deaths }}</td>
                   <td class="num center phone-hidden">{{ row.kill.wipes }}</td>
                   <td class="center muted"><time [attr.datetime]="row.kill.killedAt | dateLabel:'iso'" [title]="row.kill.killedAt | dateLabel:'dateTime'">{{ tab() === 'latest' ? ago(row.kill) : (row.kill.killedAt | dateLabel:'day') }}</time></td>

@@ -36,6 +36,6 @@ describe('RaidTalentIconsComponent', () => {
     const element = render([]);
 
     expect(element.querySelector('.icon')).toBeNull();
-    expect(element.textContent!.trim()).toBe('-');
+    expect(element.textContent!.trim()).toBe('No talents recorded–');
   });
 });

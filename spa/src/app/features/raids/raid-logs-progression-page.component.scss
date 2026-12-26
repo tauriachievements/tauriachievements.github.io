@@ -31,7 +31,6 @@ tr.pickup .guild-name { vertical-align: middle; }
 .progress { display: inline-flex; align-items: center; gap: 10px; }
 .progress-count { min-width: 2.4em; font-weight: $weight-bold; font-variant-numeric: tabular-nums; }
 .pips { display: inline-flex; gap: 3px; }
-.progress-none { color: $text-muted; }
 
 .pip {
   width: 12px;

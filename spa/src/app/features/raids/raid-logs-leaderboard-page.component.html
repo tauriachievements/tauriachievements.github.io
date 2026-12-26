@@ -240,7 +240,7 @@
                   </td>
                   <td class="num center">{{ entry.killed }}/{{ entry.bosses.length }}</td>
                   <td class="num center phone-hidden col-ilvl">{{ entry.itemLevel }}</td>
-                  <td class="num center phone-hidden col-traits">{{ entry.traits ?? '-' }}</td>
+                  <td class="num center phone-hidden col-traits">@if (entry.traits !== undefined) {{{ entry.traits }}} @else {<span class="no-value">–</span>}</td>
                 </tr>
               }
             </tbody>

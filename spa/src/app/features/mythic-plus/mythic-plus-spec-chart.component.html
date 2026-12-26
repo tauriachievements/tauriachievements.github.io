@@ -121,7 +121,7 @@
                                 <span class="tooltip-meta">Best: {{ best.member.name }}, {{ best.score | number:'1.0-1' }}</span>
                               }
                             } @else {
-                              <strong>-</strong>
+                              <strong><span class="no-value">–</span></strong>
                               <span>{{ spec.spec }} {{ group.className }}</span>
                               <span class="tooltip-meta">Nobody played it</span>
                             }
