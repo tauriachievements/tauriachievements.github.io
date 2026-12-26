@@ -107,12 +107,7 @@ $discord-text: #ffffff;
   strong { color: $text-primary; }
 }
 
-.perk-label {
-  margin-bottom: $space-8;
-  color: $text-primary;
-  font-size: $size-lg;
-  line-height: 1.25;
-}
+.perk .section-title { margin-bottom: $space-8; }
 
 .character-name { white-space: nowrap; }
 
@@ -120,12 +115,6 @@ $discord-text: #ffffff;
   display: flex;
   align-items: baseline;
   gap: $space-12;
-
-  h2 {
-    color: $text-primary;
-    font-size: $size-lg;
-    line-height: 1.25;
-  }
 }
 
 .panel-meta {

@@ -30,7 +30,7 @@
 
   .wow-table :is(th, td) {
     padding-inline: 12px;
-    font-size: 0.78rem;
+    font-size: $size-xs;
   }
 
   .wow-table :is(th, td):nth-child(1) {
@@ -56,7 +56,6 @@
   }
 
   .wow-table th {
-    font-size: $size-xs;
     white-space: normal;
   }
 
@@ -102,7 +101,7 @@
 
   .name-sigil {
     left: calc(100% + 3px);
-    font-size: max(0.72em, 11px);
+    font-size: .9em;
   }
 }
 

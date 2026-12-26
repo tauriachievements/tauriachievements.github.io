@@ -1,5 +1,8 @@
 @use '../../shared/mythic-plus-shared' as *;
 
+$rare: #b7df86;
+$rare-hover: #d7ff9f;
+
 @include filter-reset;
 
 :host {
@@ -28,12 +31,10 @@
 
 .eyebrow {
   margin: 0 0 4px;
-  color: #9fc96c;
+  color: $rare;
   font-size: $size-xs;
   font-weight: $weight-bold;
 }
-
-h2 { margin: 0; color: #f4f7ee; font-size: 1.35rem; }
 
 .filter-grid {
   display: grid;
@@ -53,13 +54,13 @@ h2 { margin: 0; color: #f4f7ee; font-size: 1.35rem; }
   border-radius: $radius-control;
   background: $surface-raised;
   color: $text-primary;
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: $size-sm;
+  font-weight: $weight-bold;
   text-decoration: none;
   white-space: nowrap;
 
   &:hover { border-color: $gold; }
-  &:focus-visible { outline: 2px solid #9fc96c; outline-offset: 2px; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
 .feedback {
@@ -103,8 +104,8 @@ app-skeleton { margin-top: 10px; }
     padding: 7px 10px;
     border-radius: 999px;
     background: $surface-raised;
-    color: #bfe58e;
-    font-size: 0.8rem;
+    color: $rare;
+    font-size: $size-sm;
   }
 }
 
@@ -114,7 +115,7 @@ table { @include data-table; table-layout: fixed; }
 th, td { padding-inline: $space-16; text-align: left; }
 td { color: $text-secondary; }
 .pieces { width: 92px; text-align: right; font-variant-numeric: tabular-nums; }
-td.pieces { color: #bfe58e; font-weight: 700; }
+td.pieces { color: $rare; font-weight: $weight-bold; }
 .realm { width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (hover: hover) {
   tbody tr:hover { background: $surface-raised; }
@@ -130,21 +131,21 @@ td.pieces { color: #bfe58e; font-weight: 700; }
     flex: none;
     width: 20px;
     height: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 3px;
+    border: 1px solid $hairline;
+    border-radius: $radius-control;
     object-fit: contain;
   }
 
   a {
     display: block;
     overflow: hidden;
-    color: #b7df86;
-    font-weight: 700;
+    color: $rare;
+    font-weight: $weight-bold;
     text-decoration: none;
     text-overflow: ellipsis;
     white-space: nowrap;
 
-    &:hover { color: #d7ff9f; text-decoration: underline; }
+    &:hover { color: $rare-hover; text-decoration: underline; }
   }
 }
 
@@ -158,7 +159,7 @@ td.pieces { color: #bfe58e; font-weight: 700; }
 
 app-pager {
   padding: 14px 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid $hairline;
 }
 
 @media (max-width: 860px) {
@@ -182,5 +183,5 @@ app-pager {
   th, td { padding-inline: 8px; }
   .pieces { width: 58px; }
   .realm { width: 82px; }
-  td.realm { font-size: 0.82rem; }
+  td.realm { font-size: $size-sm; }
 }

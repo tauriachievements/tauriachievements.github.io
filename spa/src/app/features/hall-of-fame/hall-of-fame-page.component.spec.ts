@@ -86,7 +86,7 @@ describe('HallOfFamePageComponent', () => {
     expect(texts(element, '.title-head h3')).toEqual(['Gladiator', 'Season Gladiator']);
     expect(texts(element, '.holder-name')).toEqual(['Zerololq']);
     expect(texts(element, '.title-season-gladiator .unclaimed')).toEqual(['Unclaimed']);
-    expect(texts(element, '.section-heading')).toEqual(['Gladiators', 'Damage', 'Healers', 'Tanks', 'Fastest guilds']);
+    expect(texts(element, '.section-title')).toEqual(['Gladiators', 'Damage', 'Healers', 'Tanks', 'Fastest guilds']);
     expect(element.querySelectorAll('.plaque')).toHaveLength(36);
   });
 

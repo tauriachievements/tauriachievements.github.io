@@ -22,14 +22,14 @@
 
     <ul class="perks">
       <li class="panel perk" appDecode [decodeDelay]="300">
-        <h2 class="perk-label">Supporter rank</h2>
+        <h2 class="section-title">Supporter rank</h2>
         <p>
           As a thank-you, everyone who contributes receives a special
           <strong>supporter rank</strong> on our Discord server.
         </p>
       </li>
       <li class="panel perk" appDecode [decodeDelay]="400">
-        <h2 class="perk-label">How to support</h2>
+        <h2 class="section-title">How to support</h2>
         <p>
           You can support the project through <strong>PayPal</strong> or <strong>Tauri Credits</strong>.
           Send me a DM, and I’ll share the details. Want to send <strong>gold</strong>? Mail it in game to <strong class="character-name">Xyhop-Evermoon</strong>
@@ -39,7 +39,7 @@
 
     <section class="panel supporters-panel" aria-labelledby="supporters-title">
       <header class="panel-head" appDecode [decodeDelay]="400">
-        <h2 id="supporters-title">Supporters</h2>
+        <h2 class="section-title" id="supporters-title">Supporters</h2>
         <span class="panel-meta">{{ donations.length }} total</span>
       </header>
 
@@ -66,7 +66,7 @@
 
     <section class="panel words-panel" aria-labelledby="kind-words-title">
       <header class="panel-head" appDecode [decodeDelay]="350">
-        <h2 id="kind-words-title">Kind words</h2>
+        <h2 class="section-title" id="kind-words-title">Kind words</h2>
         <p class="panel-sub">What players have said about the site.</p>
         <span class="panel-meta">{{ testimonials.length }} quotes</span>
       </header>

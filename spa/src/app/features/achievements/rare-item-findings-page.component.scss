@@ -8,10 +8,10 @@
   gap: 6px;
   padding: 16px 22px;
 
-  p { margin: 0; color: $text-secondary; font-size: 0.88rem; line-height: 1.45; }
+  p { margin: 0; color: $text-secondary; font-size: $size-md; line-height: 1.45; }
 }
 
-.zone { margin-left: 0.4em; color: $text-muted; font-size: 0.8rem; font-weight: 600; }
+.zone { margin-left: 0.4em; color: $text-muted; font-size: $size-sm; font-weight: $weight-bold; }
 
 .empty { padding: 18px 22px; text-align: left; }
 

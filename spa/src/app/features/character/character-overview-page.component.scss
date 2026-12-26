@@ -53,7 +53,7 @@ h1 {
   gap: 4px 10px;
   margin: 0;
   color: $text-secondary;
-  font-size: 0.95rem;
+  font-size: $size-lg;
 }
 
 .guild {
@@ -63,7 +63,7 @@ h1 {
 .ladder {
   margin: 0;
   color: $text-muted;
-  font-size: 0.85rem;
+  font-size: $size-md;
 }
 
 .cards {
@@ -80,13 +80,6 @@ h1 {
   min-width: 0;
   padding: 18px 20px;
 
-  h2 {
-    margin: 0;
-    color: $gold;
-    font-size: 0.8rem;
-    font-weight: 700;
-  }
-
   p {
     margin: 0;
   }
@@ -94,7 +87,7 @@ h1 {
 
 .context {
   color: $text-muted;
-  font-size: 0.8rem;
+  font-size: $size-sm;
 }
 
 .progress,
@@ -119,27 +112,27 @@ h1 {
   display: grid;
   gap: 2px;
   color: $text-secondary;
-  font-size: 0.9rem;
+  font-size: $size-md;
 
   strong { color: $text-primary; }
 }
 
 .rank {
   color: $text-muted;
-  font-size: 0.85rem;
+  font-size: $size-md;
 }
 
 .score {
   color: $text-primary;
-  font-size: 2rem;
-  font-weight: 700;
+  font-size: $size-3xl;
+  font-weight: $weight-bold;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
 .key {
   color: $text-secondary;
-  font-size: 0.9rem;
+  font-size: $size-md;
 }
 
 .over-time {
@@ -155,31 +148,31 @@ h1 {
 
   strong {
     color: $text-primary;
-    font-size: 1.15rem;
+    font-size: $size-lg;
     font-variant-numeric: tabular-nums;
   }
 
   .rank { grid-column: 3; justify-self: end; }
-  .record { grid-column: 2 / 4; color: $text-muted; font-size: 0.8rem; }
+  .record { grid-column: 2 / 4; color: $text-muted; font-size: $size-sm; }
 }
 
 .bracket {
   color: $text-muted;
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: $size-sm;
+  font-weight: $weight-bold;
 }
 
 .empty {
   color: $text-muted;
-  font-size: 0.9rem;
+  font-size: $size-md;
 }
 
 .section-link {
   margin-top: auto;
   padding-top: 8px;
   color: $gold;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: $size-md;
+  font-weight: $weight-bold;
   text-decoration: none;
 
   &:hover { color: $text-primary; }

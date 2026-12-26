@@ -32,7 +32,7 @@
       <div class="pair">
         <section class="chart-card" aria-labelledby="classes-title">
           <div class="chart-heading">
-            <h2 id="classes-title">Classes</h2>
+            <h2 class="section-title" id="classes-title">Classes</h2>
             <p class="chart-subtitle">Characters per class</p>
           </div>
           <app-stats-bar-list [rows]="view.classes" label="Characters per class" />
@@ -40,7 +40,7 @@
 
         <section class="chart-card" aria-labelledby="races-title">
           <div class="chart-heading">
-            <h2 id="races-title">Races</h2>
+            <h2 class="section-title" id="races-title">Races</h2>
             <p class="chart-subtitle">Characters per race, in their faction's colour</p>
           </div>
           <app-stats-bar-list [rows]="view.races" label="Characters per race" />
@@ -74,7 +74,7 @@
       <section class="chart-card" aria-labelledby="matrix-title">
         <header class="chart-header">
           <div class="chart-heading">
-            <h2 id="matrix-title">Race and class</h2>
+            <h2 class="section-title" id="matrix-title">Race and class</h2>
             <p class="chart-subtitle">Every pairing in one grid. Point at or tap a square for its numbers.</p>
           </div>
           <div class="segmented" role="group" aria-label="Shade the grid by" appGlide>
@@ -92,7 +92,7 @@
       <div class="pair">
         <section class="chart-card" aria-labelledby="popular-title">
           <div class="chart-heading">
-            <h2 id="popular-title">Most played pairings</h2>
+            <h2 class="section-title" id="popular-title">Most played pairings</h2>
             <p class="chart-subtitle">The race and class pairs with the most characters</p>
           </div>
           <app-stats-bar-list [rows]="view.popularCombos" label="Most played pairings" />
@@ -100,7 +100,7 @@
 
         <section class="chart-card" aria-labelledby="rare-title">
           <div class="chart-heading">
-            <h2 id="rare-title">Rarest pairings</h2>
+            <h2 class="section-title" id="rare-title">Rarest pairings</h2>
             <p class="chart-subtitle">The pairs with the fewest characters, counting only pairs someone plays</p>
           </div>
           @if (view.rareCombos.length) {
@@ -114,7 +114,7 @@
       <div class="pair">
         <section class="chart-card" aria-labelledby="faction-title">
           <div class="chart-heading">
-            <h2 id="faction-title">Faction balance</h2>
+            <h2 class="section-title" id="faction-title">Faction balance</h2>
             <p class="chart-subtitle">Horde against Alliance in each class, most Horde first. The notch marks 50%.</p>
           </div>
           <app-stats-split-bars [split]="view.faction" leftName="Horde" rightName="Alliance" [leftColor]="hordeColor" [rightColor]="allianceColor" />
@@ -124,7 +124,7 @@
           <section class="chart-card" aria-labelledby="gender-title">
             <header class="chart-header">
               <div class="chart-heading">
-                <h2 id="gender-title">Female characters</h2>
+                <h2 class="section-title" id="gender-title">Female characters</h2>
                 <p class="chart-subtitle">Share of female characters, highest first</p>
               </div>
               <div class="segmented" role="group" aria-label="Split female characters by" appGlide>
@@ -142,7 +142,7 @@
       <div class="pair">
         <section class="chart-card" aria-labelledby="item-level-title">
           <div class="chart-heading">
-            <h2 id="item-level-title">Item level</h2>
+            <h2 class="section-title" id="item-level-title">Item level</h2>
             <p class="chart-subtitle">Characters by equipped item level · median {{ view.medianItemLevel }}, the gold bar</p>
           </div>
           <app-stats-column-chart [columns]="view.columns.itemLevel" caption="Item level" />
@@ -150,7 +150,7 @@
 
         <section class="chart-card" aria-labelledby="played-title">
           <div class="chart-heading">
-            <h2 id="played-title">Time played</h2>
+            <h2 class="section-title" id="played-title">Time played</h2>
             <p class="chart-subtitle">Characters by days of /played · median {{ view.medianPlayed }}, the gold bar</p>
           </div>
           <app-stats-column-chart [columns]="view.columns.playedDays" caption="Days played" />
@@ -162,7 +162,7 @@
           <section class="chart-card" aria-labelledby="class-average-title">
             <header class="chart-header">
               <div class="chart-heading">
-                <h2 id="class-average-title">Class averages</h2>
+                <h2 class="section-title" id="class-average-title">Class averages</h2>
                 <p class="chart-subtitle">Each class's average, highest first@if (classAverage.baseline) { · bars start at {{ classAverage.baseline }}}</p>
               </div>
               <div class="segmented" role="group" aria-label="Average per class of" appGlide>
@@ -180,7 +180,7 @@
 
         <section class="chart-card" aria-labelledby="guilds-title">
           <div class="chart-heading">
-            <h2 id="guilds-title">Biggest guilds</h2>
+            <h2 class="section-title" id="guilds-title">Biggest guilds</h2>
             <p class="chart-subtitle">The guilds with the most of these characters</p>
           </div>
           <app-stats-bar-list [rows]="view.guilds" label="Biggest guilds" />
@@ -190,7 +190,7 @@
       <div class="pair">
         <section class="chart-card" aria-labelledby="level10-title">
           <div class="chart-heading">
-            <h2 id="level10-title">Character age</h2>
+            <h2 class="section-title" id="level10-title">Character age</h2>
             <p class="chart-subtitle">The year each character earned the Level 10 achievement · the gold bar holds the median</p>
           </div>
           <app-stats-column-chart [columns]="view.columns.level10Year" caption="Level 10 in" />
@@ -198,7 +198,7 @@
 
         <section class="chart-card" aria-labelledby="guild-size-title">
           <div class="chart-heading">
-            <h2 id="guild-size-title">Guild sizes</h2>
+            <h2 class="section-title" id="guild-size-title">Guild sizes</h2>
             <p class="chart-subtitle">{{ view.guildCount }} guilds by how many of these characters each holds</p>
           </div>
           <app-stats-column-chart [columns]="view.columns.guildSize" caption="Members" unit="guilds" />
@@ -208,7 +208,7 @@
       <div class="pair">
         <section class="chart-card" aria-labelledby="points-title">
           <div class="chart-heading">
-            <h2 id="points-title">Achievement points</h2>
+            <h2 class="section-title" id="points-title">Achievement points</h2>
             <p class="chart-subtitle">Characters by achievement points · average {{ view.avgAchievementPoints }}</p>
           </div>
           <app-stats-column-chart [columns]="view.columns.achievementPoints" caption="Achievement points" />
@@ -216,7 +216,7 @@
 
         <section class="chart-card" aria-labelledby="kills-title">
           <div class="chart-heading">
-            <h2 id="kills-title">Honorable kills</h2>
+            <h2 class="section-title" id="kills-title">Honorable kills</h2>
             <p class="chart-subtitle">Characters by honorable kills · average {{ view.avgHonorableKills }}</p>
           </div>
           <app-stats-column-chart [columns]="view.columns.honorableKills" caption="Honorable kills" />

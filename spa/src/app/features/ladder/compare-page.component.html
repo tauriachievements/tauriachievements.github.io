@@ -9,7 +9,7 @@
 
   @if (!isLoading() && loadError()) {
     <div class="compare-feedback error">
-      <h2>Could not load players</h2>
+      <h2 class="section-title">Could not load players</h2>
       <p>{{ loadError() }}</p>
       <button type="button" class="feedback-action" (click)="retryLoad()">Try again</button>
     </div>

@@ -103,14 +103,14 @@
   width: max-content;
   max-width: min(420px, calc(100vw - 16px));
   padding: 3px 5px;
-  border: 1px solid #9f9f9f;
-  border-radius: 0;
-  background: #2b2b2b;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-raised;
   box-shadow: none;
-  color: #fff;
+  color: $text-primary;
   font-family: Arial, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 400;
+  font-size: $size-xs;
+  font-weight: $weight-regular;
   line-height: 1.25;
   pointer-events: none;
   white-space: pre-wrap;
@@ -214,9 +214,9 @@
   gap: 1px;
 
   &:focus-visible {
-    outline: 2px solid rgba(247, 181, 0, 0.6);
+    outline: 2px solid rgba($gold, .6);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: $radius-control;
   }
 }
 
@@ -224,7 +224,7 @@
   width: 12px;
   height: 12px;
   fill: none;
-  stroke: #f7b500;
+  stroke: $gold;
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -242,7 +242,7 @@
   padding: 2px 12px 14px 46px;
   text-align: left;
   color: inherit;
-  font-weight: 400;
+  font-weight: $weight-regular;
 }
 
 .player-details-wide {
@@ -255,25 +255,25 @@
   gap: 10px 16px;
   margin: 0;
   padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid $hairline;
 
   dt {
-    color: #9a9fab;
+    color: $text-muted;
     font-size: $size-xs;
-    font-weight: 700;
+    font-weight: $weight-bold;
   }
 
   dd {
     margin: 2px 0 0;
-    color: #eceef3;
-    font-size: 0.85rem;
-    font-weight: 600;
+    color: $text-primary;
+    font-size: $size-sm;
+    font-weight: $weight-bold;
     overflow-wrap: anywhere;
   }
 
   .metric-delta {
     margin-left: 4px;
-    font-size: 0.75rem;
+    font-size: $size-xs;
     white-space: nowrap;
   }
 }

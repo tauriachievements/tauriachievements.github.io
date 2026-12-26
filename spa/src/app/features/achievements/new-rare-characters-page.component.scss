@@ -1,6 +1,9 @@
 @use '../../shared/tables' as *;
 @use '../../shared/tokens' as *;
 
+$new-rare: #1eff00;
+$new-rare-hover: #a8ff9b;
+
 :host {
   display: block;
 }
@@ -10,8 +13,8 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 46px 20px 24px;
-  background-color: #050505;
-  color: #e0e0e0;
+  background-color: $surface-page;
+  color: $text-primary;
   font-family: 'Arial', sans-serif;
   position: relative;
   z-index: 1;
@@ -29,7 +32,7 @@
   p {
     margin: 5px 0 0;
     color: $text-secondary;
-    font-size: 0.88rem;
+    font-size: $size-md;
   }
 }
 
@@ -44,24 +47,14 @@
   gap: 12px;
   text-align: center;
 
-  h2 {
-    color: #fff;
-    font-size: 1.2rem;
-    letter-spacing: 0.2px;
-  }
-
   p {
     max-width: 560px;
-    color: #bdbdc6;
+    color: $text-secondary;
     line-height: 1.6;
   }
 
   &.error {
-    border-color: rgba(255, 120, 120, 0.24);
-
-    h2 {
-      color: #ffd2d2;
-    }
+    border-color: rgba($bad, .34);
   }
 
   &.empty {
@@ -71,7 +64,6 @@
 
     h2 {
       margin: 14px 0 0;
-      font-size: 1.05rem;
     }
 
     p {
@@ -101,12 +93,12 @@
 .empty-state-status {
   margin-top: 14px;
   padding: 4px 9px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid $hairline;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.035);
+  background: $surface-raised;
   color: $text-secondary;
   font-size: $size-xs;
-  font-weight: 700;
+  font-weight: $weight-bold;
 }
 
 .feedback-action {
@@ -115,7 +107,7 @@
   border-radius: $radius-control;
   background: $surface-raised;
   color: $text-primary;
-  font-weight: 600;
+  font-weight: $weight-bold;
   cursor: pointer;
   transition: border-color var(--dur-fast) ease;
 
@@ -175,13 +167,13 @@
 
     &:nth-child(7) {
       text-align: center;
-      font-weight: 700;
+      font-weight: $weight-bold;
     }
 
     &:first-child {
-      font-weight: 700;
-      color: #999;
-      font-size: 0.85rem;
+      font-weight: $weight-bold;
+      color: $text-muted;
+      font-size: $size-md;
     }
   }
 }
@@ -196,8 +188,8 @@
 .icon {
   width: 20px;
   height: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 3px;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
   display: inline-block;
   vertical-align: middle;
   flex-shrink: 0;
@@ -221,16 +213,16 @@
   display: inline-block;
   padding-bottom: 1px;
   isolation: isolate;
-  font-weight: 800;
+  font-weight: $weight-special-name;
   text-decoration: none;
 }
 
 .player-name--new-rare {
-  color: #1eff00;
+  color: $new-rare;
   text-shadow:
     0 1px 2px rgba(0, 0, 0, 0.68),
-    0 0 8px rgba(30, 255, 0, 0.76),
-    0 0 16px rgba(30, 255, 0, 0.38),
+    0 0 8px rgba($new-rare, .76),
+    0 0 16px rgba($new-rare, .38),
     0 0 24px rgba(112, 255, 82, 0.2);
 
   &::after {
@@ -241,32 +233,32 @@
     bottom: -2px;
     height: 3px;
     border-radius: 999px;
-    background: linear-gradient(90deg, rgba(180, 255, 150, 0.2), rgba(30, 255, 0, 0.96), rgba(12, 176, 0, 0.46));
+    background: linear-gradient(90deg, rgba(180, 255, 150, 0.2), rgba($new-rare, .96), rgba(12, 176, 0, 0.46));
     box-shadow:
-      0 0 10px rgba(30, 255, 0, 0.42),
-      0 0 18px rgba(30, 255, 0, 0.2);
+      0 0 10px rgba($new-rare, .42),
+      0 0 18px rgba($new-rare, .2);
     pointer-events: none;
   }
 
   &.clickable:hover {
-    color: #a8ff9b;
+    color: $new-rare-hover;
     text-decoration: none;
     text-shadow:
       0 1px 2px rgba(0, 0, 0, 0.7),
       0 0 10px rgba(76, 255, 52, 0.82),
-      0 0 20px rgba(30, 255, 0, 0.48);
+      0 0 20px rgba($new-rare, .48);
   }
 }
 
 .guild-name {
-  color: #e0e0e0;
+  color: $text-primary;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   text-decoration: none;
 
   &.clickable:hover {
-    color: #ffd700;
+    color: $gold;
     text-decoration: underline;
-    text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+    text-shadow: 0 0 8px rgba($gold, .5);
   }
 }
 
@@ -282,18 +274,17 @@
   max-width: 100%;
   padding: 3px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(30, 255, 0, 0.24);
-  background: rgba(30, 255, 0, 0.08);
-  color: #c8ffc0;
-  font-size: 0.76rem;
-  font-weight: 700;
+  border: 1px solid rgba($new-rare, .24);
+  background: rgba($new-rare, .08);
+  color: $good;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
   line-height: 1.25;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .achievement-points {
-  color: #ffd700;
-  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  color: $gold;
+  text-shadow: 0 0 10px rgba($gold, .3);
 }
 
 @media (max-width: 768px) {
@@ -331,7 +322,7 @@
   .wow-table th,
   .wow-table td {
     padding-inline: 12px;
-    font-size: 0.78rem;
+    font-size: $size-xs;
   }
 
   .wow-table th:nth-child(1),
@@ -354,9 +345,6 @@
     display: none;
   }
 
-  .rare-find-chip {
-    font-size: $size-xs;
-  }
 }
 
 app-skeleton { --skeleton-width: 850px; }

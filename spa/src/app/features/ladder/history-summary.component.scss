@@ -43,19 +43,19 @@
   width: 100%;
   min-height: 44px;
   margin-top: 8px;
-  border: 1px solid rgba(247, 181, 0, 0.3);
-  border-radius: 8px;
-  background: rgba(247, 181, 0, 0.08);
-  color: #ffd700;
+  border: 1px solid rgba($gold, .3);
+  border-radius: $radius-card;
+  background: rgba($gold, .08);
+  color: $gold;
   cursor: pointer;
   font: inherit;
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-size: $size-md;
+  font-weight: $weight-bold;
 
   &:hover,
   &:focus-visible {
-    border-color: #f7b500;
-    background: rgba(247, 181, 0, 0.16);
+    border-color: $gold;
+    background: rgba($gold, .16);
     outline: none;
   }
 }
@@ -74,7 +74,7 @@
   text-decoration: none;
 
   &:hover .history-player-name {
-    color: #ffd566;
+    color: $gold;
   }
 }
 
@@ -86,50 +86,50 @@
 
 .history-player-name,
 .history-primary {
-  color: #f3f3f6;
-  font-weight: 700;
+  color: $text-primary;
+  font-weight: $weight-bold;
 }
 
 .history-player-name {
-  font-size: 0.82rem;
+  font-size: $size-sm;
   overflow-wrap: anywhere;
 }
 
 .history-icon {
   width: 16px;
   height: 16px;
-  border-radius: 4px;
+  border-radius: $radius-control;
   object-fit: cover;
   flex-shrink: 0;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 1px $hairline;
 }
 
 .history-player-guild,
 .history-secondary {
-  color: #aeb4c2;
+  color: $text-muted;
   font-size: $size-xs;
 }
 
 .history-primary {
   display: block;
-  font-size: 0.84rem;
+  font-size: $size-md;
 
   &.positive {
-    color: #8ce89b;
+    color: $good;
   }
 
   &.negative {
-    color: #ff9a9a;
+    color: $bad;
   }
 
   &.neutral {
-    color: #d4d8e2;
+    color: $text-secondary;
   }
 }
 
 .history-empty {
-  color: #9fa6b4;
-  font-size: 0.88rem;
+  color: $text-muted;
+  font-size: $size-md;
 }
 
 @media (max-width: 1200px) {

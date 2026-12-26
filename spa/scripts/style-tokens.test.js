@@ -11,8 +11,11 @@ const ARTWORK = [
   "app/core/update-bar.christmas.scss",
   "app/shared/guild-badge.component.scss",
 ];
-const MOVED_SECTIONS = ["app/features/mythic-plus", "app/features/pvp", "app/features/raids"];
-const OWN_LOOK = ["app/features/raids/raid-race-page"];
+const OWN_LOOK = [
+  "app/features/christmas-giveaway/",
+  "app/features/hall-of-fame/ap-chest-looters-page",
+  "app/features/raids/raid-race-page",
+];
 const SURFACES = ["surface-page", "surface-card", "surface-raised", "surface-hover"];
 const TEXT_COLORS = ["text-primary", "text-secondary", "text-muted", "gold", "good", "bad"];
 const MIN_TEXT_CONTRAST = 4.5;
@@ -48,12 +51,10 @@ function sharedStylesheets() {
   );
 }
 
-const movedFiles = (extension) =>
-  MOVED_SECTIONS
-    .flatMap((folder) => filesUnder(folder, extension))
-    .filter((file) => !OWN_LOOK.some((look) => file.startsWith(look)));
-const movedStylesheets = () => movedFiles(".scss");
-const tokenStylesheets = () => [...sharedStylesheets(), ...movedStylesheets()];
+const pageFiles = (extension) =>
+  filesUnder("app/features", extension).filter((file) => !OWN_LOOK.some((look) => file.startsWith(look)));
+const pageStylesheets = () => pageFiles(".scss");
+const tokenStylesheets = () => [...sharedStylesheets(), ...pageStylesheets()];
 
 function offences(property, isAllowed, files = tokenStylesheets()) {
   return files.flatMap((file) =>
@@ -76,14 +77,14 @@ test("every text colour keeps 4.5:1 contrast on every surface", () => {
   assert.ok(contrast(token("gold"), token("gold-surface")) >= MIN_TEXT_CONTRAST);
 });
 
-test("the shared stylesheets and the moved sections take text sizes and weights from the tokens", () => {
+test("the shared and page stylesheets take text sizes and weights from the tokens", () => {
   const isRelative = (value) => /^[\d.]+em$/.test(value) || value === "inherit";
   const isToken = (value) => /^\$size-[\w]+$/.test(value) || /^clamp\(\$size-[^;]+, \$size-\w+\)$/.test(value);
   assert.deepEqual(offences("font-size", (value) => isToken(value) || isRelative(value)), []);
   assert.deepEqual(offences("font-weight", (value) => value.startsWith("$weight-") || value === "inherit"), []);
 });
 
-test("the shared stylesheets and the moved sections take corner radii from the tokens, apart from pills, circles and hairline corners", () => {
+test("the shared and page stylesheets take corner radii from the tokens, apart from pills, circles and hairline corners", () => {
   const isAllowed = (value) => pixels(value).every((amount) => amount <= MAX_NUDGE_PX || amount === 999);
   assert.deepEqual(offences("border-radius", isAllowed), []);
 });
@@ -93,7 +94,7 @@ test("the shared stylesheets take spacing from the tokens, apart from nudges of 
   assert.deepEqual(offences("(?:padding|margin|gap|row-gap|column-gap)(?:-[a-z]+)?", isAllowed, sharedStylesheets()), []);
 });
 
-test("a colour in the shared stylesheets and the moved sections is a token or has a name", () => {
+test("a colour in the shared and page stylesheets is a token or has a name", () => {
   const unnamed = tokenStylesheets().flatMap((file) =>
     read(file)
       .split(/\r?\n/)
@@ -105,7 +106,7 @@ test("a colour in the shared stylesheets and the moved sections is a token or ha
 });
 
 const GREY_SPREAD = 16;
-const MATCHES_AN_IMAGE = ["$screenshot-backdrop"];
+const MATCHES_AN_IMAGE_OR_BRAND = ["$screenshot-backdrop", "$discord-text"];
 
 function isNearGrey(hex) {
   const digits = hex.length < 6 ? [...hex.slice(0, 3)].map((digit) => digit + digit) : hex.slice(0, 6).match(/../g);
@@ -113,11 +114,11 @@ function isNearGrey(hex) {
   return Math.max(...channels) - Math.min(...channels) <= GREY_SPREAD;
 }
 
-test("a moved section has no grey of its own, not even a named one", () => {
-  const greys = movedStylesheets().flatMap((file) =>
+test("a page has no grey of its own, not even a named one", () => {
+  const greys = pageStylesheets().flatMap((file) =>
     read(file)
       .split(/\r?\n/)
-      .filter((line) => !MATCHES_AN_IMAGE.some((name) => line.startsWith(name)))
+      .filter((line) => !MATCHES_AN_IMAGE_OR_BRAND.some((name) => line.startsWith(name)))
       .filter((line) =>
         /rgba\(255,\s*255,\s*255/.test(line)
         || [...line.matchAll(/#(?!000\b)([0-9a-f]{3,8})\b/gi)].some(([, hex]) => isNearGrey(hex)))
@@ -190,12 +191,14 @@ test("a visible title names a character, guild, boss or log, never the page", ()
   assert.deepEqual(pageNames, []);
 });
 
-test("one shared rule draws the section headings of the shared charts and the moved sections", () => {
+const PROMO_PAGE = "app/features/mythic-plus/legion-key-history-page.component";
+
+test("one shared rule draws every section heading", () => {
   const rule = rules(read("scss/styles.scss")).find(({ selector }) => selector === ".section-title");
   assert.match(rule?.own ?? "", /font-size: \$size-lg;/);
 
-  const ownLook = [...filesUnder("app/shared", ".html"), ...movedFiles(".html")]
-    .filter((file) => !OWN_TITLE_LOOK.includes(file))
+  const ownLook = [...filesUnder("app/shared", ".html"), ...pageFiles(".html")]
+    .filter((file) => file !== `${PROMO_PAGE}.html`)
     .flatMap((file) =>
       [...read(file).matchAll(/<h2\b[^>]*>/g)]
         .filter(([tag]) => !/class="(section-title|page-title|page-name|visually-hidden)"/.test(tag))
@@ -204,7 +207,7 @@ test("one shared rule draws the section headings of the shared charts and the mo
   assert.deepEqual(ownLook, []);
 
   const restyled = tokenStylesheets()
-    .filter((file) => !OWN_TITLE_LOOK.includes(file.replace(/\.scss$/, ".html")))
+    .filter((file) => file !== `${PROMO_PAGE}.scss`)
     .flatMap((file) =>
       rules(read(file))
         .filter(({ selector, own }) => /(^|[\s,])h2$/.test(selector) && /(?:^|[\s;])(?:color|font(?:-\w+)?|line-height):/.test(own))

@@ -10,7 +10,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 46px 20px 24px;
-  color: #e0e0e0;
+  color: $text-primary;
 }
 
 .guild-presence-filters,
@@ -68,11 +68,11 @@
   min-height: 38px;
   padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: #d7dce6;
-  font-size: 0.8rem;
-  font-weight: 700;
+  border: 1px solid $hairline;
+  background: $surface-raised;
+  color: $text-primary;
+  font-size: $size-sm;
+  font-weight: $weight-bold;
   letter-spacing: 0.15px;
   white-space: nowrap;
 }
@@ -84,15 +84,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: #d9d9de;
+  color: $text-primary;
 
   &.info {
-    border-color: rgba(247, 181, 0, 0.18);
+    border-color: rgba($gold, .18);
   }
 
   &.warning {
-    border-color: rgba(255, 120, 120, 0.24);
-    color: #f3d4d4;
+    border-color: rgba($bad, .34);
+    color: $bad;
   }
 }
 
@@ -103,7 +103,7 @@
   border-radius: $radius-control;
   background: $surface-raised;
   color: $text-primary;
-  font-weight: 600;
+  font-weight: $weight-bold;
   cursor: pointer;
   transition: border-color var(--dur-fast) ease;
 
@@ -123,24 +123,14 @@
   gap: 12px;
   text-align: center;
 
-  h2 {
-    color: #fff;
-    font-size: 1.2rem;
-    letter-spacing: 0.2px;
-  }
-
   p {
     max-width: 520px;
-    color: #bdbdc6;
+    color: $text-secondary;
     line-height: 1.6;
   }
 
   &.error {
-    border-color: rgba(255, 120, 120, 0.24);
-
-    h2 {
-      color: #ffd2d2;
-    }
+    border-color: rgba($bad, .34);
   }
 }
 
@@ -156,11 +146,6 @@
 
 .guild-presence-panel-header {
   margin-bottom: 12px;
-
-  h2 {
-    color: #f4f4f7;
-    font-size: 1rem;
-  }
 }
 
 .guild-presence-table-wrap {
@@ -215,7 +200,7 @@
   overflow-wrap: anywhere;
 
   &:hover {
-    color: #ffd566;
+    color: $gold;
   }
 }
 
@@ -233,8 +218,8 @@
 }
 
 .guild-presence-empty {
-  color: #9fa6b4;
-  font-size: 0.88rem;
+  color: $text-muted;
+  font-size: $size-md;
 }
 
 @media (max-width: 768px) {
