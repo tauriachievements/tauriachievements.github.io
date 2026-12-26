@@ -2,7 +2,6 @@
 
 $gold: #f7b500;
 $line: #303030;
-$muted: #999;
 $panel: #191919;
 $holly: #c8102e;
 
@@ -36,7 +35,7 @@ $holly: #c8102e;
 
 .eyebrow { margin: 0; color: $gold; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 
-.intro { margin: 0; color: $muted; font-size: .9rem; }
+.intro { margin: 0; color: $text-muted; font-size: .9rem; }
 
 .giveaway-card {
   overflow: clip;
@@ -77,7 +76,7 @@ $holly: #c8102e;
   .rank-button { border-color: $gold; background: $gold; color: #1a1300; }
 }
 
-.pick-count { flex: 1; margin: 0; color: $muted; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.pick-count { flex: 1; margin: 0; color: $text-muted; font-size: .82rem; font-variant-numeric: tabular-nums; }
 
 .table-scroll { @include table-scroll; }
 
@@ -98,7 +97,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 th {
   background: #141414;
-  color: #888;
+  color: $text-muted;
   font-size: .7rem;
   font-weight: 700;
   letter-spacing: .04em;
@@ -187,16 +186,16 @@ td.number {
   vertical-align: -1px;
 }
 
-.no-value { color: #666; }
+.no-value { color: $text-muted; }
 
-.missing-note { color: $muted; font-size: .8rem; font-style: italic; }
+.missing-note { color: $text-muted; font-size: .8rem; font-style: italic; }
 
 .footnote,
 .empty {
   margin: 0;
   padding: 12px 18px;
   border-top: 1px solid #292929;
-  color: $muted;
+  color: $text-muted;
   font-size: .76rem;
 }
 

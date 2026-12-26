@@ -902,6 +902,10 @@ nothing in the browser. Adding or changing one is an architectural decision.
   may not. A size that follows its text, such as a symbol's, is in `em`.
 - `OWN_LOOK` lists the pages with a look of their own: AP Chest Looters, the Christmas giveaway
   and the raid race pages.
+- No page, those included, has grey text darker than `$text-muted`, or text in a translucent
+  colour: it falls under 4.5:1. Text that should look quieter than its neighbours gets
+  `$weight-regular` or a smaller size. The style test checks each `color`, and leaves out only the
+  dungeon names in AP Chest Looters' backdrop. It doesn't see text dimmed with `opacity`.
 - To replace a literal, pick the token by its role, not by the closest value: a dark grey is a
   surface as a fill, `$hairline` as a border and `$text-muted` as text. A line inside a chart is
   `rgba($text-primary, .25)`, because `$hairline` is too faint there. A green or red that marks
