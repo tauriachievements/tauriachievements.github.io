@@ -22,7 +22,7 @@
   .summary { display: flex; flex: 1 1 560px; flex-wrap: wrap; gap: 6px; }
   @include summary-tiles-in-card;
   .summary > div { flex: 1 1 auto; padding: 5px 10px; }
-  .summary dd { margin: 0; font-size: 1.05rem; line-height: 1.25; }
+  .summary dd { margin: 0; font-size: $size-lg; line-height: 1.25; }
   .summary-note { font-size: $size-xs; }
 }
 
@@ -34,23 +34,23 @@
   place-items: center;
   border: 1px solid $hairline;
   border-radius: 50%;
-  background: #0b0b0b;
+  background: $surface-page;
 
   img { width: 42px; height: 42px; }
 }
 
 .character-heading { min-width: 0; flex: 0 1 auto; }
-.eyebrow { margin: 0; color: #bdbdbd; font-size: $size-xs; font-weight: 700; }
+.eyebrow { margin: 0; color: $text-secondary; font-size: $size-xs; font-weight: $weight-bold; }
 
 .character-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 10px;
   margin: 0;
-  color: #bdbdbd;
-  font-size: .82rem;
+  color: $text-secondary;
+  font-size: $size-sm;
 
-  a { color: $gold; font-weight: 600; text-decoration: none; }
+  a { color: $gold; font-weight: $weight-bold; text-decoration: none; }
   a:hover { text-decoration: underline; }
 }
 
@@ -60,9 +60,9 @@
 .bosses-section .section-header { align-items: center; }
 .section-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .comparison-select { flex: none; }
-.class-switch img { width: 16px; height: 16px; border-radius: 3px; }
+.class-switch img { width: 16px; height: 16px; border-radius: $radius-control; }
 .class-switch { flex-wrap: wrap; margin-top: 6px; }
-.class-switch .earlier { color: $raid-muted; font-weight: 500; }
+.class-switch .earlier { color: $text-muted; font-weight: $weight-regular; }
 
 .boss-cell { display: inline-flex; align-items: center; gap: 10px; }
 .boss-cell img { @include boss-portrait(30px); }
@@ -70,8 +70,8 @@ td a.boss-cell:hover { text-decoration: none; }
 td a.boss-cell:hover .strong { text-decoration: underline; }
 .spec-cell { display: inline-flex; align-items: center; gap: 6px; }
 .rank-cell { white-space: nowrap; }
-tr.alive td { color: $raid-muted; }
-td a.log-link { color: $gold; font-size: .8rem; font-weight: 600; }
+tr.alive td { color: $text-muted; }
+td a.log-link { color: $gold; font-size: $size-sm; font-weight: $weight-bold; }
 
 .bosses-table .num { text-align: center; }
 .progress-cell { width: 220px; text-align: center; }
@@ -79,7 +79,7 @@ td a.log-link { color: $gold; font-size: .8rem; font-weight: 600; }
 .record-cell { width: 1%; }
 .toggle-cell { width: 1%; text-align: right; }
 
-.record-check { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; white-space: nowrap; }
+.record-check { display: inline-flex; align-items: center; gap: 8px; font-size: $size-sm; white-space: nowrap; }
 .record-pill { @include change-pill; }
 
 .detail-toggle {
@@ -89,16 +89,16 @@ td a.log-link { color: $gold; font-size: .8rem; font-weight: 600; }
   height: 30px;
   place-items: center;
   border: 1px solid $hairline;
-  border-radius: 6px;
-  background: #111;
+  border-radius: $radius-control;
+  background: $surface-card;
   color: $gold;
   font: inherit;
-  font-size: .85rem;
+  font-size: $size-md;
   cursor: pointer;
 
-  &[aria-expanded="true"] { background: #2e2716; }
+  &[aria-expanded="true"] { background: $gold-surface; }
   &[aria-expanded="true"] .chevron { transform: rotate(180deg); }
-  &:hover { border-color: rgba(247, 181, 0, .4); }
+  &:hover { border-color: rgba($gold, .4); }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
@@ -115,12 +115,12 @@ tbody tr.boss-detail:hover td { background: $surface-card; }
   justify-content: space-between;
   gap: 4px 16px;
   margin-top: 8px;
-  color: $raid-muted;
-  font-size: .8rem;
+  color: $text-muted;
+  font-size: $size-sm;
   line-height: 1.5;
 
   p { margin: 0; }
-  strong { color: #fff; }
+  strong { color: $text-primary; }
 }
 
 .prediction-note { flex-basis: 100%; }

@@ -40,7 +40,7 @@
   cursor: pointer;
 
   svg { width: 15px; height: 15px; }
-  .info-disc { fill: #bdbdbd; }
+  .info-disc { fill: $text-secondary; }
   .info-mark { fill: $surface-card; }
 
   &:hover .info-disc, &[aria-expanded='true'] .info-disc { fill: $gold; }
@@ -50,14 +50,13 @@
 .score-help {
   @include card;
   padding: 16px 18px 18px;
-  color: #cfcfcf;
-  font-size: .88rem;
+  color: $text-secondary;
+  font-size: $size-md;
   line-height: 1.55;
 
-  h2 { margin: 0; color: #fff; font-size: 1.05rem; }
-  h3 { margin: 14px 0 6px; color: #fff; font-size: .92rem; }
+  h3 { margin: 14px 0 6px; color: $text-primary; font-size: $size-md; }
   p { margin: 0 0 8px; }
-  .muted { color: $raid-muted; font-size: .8rem; }
+  .muted { color: $text-muted; font-size: $size-sm; }
 }
 
 .help-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
@@ -69,12 +68,12 @@
   border: 1px solid $hairline;
   border-radius: $radius-control;
   background: $surface-raised;
-  color: #bdbdbd;
-  font-size: 1.2rem;
+  color: $text-secondary;
+  font-size: $size-xl;
   line-height: 1;
   cursor: pointer;
 
-  &:hover { border-color: rgba(247, 181, 0, .45); color: #fff; }
+  &:hover { border-color: rgba($gold, .45); color: $text-primary; }
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
@@ -87,13 +86,13 @@
 
   ol { display: grid; gap: 3px; margin: 0 0 10px; padding: 0; list-style: none; }
   li { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; }
-  li span:first-child { color: $raid-muted; }
-  strong { color: #fff; }
+  li span:first-child { color: $text-muted; }
+  strong { color: $text-primary; }
   p:last-child { margin-bottom: 0; }
 }
 
-.help-label { color: #bdbdbd; font-size: .8rem; }
-.help-math { color: #e0e0e0; }
+.help-label { color: $text-secondary; font-size: $size-sm; }
+.help-math { color: $text-primary; }
 
 .help-tops h3 { margin-top: 0; }
 
@@ -105,12 +104,12 @@
   list-style: none;
 
   li { display: flex; min-width: 0; align-items: center; gap: 9px; padding: 5px 8px; border-radius: $radius-control; background: $surface-raised; }
-  img { @include boss-portrait(26px); border-radius: 5px; }
+  img { @include boss-portrait(26px); border-radius: $radius-control; }
 }
 
-.top-boss { min-width: 0; flex: 1; overflow: hidden; color: #e0e0e0; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.top-boss { min-width: 0; flex: 1; overflow: hidden; color: $text-primary; font-weight: $weight-bold; text-overflow: ellipsis; white-space: nowrap; }
 .top-value { display: inline-flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.top-value strong { color: #fff; }
+.top-value strong { color: $text-primary; }
 
 table { table-layout: fixed; }
 td { overflow: hidden; text-overflow: ellipsis; }
@@ -122,12 +121,12 @@ th.col-bosses { width: 110px; }
 th.col-ilvl { width: 120px; }
 th.col-traits { width: 90px; }
 
-td.rank { font-weight: 700; }
+td.rank { font-weight: $weight-bold; }
 .race-icon { border-radius: 50%; }
 
 .character-line { display: flex; min-width: 0; align-items: baseline; }
 .character-line .character-name { flex: none; }
-td.score { font-size: .95rem; }
+td.score { font-size: $size-lg; }
 
 .with-changes .rank-cell {
   display: grid;
@@ -136,7 +135,7 @@ td.score { font-size: .95rem; }
   column-gap: 6px;
 }
 
-@include scan-change-marks($raid-muted);
+@include scan-change-marks($text-muted);
 
 .with-changes .score-cell {
   display: inline-grid;
@@ -149,7 +148,7 @@ td.score { font-size: .95rem; }
 .value-change { justify-self: start; }
 .value-change:not(.up) { opacity: .5; }
 
-td.guild { font-weight: 600; }
+td.guild { font-weight: $weight-bold; }
 .guild-label { position: relative; }
 .guild-label app-guild-badge { position: absolute; top: 50%; left: 100%; margin: 0 0 0 6px; translate: 0 -50%; }
 
@@ -188,9 +187,7 @@ td.guild { font-weight: 600; }
   th.col-score { width: 84px; }
   th.col-bosses { width: 64px; }
   .with-changes .rank-cell { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-  .rank-move { font-size: $size-xs; line-height: 1; }
-  .rank-new { font-size: $size-xs; line-height: 1; }
-  .value-change { font-size: $size-xs; }
+  .rank-move, .rank-new { line-height: 1; }
   .filter-slot { flex: 1 1 28%; }
   .search { order: 1; width: auto; flex: 1 1 60%; }
   .filter-reset { order: 2; }

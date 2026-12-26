@@ -46,7 +46,7 @@
     @if (difficulty(); as diff) {
       <section class="section" aria-labelledby="guild-bosses-title">
         <header class="section-header">
-          <h2 id="guild-bosses-title">Bosses <span class="difficulty-text" [class]="diff.slug">{{ diff.name }}</span></h2>
+          <h2 class="section-title" id="guild-bosses-title">Bosses <span class="difficulty-text" [class]="diff.slug">{{ diff.name }}</span></h2>
           <p>The guild's first and fastest kill of each boss.</p>
         </header>
 
@@ -92,7 +92,7 @@
 
     <section class="section" aria-labelledby="guild-history-title" #historySection>
       <header class="section-header">
-        <h2 id="guild-history-title">Kill history</h2>
+        <h2 class="section-title" id="guild-history-title">Kill history</h2>
         <p>Every kill on this difficulty by raid week, from one Wednesday reset to the next, latest first.</p>
       </header>
 

@@ -88,7 +88,7 @@
 
       <section class="section" aria-labelledby="trait-curve-title">
         <div class="section-header">
-          <h2 id="trait-curve-title">Same item level, more traits</h2>
+          <h2 class="section-title" id="trait-curve-title">Same item level, more traits</h2>
           <p>
             Each bar is the average kill against its spec's median on that boss@if (rate()) {, with item level evened out}. Above the line beats the median.
           </p>
@@ -132,7 +132,7 @@
 
       <section class="section" aria-labelledby="trait-grid-title">
         <div class="section-header">
-          <h2 id="trait-grid-title">Item level against traits</h2>
+          <h2 class="section-title" id="trait-grid-title">Item level against traits</h2>
           <p>Read a column to compare players with the same item level. Each square is the average kill against its spec's median; faded ones have fewer than {{ minCellSamples }} kills.</p>
         </div>
         <div class="table-scroll grid-scroll">
@@ -178,7 +178,7 @@
 
       <section class="section" aria-labelledby="trait-twins-title">
         <div class="section-header">
-          <h2 id="trait-twins-title">Gear twins</h2>
+          <h2 class="section-title" id="trait-twins-title">Gear twins</h2>
           <p>Two players of one spec in the same kill, item levels at most {{ twinItemLevelGap }} apart, traits at least {{ twinTraitGap }} apart.</p>
         </div>
         @if (twins().length) {
@@ -229,7 +229,7 @@
         @if (!spec()) {
           <section class="section" aria-labelledby="trait-specs-title">
             <div class="section-header">
-              <h2 id="trait-specs-title">Specs by traits</h2>
+              <h2 class="section-title" id="trait-specs-title">Specs by traits</h2>
             </div>
             <div class="table-scroll">
               <table>
@@ -265,7 +265,7 @@
 
         <section class="section" aria-labelledby="trait-leaders-title">
           <div class="section-header">
-            <h2 id="trait-leaders-title">Most traits</h2>
+            <h2 class="section-title" id="trait-leaders-title">Most traits</h2>
           </div>
           <div class="table-scroll">
             <table>

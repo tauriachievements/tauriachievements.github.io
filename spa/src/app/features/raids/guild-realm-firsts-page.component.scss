@@ -1,6 +1,9 @@
 @use '../../shared/tables' as *;
 @use '../../shared/tokens' as *;
 
+$upcoming: #8dccff;
+$unclaimed: #ffc16f;
+
 :host {
   display: block;
 }
@@ -10,7 +13,7 @@
   max-width: 1260px;
   margin: 0 auto;
   padding: 42px 16px 20px;
-  color: #e0e0e0;
+  color: $text-primary;
 }
 
 .realm-firsts-feedback,
@@ -29,23 +32,14 @@
   text-align: center;
 }
 
-.realm-firsts-feedback h2 {
-  color: #fff;
-  font-size: 1.2rem;
-}
-
 .realm-firsts-feedback p {
   max-width: 520px;
-  color: #bdbdc6;
+  color: $text-secondary;
   line-height: 1.6;
 }
 
 .realm-firsts-feedback.error {
-  border-color: rgba(255, 120, 120, 0.24);
-}
-
-.realm-firsts-feedback.error h2 {
-  color: #ffd2d2;
+  border-color: rgba($bad, .34);
 }
 
 .feedback-action {
@@ -54,7 +48,7 @@
   border-radius: $radius-control;
   background: $surface-raised;
   color: $text-primary;
-  font-weight: 700;
+  font-weight: $weight-bold;
   cursor: pointer;
   transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
@@ -137,8 +131,8 @@
 
 .realm-firsts-table tbody th {
   width: 30.5%;
-  color: #e0e0e0;
-  font-weight: 700;
+  color: $text-primary;
+  font-weight: $weight-bold;
   white-space: nowrap;
 }
 
@@ -169,7 +163,7 @@
 
 .achievement-name {
   display: inline-block;
-  font-weight: 700;
+  font-weight: $weight-bold;
   overflow-wrap: anywhere;
   white-space: normal;
 }
@@ -180,8 +174,8 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  color: #eeeeef;
-  font-weight: 400;
+  color: $text-primary;
+  font-weight: $weight-regular;
   line-height: 1.25;
   text-decoration: none;
   max-width: 100%;
@@ -203,15 +197,15 @@
 }
 
 .realm-cell.is-upcoming .guild-name {
-  border-color: rgba(104, 181, 255, 0.42);
-  background: rgba(49, 118, 181, 0.16);
-  color: #8dccff;
+  border-color: rgba($upcoming, .4);
+  background: rgba($upcoming, .1);
+  color: $upcoming;
 }
 
 .realm-cell.is-unclaimed .guild-name {
-  border-color: rgba(255, 174, 76, 0.42);
-  background: rgba(184, 105, 28, 0.16);
-  color: #ffc16f;
+  border-color: rgba($unclaimed, .4);
+  background: rgba($unclaimed, .1);
+  color: $unclaimed;
 }
 
 .guild-emote {
@@ -229,15 +223,15 @@
 }
 
 .guild-video-link {
-  color: #ffdd79;
-  text-shadow: 0 0 10px rgba(247, 181, 0, 0.26);
+  color: $gold;
+  text-shadow: 0 0 10px rgba($gold, .26);
   transition: color var(--dur-fast) ease, text-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
 
 .guild-video-link:hover {
-  color: #fff1bd;
+  color: $text-primary;
   text-decoration: underline;
-  text-shadow: 0 0 14px rgba(247, 181, 0, 0.46);
+  text-shadow: 0 0 14px rgba($gold, .46);
 }
 
 .guild-video-link:active {
@@ -245,12 +239,12 @@
 }
 
 .realm-firsts-table td.is-empty {
-  color: #6f7582;
+  color: $text-muted;
 }
 
 .missing-winner {
-  color: #727987;
-  font-weight: 700;
+  color: $text-muted;
+  font-weight: $weight-bold;
 }
 
 .realm-firsts-mobile-list {
@@ -285,8 +279,8 @@
     gap: 10px;
     margin-top: 8px;
     padding: 14px 12px 8px;
-    color: #d0b46b;
-    font-size: 0.78rem;
+    color: $gold;
+    font-size: $size-xs;
     font-weight: $weight-bold;
   }
 
@@ -320,7 +314,7 @@
     height: 34px;
     flex: 0 0 auto;
     overflow: hidden;
-    border-radius: 3px;
+    border-radius: $radius-control;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
   }
 
@@ -333,13 +327,8 @@
     transform-origin: center;
   }
 
-  .mobile-achievement-name {
+  .mobile-achievement-header .section-title {
     min-width: 0;
-    margin: 0;
-    color: #f1f1f3;
-    font-size: 0.98rem;
-    font-weight: 800;
-    line-height: 1.28;
     overflow-wrap: anywhere;
   }
 
@@ -362,7 +351,7 @@
   }
 
   .mobile-realm-label {
-    color: #d0b46b;
+    color: $text-muted;
     font-size: $size-xs;
     font-weight: $weight-bold;
     line-height: 1.1;
@@ -376,9 +365,9 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 5px;
-    color: #eeeeef;
-    font-size: 0.92rem;
-    font-weight: 700;
+    color: $text-primary;
+    font-size: $size-md;
+    font-weight: $weight-bold;
     line-height: 1.25;
     text-decoration: none;
     overflow-wrap: anywhere;
@@ -401,29 +390,29 @@
   }
 
   .mobile-realm-result.is-upcoming .mobile-guild-name {
-    border-color: rgba(104, 181, 255, 0.42);
-    background: rgba(49, 118, 181, 0.16);
-    color: #8dccff;
+    border-color: rgba($upcoming, .4);
+    background: rgba($upcoming, .1);
+    color: $upcoming;
   }
 
   .mobile-realm-result.is-unclaimed .mobile-guild-name {
-    border-color: rgba(255, 174, 76, 0.42);
-    background: rgba(184, 105, 28, 0.16);
-    color: #ffc16f;
+    border-color: rgba($unclaimed, .4);
+    background: rgba($unclaimed, .1);
+    color: $unclaimed;
   }
 
   .mobile-guild-link {
     padding-block: 7px;
     margin-block: -7px;
-    color: #ffdd79;
-    text-shadow: 0 0 10px rgba(247, 181, 0, 0.26);
+    color: $gold;
+    text-shadow: 0 0 10px rgba($gold, .26);
     transition: color var(--dur-fast) ease, text-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
   }
 
   .mobile-guild-link:hover {
-    color: #fff1bd;
+    color: $text-primary;
     text-decoration: underline;
-    text-shadow: 0 0 14px rgba(247, 181, 0, 0.46);
+    text-shadow: 0 0 14px rgba($gold, .46);
   }
 
   .mobile-guild-link:active {
@@ -442,9 +431,9 @@
   }
 
   .mobile-missing-winner {
-    color: #727987;
-    font-size: 0.95rem;
-    font-weight: 800;
+    color: $text-muted;
+    font-size: $size-lg;
+    font-weight: $weight-bold;
     line-height: 1.25;
   }
 }

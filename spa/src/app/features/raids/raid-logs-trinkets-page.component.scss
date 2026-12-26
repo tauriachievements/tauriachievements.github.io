@@ -33,15 +33,15 @@ app-icon-tips { display: flex; min-width: 0; flex-direction: column; gap: 16px; 
   grid-template-columns: 22px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
-  font-size: .8rem;
+  font-size: $size-sm;
 
-  img { width: 22px; height: 22px; border: 1px solid var(--quality-color); border-radius: 3px; }
+  img { width: 22px; height: 22px; border: 1px solid var(--quality-color); border-radius: $radius-control; }
 }
 
-.card-trinket-name { overflow: hidden; color: var(--quality-color); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.card-trinket-share { color: #bdbdbd; font-variant-numeric: tabular-nums; }
-.card-trinket:first-child .card-trinket-share { color: #fff; font-weight: 700; }
-.card-foot { margin-top: auto; color: $raid-muted; font-size: $size-xs; }
+.card-trinket-name { overflow: hidden; color: var(--quality-color); font-weight: $weight-bold; text-overflow: ellipsis; white-space: nowrap; }
+.card-trinket-share { color: $text-secondary; font-variant-numeric: tabular-nums; }
+.card-trinket:first-child .card-trinket-share { color: $text-primary; font-weight: $weight-bold; }
+.card-foot { margin-top: auto; color: $text-muted; font-size: $size-xs; }
 
 .trinket {
   display: inline-flex;
@@ -50,12 +50,12 @@ app-icon-tips { display: flex; min-width: 0; flex-direction: column; gap: 16px; 
   align-items: center;
   gap: 8px;
   color: var(--quality-color);
-  font-weight: 700;
+  font-weight: $weight-bold;
   text-decoration: none;
 }
 
 td a.trinket { color: var(--quality-color); }
-.trinket-icon { width: 24px; height: 24px; flex: none; border: 1px solid var(--quality-color); border-radius: 4px; }
+.trinket-icon { width: 24px; height: 24px; flex: none; border: 1px solid var(--quality-color); border-radius: $radius-control; }
 .trinket-name { overflow: hidden; text-overflow: ellipsis; }
 
 .pair { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 5px; }
@@ -65,7 +65,7 @@ td a.trinket { color: var(--quality-color); }
   align-items: center;
   gap: 6px;
 
-  b { min-width: 3ch; color: #fff; font-variant-numeric: tabular-nums; text-align: right; }
+  b { min-width: 3ch; color: $text-primary; font-variant-numeric: tabular-nums; text-align: right; }
   .edge { margin-left: 0; }
 }
 

@@ -24,25 +24,25 @@
 
 .guild-name { display: inline-flex; align-items: center; gap: 8px; }
 tr.cleared:not(.pickup) .guild-name .strong { color: $gold; }
-tr.pickup .guild-name .strong { color: $pickup-silver; font-weight: 400; }
+tr.pickup .guild-name .strong { color: $pickup-silver; font-weight: $weight-regular; }
 tr.pickup .guild-name { vertical-align: middle; }
 .guild-new { @include new-tag; }
 
 .progress { display: inline-flex; align-items: center; gap: 10px; }
-.progress-count { min-width: 2.4em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.progress-count { min-width: 2.4em; font-weight: $weight-bold; font-variant-numeric: tabular-nums; }
 .pips { display: inline-flex; gap: 3px; }
-.progress-none { color: $raid-muted; }
+.progress-none { color: $text-muted; }
 
 .pip {
   width: 12px;
   height: 12px;
-  border: 1px solid rgba(255, 255, 255, .14);
-  border-radius: 3px;
-  background: #222;
+  border: 1px solid $hairline;
+  border-radius: $radius-control;
+  background: $surface-hover;
 
   @each $slug, $color in $difficulty-colors {
     &.down.#{$slug} { border-color: rgba($color, .6); background: rgba($color, .75); }
-    &.fresh.#{$slug} { border-color: #fff; box-shadow: 0 0 6px rgba($color, .9); }
+    &.fresh.#{$slug} { border-color: $text-primary; box-shadow: 0 0 6px rgba($color, .9); }
   }
 }
 
