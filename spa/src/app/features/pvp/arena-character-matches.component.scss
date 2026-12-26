@@ -21,9 +21,9 @@
   gap: 12px;
   align-items: center;
   padding: 9px 12px;
-  border-left: 3px solid #ff6b5f;
+  border-left: 3px solid $bad;
 
-  &.won { border-left-color: #4cd964; }
+  &.won { border-left-color: $good; }
 }
 
 .result {
@@ -34,20 +34,20 @@
 }
 
 .outcome {
-  color: #ff8f86;
-  font-size: 0.82rem;
-  font-weight: 700;
+  color: $bad;
+  font-size: $size-sm;
+  font-weight: $weight-bold;
 
-  .won & { color: #7fd99a; }
+  .won & { color: $good; }
 }
 
 .change {
   color: $text-muted;
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
 
-  &.up { color: #4cd964; }
-  &.down { color: #ff6b5f; }
+  &.up { color: $good; }
+  &.down { color: $bad; }
 }
 
 .body {
@@ -75,14 +75,14 @@
   > img {
     width: 18px;
     height: 18px;
-    border-radius: 4px;
+    border-radius: $radius-control;
   }
 }
 
 .versus {
   color: $text-muted;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: $size-xs;
+  font-weight: $weight-bold;
 }
 
 .player {
@@ -96,25 +96,25 @@
     flex: none;
     width: 18px;
     height: 18px;
-    border-radius: 4px;
+    border-radius: $radius-control;
   }
 
   a {
     overflow: hidden;
-    font-size: 0.84rem;
-    font-weight: 700;
+    font-size: $size-md;
+    font-weight: $weight-bold;
     text-decoration: none;
     text-overflow: ellipsis;
     white-space: nowrap;
 
     &:hover { text-decoration: underline; }
-    &:focus-visible { outline: 2px solid #f7b500; outline-offset: 2px; }
+    &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
   }
 }
 
 .unknown {
   color: $text-muted;
-  font-size: 0.84rem;
+  font-size: $size-md;
   font-style: italic;
 }
 

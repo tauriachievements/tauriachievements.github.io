@@ -15,7 +15,7 @@
     display: block;
     width: 20px;
     height: 20px;
-    border-radius: 4px;
+    border-radius: $radius-control;
   }
 }
 
@@ -29,23 +29,23 @@
 .player-name {
   @include truncate;
   min-width: 0;
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: $size-md;
+  font-weight: $weight-bold;
 
-  &.missing { color: #9a9a9a; }
+  &.missing { color: $text-muted; }
 }
 
 .player-traits,
 .player-item-level {
-  color: #e0e0e0;
-  font-size: 0.85rem;
+  color: $text-primary;
+  font-size: $size-md;
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
 .player-missing {
   grid-column: span 2;
-  color: #9a9a9a;
+  color: $text-muted;
   font-size: $size-xs;
   font-style: italic;
   text-align: right;

@@ -18,7 +18,7 @@
   gap: 10px;
   align-items: center;
   padding: 7px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid $hairline;
 
   &:last-child { border-bottom: 0; }
 }
@@ -34,9 +34,9 @@
   flex: none;
   width: 22px;
   height: 22px;
-  border-radius: 5px;
+  border-radius: $radius-control;
 
-  &.unknown { background: rgba(255, 255, 255, 0.08); }
+  &.unknown { background: $surface-hover; }
 }
 
 .names {
@@ -47,14 +47,14 @@
 
 .name {
   overflow: hidden;
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: $size-md;
+  font-weight: $weight-bold;
   text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
 
   &:hover { text-decoration: underline; }
-  &:focus-visible { outline: 2px solid #f7b500; outline-offset: 2px; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
 .realm {
@@ -75,26 +75,26 @@
 }
 
 .games {
-  color: #e0e0e0;
-  font-size: 0.82rem;
-  font-weight: 700;
+  color: $text-primary;
+  font-size: $size-sm;
+  font-weight: $weight-bold;
 }
 
 .record {
   color: $text-muted;
   font-size: $size-xs;
 
-  .won { color: #7fd99a; }
-  .lost { color: #ff8f86; }
+  .won { color: $good; }
+  .lost { color: $bad; }
 }
 
 .rating {
   color: $text-muted;
   font-size: $size-xs;
-  font-weight: 700;
+  font-weight: $weight-bold;
 
-  &.up { color: #4cd964; }
-  &.down { color: #ff6b5f; }
+  &.up { color: $good; }
+  &.down { color: $bad; }
 }
 
 @media (pointer: coarse) {

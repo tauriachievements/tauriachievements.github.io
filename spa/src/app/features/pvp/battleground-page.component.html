@@ -7,7 +7,7 @@
 
   @if (showError()) {
     <div class="battleground-feedback error">
-      <h2>Could not load battleground data</h2>
+      <h2 class="section-title">Could not load battleground data</h2>
       <p>{{ loadError() }}</p>
       <button type="button" class="feedback-action" (click)="retryLoad()">Try again</button>
     </div>
@@ -20,7 +20,7 @@
           @for (group of stats().battlegroundGroups; track group.label) {
             <section class="bg-count-group">
               <div class="bg-count-group-heading">
-                <h2>{{ group.label }}</h2>
+                <h2 class="section-title">{{ group.label }}</h2>
                 <small>{{ group.totalStarts | number }} {{ group.totalStarts === 1 ? 'start' : 'starts' }}</small>
               </div>
               <div class="bg-count-list">
@@ -63,7 +63,7 @@
         </section>
 
         <article class="activity-panel activity-panel--hourly" aria-label="Hourly battleground volume">
-          <h2>Starts by hour</h2>
+          <h2 class="section-title">Starts by hour</h2>
 
           @if (!stats().hasSelectedDayData || stats().hourlyChart.maxCount === 0) {
             <div class="empty-state">
@@ -174,7 +174,7 @@
       (click)="$event.stopPropagation()">
       <header class="bg-start-modal-header">
         <div>
-          <h2>{{ detail.name }}</h2>
+          <h2 class="section-title">{{ detail.name }}</h2>
           <p>{{ detail.total | number }} {{ detail.total === 1 ? 'start' : 'starts' }} on {{ detail.selectedDayLabel }}</p>
         </div>
 

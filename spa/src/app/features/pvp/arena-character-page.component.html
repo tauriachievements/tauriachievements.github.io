@@ -98,13 +98,13 @@
       </section>
     } @else {
       <section class="card wide">
-        <h2>Rating this season</h2>
+        <h2 class="section-title">Rating this season</h2>
         <app-arena-rating-chart [points]="history()" />
       </section>
 
       <div class="grid">
         <section class="card">
-          <h2>Partners</h2>
+          <h2 class="section-title">Partners</h2>
           @if (partners().length > 0) {
             <app-arena-people-list [people]="partners()" [bracket]="bracket()" label="Most frequent partners" showRating />
           } @else {
@@ -128,7 +128,7 @@
         </section>
 
         <section class="card">
-          <h2>Rivals</h2>
+          <h2 class="section-title">Rivals</h2>
           @if (nemesis() || favouriteTarget()) {
             <div class="rivals">
               @if (nemesis(); as rival) {
@@ -152,7 +152,7 @@
         </section>
 
         <section class="card">
-          <h2>Comps</h2>
+          <h2 class="section-title">Comps</h2>
           @if (ownComps().length > 0) {
             <h3 class="first">Your team</h3>
             <app-arena-win-rate-list [rows]="ownComps()" label="Your team's comps" />
@@ -164,17 +164,17 @@
         </section>
 
         <section class="card">
-          <h2>Against each class</h2>
+          <h2 class="section-title">Against each class</h2>
           <app-arena-win-rate-list [rows]="classes()" label="Win rate against each class" />
         </section>
 
         <section class="card">
-          <h2>Arenas</h2>
+          <h2 class="section-title">Arenas</h2>
           <app-arena-win-rate-list [rows]="maps()" label="Win rate on each arena" />
         </section>
 
         <section class="card">
-          <h2>When {{ person.name }} plays</h2>
+          <h2 class="section-title">When {{ person.name }} plays</h2>
           <app-arena-activity-heatmap [grid]="activity()" />
           <p class="quiet">
             Most games on {{ dayLabel(activity().busiestDay) }}, busiest hour {{ hourLabel(activity().busiestHour) }}
@@ -183,7 +183,7 @@
         </section>
 
         <section class="card">
-          <h2>Performance</h2>
+          <h2 class="section-title">Performance</h2>
           <dl class="numbers">
             <div><dt>Damage per game</dt><dd>{{ compact(performance().averageDamage) }}</dd></div>
             <div><dt>Healing per game</dt><dd>{{ compact(performance().averageHealing) }}</dd></div>
@@ -199,7 +199,7 @@
         </section>
 
         <section class="card">
-          <h2>Highlights</h2>
+          <h2 class="section-title">Highlights</h2>
           <ul class="highlights">
             @for (card of highlights(); track card.key) {
               <li>
@@ -214,7 +214,7 @@
 
       @if (matchupGroups().length > 0) {
         <section class="card wide matchups">
-          <h2>Comp vs comp</h2>
+          <h2 class="section-title">Comp vs comp</h2>
           <div class="matchup-groups">
             @for (group of matchupGroups(); track group.key) {
               <article class="matchup-group">
@@ -268,7 +268,7 @@
       }
 
       <section class="card wide">
-        <h2>Match history</h2>
+        <h2 class="section-title">Match history</h2>
         <app-arena-character-matches [games]="games()" [page]="page()" [bracket]="bracket()" (pageChange)="goToPage($event)" />
       </section>
     }

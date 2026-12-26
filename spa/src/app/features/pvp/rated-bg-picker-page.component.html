@@ -20,7 +20,7 @@
           <section class="picker-card team" [attr.aria-label]="team.label">
             <header class="team-header">
               <div class="team-title">
-                <h2>{{ team.label }}</h2>
+                <h2 class="section-title">{{ team.label }}</h2>
                 @let copy = copyState(team);
                 <button
                   type="button"
@@ -73,7 +73,7 @@
         @if (bench().length) {
           <section class="picker-card bench" aria-label="Bench">
             <header class="team-header">
-              <h2 class="bench-title"><app-rated-bg-mark kind="benched" [decorative]="true" />Bench</h2>
+              <h2 class="section-title"><app-rated-bg-mark kind="benched" [decorative]="true" />Bench</h2>
               <p class="team-summary">{{ bench().length }} {{ bench().length === 1 ? 'player' : 'players' }}</p>
             </header>
             <ol class="bench-players">
@@ -135,7 +135,7 @@
       @for (group of groups(); track group.id) {
         <section class="picker-card roster-group">
           <div class="player-row list-head">
-            <h2 class="head-player group-label">{{ group.label }}<span class="group-count"> · {{ group.ticked }} ticked</span>@if (group.short) {<span class="group-count group-short"> need {{ group.short }} more</span>}</h2>
+            <h2 class="section-title">{{ group.label }}<span class="group-count"> · {{ group.ticked }} ticked</span>@if (group.short) {<span class="group-count group-short"> need {{ group.short }} more</span>}</h2>
             <span aria-hidden="true">Traits</span>
             <span aria-hidden="true">Ilvl</span>
             <span aria-hidden="true">FC</span>

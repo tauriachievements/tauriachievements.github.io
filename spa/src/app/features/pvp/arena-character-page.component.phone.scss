@@ -1,3 +1,5 @@
+@use '../../shared/tokens' as *;
+
 @media (max-width: 899px) {
   .grid,
   .matchup-groups { grid-template-columns: minmax(0, 1fr); }
@@ -30,7 +32,7 @@
   .tile {
     padding: 10px 12px;
 
-    dd { font-size: 1.2rem; }
+    dd { font-size: $size-xl; }
   }
 
   .card { padding: 14px; }

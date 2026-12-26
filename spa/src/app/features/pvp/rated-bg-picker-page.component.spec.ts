@@ -97,7 +97,7 @@ const barText = (element: HTMLElement) =>
   element.querySelector('.pick-count')?.textContent?.replace(/\s+/g, ' ').trim();
 
 const groupLabels = (element: HTMLElement) =>
-  [...element.querySelectorAll('.roster-columns > .roster-group .group-label')]
+  [...element.querySelectorAll('.roster-columns > .roster-group .list-head .section-title')]
     .map(label => label.textContent?.replace(/\s+/g, ' ').trim());
 
 const benchNames = (element: HTMLElement) =>
@@ -224,7 +224,7 @@ describe('RatedBgPickerPageComponent', () => {
     await tick(harness, element, 14);
 
     const columns = [...element.querySelectorAll('.roster-columns > .roster-group')].map(group => ({
-      label: group.querySelector('.group-label')?.textContent?.replace(/\s+/g, ' ').trim(),
+      label: group.querySelector('.list-head .section-title')?.textContent?.replace(/\s+/g, ' ').trim(),
       names: [...group.querySelectorAll('.player-name')].map(name => name.textContent?.trim())
     }));
 

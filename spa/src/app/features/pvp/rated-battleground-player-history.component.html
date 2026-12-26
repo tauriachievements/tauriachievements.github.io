@@ -10,7 +10,7 @@
         <img [src]="getClassIconPath(player().classId)" [alt]="getClassName(player().classId)" />
         <div>
           <span class="eyebrow">Player match history</span>
-          <h2 [style.color]="getClassColor(player().classId)">{{ player().name }}</h2>
+          <h2 class="page-title" [style.color]="getClassColor(player().classId)">{{ player().name }}</h2>
           <p>
             {{ getSpec(player().specId).name }} {{ getClassName(player().classId) }}
             @if (player().guild) {

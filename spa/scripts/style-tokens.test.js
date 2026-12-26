@@ -11,7 +11,7 @@ const ARTWORK = [
   "app/core/update-bar.christmas.scss",
   "app/shared/guild-badge.component.scss",
 ];
-const MOVED_SECTIONS = ["app/features/mythic-plus", "app/features/raids"];
+const MOVED_SECTIONS = ["app/features/mythic-plus", "app/features/pvp", "app/features/raids"];
 const OWN_LOOK = ["app/features/raids/raid-race-page"];
 const SURFACES = ["surface-page", "surface-card", "surface-raised", "surface-hover"];
 const TEXT_COLORS = ["text-primary", "text-secondary", "text-muted", "gold", "good", "bad"];
@@ -190,16 +190,11 @@ test("a visible title names a character, guild, boss or log, never the page", ()
   assert.deepEqual(pageNames, []);
 });
 
-const DRAWN_BY_SHARED_STYLES = [
-  "app/features/pvp/arena-stats-page.component.html",
-  "app/features/pvp/rated-bg-picker-info-page.component.html",
-];
-
 test("one shared rule draws the section headings of the shared charts and the moved sections", () => {
   const rule = rules(read("scss/styles.scss")).find(({ selector }) => selector === ".section-title");
   assert.match(rule?.own ?? "", /font-size: \$size-lg;/);
 
-  const ownLook = [...filesUnder("app/shared", ".html"), ...movedFiles(".html"), ...DRAWN_BY_SHARED_STYLES]
+  const ownLook = [...filesUnder("app/shared", ".html"), ...movedFiles(".html")]
     .filter((file) => !OWN_TITLE_LOOK.includes(file))
     .flatMap((file) =>
       [...read(file).matchAll(/<h2\b[^>]*>/g)]

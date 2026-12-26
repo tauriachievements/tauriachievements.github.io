@@ -7,7 +7,7 @@
 
   @if (showError()) {
     <div class="rated-feedback error">
-      <h2>Could not load rated battleground data</h2>
+      <h2 class="section-title">Could not load rated battleground data</h2>
       <p>{{ loadError() }}</p>
       <button type="button" class="action-button" (click)="retryLoad()">Try again</button>
     </div>
@@ -43,7 +43,7 @@
 
     <div class="overview-grid">
       <section class="panel" aria-labelledby="rated-maps-title">
-        <h2 id="rated-maps-title">Maps</h2>
+        <h2 class="section-title" id="rated-maps-title">Maps</h2>
 
         <table class="map-table">
           <thead>
@@ -75,7 +75,7 @@
       </section>
 
       <section class="panel activity-panel" aria-labelledby="rated-days-title">
-        <h2 id="rated-days-title">Matches per day</h2>
+        <h2 class="section-title" id="rated-days-title">Matches per day</h2>
 
         <div class="activity-chart" role="group" [appScrollToEnd]="analytics().activity.length" [attr.aria-label]="'Matches per day, ' + analytics().dateRangeLabel">
           @for (day of analytics().activity; track day.date) {
@@ -98,7 +98,7 @@
     @if (selectedView() === 'players') {
       <section #leaderboardPanel class="panel leaderboard-panel">
         <header class="leaderboard-heading">
-          <h2>Players</h2>
+          <h2 class="section-title">Players</h2>
           <app-filter-dropdown
             class="metric-filter"
             dropdownId="ratedMetricFilter"
@@ -209,7 +209,7 @@
 
     @if (selectedView() === 'matches') {
       <section #matchSection class="match-section">
-        <h2>Matches</h2>
+        <h2 class="section-title">Matches</h2>
 
         <div #matchTabs class="match-tabs" role="list" aria-label="Rated battleground matches">
           @for (match of matchArchive(); track match.matchid) {
@@ -228,7 +228,7 @@
         @if (selectedMatch(); as match) {
           <article class="match-detail">
             <header class="match-detail-header">
-              <h2>{{ match.mapname }}</h2>
+              <h2 class="section-title">{{ match.mapname }}</h2>
               <p>{{ formatUnixDateTime(match.starttime) }} · {{ formatDuration(match.length) }} · {{ match.side0 }}v{{ match.side1 }}</p>
             </header>
 
