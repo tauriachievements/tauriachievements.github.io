@@ -16,7 +16,6 @@
 .back-link { width: max-content; }
 
 .page-heading,
-.session-heading,
 .statistics-heading {
   display: flex;
   align-items: end;
@@ -25,10 +24,7 @@
 }
 
 .intro,
-.session-heading p,
 .statistics-heading p { margin: 0; color: $text-muted; font-size: $size-md; }
-
-.eyebrow { margin: 0; color: $gold; font-size: $size-xs; font-weight: $weight-bold; }
 
 .session-total {
   @include card;
@@ -45,14 +41,11 @@
 .session-strip,
 .statistics-card { @include card; }
 
-.session-strip { padding: 18px; }
+.session-strip {
+  padding: 18px;
 
-.session-heading {
-  align-items: baseline;
-  margin-bottom: 14px;
+  .section-title { margin-bottom: 14px; }
 }
-
-.file-name { color: $text-secondary; font-family: Consolas, 'Courier New', monospace; }
 
 .session-options {
   display: grid;
@@ -165,7 +158,6 @@
 
 @media (max-width: 720px) {
   .session-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .session-heading p { display: none; }
 }
 
 @media (max-width: $phone-breakpoint) {

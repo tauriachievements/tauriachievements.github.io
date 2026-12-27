@@ -906,9 +906,9 @@ that isn't a token, or corners rounder than the shared card's.
   a size or colour. A heading inside a section (`h3`) is never larger. The addon page keeps its
   larger headings, because it is a promo page. An `h2` that names a spec or a player, in its
   header card or in a dialog, is a `page-title`.
-  On Rated Battlegrounds and Battlegrounds a section has one `h2`, in sentence case, with no
-  second label. The match count opens Rated Battlegrounds and doesn't come back in a
-  tile, the switch or a heading.
+  On Rated Battlegrounds, Battlegrounds and Rated BG statistics a section has one `h2`, in
+  sentence case, with no second label. The match count opens Rated Battlegrounds and doesn't
+  come back in a tile, the switch or a heading.
 - **Table.** `@include data-table` in the table's rule: a 40 px header in sentence case and 48 px
   rows. Use `data-table($table-row-height-dense)`, 40 px, for one-line rows full of icons or
   numbers. Rows that need more grow: these are lowest heights. Set only `padding-inline` on
