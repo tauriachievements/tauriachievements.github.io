@@ -27,7 +27,7 @@ import {
   spellUrl
 } from './raid-display';
 import { raidCharacterLink, raidLogLink } from '../../core/page-links';
-import { defaultDifficulty } from './raid-logs';
+import { bossesInKillOrder, defaultDifficulty } from './raid-logs';
 import { scoresBySpecForKills, specMetric } from './raid-scores';
 import {
   SpecTalentSummary,
@@ -146,7 +146,8 @@ export class RaidLogsTalentsPageComponent {
     return difficulties.find(difficulty => difficulty.slug === this.requestedDifficulty() && difficulty.kills > 0)
       ?? defaultDifficulty(difficulties);
   });
-  readonly boss = computed(() => this.index()?.bosses.find(boss => boss.slug === this.bossSlug()));
+  readonly bosses = computed(() => bossesInKillOrder(this.index()?.bosses ?? []));
+  readonly boss = computed(() => this.bosses().find(boss => boss.slug === this.bossSlug()));
   readonly spec = computed(() => {
     const id = this.specId();
     return id === undefined ? undefined : this.index()?.specs.get(id);
@@ -223,7 +224,7 @@ export class RaidLogsTalentsPageComponent {
   });
   readonly picks = computed(() => talentPicks(this.selected(), this.tiers(), talentLevels(this.spec()?.classId ?? 0)));
   private readonly builds = computed(() => talentBuilds(this.selected()));
-  private readonly bossShares = computed(() => bossTalentShares(this.specSamples(), this.index()?.bosses ?? [], this.tiers()));
+  private readonly bossShares = computed(() => bossTalentShares(this.specSamples(), this.bosses(), this.tiers()));
   private readonly swaps = computed(() => talentSwaps(this.specSamples(), this.tiers().length, this.boss()));
 
   readonly className = computed(() => CLASS_NAMES[this.spec()?.classId ?? 0] ?? '');

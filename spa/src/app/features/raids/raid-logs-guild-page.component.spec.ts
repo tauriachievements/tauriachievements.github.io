@@ -138,6 +138,15 @@ describe('RaidLogsGuildPageComponent kill history', () => {
   });
 });
 
+describe('RaidLogsGuildPageComponent bosses', () => {
+  it('lists the bosses in the order raiders kill them', async () => {
+    const { element } = await open();
+
+    const bosses = element.querySelectorAll('[aria-labelledby="guild-bosses-title"] .boss-cell');
+    expect([...bosses].map(text)).toEqual(['Nythendra', 'Elerethe', "Il'gynoth"]);
+  });
+});
+
 describe('RaidLogsGuildPageComponent emblem', () => {
   const withDeeznuts: RaidLogsIndexFile = {
     ...indexFile,
