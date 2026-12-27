@@ -23,13 +23,7 @@
 
   @if (!isLoading() && !loadError()) {
     <section class="session-strip" aria-labelledby="session-heading">
-      <div class="session-heading">
-        <div>
-          <p class="eyebrow">View</p>
-          <h2 class="section-title" id="session-heading">Every session or one</h2>
-        </div>
-        <p>The session windows come from <span class="file-name">rated-bg-sessions.json</span>.</p>
-      </div>
+      <h2 class="section-title" id="session-heading">Sessions</h2>
       <div class="session-options" role="group" aria-label="Statistics period">
         <button type="button" [class.active]="selectedSessionId() === undefined" [attr.aria-pressed]="selectedSessionId() === undefined" (click)="selectSession(undefined)">
           <strong>Every session</strong>
@@ -48,10 +42,7 @@
 
     <section class="statistics-card" aria-labelledby="statistics-title">
       <header class="statistics-heading">
-        <div>
-          <p class="eyebrow">Players</p>
-          <h2 class="section-title" id="statistics-title">{{ viewTitle() }}</h2>
-        </div>
+        <h2 class="section-title" id="statistics-title">Players</h2>
         <p>{{ viewNote() }}</p>
       </header>
 
