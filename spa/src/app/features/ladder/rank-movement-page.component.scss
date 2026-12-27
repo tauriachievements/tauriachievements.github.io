@@ -4,14 +4,17 @@
 
 :host {
   display: block;
+  width: 100%;
 }
 
 .movement-page-container {
-  max-width: 1600px;
+  width: min($page-standard, 100%);
   margin: 0 auto;
-  padding: 46px 20px 24px;
+  padding: 46px 16px 24px;
   color: $text-primary;
 }
+
+app-skeleton { --skeleton-card-width: 280px; }
 
 .movement-filter-bar {
   display: grid;
@@ -99,5 +102,3 @@
     padding: 18px 14px;
   }
 }
-
-app-skeleton { --skeleton-width: 1280px; }

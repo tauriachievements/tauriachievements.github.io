@@ -12,9 +12,9 @@ $rare-hover: #d7ff9f;
 }
 
 .rare-items-page {
-  width: min(980px, calc(100% - 32px));
+  width: min($page-narrow, 100%);
   margin: 0 auto;
-  padding: 16px 0 36px;
+  padding: 16px 16px 36px;
 }
 
 .rare-items-header,
@@ -172,7 +172,7 @@ app-pager {
 }
 
 @media (max-width: 600px) {
-  .rare-items-page { width: min(100% - 20px, 980px); padding-top: 10px; }
+  .rare-items-page { padding: 10px 10px 36px; }
   .rare-items-header { padding: 8px; }
   .filter-grid {
     grid-template-columns: auto minmax(0, 1fr);

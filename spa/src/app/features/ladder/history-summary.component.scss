@@ -64,6 +64,7 @@
   @include data-table;
 
   td { padding-inline: $space-4; }
+  td:last-child { white-space: nowrap; }
 }
 
 .history-player-link {

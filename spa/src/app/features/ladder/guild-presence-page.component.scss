@@ -4,12 +4,13 @@
 
 :host {
   display: block;
+  width: 100%;
 }
 
 .guild-presence-container {
-  max-width: 1200px;
+  width: min($page-standard, 100%);
   margin: 0 auto;
-  padding: 46px 20px 24px;
+  padding: 46px 16px 24px;
   color: $text-primary;
 }
 
@@ -268,5 +269,3 @@
     padding-inline: 6px;
   }
 }
-
-app-skeleton { --skeleton-width: 1025px; }

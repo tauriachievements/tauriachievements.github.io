@@ -5,13 +5,13 @@ $unclaimed: #ffc16f;
 
 :host {
   display: block;
+  width: 100%;
 }
 
 @include visually-hidden;
 
 .realm-firsts-page {
-  width: 100%;
-  max-width: 1260px;
+  width: min($page-standard, 100%);
   margin: 0 auto;
   padding: 42px 16px 20px;
   color: $text-primary;
@@ -442,5 +442,3 @@ $unclaimed: #ffc16f;
     grid-template-columns: 1fr;
   }
 }
-
-app-skeleton { --skeleton-width: 1230px; }

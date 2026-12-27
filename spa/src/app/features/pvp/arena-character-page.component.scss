@@ -9,10 +9,9 @@
 .arena-character-page {
   display: grid;
   gap: 16px;
-  width: min(1000px, calc(100% - 32px));
+  width: min($page-narrow, 100%);
   margin: 0 auto;
-  padding: 54px 0 36px;
-  --skeleton-width: 1000px;
+  padding: 54px 16px 36px;
 }
 
 @include back-link;

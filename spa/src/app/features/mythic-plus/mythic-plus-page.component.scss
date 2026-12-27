@@ -5,7 +5,7 @@
 @include visually-hidden;
 
 .mplus-page {
-  width: min(1240px, 100%);
+  width: min($page-standard, 100%);
   margin: 0 auto;
   padding: 48px 16px;
   color: $text-primary;

@@ -531,3 +531,46 @@ test("one shared rule draws every missing value in the muted text colour", () =>
   );
   assert.deepEqual(restyled, []);
 });
+
+const PAGE_WIDTHS = ["page-narrow", "page-standard", "page-wide"];
+const PAGE_WIDTH = /^min\(\$(page-(?:narrow|standard|wide)), 100%\)$/;
+const SIDE_PADDING = /(?:^|[\s;])padding: (?:\([^)]*\)|\S+) (?:16px|\$space-16)(?: |;)/;
+const WIDEST_PART_PX = 800;
+const DIALOGS = ["app/features/pvp/rated-battleground-player-history.component.scss: .player-history-modal"];
+const tokenRules = () => tokenStylesheets().flatMap((file) => rules(read(file)).map((rule) => ({ file, ...rule })));
+
+test("a page takes its maximum width from the tokens", () => {
+  const widths = PAGE_WIDTHS.map((name) => pixels(token(name))[0]);
+  assert.deepEqual(widths, [...widths].sort((first, second) => first - second));
+  const ownWidth = tokenRules()
+    .filter(({ file, selector }) => !DIALOGS.includes(`${file}: ${selector}`))
+    .flatMap(({ file, selector, own }) =>
+      [...own.matchAll(/(?:^|[\s;])((?:max-|min-|--[\w-]*)?width):\s*([^;]+)/g)]
+        .filter(([, , value]) => pixels(value).some((amount) => amount > WIDEST_PART_PX))
+        .map(([, name, value]) => `${file}: ${selector}: ${name}: ${value.trim()}`)
+    );
+  assert.deepEqual(ownWidth, []);
+});
+
+test("pages of one width start at the same left edge", () => {
+  const pages = tokenRules().flatMap(({ file, selector, own }) => {
+    const [, value] = own.match(/(?:^|[\s;])(?:max-)?width:\s*([^;]*\$page-[^;]*)/) ?? [];
+    return value ? [{ rule: `${file}: ${selector}`, value: value.trim(), own }] : [];
+  });
+  assert.notEqual(pages.length, 0);
+  const offEdge = pages
+    .filter(({ value, own }) => !PAGE_WIDTH.test(value) || !(SIDE_PADDING.test(own) || own.includes("@include raid-page;")))
+    .map(({ rule, value }) => `${rule}: ${value}`);
+  assert.deepEqual(offEdge, []);
+});
+
+test("a page fills the screen before its own width applies, so it never shrinks to its table", () => {
+  const shrinking = pageFiles("page.component.ts")
+    .filter((file) => {
+      const [, styleUrls] = read(file).match(/styleUrls?: (\[[^\]]*\]|'[^']*')/) ?? [, ""];
+      const stylesheets = [...styleUrls.matchAll(/'([^']+\.scss)'/g)].map(([, url]) => path.posix.join(path.posix.dirname(file), url));
+      return !stylesheets.flatMap((stylesheet) => rules(read(stylesheet)))
+        .some(({ selector, own }) => /(?:^|;\s*):host$/.test(selector) && /(?:^|[\s;])width: 100%;/.test(own));
+    });
+  assert.deepEqual(shrinking, []);
+});

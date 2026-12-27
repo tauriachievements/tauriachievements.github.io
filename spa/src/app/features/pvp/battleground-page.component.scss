@@ -7,10 +7,9 @@
 }
 
 .battleground-shell {
-  width: 100%;
-  max-width: 1280px;
+  width: min($page-standard, 100%);
   margin: 0 auto;
-  padding: $space-48 $space-32;
+  padding: $space-48 $space-16;
   color: $text-primary;
 }
 
@@ -382,5 +381,3 @@
     thead th { white-space: normal; }
   }
 }
-
-app-skeleton { --skeleton-width: 1216px; }

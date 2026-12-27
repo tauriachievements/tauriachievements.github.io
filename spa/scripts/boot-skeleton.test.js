@@ -63,6 +63,12 @@ test("the boot header has the real header's height, background and breakpoints",
   }
 });
 
+test("the boot skeleton is as wide as a standard page, with the same side padding", () => {
+  const boot = bootCss.match(/\.boot\{([^}]*)\}/)[1];
+  assert.ok(boot.includes(`max-width:${resolveToken("$page-standard")};`));
+  assert.match(boot, /padding:\d+px16px\d+px;/);
+});
+
 test("every boot layout has sections, and the CSS names no other layout", () => {
   const layouts = bootLayouts();
   assert.deepEqual(layouts, ["mythic-plus", "raids", "table"]);
