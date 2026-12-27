@@ -1,3 +1,4 @@
+import { realmName } from '../../game/wow';
 import { dateLabel } from '../../shared/date-format';
 import { SERVER_TIME_ZONE } from '../../shared/time-format';
 import { ArenaPlayer } from './arena-games';
@@ -216,23 +217,9 @@ function memberKey(member: RatedBattlegroundMember): string {
 }
 
 function characterKey(name: string, realm: string): string {
-  return `${name.trim().toLocaleLowerCase('en-US')}@${realmKey(realm)}`;
+  return `${name.trim()}@${realmName(realm).trim()}`.toLocaleLowerCase('en-US');
 }
 
 function compareCharacter(left: RatedBgStatisticsRow, right: RatedBgStatisticsRow): number {
   return left.name.localeCompare(right.name) || left.realm.localeCompare(right.realm);
-}
-
-function realmKey(realm: string): string {
-  const normalized = realm.trim().toLocaleLowerCase('en-US');
-  if (normalized.includes('evermoon')) {
-    return 'evermoon';
-  }
-  if (normalized.includes('tauri')) {
-    return 'tauri';
-  }
-  if (normalized === 'wod' || normalized.includes('warriors of darkness')) {
-    return 'wod';
-  }
-  return normalized;
 }

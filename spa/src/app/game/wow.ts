@@ -28,6 +28,15 @@ export function parseRealmSlug(value: string | null): string | undefined {
   return REALMS.some(realm => realmSlug(realm) === slug) ? slug : undefined;
 }
 
+const API_REALM_WORDS: Readonly<Record<Realm, string>> = {
+  Evermoon: 'evermoon', Tauri: 'tauri', WoD: 'warriors of darkness'
+};
+
+export function realmName(realm: string): string {
+  const normalized = realm.trim().toLowerCase();
+  return REALMS.find(known => realmSlug(known) === normalized || normalized.includes(API_REALM_WORDS[known])) ?? realm;
+}
+
 export const CLASS_NAMES: Readonly<Record<number, string>> = {
   1: 'Warrior', 2: 'Paladin', 3: 'Hunter', 4: 'Rogue',
   5: 'Priest', 6: 'Death Knight', 7: 'Shaman', 8: 'Mage',

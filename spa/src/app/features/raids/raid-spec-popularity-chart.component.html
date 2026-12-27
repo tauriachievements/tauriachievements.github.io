@@ -27,7 +27,7 @@
             [class.active]="selectedDifficulty() === difficulty.slug"
             [attr.aria-pressed]="selectedDifficulty() === difficulty.slug"
             (click)="difficultyChange.emit(difficulty.slug)">
-            {{ difficultyLabel(difficulty) }}
+            {{ difficulty.name }}
           </button>
         }
       </div>

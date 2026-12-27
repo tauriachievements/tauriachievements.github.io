@@ -15,6 +15,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { getClassIconPath } from '../../game/classIconHelper';
+import { realmName } from '../../game/wow';
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { FilterDropdownValue } from '../../shared/filter-dropdown.types';
@@ -183,6 +184,7 @@ export class RatedBattlegroundPageComponent implements OnInit {
   readonly getClassColor = getClassColor;
   readonly getClassName = getClassName;
   readonly getFactionLabel = getFactionLabel;
+  readonly realmName = realmName;
   readonly getSpec = getSpec;
   readonly getObjectives = getObjectives;
   readonly getWinningSide = getWinningSide;

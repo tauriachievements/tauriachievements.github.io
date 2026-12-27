@@ -67,6 +67,19 @@ describe('RatedBattlegroundPageComponent overview', () => {
   });
 });
 
+describe('RatedBattlegroundPageComponent realms', () => {
+  const realmLines = (element: Element, cell: string) => [...element.querySelectorAll(`${cell} small:not(.player-stats)`)].map(text);
+
+  it('names realms as the rest of the site does in the players list and the match rosters', async () => {
+    const { harness, page, element } = await open('/rated-battleground');
+    expect(realmLines(element, '.player-cell')).toEqual(['Evermoon · Alliance', 'Evermoon · Alliance']);
+
+    page.setView('matches');
+    harness.detectChanges();
+    expect(realmLines(element, '.member-cell')).toEqual(['Evermoon · Alliance', 'Evermoon · Alliance']);
+  });
+});
+
 describe('RatedBattlegroundPageComponent match links', () => {
   const scrollIntoView = vi.fn();
 

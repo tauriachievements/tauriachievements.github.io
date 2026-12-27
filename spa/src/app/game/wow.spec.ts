@@ -10,6 +10,7 @@ import {
   parseRoleFilter,
   raceFaction,
   realmFromSlug,
+  realmName,
   realmSlug,
   roleFiltersFor
 } from './wow';
@@ -47,6 +48,21 @@ describe('realmFromSlug', () => {
     expect(realmFromSlug('EVERMOON')).toBe('Evermoon');
     expect(realmFromSlug('wod')).toBe('WoD');
     expect(realmFromSlug('nowhere')).toBeUndefined();
+  });
+});
+
+describe('realmName', () => {
+  it('gives the API\'s realm names the site\'s names', () => {
+    expect(['[EN] Evermoon', '[HU] Tauri WoW Server', '[HU] Warriors of Darkness'].map(realmName))
+      .toEqual(['Evermoon', 'Tauri', 'WoD']);
+  });
+
+  it('reads the site\'s own names in any case', () => {
+    expect(['Evermoon', 'tauri', ' WOD '].map(realmName)).toEqual(['Evermoon', 'Tauri', 'WoD']);
+  });
+
+  it('leaves a realm it does not know as it is', () => {
+    expect(realmName('[EN] Gilneas')).toBe('[EN] Gilneas');
   });
 });
 
