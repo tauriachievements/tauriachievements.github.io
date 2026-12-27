@@ -203,7 +203,8 @@ function rules(scss) {
       start = index + 1;
     } else if (scss[index] === "}") {
       const { selector, bodyStart } = open.pop();
-      found.push({ selector, own: withoutNestedRules(scss.slice(bodyStart, index)) });
+      const body = scss.slice(bodyStart, index);
+      found.push({ selector, body, own: withoutNestedRules(body) });
       start = index + 1;
     }
   }
@@ -313,6 +314,20 @@ test("one shared rule draws the glow of every name on the ladder and Rare Achiev
   assert.equal(glows("app/shared/_tables.scss"), 1);
   assert.equal(glows("app/features/ladder/leaderboard-table.component.scss"), 0);
   assert.equal(glows("app/features/achievements/rare-achievements-page.component.scss"), 0);
+});
+
+const FLAT_ELEMENTS = [".difficulty-dot", ".legendary-item"];
+
+test("difficulty dots and legendary icons have no glow", () => {
+  const appRules = filesUnder("app", ".scss").flatMap((file) => rules(read(file)).map((rule) => ({ file, ...rule })));
+  const glows = FLAT_ELEMENTS.flatMap((element) => {
+    const drawn = appRules.filter(({ selector }) => selector.includes(element));
+    assert.notEqual(drawn.length, 0, `${element} has a rule`);
+    return drawn.flatMap(({ file, selector, body }) =>
+      [...body.matchAll(/(?:box-shadow:|drop-shadow\()[^;]*/g)].map(([glow]) => `${file}: ${selector}: ${glow}`)
+    );
+  });
+  assert.deepEqual(glows, []);
 });
 
 test("no template holds an emoji", () => {

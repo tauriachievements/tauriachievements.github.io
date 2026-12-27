@@ -403,7 +403,6 @@ table {
     border: 2px solid $quality-legendary;
     border-radius: $radius-control;
     background: $surface-card;
-    box-shadow: 0 0 8px rgba($quality-legendary, .34);
     object-fit: cover;
   }
 
@@ -414,7 +413,6 @@ table {
 
     > img {
       border-color: $legendary-hover;
-      box-shadow: 0 0 13px rgba($quality-legendary, .65);
     }
   }
 }
