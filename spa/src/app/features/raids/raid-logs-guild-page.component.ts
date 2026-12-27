@@ -5,7 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { getGuildArmoryUrl } from '../../game/armory';
 import { RaidDifficultySwitchComponent } from './raid-difficulty-switch.component';
 import { RaidBoss, RaidDifficulty, RaidGuild, RaidKill, RaidLogsIndex } from './raid-logs.types';
-import { defaultDifficulty, guildKey, logKey } from './raid-logs';
+import { bossesInKillOrder, defaultDifficulty, guildKey, logKey } from './raid-logs';
 import { ProgressKill, fastestKills, guildProgression, latestKills } from './raid-progression';
 import { guildClears } from './raid-clears';
 import { killWeekPage, killWeeks } from './raid-kill-weeks';
@@ -109,7 +109,7 @@ export class RaidLogsGuildPageComponent {
     return row && { row, of: ranking.length };
   });
 
-  readonly bossRows = computed<BossRow[]>(() => (this.index()?.bosses ?? []).map(boss => {
+  readonly bossRows = computed<BossRow[]>(() => bossesInKillOrder(this.index()?.bosses ?? []).map(boss => {
     const kills = this.kills().filter(kill => kill.boss === boss);
     return { boss, first: kills[0], fastest: fastestKills(kills)[0], kills: kills.length };
   }));

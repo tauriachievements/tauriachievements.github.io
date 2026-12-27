@@ -11,10 +11,10 @@
         [class.active]="!boss()"
         [attr.aria-pressed]="!boss()"
         (click)="setBoss(undefined)">
-        <span class="all-mark" aria-hidden="true">{{ loaded.bosses.length }}</span>
+        <span class="all-mark" aria-hidden="true">{{ bosses().length }}</span>
         <span>All bosses</span>
       </button>
-      @for (other of loaded.bosses; track other) {
+      @for (other of bosses(); track other) {
         <button
           type="button"
           class="boss-pick"

@@ -247,6 +247,16 @@ beforeEach(() => {
 
 afterEach(() => vi.unstubAllGlobals());
 
+describe('RaidLogsCharacterPageComponent bosses', () => {
+  it('lists the bosses in the order raiders kill them, each with its own kills', async () => {
+    const { page } = await open('/kael-tauri/raids');
+
+    expect(page.bossRows().map(row => [row.boss.shortName, row.kills, row.value])).toEqual([
+      ['Nythendra', 2, 700], ['Elerethe', 1, 500], ["Il'gynoth", 1, 900]
+    ]);
+  });
+});
+
 describe('RaidLogsCharacterPageComponent with an invalid log', () => {
   const flagged: RaidLogsIndexFile = { ...indexFile, invalidLogs: [['Tauri', 11, 'Invalid log, bug abusing']] };
 
@@ -262,7 +272,7 @@ describe('RaidLogsCharacterPageComponent with an invalid log', () => {
 
     expect(kills(page)).toEqual([[10, 'Fire'], [12, 'Fire'], [13, 'Fire']]);
     expect(page.bossRows().map(row => [row.boss.shortName, row.kills, row.value])).toEqual([
-      ['Nythendra', 1, 600], ["Il'gynoth", 1, 900], ['Elerethe', 1, 500]
+      ['Nythendra', 1, 600], ['Elerethe', 1, 500], ["Il'gynoth", 1, 900]
     ]);
   });
 
@@ -460,16 +470,16 @@ describe('RaidLogsCharacterPageComponent boss progress', () => {
   it('shows how far under the PR a lower latest kill landed', async () => {
     const { element } = await open('/frosty-evermoon/raids');
 
-    expect(recordChecks(element)).toEqual(['▼ 19%', 'First kill', '']);
+    expect(recordChecks(element)).toEqual(['▼ 19%', '', 'First kill']);
   });
 
   it('opens no boss until one is picked, its chart linking every kill to its log', async () => {
     const { harness, element } = await open('/frosty-evermoon/raids');
 
-    expect(toggles(element)).toEqual(['false', 'false', null]);
+    expect(toggles(element)).toEqual(['false', null, 'false']);
     expect(openDetail(element)).toBeNull();
 
-    toggleBoss(harness, element, 1);
+    toggleBoss(harness, element, 2);
     expect(openDetail(element)).toMatchObject({ boss: 'ilgynoth', logs: ['/raid-logs/log/tauri/12'] });
   });
 
@@ -502,7 +512,8 @@ describe('RaidLogsCharacterPageComponent boss progress', () => {
   it('leaves a boss row nobody killed closed when clicked', async () => {
     const { harness, element } = await open('/frosty-evermoon/raids');
 
-    clickRow(harness, element, 2, 1);
+    clickRow(harness, element, 1, 1);
+    expect(toggles(element)[1]).toBeNull();
     expect(openDetail(element)).toBeNull();
   });
 
@@ -564,7 +575,7 @@ describe('RaidLogsCharacterPageComponent with a former character of the name', (
 
     expect(page.character()?.classId).toBe(2);
     expect(kills(page)).toEqual([[12, 'Holy']]);
-    expect(page.bossRows().map(row => [row.boss.shortName, row.kills])).toEqual([['Nythendra', 0], ["Il'gynoth", 1], ['Elerethe', 0]]);
+    expect(page.bossRows().map(row => [row.boss.shortName, row.kills])).toEqual([['Nythendra', 0], ['Elerethe', 0], ["Il'gynoth", 1]]);
   });
 
   it('moves on to a difficulty where the name has kills as its current class', async () => {
@@ -586,7 +597,7 @@ describe('RaidLogsCharacterPageComponent with a former character of the name', (
     expect(location.path()).toBe('/shifty-tauri/raids?class=8');
     expect(page.character()?.classId).toBe(8);
     expect(kills(page)).toEqual([[13, 'Fire']]);
-    expect(rows(page)[2]).toEqual(['Elerethe', 100 / 500, undefined, 0]);
+    expect(rows(page)[1]).toEqual(['Elerethe', 100 / 500, undefined, 0]);
     expect(summaryTile(element, 'DPS score')).toEqual({ value: '–', note: 'Earlier character, not ranked' });
     expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '–', note: 'Earlier character, not ranked' });
     expect(element.querySelector('.character-meta a')).toBeNull();
@@ -660,11 +671,12 @@ describe('RaidLogsCharacterPageComponent comparison', () => {
     expect(comparison(element)).toEqual({ selected: 'All players', options: ['All players', 'All Mages', 'Fire', 'Frost'] });
     expect(rows(page)).toEqual([
       ['Nythendra', .8, 2, 4],
-      ["Il'gynoth", .375, 3, 3],
-      ['Elerethe', 0, undefined, 0]
+      ['Elerethe', 0, undefined, 0],
+      ["Il'gynoth", .375, 3, 3]
     ]);
-    expect(page.bossRows().map(row => row.relative)).toEqual(page.score()?.bosses.map(entry => entry.relative));
-    expect(cells(element)).toEqual([['Nythendra', '80%', '#2 / 4'], ["Il'gynoth", '37%', '#3 / 3'], ['Elerethe', '', '']]);
+    expect(page.bossRows().map(row => row.relative)).toEqual(
+      page.bossRows().map(row => page.score()?.bosses.find(entry => entry.boss === row.boss)?.relative));
+    expect(cells(element)).toEqual([['Nythendra', '80%', '#2 / 4'], ['Elerethe', '', ''], ["Il'gynoth", '37%', '#3 / 3']]);
 
     expect(summaryTile(element, 'DPS score')).toEqual({ value: '4,094', note: '#3 of 3 on the leaderboard' });
     expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '#2', note: 'Nythendra, of 4' });
@@ -682,10 +694,10 @@ describe('RaidLogsCharacterPageComponent comparison', () => {
     expect(comparison(element).selected).toBe('All Mages');
     expect(rows(page)).toEqual([
       ['Nythendra', 1, 1, 2],
-      ["Il'gynoth", .5, 2, 2],
-      ['Elerethe', 0, undefined, 0]
+      ['Elerethe', 0, undefined, 0],
+      ["Il'gynoth", .5, 2, 2]
     ]);
-    expect(cells(element)).toEqual([['Nythendra', '100%', '#1 / 2'], ["Il'gynoth", '50%', '#2 / 2'], ['Elerethe', '', '']]);
+    expect(cells(element)).toEqual([['Nythendra', '100%', '#1 / 2'], ['Elerethe', '', ''], ["Il'gynoth", '50%', '#2 / 2']]);
 
     expect(summaryTile(element, 'DPS score')).toEqual({ value: '4,094', note: '#3 of 3 among all players' });
     expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '#1', note: 'Nythendra, of 2 Mages' });
@@ -743,7 +755,7 @@ describe('RaidLogsCharacterPageComponent comparison', () => {
     const { page } = await open('/frosty-evermoon/raids?compare=guild');
 
     expect(page.comparison()).toBe('all');
-    expect(rows(page)[1]).toEqual(["Il'gynoth", .375, 3, 3]);
+    expect(rows(page)[2]).toEqual(["Il'gynoth", .375, 3, 3]);
   });
 });
 
@@ -771,11 +783,11 @@ describe('RaidLogsCharacterPageComponent tank comparison', () => {
     expect(comparison(element).selected).toBe('All Tanks');
     expect(rows(page)).toEqual([
       ['Nythendra', 1, 1, 2],
-      ["Il'gynoth", 0, undefined, 0],
-      ['Elerethe', 0, undefined, 0]
+      ['Elerethe', 0, undefined, 0],
+      ["Il'gynoth", 0, undefined, 0]
     ]);
     expect(page.bossRows()[0].best?.kill.logId).toBe(11);
-    expect([logCell(element, 1), logCell(element, 2)]).toEqual(['Not as Tank', 'Not killed']);
+    expect([logCell(element, 1), logCell(element, 2)]).toEqual(['Not killed', 'Not as Tank']);
 
     expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '#1', note: 'Nythendra, of 2 Tanks' });
     expect([...element.querySelectorAll('.bosses-table th[title]')].map(th => th.getAttribute('title'))).toEqual([
@@ -819,12 +831,12 @@ describe('RaidLogsCharacterPageComponent spec comparison', () => {
     expect(comparison(element).selected).toBe('Fire');
     expect(rows(page)).toEqual([
       ['Nythendra', 650 / 700, 2, 2],
-      ["Il'gynoth", 0, undefined, 0],
-      ['Elerethe', 0, undefined, 0]
+      ['Elerethe', 0, undefined, 0],
+      ["Il'gynoth", 0, undefined, 0]
     ]);
     expect(page.bossRows()[0].best?.kill.logId).toBe(11);
-    expect(cells(element)).toEqual([['Nythendra', '92%', '#2 / 2'], ["Il'gynoth", '', ''], ['Elerethe', '', '']]);
-    expect([logCell(element, 1), logCell(element, 2)]).toEqual(['Not as Fire', 'Not killed']);
+    expect(cells(element)).toEqual([['Nythendra', '92%', '#2 / 2'], ['Elerethe', '', ''], ["Il'gynoth", '', '']]);
+    expect([logCell(element, 1), logCell(element, 2)]).toEqual(['Not killed', 'Not as Fire']);
 
     expect(summaryTile(element, 'DPS score')).toEqual({ value: '4,094', note: '#3 of 3 among all players' });
     expect(summaryTile(element, 'Best damage rank')).toEqual({ value: '#2', note: 'Nythendra, of 2 Fire Mages' });
@@ -837,7 +849,7 @@ describe('RaidLogsCharacterPageComponent spec comparison', () => {
 
     compareWith(harness, element, 'Frost');
     expect(location.path()).toBe('/frosty-evermoon/raids?compare=class&spec=64');
-    expect(rows(page)).toEqual([['Nythendra', 1, 1, 1], ["Il'gynoth", 1, 1, 1], ['Elerethe', 0, undefined, 0]]);
+    expect(rows(page)).toEqual([['Nythendra', 1, 1, 1], ['Elerethe', 0, undefined, 0], ["Il'gynoth", 1, 1, 1]]);
     expect(page.bossRows()[0].best?.kill.logId).toBe(10);
 
     compareWith(harness, element, 'All Mages');

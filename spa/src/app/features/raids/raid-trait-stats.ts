@@ -1,4 +1,5 @@
 import { Role } from '../../game/wow';
+import { compareKillOrder } from './raid-logs';
 import { RaidBoss, RaidDifficulty, RaidSpec } from './raid-logs.types';
 import { TraitSample, median } from './raid-traits';
 
@@ -260,7 +261,7 @@ export function gearTwins(samples: readonly TraitSample[]): GearTwin[] {
 
   return [...pairs.values()]
     .map((kills): GearTwin => {
-      kills.sort((a, b) => a.difficulty.id - b.difficulty.id || a.boss.index - b.boss.index);
+      kills.sort((a, b) => a.difficulty.id - b.difficulty.id || compareKillOrder(a.boss, b.boss));
       const widest = kills.reduce((best, entry) => entry.more.traits - entry.fewer.traits > best.more.traits - best.fewer.traits ? entry : best);
       return {
         more: widest.more,

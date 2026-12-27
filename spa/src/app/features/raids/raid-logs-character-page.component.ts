@@ -47,7 +47,7 @@ import {
   RaidMember,
   RaidSpec
 } from './raid-logs.types';
-import { TraitProgress, characterKey, formerCharactersOf, logKey, traitProgress } from './raid-logs';
+import { TraitProgress, bossesInKillOrder, characterKey, formerCharactersOf, logKey, traitProgress } from './raid-logs';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { CLASS_NAMES, ROLE_FILTER_ICONS, ROLE_FILTER_LABELS, realmSlug } from '../../game/wow';
 import { injectReplaceUrl, parseInteger, parsePage } from '../../core/url-state';
@@ -281,7 +281,7 @@ export class RaidLogsCharacterPageComponent {
     const metric = this.metric();
     const filter = this.comparedFilter();
     const earlier = this.formerClass() !== undefined;
-    return index.bosses.map(boss => {
+    return bossesInKillOrder(index.bosses).map(boss => {
       const kills = loaded.bossKills[boss.index] ?? [];
       const own = this.appearances().filter(appearance => appearance.kill.boss === boss);
       const history = killHistory(own, metric, filter);

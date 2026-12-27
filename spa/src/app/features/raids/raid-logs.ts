@@ -58,12 +58,19 @@ export function bossShortName(boss: { slug: string; name: string }): string {
 
 const KILL_ORDER: ReadonlyArray<string> = ['nythendra', 'ursoc', 'dragons-of-nightmare', 'elerethe-renferal', 'ilgynoth', 'cenarius', 'xavius'];
 
-export function bossesInKillOrder<T extends Pick<RaidBoss, 'slug' | 'index'>>(bosses: readonly T[]): T[] {
-  const place = (boss: T) => {
-    const position = KILL_ORDER.indexOf(boss.slug);
-    return position < 0 ? KILL_ORDER.length + boss.index : position;
-  };
-  return [...bosses].sort((a, b) => place(a) - place(b));
+type OrderedBoss = Pick<RaidBoss, 'slug' | 'index'>;
+
+function killPlace(boss: OrderedBoss): number {
+  const position = KILL_ORDER.indexOf(boss.slug);
+  return position < 0 ? KILL_ORDER.length + boss.index : position;
+}
+
+export function compareKillOrder(a: OrderedBoss, b: OrderedBoss): number {
+  return killPlace(a) - killPlace(b);
+}
+
+export function bossesInKillOrder<T extends OrderedBoss>(bosses: readonly T[]): T[] {
+  return [...bosses].sort(compareKillOrder);
 }
 
 export function decodeIndex(file: RaidLogsIndexFile): RaidLogsIndex {

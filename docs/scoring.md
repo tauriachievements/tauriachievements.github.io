@@ -987,8 +987,9 @@ The owner's choices of 22 December 2026 (issue #392).
   2.5% of it, at most half strength so the white figures keep 4.5:1.
 - **Gear twins:** two characters of one spec in the same kill, item levels at most
   `TWIN_ITEM_LEVEL_GAP` (2) apart and traits at least `TWIN_TRAIT_GAP` (10) apart. A pair is
-  listed once with all its shared kills, widest trait gap first. The verdict counts the shared
-  kills the one with more traits won, and the middle gain over them.
+  listed once, widest trait gap first, with all its shared kills by difficulty and then in the
+  order raiders kill the bosses. The verdict counts the shared kills the one with more traits won,
+  and the middle gain over them.
 - **Specs by traits** and **Most traits** take each character's kill with the most traits (then
   the higher item level): the median traits and item level per spec, and the top 10 characters.
 - **Tests:** `raid-traits.spec.ts`, `raid-trait-stats.spec.ts`,

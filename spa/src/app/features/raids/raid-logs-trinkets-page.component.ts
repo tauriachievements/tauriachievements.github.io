@@ -18,7 +18,7 @@ import { RaidLogsDataService } from './raid-logs-data.service';
 import { RaidDifficulty, RaidKillDetails, RaidLogsIndex } from './raid-logs.types';
 import { ITEM_QUALITY_COLORS, formatPerSecond, iconSrcset, itemIconUrl, itemUrl } from './raid-display';
 import { raidCharacterLink, raidLogLink } from '../../core/page-links';
-import { defaultDifficulty } from './raid-logs';
+import { bossesInKillOrder, defaultDifficulty } from './raid-logs';
 import { scoresBySpecForKills, specMetric } from './raid-scores';
 import { NOTABLE_DIFFERENCE, NOTABLE_MIN_PICKS, formatShare, heatColor, sortByPerformance, specsMatching } from './raid-analytics';
 import {
@@ -91,7 +91,8 @@ export class RaidLogsTrinketsPageComponent {
     return difficulties.find(difficulty => difficulty.slug === this.requestedDifficulty() && difficulty.kills > 0)
       ?? defaultDifficulty(difficulties);
   });
-  readonly boss = computed(() => this.index()?.bosses.find(boss => boss.slug === this.bossSlug()));
+  private readonly bosses = computed(() => bossesInKillOrder(this.index()?.bosses ?? []));
+  readonly boss = computed(() => this.bosses().find(boss => boss.slug === this.bossSlug()));
   readonly selectedBoss = computed(() => this.boss()?.slug);
   readonly spec = computed(() => {
     const id = this.specId();
@@ -104,7 +105,7 @@ export class RaidLogsTrinketsPageComponent {
 
   readonly bossOptions = computed<FilterDropdownOption[]>(() => [
     { value: undefined, label: 'All bosses' },
-    ...(this.index()?.bosses ?? []).map(boss => ({ value: boss.slug, label: boss.shortName, icon: boss.portrait }))
+    ...this.bosses().map(boss => ({ value: boss.slug, label: boss.shortName, icon: boss.portrait }))
   ]);
   readonly bossWidthLabels = computed(() => this.bossOptions().map(option => option.label));
   readonly classOptions = CLASS_FILTER_OPTIONS;
@@ -168,7 +169,7 @@ export class RaidLogsTrinketsPageComponent {
   readonly summary = computed(() => trinketUses(this.selected(), this.items()));
   private readonly pairs = computed(() => trinketPairs(this.selected(), this.items()));
   private readonly specNames = computed(() => trinketUses(this.specSamples(), this.items()).trinkets.map(use => use.item.name));
-  private readonly bossShares = computed(() => bossTrinketShares(this.specSamples(), this.index()?.bosses ?? [], this.specNames()));
+  private readonly bossShares = computed(() => bossTrinketShares(this.specSamples(), this.bosses(), this.specNames()));
 
   readonly className = computed(() => CLASS_NAMES[this.spec()?.classId ?? 0] ?? '');
   readonly specColor = computed(() => this.classColor(this.spec()?.classId ?? 0));

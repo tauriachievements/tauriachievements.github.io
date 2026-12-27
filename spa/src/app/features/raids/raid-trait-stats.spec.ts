@@ -197,6 +197,22 @@ describe('gearTwins', () => {
     expect(twin.medianGain).toBeCloseTo((4.6 / 2.7 - 1 + 4.4 / 4.5 - 1) / 2, 10);
   });
 
+  it("lists a pair's kills by difficulty, then in the order raiders kill the bosses", () => {
+    const kill = (logId: number, slug: string, index: number, difficulty: RaidDifficulty) => [
+      sample('P', 875, 47, 2, { logId, boss: boss(index, slug), difficulty }),
+      sample('Q', 875, 34, 1, { logId, boss: boss(index, slug), difficulty })
+    ];
+    const [twin] = gearTwins([
+      ...kill(1, 'nythendra', 0, mythic),
+      ...kill(2, 'ilgynoth', 1, heroic),
+      ...kill(3, 'elerethe-renferal', 2, heroic),
+      ...kill(4, 'ursoc', 3, heroic)
+    ]);
+
+    expect(twin.kills.map(entry => `${entry.difficulty.slug} ${entry.boss.slug}`))
+      .toEqual(['heroic ursoc', 'heroic elerethe-renferal', 'heroic ilgynoth', 'mythic nythendra']);
+  });
+
   it('puts the widest trait gap first', () => {
     const twins = gearTwins([
       sample('A', 870, 40, 1, { logId: 5 }),
