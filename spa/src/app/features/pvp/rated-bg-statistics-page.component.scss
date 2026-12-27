@@ -8,9 +8,9 @@
 .statistics-page {
   display: grid;
   gap: 18px;
-  width: min(1120px, calc(100% - 32px));
+  width: min($page-standard, 100%);
   margin: 0 auto;
-  padding: 36px 0 56px;
+  padding: 36px 16px 56px;
 }
 
 .back-link { width: max-content; }
@@ -161,7 +161,7 @@
 }
 
 @media (max-width: $phone-breakpoint) {
-  .statistics-page { gap: 12px; width: calc(100% - 20px); padding-top: 28px; }
+  .statistics-page { gap: 12px; padding: 28px 10px 56px; }
   .page-heading { align-items: center; }
   .intro { font-size: $size-sm; }
   .session-total { padding: 8px 10px; }

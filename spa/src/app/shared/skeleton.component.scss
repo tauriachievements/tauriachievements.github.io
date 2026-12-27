@@ -3,7 +3,7 @@
 
 :host {
   display: grid;
-  grid-template-columns: minmax(0, var(--skeleton-width, 1fr));
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @include visually-hidden;
@@ -128,7 +128,7 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--skeleton-card-width, 300px), 100%), 1fr));
   gap: $space-8;
 }
 

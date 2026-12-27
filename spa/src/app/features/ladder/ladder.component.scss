@@ -17,12 +17,9 @@
   background-color: $surface-page;
   color: $text-primary;
   font-family: 'Arial', sans-serif;
-  padding: 20px;
-  padding-top: 46px;
-  max-width: min(1800px, 100%);
-  width: fit-content;
-  min-width: min(960px, 100%);
+  width: min($page-wide, 100%);
   margin: 0 auto;
+  padding: 46px 16px 20px;
   position: relative;
   z-index: 1;
 }
@@ -89,22 +86,8 @@
   }
 }
 
-app-leaderboard-table {
-  width: 1760px;
-  max-width: 100%;
-}
-
 .ladder-skeleton {
-  --skeleton-width: 1760px;
   margin-bottom: 12px;
-}
-
-@media (max-width: 768px) {
-  .ladder-container {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-  }
 }
 
 @media (max-width: 640px) {

@@ -6,9 +6,9 @@
 }
 
 .played-page {
-  max-width: 1000px;
+  width: min($page-narrow, 100%);
   margin: 0 auto;
-  padding: 46px 20px 24px;
+  padding: 46px 16px 24px;
   color: $text-primary;
 }
 

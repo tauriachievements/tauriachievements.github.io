@@ -12,7 +12,7 @@ $shine: #fff3c2;
 
 .records-page {
   display: flex;
-  width: min(1240px, 100%);
+  width: min($page-standard, 100%);
   flex-direction: column;
   gap: 16px;
   margin: 0 auto;

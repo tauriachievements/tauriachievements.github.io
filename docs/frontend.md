@@ -409,7 +409,7 @@ loads, and a placeholder in each image until it downloads.
   and the page, with its own skeleton, take over in one frame.
 - A page whose route resolves its data before it renders (the guild pages) keeps the boot
   skeleton until that data arrives.
-- Its colours, sweep, header height, header background and breakpoints copy the app's.
+- Its colours, sweep, header height, header background, breakpoints and page width copy the app's.
   `scripts/boot-skeleton.test.js` fails when they drift, so change both together.
 - It never names an unlisted page's path, since `index.html` is public. The Rare Items and Rare
   mounts pages, which have no header, show the boot header until they render.
@@ -442,11 +442,9 @@ loads, and a placeholder in each image until it downloads.
   passes a shorter list from a `computed`, as the boss page and both leaderboards do.
 - `bare` drops the frames, for a skeleton inside a card that is already on screen (the spec and
   race charts, the AP chest looters' list).
-- Above 768 px `app-root` is a centred flex row, so the older pages shrink to their table's
-  width, and a skeleton there draws as a narrow column. Such a page sets `--skeleton-width` on
-  `app-skeleton` to its loaded content width. The skeleton is a one-column grid,
-  `minmax(0, var(--skeleton-width, 1fr))`: it widens the page as the table would, but never
-  past the screen, and never forces sideways scrolling on a phone.
+- A skeleton fills its page, and the page is as wide while it loads as after
+  ([page widths](#page-widths)). When its cards would wrap into another number of columns than
+  the page has, the page sets `--skeleton-card-width` on `app-skeleton`, as Top gainers does.
 - There's no delay before a skeleton shows and no minimum time on screen. Data this session has
   already loaded arrives synchronously (`shareReplay`), so `isLoading` turns back off before
   Angular renders, and a revisit never flashes a skeleton.
@@ -755,8 +753,8 @@ Between 641 px and about 1240 px it still scrolls sideways.
 Past the phone breakpoint a table still has to fit its box. Most pages cap their column's
 width, so a table can scroll sideways on a tablet or a desktop too. The Arena table takes steps 1
 and 3 up to 1031 px (the name gives way, the realm and guild move under it, cells keep 8 px a
-side) and fits all nine columns with 12 px a side from 1032 px, where the page grows to
-1000 px. Its entries in `e2e/visual-pages.ts` are marked `wide`, so the layout check covers
+side) and fits all nine columns with 12 px a side from 1032 px, in the 968 px a narrow page
+leaves them. Its entries in `e2e/visual-pages.ts` are marked `wide`, so the layout check covers
 those widths ([below](#phone-layout-check)). The raid log page's players table takes steps 1
 and 3 up to 1160 px: the name cell gives way (38% of the width from 641 px, so the damage bar
 grows with it) and the Talents and Trinkets columns move under the name. The Item level and
@@ -854,6 +852,7 @@ nothing in the browser. Adding or changing one is an architectural decision.
 | Type | `$size-xs` 12 px, `$size-sm` 13, `$size-md` 14, `$size-lg` 16, `$size-xl` 20, `$size-2xl` 24, `$size-3xl` 32 | labels and tags; buttons and captions; dropdowns and table rows; body, card names and section headings; figures in a tile or header; page titles and key figures; large figures |
 | Weight | `$weight-regular`, `$weight-bold` | Arial has no 500 or 600, and 800 or more draws as Arial Black on Windows. A figure that should stand out more gets a bigger size, not more weight |
 | Spacing | `$space-4`, `-8`, `-12`, `-16`, `-20`, `-24`, `-32`, `-48` | padding, margin and gap; a nudge of 1 or 2 px stays a literal |
+| Page width | `$page-narrow` 1000 px, `$page-standard` 1240, `$page-wide` 1800 | reading and short tables; every other page; the ladder ([below](#page-widths)) |
 | Radius | `$radius-control` 4 px, `$radius-card` 8, `$radius-panel` 12 | buttons, inputs, tags and icons; cards, tables, menus and tooltips; large panels and dialogs |
 
 - A stylesheet that uses `_mythic-plus-shared.scss` or `_raid-logs-shared.scss` already has them;
@@ -887,6 +886,28 @@ nothing in the browser. Adding or changing one is an architectural decision.
   ([above](#the-boot-skeleton)).
 - A local `$gold: …` in a stylesheet that uses a shared partial with `as *` reassigns the shared
   variable, the partial's mixins included. Give a page's own colour a name the tokens don't use.
+
+### Page widths
+
+A page is as wide as one of three tokens, so the left edge of the content stays put from page to
+page:
+
+| Width | Pages |
+|---|---|
+| `$page-narrow`, 1000 px | Arena, the arena character page, the character overview, Played since Legion, Damage & healing, Compare, Rare items, New findings, Rare mounts, Addon |
+| `$page-standard`, 1240 px | every other page |
+| `$page-wide`, 1800 px | the ladder, whose twelve columns need more than 1400 px at their full padding |
+
+- The page's outer element has `width: min($page-standard, 100%)`, `margin: 0 auto` and 16 px of
+  padding on each side. The padding is inside the width, so a standard page has 1208 px for its
+  content and a narrow one 968. A phone rule may set a smaller side padding, never a width.
+- Its `:host` has `width: 100%`. `app-root` is a centred flex row above 768 px, so without it the
+  page shrinks to its table, and its edge moves with the data.
+- A new page starts as `$page-standard`. Take `$page-narrow` when its widest table has few columns
+  and would only gain empty space.
+- `scripts/style-tokens.test.js` fails on a width over 800 px that isn't a token and on a page with
+  other side padding. It skips `OWN_LOOK` (AP Chest Looters is 820 px, the raid race pages 1800)
+  and the Rated Battlegrounds player history, which is a dialog.
 
 ### Titles, tables and controls
 

@@ -57,6 +57,8 @@ The template starts with `<h1 class="page-name">`
 - Write in-page state to the URL with `injectReplaceUrl()`, never `router.navigate`
   ([frontend.md](../frontend.md#url-state)).
 - Reuse the shared building blocks and SCSS mixins ([frontend.md](../frontend.md#shared-building-blocks)).
+- Give the page one of the three shared widths, `$page-standard` unless it holds only a short
+  table ([frontend.md](../frontend.md#page-widths)).
 
 ## 3. The route
 

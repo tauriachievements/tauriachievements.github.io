@@ -11,9 +11,9 @@ $tier-challenger: #5ad65a;
 }
 
 .arena-games-page {
-  width: min(1000px, calc(100% - 32px));
+  width: min($page-narrow, 100%);
   margin: 0 auto;
-  padding: 54px 0 36px;
+  padding: 54px 16px 36px;
 }
 
 .arena-header,
@@ -375,7 +375,7 @@ app-pager {
 }
 
 @media (max-width: $phone-breakpoint) {
-  .arena-games-page { width: calc(100% - 32px); padding-top: 46px; }
+  .arena-games-page { padding-top: 46px; }
   .arena-header { padding: 18px 14px; }
   .feedback.error { flex-direction: column; padding: 28px 18px; }
 

@@ -10,10 +10,9 @@
 .ladder-container {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: 1200px;
+  width: min($page-standard, 100%);
   margin: 0 auto;
-  padding: 46px $space-20 $space-24;
+  padding: 46px $space-16 $space-24;
   color: $text-primary;
 }
 
@@ -136,7 +135,6 @@
 }
 
 .wow-table {
-  max-width: 1200px;
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
@@ -253,14 +251,6 @@
 
   .filter-group--search {
     grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 768px) {
-  .ladder-container {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
   }
 }
 

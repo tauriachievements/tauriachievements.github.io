@@ -6,13 +6,13 @@ $new-rare-hover: #a8ff9b;
 
 :host {
   display: block;
+  width: 100%;
 }
 
 .new-rare-container {
-  width: 100%;
-  max-width: 1200px;
+  width: min($page-standard, 100%);
   margin: 0 auto;
-  padding: 46px 20px 24px;
+  padding: 46px 16px 24px;
   background-color: $surface-page;
   color: $text-primary;
   font-family: 'Arial', sans-serif;
@@ -289,14 +289,6 @@ $new-rare-hover: #a8ff9b;
   text-shadow: 0 0 10px rgba($gold, .3);
 }
 
-@media (max-width: 768px) {
-  .new-rare-container {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-  }
-}
-
 @media (max-width: 640px) {
   .new-rare-container {
     padding: 40px 12px 20px;
@@ -347,5 +339,3 @@ $new-rare-hover: #a8ff9b;
   }
 
 }
-
-app-skeleton { --skeleton-width: 850px; }
