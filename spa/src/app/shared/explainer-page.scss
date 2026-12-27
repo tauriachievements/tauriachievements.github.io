@@ -139,7 +139,7 @@
     font-weight: $weight-bold;
   }
 
-  td:last-child, th:last-child { text-align: right; }
+  .num { text-align: center; }
 
   tfoot th, tfoot td { border-bottom: 0; color: $text-primary; font-weight: $weight-bold; }
 }

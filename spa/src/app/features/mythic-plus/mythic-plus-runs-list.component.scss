@@ -13,7 +13,7 @@
 .runs-table {
   @include leaderboard-table(1040px);
 
-  .col-member, .col-dps { text-align: left; }
+  .col-dungeon, .col-affixes, .col-member, .col-dps, .col-completed { text-align: left; }
   .col-toggle { width: 36px; }
   .col-video { width: 40px; padding-left: 0; }
 }
@@ -55,6 +55,7 @@
   margin: 0 3px;
   vertical-align: middle;
 
+  &:first-child { margin-left: 0; }
   .affix-tooltip { padding-left: 10px; }
 
   @media (hover: hover) {

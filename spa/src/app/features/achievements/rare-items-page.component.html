@@ -83,7 +83,7 @@
             <tr>
               <th>Character</th>
               @if (showPieces()) {
-                <th class="pieces">Pieces</th>
+                <th class="pieces num">Pieces</th>
               }
               <th class="realm">Realm</th>
             </tr>
@@ -108,7 +108,7 @@
                   </div>
                 </td>
                 @if (showPieces()) {
-                  <td class="pieces">{{ row.pieces }}</td>
+                  <td class="pieces num">{{ row.pieces }}</td>
                 }
                 <td class="realm">{{ row.character.realm }}</td>
               </tr>

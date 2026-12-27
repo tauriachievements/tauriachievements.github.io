@@ -398,9 +398,7 @@ $day-label-overhang: 18px;
 .weeks {
   @include data-table($table-row-height-dense);
 
-  th, td { padding-inline: 10px; text-align: left; white-space: nowrap; }
-  .num { text-align: center; font-variant-numeric: tabular-nums; }
-  .center { text-align: center; }
+  th, td { padding-inline: 10px; white-space: nowrap; }
   .dates { color: $text-secondary; }
   tr.current td { background: rgba($gold, .05); }
 }

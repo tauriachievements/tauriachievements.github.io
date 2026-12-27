@@ -73,9 +73,8 @@ td a.boss-cell:hover .strong { text-decoration: underline; }
 tr.alive td { color: $text-muted; }
 td a.log-link { color: $gold; font-size: $size-sm; font-weight: $weight-bold; }
 
-.bosses-table .num { text-align: center; }
-.progress-cell { width: 220px; text-align: center; }
-.progress-cell app-raid-kill-chart { width: 200px; margin: 0 auto; }
+.progress-cell { width: 220px; }
+.progress-cell app-raid-kill-chart { width: 200px; }
 .record-cell { width: 1%; }
 .toggle-cell { width: 1%; text-align: right; }
 

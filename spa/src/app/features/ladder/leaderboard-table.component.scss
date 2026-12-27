@@ -40,6 +40,7 @@
     background: inherit;
     z-index: 10;
 
+    &:first-child,
     &:nth-child(n + 6) {
       text-align: center;
     }
@@ -56,6 +57,7 @@
       white-space: nowrap;
     }
 
+    &:first-child,
     &:nth-child(n + 6) {
       text-align: center;
     }

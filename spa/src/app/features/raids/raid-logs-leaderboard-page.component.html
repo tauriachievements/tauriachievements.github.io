@@ -168,9 +168,9 @@
               <tr>
                 <th class="rank" scope="col">#</th>
                 <th scope="col" class="col-character">Character</th>
-                <th scope="col" class="center phone-hidden col-guild">Guild</th>
-                <th scope="col" class="center phone-hidden col-realm">Realm</th>
-                <th scope="col" class="center col-score">
+                <th scope="col" class="phone-hidden col-guild">Guild</th>
+                <th scope="col" class="phone-hidden col-realm">Realm</th>
+                <th scope="col" class="num col-score">
                   <span class="score-head">
                     <button
                       type="button"
@@ -189,9 +189,9 @@
                     Score
                   </span>
                 </th>
-                <th scope="col" class="num center col-bosses">Bosses</th>
-                <th scope="col" class="num center phone-hidden col-ilvl">Item level</th>
-                <th scope="col" class="num center phone-hidden col-traits">Traits</th>
+                <th scope="col" class="num col-bosses">Bosses</th>
+                <th scope="col" class="num phone-hidden col-ilvl">Item level</th>
+                <th scope="col" class="num phone-hidden col-traits">Traits</th>
               </tr>
             </thead>
             <tbody>
@@ -225,9 +225,9 @@
                       </span>
                     </span>
                   </td>
-                  <td class="center phone-hidden guild"><span class="guild-label">@if (guildLink(entry.character); as link) {<a [routerLink]="link" [queryParams]="{ difficulty: current.slug }">{{ entry.character.guild }}</a>} @else {{{ entry.character.guild }}}@if (guildBadge({ name: entry.character.guild, realm: entry.character.realm }); as badge) {<app-guild-badge [badge]="badge" />}</span></td>
-                  <td class="center phone-hidden muted col-realm">{{ entry.character.realm }}</td>
-                  <td class="num center strong score" [style.color]="scoreColor(entry)">
+                  <td class="phone-hidden guild"><span class="guild-label">@if (guildLink(entry.character); as link) {<a [routerLink]="link" [queryParams]="{ difficulty: current.slug }">{{ entry.character.guild }}</a>} @else {{{ entry.character.guild }}}@if (guildBadge({ name: entry.character.guild, realm: entry.character.realm }); as badge) {<app-guild-badge [badge]="badge" />}</span></td>
+                  <td class="phone-hidden muted col-realm">{{ entry.character.realm }}</td>
+                  <td class="num strong score" [style.color]="scoreColor(entry)">
                     <span class="score-cell">
                       <span class="score-value">{{ entry.score | number }}</span>
                       @if (change(entry)?.value; as scoreChange) {
@@ -238,9 +238,9 @@
                       }
                     </span>
                   </td>
-                  <td class="num center">{{ entry.killed }}/{{ entry.bosses.length }}</td>
-                  <td class="num center phone-hidden col-ilvl">{{ entry.itemLevel }}</td>
-                  <td class="num center phone-hidden col-traits">@if (entry.traits !== undefined) {{{ entry.traits }}} @else {<span class="no-value">–</span>}</td>
+                  <td class="num">{{ entry.killed }}/{{ entry.bosses.length }}</td>
+                  <td class="num phone-hidden col-ilvl">{{ entry.itemLevel }}</td>
+                  <td class="num phone-hidden col-traits">@if (entry.traits !== undefined) {{{ entry.traits }}} @else {<span class="no-value">–</span>}</td>
                 </tr>
               }
             </tbody>

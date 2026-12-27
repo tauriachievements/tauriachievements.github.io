@@ -186,7 +186,7 @@ td.guild { font-weight: $weight-bold; }
   th.col-character { width: auto; }
   th.col-score { width: 84px; }
   th.col-bosses { width: 64px; }
-  .with-changes .rank-cell { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .with-changes .rank-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .rank-move, .rank-new { line-height: 1; }
   .filter-slot { flex: 1 1 28%; }
   .search { order: 1; width: auto; flex: 1 1 60%; }

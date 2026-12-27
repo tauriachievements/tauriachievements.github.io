@@ -914,6 +914,22 @@ that isn't a token, or corners rounder than the shared card's.
   numbers. Rows that need more grow: these are lowest heights. Set only `padding-inline` on
   cells, or the heights drift apart again. A page that needs a header cell alone (a sticky header, a
   grid with `role="table"`) uses `table-head`.
+- **Column alignment.** The same column is aligned the same way on every page, and a header like
+  its cells:
+
+  | Content | Alignment |
+  | --- | --- |
+  | Names and text: character, guild, realm, spec, boss, dungeon | left |
+  | Dates | left |
+  | Rows of icons: talents, trinkets, affixes, legendaries | left |
+  | Bars, pips and small charts | left |
+  | Numbers, ranks and times included | centred (owner's decision) |
+
+  `data-table` does this: cells start on the left, and `num` (or `rank`) on the `th` and every
+  `td` centres the column. A page sets no `text-align` of its own for it. The Mythic+
+  `leaderboard-table` centres by default, so there the text columns are the ones named. The
+  heatmaps, the raid history grid and the Realm Stats race and class grid centre their squares.
+  `npm run test:layout` fails on a column that breaks the rule ([below](#phone-layout-check)).
 - **Card.** Every card, header, filter bar and panel is `@include card`: `$surface-card`, a
   `$hairline` border and `$radius-card`, with no gradient, wash or shadow. A box inside a card is
   `@include card-tile` (`$surface-raised`, `$radius-control`). A character's or spec's header, and
@@ -1087,6 +1103,12 @@ scrollbar, which takes about 17 px on Windows, so leave that much to spare.
 It also opens every menu and flyout of the desktop header at 1280 px and fails on a label cut
 short. The menus are `max-content` wide and never narrower than their trigger, so a
 longer page name widens its menu without a number to update.
+
+It opens every page with a table at 1280 px as well, and fails when a header and its cells are
+aligned differently, or when a column named in `LEFT_COLUMNS` or `CENTRED_COLUMNS`
+(`e2e/visual-pages.ts`) isn't aligned that way. Add a new column's header to one of the two, unless
+the same word heads a different kind of column on another page (DPS is a number in raids and a
+list of players in Mythic+). To run only this: `npm run test:layout -- -g "table columns"`.
 
 It needs no baseline, so it gives the same answer on every machine. Run it against
 `npm run build`, like the visual check, which shares its page setup (`e2e/page-setup.ts`).

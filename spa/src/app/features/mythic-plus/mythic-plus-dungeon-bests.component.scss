@@ -9,11 +9,9 @@
   @include data-table($table-row-height-dense);
   font-variant-numeric: tabular-nums;
 
-  th, td { padding-inline: $space-12; text-align: left; white-space: nowrap; }
+  th, td { padding-inline: $space-12; white-space: nowrap; }
   tbody th { max-width: 0; overflow: hidden; font-weight: $weight-bold; text-overflow: ellipsis; }
   td { width: 1%; }
-  .num { text-align: right; }
-  .score { text-align: center; }
   .week-start, .week-heading, .total { padding-left: 18px; border-left: 1px solid $hairline; }
   .total { padding-right: 14px; }
 }

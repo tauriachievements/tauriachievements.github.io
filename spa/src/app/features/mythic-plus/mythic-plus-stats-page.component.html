@@ -323,7 +323,7 @@
               <thead>
                 <tr>
                   <th scope="col">Affixes</th>
-                  <th scope="col" class="center">Runs played</th>
+                  <th scope="col">Runs played</th>
                   <th scope="col" class="num">Runs</th>
                   <th scope="col" class="num">Timed</th>
                   <th scope="col" class="num">Highest key timed</th>
@@ -346,7 +346,7 @@
                         <span class="current-tag">This week</span>
                       }
                     </td>
-                    <td class="dates center"><span [class.no-value]="!row.runs">{{ row.dates }}</span></td>
+                    <td class="dates"><span [class.no-value]="!row.runs">{{ row.dates }}</span></td>
                     <td class="num">{{ row.runs | number }}</td>
                     <td class="num">{{ row.timedRate }}</td>
                     <td class="num"><span [class.no-value]="!row.highestTimed">{{ formatKeyLevel(row.highestTimed) }}</span></td>

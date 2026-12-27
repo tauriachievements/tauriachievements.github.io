@@ -49,11 +49,11 @@
           <thead>
             <tr>
               <th scope="col">Battleground</th>
-              <th scope="col">Matches</th>
-              <th scope="col" class="phone-hidden">Share</th>
-              <th scope="col" class="phone-hidden">Players</th>
-              <th scope="col">Average</th>
-              <th scope="col" class="phone-hidden">Range</th>
+              <th scope="col" class="num">Matches</th>
+              <th scope="col" class="num phone-hidden">Share</th>
+              <th scope="col" class="num phone-hidden">Players</th>
+              <th scope="col" class="num">Average</th>
+              <th scope="col" class="num phone-hidden">Range</th>
             </tr>
           </thead>
           <tbody>
@@ -63,11 +63,11 @@
                   {{ map.name }}
                   <small class="phone-only">{{ map.share | percent:'1.0-0' }} · {{ map.uniquePlayers | number }} players · <span class="unbroken">{{ formatDuration(map.shortestDurationMs) }}–{{ formatDuration(map.longestDurationMs) }}</span></small>
                 </th>
-                <td>{{ map.matches | number }}</td>
-                <td class="phone-hidden">{{ map.share | percent:'1.0-0' }}</td>
-                <td class="phone-hidden">{{ map.uniquePlayers | number }}</td>
-                <td>{{ formatDuration(map.averageDurationMs) }}</td>
-                <td class="phone-hidden">{{ formatDuration(map.shortestDurationMs) }}–{{ formatDuration(map.longestDurationMs) }}</td>
+                <td class="num">{{ map.matches | number }}</td>
+                <td class="num phone-hidden">{{ map.share | percent:'1.0-0' }}</td>
+                <td class="num phone-hidden">{{ map.uniquePlayers | number }}</td>
+                <td class="num">{{ formatDuration(map.averageDurationMs) }}</td>
+                <td class="num phone-hidden">{{ formatDuration(map.shortestDurationMs) }}–{{ formatDuration(map.longestDurationMs) }}</td>
               </tr>
             }
           </tbody>
@@ -121,14 +121,14 @@
           <table class="leaderboard-table" [class.with-changes]="hasChanges()">
             <thead>
               <tr>
-                <th scope="col">#</th>
+                <th scope="col" class="num">#</th>
                 <th scope="col">Player</th>
-                <th scope="col" class="phone-hidden">Games played</th>
-                <th scope="col" class="phone-hidden">Wins</th>
-                <th scope="col" class="phone-hidden">Losses</th>
-                <th scope="col" class="phone-hidden">Win rate</th>
-                <th scope="col" class="phone-hidden">Avg / peak MMR</th>
-                <th scope="col">{{ metricLabel() }}</th>
+                <th scope="col" class="num phone-hidden">Games played</th>
+                <th scope="col" class="num phone-hidden">Wins</th>
+                <th scope="col" class="num phone-hidden">Losses</th>
+                <th scope="col" class="num phone-hidden">Win rate</th>
+                <th scope="col" class="num phone-hidden">Avg / peak MMR</th>
+                <th scope="col" class="num">{{ metricLabel() }}</th>
               </tr>
             </thead>
             <tbody>
@@ -142,7 +142,7 @@
                   (keydown.enter)="openPlayerHistory(player)"
                   (keydown.space)="$event.preventDefault(); openPlayerHistory(player)"
                   >
-                  <td class="rank-cell">
+                  <td class="num rank-cell">
                     <span class="rank-line">
                       <span class="rank-badge" [class.top-rank]="playerRank(index) <= 3">{{ playerRank(index) }}</span>
                       @if (change(player); as moved) {
@@ -172,12 +172,12 @@
                       </div>
                     </div>
                   </td>
-                  <td class="phone-hidden">{{ player.games }}</td>
-                  <td class="phone-hidden"><strong class="wins">{{ player.wins }}</strong></td>
-                  <td class="phone-hidden"><strong class="losses">{{ player.losses }}</strong></td>
-                  <td class="phone-hidden">{{ player.winRate | percent:'1.0-0' }}</td>
-                  <td class="phone-hidden">{{ player.averageMmr | number:'1.0-0' }} / <strong>{{ player.peakMmr | number }}</strong></td>
-                  <td class="metric-cell" [class.metric-cell--negative]="selectedMetric() === 'rating' && player.netRatingChange < 0">
+                  <td class="num phone-hidden">{{ player.games }}</td>
+                  <td class="num phone-hidden"><strong class="wins">{{ player.wins }}</strong></td>
+                  <td class="num phone-hidden"><strong class="losses">{{ player.losses }}</strong></td>
+                  <td class="num phone-hidden">{{ player.winRate | percent:'1.0-0' }}</td>
+                  <td class="num phone-hidden">{{ player.averageMmr | number:'1.0-0' }} / <strong>{{ player.peakMmr | number }}</strong></td>
+                  <td class="num metric-cell" [class.metric-cell--negative]="selectedMetric() === 'rating' && player.netRatingChange < 0">
                     <span class="metric-line">
                       <span class="metric-value">{{ playerMetric(player) }}</span>
                       @if (change(player)?.value; as valueChange) {
@@ -266,14 +266,14 @@
                     <thead>
                       <tr>
                         <th scope="col">Player</th>
-                        <th scope="col">K / D</th>
-                        <th scope="col" class="phone-hidden">Damage</th>
-                        <th scope="col" class="phone-hidden">Healing</th>
-                        <th scope="col" class="phone-hidden">Taken / received</th>
-                        <th scope="col" class="phone-hidden">Objectives</th>
-                        <th scope="col">Rating</th>
-                        <th scope="col" class="phone-hidden">MMR</th>
-                        <th scope="col" class="phone-hidden">Honor</th>
+                        <th scope="col" class="num">K / D</th>
+                        <th scope="col" class="num phone-hidden">Damage</th>
+                        <th scope="col" class="num phone-hidden">Healing</th>
+                        <th scope="col" class="num phone-hidden">Taken / received</th>
+                        <th scope="col" class="num phone-hidden">Objectives</th>
+                        <th scope="col" class="num">Rating</th>
+                        <th scope="col" class="num phone-hidden">MMR</th>
+                        <th scope="col" class="num phone-hidden">Honor</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -295,14 +295,14 @@
                             </div>
                           </div>
                         </td>
-                        <td><strong>{{ member.killing_blows }}</strong> / {{ member.deaths }}</td>
-                        <td class="phone-hidden"><strong>{{ formatCompact(member.damage_done) }}</strong></td>
-                        <td class="phone-hidden"><strong>{{ formatCompact(member.healing_done) }}</strong></td>
-                        <td class="phone-hidden">
+                        <td class="num"><strong>{{ member.killing_blows }}</strong> / {{ member.deaths }}</td>
+                        <td class="num phone-hidden"><strong>{{ formatCompact(member.damage_done) }}</strong></td>
+                        <td class="num phone-hidden"><strong>{{ formatCompact(member.healing_done) }}</strong></td>
+                        <td class="num phone-hidden">
                           <span class="stacked-value">{{ formatCompact(member.damage_taken) }} dmg</span>
                           <small>{{ formatCompact(member.healing_taken) }} healing</small>
                         </td>
-                        <td class="phone-hidden">
+                        <td class="num phone-hidden">
                           <div class="objective-list">
                             @for (objective of getObjectives(match, member); track objective) {
                               <span>
@@ -311,19 +311,19 @@
                             }
                           </div>
                         </td>
-                        <td>
+                        <td class="num">
                           <span class="stacked-value">{{ member.personal_rating | number }}</span>
                           <small [class.positive]="member.personal_rating_change > 0" [class.negative]="member.personal_rating_change < 0">
                             {{ member.personal_rating_change > 0 ? '+' : '' }}{{ member.personal_rating_change }}
                           </small>
                         </td>
-                        <td class="phone-hidden">
+                        <td class="num phone-hidden">
                           <span class="stacked-value">{{ member.mmr_rating | number }}</span>
                           <small [class.positive]="member.mmr_rating_change > 0" [class.negative]="member.mmr_rating_change < 0">
                             {{ member.mmr_rating_change > 0 ? '+' : '' }}{{ member.mmr_rating_change }}
                           </small>
                         </td>
-                        <td class="phone-hidden">{{ member.honor | number }}</td>
+                        <td class="num phone-hidden">{{ member.honor | number }}</td>
                       </tr>
                       <tr class="phone-detail-row">
                         <td colspan="9">

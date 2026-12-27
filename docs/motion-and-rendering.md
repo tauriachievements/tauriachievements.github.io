@@ -92,9 +92,8 @@ touching motion or layering.
   `GUILD_BADGES` (`shared/guild-badge.ts`) names each guild by realm and name and picks its
   badge. A badge sits after the realm in the guild's rows on Raid Logs Guilds, Fastest
   Clears and a boss's Fastest and Latest kills, and on the Mythic+ Guilds view (table and phone
-  cards); beside the guild name in the raid leaderboard's centred Guild column, for each of its
-  players, positioned off the name's right edge and centred on it vertically, so the name stays
-  centred like every other guild (that column, and so the badge, are hidden on phones); and
+  cards); beside the guild name in the raid leaderboard's Guild column, for each of its
+  players, positioned off the name's right edge and centred on it vertically (that column, and so the badge, are hidden on phones); and
   after the name in the headings of its guild page, its kill logs and its full runs
   (`size="heading"`). Only the SVG groups inside move, so nothing gets a layer of its own and
   the table text keeps LCD rendering. Negative vertical margins keep rows and headings at their

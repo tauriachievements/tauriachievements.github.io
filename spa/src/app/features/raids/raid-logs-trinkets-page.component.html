@@ -171,7 +171,7 @@
                         <th class="rank" scope="col">#</th>
                         <th scope="col">Trinket</th>
                         <th scope="col">Worn by</th>
-                        <th scope="col" class="narrow-phone-hidden">Top 10%</th>
+                        <th scope="col" class="num narrow-phone-hidden">Top 10%</th>
                         <th scope="col" class="num phone-hidden" title="On average, the share of the spec's ranking on the same boss its wearers beat">Beats</th>
                         <th scope="col" class="phone-hidden">Best showing</th>
                       </tr>
@@ -188,7 +188,7 @@
                               <span class="muted phone-hidden">{{ row.characters | number }} {{ row.characters === 1 ? 'character' : 'characters' }}</span>
                             </span>
                           </td>
-                          <td class="narrow-phone-hidden">
+                          <td class="num narrow-phone-hidden">
                             <span class="top-share">
                               <b>{{ formatShare(row.topShare) }}</b>
                               @if (row.edge) {

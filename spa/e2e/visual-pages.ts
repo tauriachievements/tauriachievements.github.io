@@ -279,6 +279,21 @@ const WIDE_WIDTHS: readonly number[] = [641, 768, 1280];
 
 export const widePageWidths = ({ wide }: VisualPage): readonly number[] => (typeof wide === 'object' ? wide : wide ? WIDE_WIDTHS : []);
 
+export const LEFT_COLUMNS: readonly string[] = [
+  'Character', 'Name', 'Player', 'Guild', 'Guild or group', 'Realm', 'Race / class', 'Spec',
+  'Boss', 'Dungeon', 'Battleground', 'Mount', 'Trinket', 'Pair', 'Build', 'Rare finds',
+  'Date', 'Reached', 'First kill', 'Completed', 'Runs played',
+  'Talents', 'Trinkets', 'Affixes', 'Legendaries'
+];
+
+export const CENTRED_COLUMNS: readonly string[] = [
+  '#', 'Item level', 'Ilvl', 'Avg ilvl', 'Median ilvl', 'Traits', 'Avg traits', 'Median traits', 'AK',
+  'Kill', 'Kills', 'Wipes', 'Deaths', 'Players', 'Characters', 'Time', 'Fastest', 'Clear time', 'Per second', 'HPS',
+  'Score', 'Points', 'Overall', 'Level', 'Runs', 'Timed', 'Top 10%', 'Beats', 'Of best',
+  'Games', 'Wins', 'Losses', 'Win rate', 'Rating', 'Matches', 'Share', 'Average', 'Range', 'MMR', 'Honor',
+  'Played', 'Per day', 'Pieces', 'Found', 'Owners', 'Mounts', 'Appearances', 'Honorable kills', 'Time played'
+];
+
 export const SIDEWAYS_BY_DESIGN: ReadonlyArray<{ readonly selector: string; readonly reason: string; readonly phonesOnly?: boolean }> = [
   { selector: 'app-rated-battleground-page .match-tabs', reason: 'a swipe strip of match cards; the next card peeks in' },
   { selector: 'app-rated-battleground-page .activity-chart', reason: 'a day-by-day season chart that opens on the latest day' },
