@@ -923,6 +923,9 @@ that isn't a token, or corners rounder than the shared card's.
   Looters and the raid race pages keep their own cards. A gradient that
   draws something else (a timer, a chart's grid) is listed in `DRAWN_WITH_A_GRADIENT` in the
   style test.
+- **Difficulty dots and legendary icons.** Flat, with no glow: the dot's colour names the
+  difficulty, and the legendary icon has an orange border that turns brighter on hover and
+  keyboard focus. The style test (`FLAT_ELEMENTS`) fails when a glow comes back.
 - **Faction.** `@include faction-rows` in the table's rule, with the faction (`Alliance`, `Horde`)
   as the row's class: neutral rows with a 3 px faction-coloured edge on the left. No row is tinted
   by faction; the style test fails when a page adds a tint.
