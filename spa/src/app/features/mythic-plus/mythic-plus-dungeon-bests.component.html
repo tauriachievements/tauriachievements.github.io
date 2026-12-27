@@ -22,7 +22,7 @@
             </span>
           </th>
         }
-        <th scope="col" class="score total">Points</th>
+        <th scope="col" class="num score total">Points</th>
       </tr>
     </thead>
     <tbody>
@@ -47,14 +47,14 @@
                     <span class="visually-hidden">{{ entry.label }} rank </span><span class="dungeon-rank" [title]="entry.rankLabel">#{{ rank.rank | number }}</span>
                   }
                 </td>
-                <td class="score">
+                <td class="num score">
                   <span class="visually-hidden">{{ entry.label }} points </span><span class="week-points" [style.color]="run.color">{{ entry.points | number:'1.0-1' }}</span>
                 </td>
               } @else {
                 <td class="week-start week-empty" colspan="4">No {{ entry.label }} key yet</td>
               }
             }
-            <td class="score total dungeon-points" [style.color]="best.color">{{ best.points | number:'1.0-1' }}</td>
+            <td class="num score total dungeon-points" [style.color]="best.color">{{ best.points | number:'1.0-1' }}</td>
           } @else {
             <td class="not-played-cell" colspan="9">{{ notPlayedLabel() }}</td>
           }

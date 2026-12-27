@@ -75,7 +75,10 @@ $table-row-height-dense: 40px;
   border-collapse: collapse;
   font-size: $size-md;
 
+  :where(th, td) { text-align: left; }
   thead th { @include table-head; }
+
+  .num, .rank { font-variant-numeric: tabular-nums; text-align: center; }
 
   td, tbody th {
     height: $row-height;

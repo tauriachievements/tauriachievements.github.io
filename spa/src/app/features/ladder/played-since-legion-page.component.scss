@@ -56,20 +56,14 @@
   th,
   td {
     padding-inline: $space-8;
-    text-align: left;
   }
 
-  .number {
-    text-align: right;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
+  .num { white-space: nowrap; }
 }
 
 .rank {
   width: 1%;
   color: $text-muted;
-  font-variant-numeric: tabular-nums;
 }
 
 .identity {

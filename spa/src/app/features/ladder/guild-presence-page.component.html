@@ -87,16 +87,16 @@
             <table class="guild-presence-table">
               <thead>
                 <tr>
-                  <th>#</th>
+                  <th class="rank">#</th>
                   <th>Guild</th>
                   <th class="phone-hidden">Realm</th>
-                  <th>Players</th>
+                  <th class="num">Players</th>
                 </tr>
               </thead>
               <tbody>
                 @for (guild of achievementGuilds(); track guild.key) {
                   <tr [class]="guild.faction">
-                    <td>{{ guild.rank }}</td>
+                    <td class="rank">{{ guild.rank }}</td>
                     <td>
                       <a
                         class="guild-link"
@@ -109,7 +109,7 @@
                       <span class="guild-meta">Best member: {{ guild.topMemberName }} ({{ guild.topMemberMetricValue | number }})</span>
                     </td>
                     <td class="phone-hidden">{{ guild.realm }}</td>
-                    <td class="metric-cell">{{ guild.playerCount | number }}</td>
+                    <td class="num">{{ guild.playerCount | number }}</td>
                   </tr>
                 }
               </tbody>
@@ -130,16 +130,16 @@
             <table class="guild-presence-table">
               <thead>
                 <tr>
-                  <th>#</th>
+                  <th class="rank">#</th>
                   <th>Guild</th>
                   <th class="phone-hidden">Realm</th>
-                  <th>Players</th>
+                  <th class="num">Players</th>
                 </tr>
               </thead>
               <tbody>
                 @for (guild of honorableKillGuilds(); track guild.key) {
                   <tr [class]="guild.faction">
-                    <td>{{ guild.rank }}</td>
+                    <td class="rank">{{ guild.rank }}</td>
                     <td>
                       <a
                         class="guild-link"
@@ -152,7 +152,7 @@
                       <span class="guild-meta">Best member: {{ guild.topMemberName }} ({{ guild.topMemberMetricValue | number }})</span>
                     </td>
                     <td class="phone-hidden">{{ guild.realm }}</td>
-                    <td class="metric-cell">{{ guild.playerCount | number }}</td>
+                    <td class="num">{{ guild.playerCount | number }}</td>
                   </tr>
                 }
               </tbody>

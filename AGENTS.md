@@ -111,7 +111,8 @@ There is no root package manager; each half has its own toolchain.
   over ([docs/data-pipeline.md](docs/data-pipeline.md#hall-of-fame)).
 - `npm run test:layout`: opens the same pages as a phone at 320, 360, 390 and 412 px (and the
   entries marked `wide` at 641, 768 and 1280 px too) and fails on anything that scrolls
-  sideways, runs past a box that clips it, or ends under a bottom bar
+  sideways, runs past a box that clips it, or ends under a bottom bar, and on a table column
+  aligned against the shared rule
   ([docs/frontend.md](docs/frontend.md#phone-layout-check)). It runs against the last
   `npm run build` and needs no baseline.
 

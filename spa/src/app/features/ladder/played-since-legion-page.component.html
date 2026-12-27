@@ -51,12 +51,12 @@
         <table class="played-table">
           <thead>
             <tr>
-              <th scope="col">#</th>
+              <th class="rank" scope="col">#</th>
               <th scope="col">Character</th>
               <th scope="col" class="wide-only">Realm</th>
               <th scope="col" class="wide-only">Guild</th>
-              <th scope="col" class="number">Played</th>
-              <th scope="col" class="number phone-hidden">Per day</th>
+              <th scope="col" class="num">Played</th>
+              <th scope="col" class="num phone-hidden">Per day</th>
             </tr>
           </thead>
           <tbody>
@@ -86,8 +86,8 @@
                       rel="noopener noreferrer">{{ row.guild }}</a>
                   }
                 </td>
-                <td class="number played">{{ formatPlayedTime(row.played) }}</td>
-                <td class="number phone-hidden">{{ formatPlayedTime(row.perDay) }}</td>
+                <td class="num played">{{ formatPlayedTime(row.played) }}</td>
+                <td class="num phone-hidden">{{ formatPlayedTime(row.perDay) }}</td>
               </tr>
             }
           </tbody>

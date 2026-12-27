@@ -164,6 +164,7 @@
     background: inherit;
     z-index: 10;
 
+    &:first-child,
     &:nth-child(6) {
       text-align: center;
     }
@@ -180,6 +181,7 @@
       white-space: nowrap;
     }
 
+    &:first-child,
     &:nth-child(6) {
       text-align: center;
     }
@@ -319,7 +321,6 @@
   .wow-table td:nth-child(1) {
     width: 40px;
     min-width: 40px;
-    text-align: center;
     padding-left: 6px;
     padding-right: 4px;
   }

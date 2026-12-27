@@ -247,10 +247,10 @@ app-pager {
   @include data-table;
   @include phone-columns;
 
-  th, td { padding-inline: $space-12; text-align: left; }
+  th, td { padding-inline: $space-12; }
   td { color: $text-secondary; }
-  .rank { width: 62px; color: $text-muted; text-align: right; }
-  .num { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rank { width: 62px; color: $text-muted; }
+  .num { white-space: nowrap; }
   td.games { color: $text-primary; font-weight: $weight-bold; }
   td.wins { color: $good; }
   td.wins.is-short { color: $text-muted; }
@@ -281,7 +281,6 @@ app-pager {
     border-top: 2px solid var(--tier);
     background: color-mix(in srgb, var(--tier) 15%, #{$surface-card});
     box-shadow: inset 3px 0 0 var(--tier);
-    text-align: left;
   }
 
   tbody tr.title-group.is-untitled,

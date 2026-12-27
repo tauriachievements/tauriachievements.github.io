@@ -216,14 +216,12 @@ table {
     z-index: 50;
     padding: 0;
     background: $surface-card;
-    text-align: left;
 
     &:first-child,
-    &:nth-child(n + 4) { text-align: center; }
+    &:nth-child(n + 6):not(:last-child) { text-align: center; }
   }
 
   thead .plain-heading { padding-inline: $space-12; }
-  thead .race-class-heading { text-align: center; }
 
   th button {
     display: flex;
@@ -244,7 +242,7 @@ table {
     &.active-sort { color: $gold; }
   }
 
-  th:nth-child(n + 4) button { justify-content: center; }
+  th:nth-child(n + 6) button { justify-content: center; }
 
   tbody tr {
     background: $surface-card;
@@ -257,7 +255,7 @@ table {
     white-space: nowrap;
 
     &:first-child,
-    &:nth-child(n + 4) { text-align: center; }
+    &:nth-child(n + 6):not(:last-child) { text-align: center; }
   }
 }
 
@@ -292,7 +290,6 @@ table {
 
 .icons {
   display: table-cell;
-  text-align: center !important;
   vertical-align: middle;
 
   img {

@@ -13,8 +13,7 @@
 .players-table {
   @include leaderboard-table;
 
-  .col-player, .col-overall { text-align: left; }
-  .col-player { padding-left: 40px; }
+  .col-player { padding-left: 40px; text-align: left; }
 }
 
 .player-row { @include leaderboard-row; }

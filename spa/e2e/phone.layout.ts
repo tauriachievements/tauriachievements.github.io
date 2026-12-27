@@ -1,6 +1,6 @@
 import { Page, expect, test } from '@playwright/test';
 import { openPage } from './page-setup';
-import { PHONE_WIDTHS, SIDEWAYS_BY_DESIGN, VISUAL_PAGES, VisualPage, widePageWidths } from './visual-pages';
+import { CENTRED_COLUMNS, LEFT_COLUMNS, PHONE_WIDTHS, SIDEWAYS_BY_DESIGN, VISUAL_PAGES, VisualPage, widePageWidths } from './visual-pages';
 
 interface Finding {
   readonly rule: 'scrolls-sideways' | 'cut-off' | 'text-cut' | 'covered-at-page-end';
@@ -160,6 +160,38 @@ test.describe('desktop menus', () => {
     }
     expect([...cut]).toEqual([]);
   });
+});
+
+function findMisalignedColumns({ left, centred }: { left: readonly string[]; centred: readonly string[] }): string[] {
+  const alignment = (cell: Element) => getComputedStyle(cell).textAlign.replace(/^-(webkit|internal)-/, '').replace('start', 'left');
+  const problems = new Set<string>();
+  for (const table of Array.from(document.querySelectorAll('table'))) {
+    const headers = Array.from(table.querySelectorAll(':scope > thead > tr:last-child > *'));
+    const rows = Array.from(table.querySelectorAll(':scope > tbody > tr')).filter(row => row.children.length === headers.length);
+    headers.forEach((header, column) => {
+      const label = (header as HTMLElement).innerText.replace(/\s+/g, ' ').trim();
+      if (!label || !rows.length || header.querySelector(':scope > .visually-hidden:only-child')) {
+        return;
+      }
+      const expected = left.includes(label) ? 'left' : centred.includes(label) ? 'center' : alignment(header);
+      const found = [...new Set([header, ...rows.map(row => row.children[column])].map(alignment))];
+      if (found.length > 1 || found[0] !== expected) {
+        problems.add(`${label}: ${found.join(' and ')}, not ${expected}`);
+      }
+    });
+  }
+  return [...problems];
+}
+
+test.describe('table columns', () => {
+  test.use({ viewport: { width: 1280, height: 900 } });
+
+  for (const visualPage of VISUAL_PAGES.filter(entry => !entry.fail && !entry.hold && !entry.fill && !entry.date && entry.only !== 'phone')) {
+    test(visualPage.name, async ({ page }) => {
+      await openPage(page, visualPage);
+      expect(await page.evaluate(findMisalignedColumns, { left: LEFT_COLUMNS, centred: CENTRED_COLUMNS }), visualPage.path).toEqual([]);
+    });
+  }
 });
 
 for (const width of [...new Set(VISUAL_PAGES.flatMap(widePageWidths))].sort((left, right) => left - right)) {

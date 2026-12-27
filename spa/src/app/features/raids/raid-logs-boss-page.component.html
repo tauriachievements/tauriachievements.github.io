@@ -118,14 +118,14 @@
               <tr>
                 <th class="rank" scope="col">#</th>
                 <th scope="col">Character</th>
-                <th scope="col" class="num center">{{ metric() === 'hps' ? 'HPS' : 'DPS' }}</th>
-                <th scope="col" class="num center narrow-hidden">Item level</th>
-                <th scope="col" class="num center tablet-hidden" title="Artifact traits of the spec, read from the armory when the kill was logged">Traits</th>
-                <th scope="col" class="num center">Kill</th>
-                <th scope="col" class="center narrow-hidden">Guild</th>
-                <th scope="col" class="center tablet-hidden">Date</th>
-                <th scope="col" class="center phone-hidden">Talents</th>
-                <th scope="col" class="center phone-hidden">Trinkets</th>
+                <th scope="col" class="num">{{ metric() === 'hps' ? 'HPS' : 'DPS' }}</th>
+                <th scope="col" class="num narrow-hidden">Item level</th>
+                <th scope="col" class="num tablet-hidden" title="Artifact traits of the spec, read from the armory when the kill was logged">Traits</th>
+                <th scope="col" class="num">Kill</th>
+                <th scope="col" class="narrow-hidden">Guild</th>
+                <th scope="col" class="tablet-hidden">Date</th>
+                <th scope="col" class="phone-hidden">Talents</th>
+                <th scope="col" class="phone-hidden">Trinkets</th>
               </tr>
             </thead>
             <tbody>
@@ -146,20 +146,20 @@
                       </span>
                     </span>
                   </td>
-                  <td class="num center strong">{{ formatPerSecond(entry.value) }}</td>
-                  <td class="num center narrow-hidden">{{ entry.member.itemLevel }}</td>
-                  <td class="num center tablet-hidden">@if (entry.member.traits !== undefined) {{{ entry.member.traits }}} @else {<span class="no-value">–</span>}</td>
-                  <td class="num center strong"><a [routerLink]="logLink(entry.kill)">{{ formatFightTime(entry.kill.fightMs) }}</a></td>
-                  <td class="center narrow-hidden muted">
+                  <td class="num strong">{{ formatPerSecond(entry.value) }}</td>
+                  <td class="num narrow-hidden">{{ entry.member.itemLevel }}</td>
+                  <td class="num tablet-hidden">@if (entry.member.traits !== undefined) {{{ entry.member.traits }}} @else {<span class="no-value">–</span>}</td>
+                  <td class="num strong"><a [routerLink]="logLink(entry.kill)">{{ formatFightTime(entry.kill.fightMs) }}</a></td>
+                  <td class="narrow-hidden muted">
                     @if (entry.kill.guild?.name) {
                       <a [routerLink]="guildLink(entry.kill.guild!)" [queryParams]="{ difficulty: current.slug }">{{ entry.kill.guild!.name }}</a>
                     } @else {
                       Pickup group
                     }
                   </td>
-                  <td class="center tablet-hidden muted">{{ entry.kill.killedAt | dateLabel:'day' }}</td>
-                  <td class="center phone-hidden"><app-raid-talent-icons [talents]="entry.talents" /></td>
-                  <td class="center phone-hidden"><app-raid-trinket-icons [trinkets]="entry.member.trinkets" /></td>
+                  <td class="tablet-hidden muted">{{ entry.kill.killedAt | dateLabel:'day' }}</td>
+                  <td class="phone-hidden"><app-raid-talent-icons [talents]="entry.talents" /></td>
+                  <td class="phone-hidden"><app-raid-trinket-icons [trinkets]="entry.member.trinkets" /></td>
                 </tr>
                 <tr class="phone-detail-row">
                   <td class="rank"></td>
@@ -182,13 +182,13 @@
               <tr>
                 <th class="rank" scope="col">#</th>
                 <th scope="col">Guild</th>
-                <th scope="col" class="num center">Time</th>
-                <th scope="col" class="num center phone-hidden">Players</th>
-                <th scope="col" class="num center phone-hidden" title="Average item level of everyone in the kill">Avg ilvl</th>
-                <th scope="col" class="num center phone-hidden" title="Average artifact traits of the players whose traits were read when the kill was logged">Avg traits</th>
-                <th scope="col" class="num center phone-hidden">Deaths</th>
-                <th scope="col" class="num center phone-hidden">Wipes</th>
-                <th scope="col" class="center">Date</th>
+                <th scope="col" class="num">Time</th>
+                <th scope="col" class="num phone-hidden">Players</th>
+                <th scope="col" class="num phone-hidden" title="Average item level of everyone in the kill">Avg ilvl</th>
+                <th scope="col" class="num phone-hidden" title="Average artifact traits of the players whose traits were read when the kill was logged">Avg traits</th>
+                <th scope="col" class="num phone-hidden">Deaths</th>
+                <th scope="col" class="num phone-hidden">Wipes</th>
+                <th scope="col">Date</th>
                 <th scope="col" class="narrow-hidden"><span class="visually-hidden">Log</span></th>
               </tr>
             </thead>
@@ -213,13 +213,13 @@
                       }
                     </span>
                   </td>
-                  <td class="num center strong"><a [routerLink]="logLink(row.kill)">{{ formatFightTime(row.kill.fightMs) }}</a></td>
-                  <td class="num center phone-hidden">{{ row.kill.members.length }}</td>
-                  <td class="num center phone-hidden">{{ row.itemLevel | number:'1.1-1' }}</td>
-                  <td class="num center phone-hidden">@if (row.traits !== undefined) {{{ row.traits | number:'1.1-1' }}} @else {<span class="no-value">–</span>}</td>
-                  <td class="num center phone-hidden">{{ row.kill.deaths }}</td>
-                  <td class="num center phone-hidden">{{ row.kill.wipes }}</td>
-                  <td class="center muted"><time [attr.datetime]="row.kill.killedAt | dateLabel:'iso'" [title]="row.kill.killedAt | dateLabel:'dateTime'">{{ tab() === 'latest' ? ago(row.kill) : (row.kill.killedAt | dateLabel:'day') }}</time></td>
+                  <td class="num strong"><a [routerLink]="logLink(row.kill)">{{ formatFightTime(row.kill.fightMs) }}</a></td>
+                  <td class="num phone-hidden">{{ row.kill.members.length }}</td>
+                  <td class="num phone-hidden">{{ row.itemLevel | number:'1.1-1' }}</td>
+                  <td class="num phone-hidden">@if (row.traits !== undefined) {{{ row.traits | number:'1.1-1' }}} @else {<span class="no-value">–</span>}</td>
+                  <td class="num phone-hidden">{{ row.kill.deaths }}</td>
+                  <td class="num phone-hidden">{{ row.kill.wipes }}</td>
+                  <td class="muted"><time [attr.datetime]="row.kill.killedAt | dateLabel:'iso'" [title]="row.kill.killedAt | dateLabel:'dateTime'">{{ tab() === 'latest' ? ago(row.kill) : (row.kill.killedAt | dateLabel:'day') }}</time></td>
                   <td class="narrow-hidden"><a class="log-link" [routerLink]="logLink(row.kill)">View log <span aria-hidden="true">›</span></a></td>
                 </tr>
               }

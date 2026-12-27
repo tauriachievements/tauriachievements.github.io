@@ -106,12 +106,10 @@ $difficulty-colors: (
 
   table { @include data-table($row-height); }
 
-  th, td { padding-inline: 10px; text-align: left; white-space: nowrap; }
+  th, td { padding-inline: 10px; white-space: nowrap; }
   tbody tr:hover td { background: $surface-raised; }
 
-  .num { font-variant-numeric: tabular-nums; text-align: right; }
-  th.center, td.center { text-align: center; }
-  .rank { width: 1%; color: $text-muted; font-variant-numeric: tabular-nums; text-align: right; }
+  .rank { width: 1%; color: $text-muted; }
   .strong { color: $text-primary; font-weight: $weight-bold; }
   .muted { color: $text-muted; }
 
@@ -543,7 +541,7 @@ $difficulty-colors: (
   .notable-key { color: $text-primary; font-size: $size-xs; }
 
   .heatmap tfoot {
-    th { color: $text-muted; font-size: $size-xs; text-align: right; }
+    th { color: $text-muted; font-size: $size-xs; }
     td { padding: 6px 4px; color: $text-muted; font-size: $size-xs; font-variant-numeric: tabular-nums; text-align: center; }
     td.selected { color: $gold; }
     th, td { border-top: 1px solid $hairline; border-bottom: 0; }

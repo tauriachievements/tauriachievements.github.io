@@ -150,6 +150,7 @@ $new-rare-hover: #a8ff9b;
     background: inherit;
     z-index: 10;
 
+    &:first-child,
     &:nth-child(7) {
       text-align: center;
     }
@@ -165,6 +166,7 @@ $new-rare-hover: #a8ff9b;
     vertical-align: middle;
     font-size: $size-md;
 
+    &:first-child,
     &:nth-child(7) {
       text-align: center;
       font-weight: $weight-bold;
@@ -329,7 +331,6 @@ $new-rare-hover: #a8ff9b;
   .wow-table td:nth-child(1) {
     width: 40px;
     min-width: 40px;
-    text-align: center;
     padding-left: 6px;
     padding-right: 4px;
   }
