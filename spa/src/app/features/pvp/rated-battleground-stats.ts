@@ -1,5 +1,5 @@
 import { getClassColor as getSharedClassColor } from '../../game/class-colors';
-import { CLASS_NAMES, Role } from '../../game/wow';
+import { CLASS_NAMES, Role, realmName } from '../../game/wow';
 import { specById } from '../../game/wow-specs';
 import { dateLabel } from '../../shared/date-format';
 import { ScanChange, scanChanges, signedChange } from '../../shared/scan-change';
@@ -423,7 +423,7 @@ function buildPlayerSummary(
     guid: latest.guid,
     name: character.charname,
     guild: character.guildname,
-    realm: latest.realmName,
+    realm: realmName(latest.realmName),
     realmId: latest.realmid,
     classId: character.class,
     race: character.race,

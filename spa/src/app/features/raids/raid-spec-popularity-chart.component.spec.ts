@@ -73,7 +73,7 @@ describe('RaidSpecPopularityChartComponent', () => {
     expect(fixture.componentInstance.subtitle()).toContain('3 player slots from 2 kills');
   });
 
-  it('offers Normal, HC and Mythic and emits the selected difficulty', async () => {
+  it('offers Normal, Heroic and Mythic and emits the selected difficulty', async () => {
     await TestBed.configureTestingModule({ imports: [RaidSpecPopularityChartComponent], providers: [FilterDropdownCoordinatorService] }).compileComponents();
     const fixture = TestBed.createComponent(RaidSpecPopularityChartComponent);
     fixture.componentRef.setInput('difficulties', DIFFICULTIES);
@@ -84,7 +84,7 @@ describe('RaidSpecPopularityChartComponent', () => {
     fixture.detectChanges();
 
     const buttons = [...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('.difficulty-filter button')];
-    expect(buttons.map(button => button.textContent?.trim())).toEqual(['Normal', 'HC', 'Mythic']);
+    expect(buttons.map(button => button.textContent?.trim())).toEqual(['Normal', 'Heroic', 'Mythic']);
 
     buttons[1].click();
     expect(selections).toEqual(['heroic']);

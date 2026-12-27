@@ -291,7 +291,7 @@
                                     {{ getSpec(member.specid).name }} {{ getClassName(member['character-minimal-data'].class) }}@if (member['character-minimal-data'].guildname) { &lt;{{ member['character-minimal-data'].guildname }}&gt;}
                                 </span>
                               </div>
-                              <small>{{ member.realmName }} · {{ getFactionLabel(member['character-minimal-data'].faction) }}</small>
+                              <small>{{ realmName(member.realmName) }} · {{ getFactionLabel(member['character-minimal-data'].faction) }}</small>
                             </div>
                           </div>
                         </td>

@@ -49,6 +49,14 @@ describe('buildRatedBattlegroundAnalytics', () => {
     expect(repeatPlayer).toMatchObject({ games: 2, wins: 1, losses: 1, damageDone: 400 });
   });
 
+  it('names a player\'s realm as the rest of the site does', () => {
+    const { players } = buildRatedBattlegroundAnalytics([
+      match({ members: [member(), member({ guid: 2, side: 1, realmid: 8, realmName: '[HU] Tauri WoW Server' })] })
+    ]);
+
+    expect(players.map(player => player.realm).sort()).toEqual(['Evermoon', 'Tauri']);
+  });
+
   it('writes the days and the date range day first', () => {
     const at = (day: number) => new Date(2026, 8, day, 21, 41).getTime() / 1000;
     const analytics = buildRatedBattlegroundAnalytics([match({ starttime: at(17) }), match({ matchid: 11, starttime: at(18) })]);

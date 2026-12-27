@@ -126,8 +126,4 @@ export class RaidSpecPopularityChartComponent {
     }
     return `${name}: ${spec.valueLabel}, ${spec.count.toLocaleString('en-US')} player slots`;
   }
-
-  difficultyLabel(difficulty: RaidDifficulty): string {
-    return difficulty.slug === 'heroic' ? 'HC' : difficulty.name;
-  }
 }
