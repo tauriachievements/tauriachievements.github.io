@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27 04:52:10 CET",
+  "timestamp": "2026-12-28 03:01:25 CET",
   "guild": {
     "name": "Final State",
     "realm": "Evermoon",
@@ -28,16 +28,16 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Retribution",
-      "playedTime": 226905,
+      "playedTime": 227920,
       "achievementPoints": 2070,
       "artifactWeapon": "Ashbringer",
       "artifactRelics": 2,
-      "artifactTraits": 19,
+      "artifactTraits": 20,
       "artifacts": [
         {
           "specialization": "Retribution",
           "name": "Ashbringer",
-          "traits": 19
+          "traits": 20
         },
         {
           "specialization": "Holy",
@@ -51,7 +51,7 @@
         }
       ],
       "artifactKnowledge": 21,
-      "itemLevel": 825.31,
+      "itemLevel": 826.19,
       "legendaries": []
     },
     {
@@ -62,7 +62,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Havoc",
-      "playedTime": 28919,
+      "playedTime": 30852,
       "achievementPoints": 250,
       "artifactWeapon": "Twinblades of the Deceiver",
       "artifactRelics": 2,
@@ -75,7 +75,7 @@
         }
       ],
       "artifactKnowledge": 10,
-      "itemLevel": 792.75,
+      "itemLevel": 798.63,
       "legendaries": []
     },
     {
@@ -115,7 +115,7 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Feral",
-      "playedTime": 165212,
+      "playedTime": 166036,
       "achievementPoints": 600,
       "artifactWeapon": "Fangs of Ashamane",
       "artifactRelics": 2,
@@ -144,16 +144,16 @@
       "guildRank": 1,
       "guildRankName": "Officer",
       "specialization": "Marksmanship",
-      "playedTime": 1349720,
+      "playedTime": 1354596,
       "achievementPoints": 3725,
       "artifactWeapon": "Thas\u0027dorah, Legacy of the Windrunners",
       "artifactRelics": 3,
-      "artifactTraits": 31,
+      "artifactTraits": 32,
       "artifacts": [
         {
           "specialization": "Marksmanship",
           "name": "Thas\u0027dorah, Legacy of the Windrunners",
-          "traits": 31
+          "traits": 32
         },
         {
           "specialization": "Beast Mastery",
@@ -185,26 +185,26 @@
       "class": 8,
       "guildRank": 4,
       "guildRankName": "Alt",
-      "specialization": "Frost",
-      "playedTime": 509971,
-      "achievementPoints": 1905,
-      "artifactWeapon": "Ebonchill",
+      "specialization": "Fire",
+      "playedTime": 522137,
+      "achievementPoints": 1975,
+      "artifactWeapon": "Felo\u0027melorn",
       "artifactRelics": 3,
-      "artifactTraits": 25,
+      "artifactTraits": 28,
       "artifacts": [
+        {
+          "specialization": "Fire",
+          "name": "Felo\u0027melorn",
+          "traits": 28
+        },
         {
           "specialization": "Frost",
           "name": "Ebonchill",
           "traits": 25
-        },
-        {
-          "specialization": "Fire",
-          "name": "Felo\u0027melorn",
-          "traits": 13
         }
       ],
       "artifactKnowledge": 24,
-      "itemLevel": 852.73,
+      "itemLevel": 853.4,
       "legendaries": [
         {
           "id": 132455,
@@ -222,16 +222,16 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Windwalker",
-      "playedTime": 175018,
-      "achievementPoints": 475,
+      "playedTime": 179539,
+      "achievementPoints": 485,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 3,
-      "artifactTraits": 28,
+      "artifactTraits": 30,
       "artifacts": [
         {
           "specialization": "Windwalker",
           "name": "Fists of the Heavens",
-          "traits": 28
+          "traits": 30
         },
         {
           "specialization": "Brewmaster",
@@ -244,8 +244,8 @@
           "traits": 1
         }
       ],
-      "artifactKnowledge": 23,
-      "itemLevel": 845.13,
+      "artifactKnowledge": 24,
+      "itemLevel": 846.06,
       "legendaries": [
         {
           "id": 137220,
@@ -263,10 +263,10 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Enhancement",
-      "playedTime": 339668,
+      "playedTime": 342455,
       "achievementPoints": 1535,
       "artifactWeapon": "Doomhammer",
-      "artifactRelics": 1,
+      "artifactRelics": 2,
       "artifactTraits": 13,
       "artifacts": [
         {
@@ -280,8 +280,8 @@
           "traits": 1
         }
       ],
-      "artifactKnowledge": 10,
-      "itemLevel": 796.06,
+      "artifactKnowledge": 12,
+      "itemLevel": 804.94,
       "legendaries": []
     },
     {
@@ -292,8 +292,8 @@
       "guildRank": 4,
       "guildRankName": "Alt",
       "specialization": "Arms",
-      "playedTime": 271242,
-      "achievementPoints": 1475,
+      "playedTime": 274001,
+      "achievementPoints": 1495,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 3,
       "artifactTraits": 27,
@@ -305,7 +305,7 @@
         }
       ],
       "artifactKnowledge": 24,
-      "itemLevel": 845,
+      "itemLevel": 847.5,
       "legendaries": []
     }
   ]
