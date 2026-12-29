@@ -1,0 +1,26 @@
+@use './raid-logs-shared' as *;
+
+@media (max-width: 900px) {
+  .compact-hidden { display: none; }
+  td.item-cell { width: 100%; padding-block: 6px; }
+  .item-sub { display: block; padding-left: 32px; }
+}
+
+@media (max-width: 640px) {
+  .raid-page { padding-top: 32px; }
+  @include analytics-controls-phone;
+  .type-slot { width: 100%; }
+
+  .item { font-size: $size-sm; }
+  .meter-share .meter { width: 36px; }
+
+  .chance-grid {
+    .heat-name { width: 100%; padding: 4px 6px; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
+    .difficulty-head { width: auto; padding-inline: 6px; }
+    .heat-cell { min-width: 56px; }
+  }
+}
+
+@media (max-width: $narrow-phone-breakpoint) {
+  .meter-share .meter { display: none; }
+}

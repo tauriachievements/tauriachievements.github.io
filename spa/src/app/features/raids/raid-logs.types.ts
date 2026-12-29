@@ -149,6 +149,38 @@ export interface RaidTraitsFile {
   rows: RaidTraitRowEntry[];
 }
 
+export type RaidLootEncounterEntry = [
+  boss: number,
+  difficulty: number,
+  kills: number,
+  raiders: number,
+  haul: number,
+  haulRealm: string,
+  haulLogId: number
+];
+
+export type RaidLootDropEntry = [
+  encounter: number,
+  itemId: number,
+  dropped: number,
+  killsWith: number,
+  most: number,
+  mostRealm: string,
+  mostLogId: number,
+  lastRealm: string,
+  lastLogId: number,
+  lastKilledAt: number
+];
+
+export interface RaidLootFile {
+  version: number;
+  generatedAt?: string;
+  bosses: string[];
+  difficulties: string[];
+  encounters: RaidLootEncounterEntry[];
+  drops: RaidLootDropEntry[];
+}
+
 export interface RaidGendersFile {
   v: number;
   female: Record<string, string[]>;

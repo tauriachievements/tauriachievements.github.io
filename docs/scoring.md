@@ -811,7 +811,7 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 - A listed log counts nowhere, for any of its players: not in the leaderboard scores or the best
   on a boss they're measured against, the boss rankings, the fastest kills and speed ranks, the
   fastest full clears, the overview's best DPS and HPS, guild progression, the kill counts, spec performance, the tier
-  list, Talent Analytics, Trinket Analytics, or the spec and race charts. The whole kill is out, not only the
+  list, Talent Analytics, Trinket Analytics, Loot Analytics, or the spec and race charts. The whole kill is out, not only the
   players who abused something.
 - It's still listed, tagged "Invalid" with the reason on hover, in the lists of latest kills:
   the overview's, a boss's Latest tab (without a number) and a guild's kill history. The
@@ -1009,6 +1009,37 @@ The owner's choices of 22 December 2026 (issue #392).
   the higher item level): the median traits and item level per spec, and the top 10 characters.
 - **Tests:** `raid-traits.spec.ts`, `raid-trait-stats.spec.ts`,
   `raid-logs-traits-page.component.spec.ts`, `scripts/generate-raid-traits.test.js`.
+
+## Loot Analytics
+
+- **Code:** `buildLootSnapshot` in `spa/src/app/features/raids/raid-loot.ts` (at build time,
+  [data-pipeline.md](data-pipeline.md#what-prepare-appjs-builds)), the figures in
+  `raid-loot-stats.ts`, and what counts as gear in `raid-loot-items.ts`; the page is
+  `/raid-logs/loot`.
+- **What counts:** every kill except the [invalid ones](#invalid-raid-logs), pickup groups
+  included, and every copy of every item in its log. A kill whose log has no loot still counts as
+  a kill.
+- **Gear or other drops:** an item listed in `raid-loot-items.ts` is gear, with its slot and
+  armor type, or cloak, necklace, ring, trinket or relic. Everything else (recipes, books,
+  artifact appearances, sacks) is an other drop. The logs don't say what an item is, so a new
+  raid's gear has to be added there; until then it shows under Other drops.
+- **No item levels or sockets:** the logs name an item without them
+  ([tauri-api.md](tauri-api.md#raid-logs-raid-rank-encounter-raid-log)), so a Mythic item that
+  dropped 15 item levels higher counts the same as any other copy. The owner chose drop counts
+  only over scanning what raiders wear.
+- **Drop chance** is the share of kills with at least one copy, so two copies in one kill count
+  once; Dropped counts both. **Odds** is the same number as "1 in N kills". Over several bosses
+  or difficulties, the kills are only those of the ones the item has dropped on: The First
+  Satyr's Spaulders hasn't dropped on Normal, and its chance leaves the Normal kills out.
+- **What stands out:** the most copies dropped, the gear with the lowest drop chance (the fewer
+  copies on a tie), the most copies of one item in one kill, and the kill with the most gear. The
+  earliest kill keeps a tied record.
+- **Drop chance by difficulty** shows every difficulty the boss has kills on, whichever one is
+  picked, with a dash where the item hasn't dropped.
+- **Vantus rune recipes** drop as two items with the same name; the page adds their rank
+  (`itemRank`).
+- **Tests:** `raid-loot.spec.ts`, `raid-loot-items.spec.ts`, `raid-loot-stats.spec.ts`,
+  `raid-logs-loot-page.component.spec.ts`, `scripts/generate-raid-loot.test.js`.
 
 ## Arena titles
 

@@ -178,6 +178,13 @@ response first.
   guildless in it. The exporter takes each character's current guild from Players.csv
   (`PlayerGuildDirectory`).
 - Observed 2026-10-12: LFR has no logs on any realm. LFR-only raiders therefore never appear.
+- **Loot has no item level.** `raid-log` lists each item as
+  `{ itemid, count, random_prop, random_suffix }` with a count of 1 and both random fields 0: no
+  item level, bonus ids or sockets. Checked 2026-12-29 on 1,134 items of 286 logs, every boss on
+  Normal, Heroic and Mythic, WoD's logs included. Only gear someone wears has them, in
+  `character-sheet` (`ilevel`, `bonus_list_ids`): bonus 1807 is Normal (from 850), 1805 Heroic
+  (from 865), 1806 Mythic (from 880), and 1808 a socket. That shows what raiders kept, not what
+  dropped: of 3,314 Emerald Nightmare items worn by 1,586 raiders that day, none had a socket.
 - A `raid-log` member has no artifact traits. The exporter reads them from `character-artifact`
   when it first exports the kill ([data-pipeline.md](data-pipeline.md#raid-log-traits)).
 - **One raid run, one instance.** `raid-log` has an `instance_uid`; every kill made in the same

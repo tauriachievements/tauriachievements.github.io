@@ -125,7 +125,8 @@ export const NAV_SECTIONS: readonly NavSection[] = [
             path: '/raid-logs/trinkets',
             queryParams: { difficulty: 'mythic' }
           },
-          { label: 'Trait analytics', tab: 'Traits', path: '/raid-logs/traits' }
+          { label: 'Trait analytics', tab: 'Traits', path: '/raid-logs/traits' },
+          { label: 'Loot analytics', tab: 'Loot', path: '/raid-logs/loot' }
         ]
       },
       {

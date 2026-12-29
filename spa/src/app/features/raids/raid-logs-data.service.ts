@@ -21,12 +21,14 @@ import {
   RaidKillDetails,
   RaidLogsIndex,
   RaidLogsIndexFile,
+  RaidLootFile,
   RaidTalentTable,
   RaidTalentTooltips,
   RaidTalentTooltipsFile,
   RaidTalentsFile,
   RaidTraitsFile
 } from './raid-logs.types';
+import { LootData, RAID_LOOT_PATH, decodeLootSnapshot } from './raid-loot';
 import { RAID_TRAITS_PATH, TraitSample, decodeTraitSnapshot } from './raid-traits';
 import { DataFileService } from '../../core/data-file.service';
 import { ObservableCache } from '../../core/observable-cache';
@@ -85,6 +87,11 @@ export class RaidLogsDataService {
   traitSamples(): Observable<TraitSample[]> {
     return this.cache.get('traits', () => forkJoin([this.index(), this.dataFiles.fetchJson<RaidTraitsFile>(RAID_TRAITS_PATH)]).pipe(
       map(([index, file]) => decodeTraitSnapshot(file, index))));
+  }
+
+  loot(): Observable<LootData> {
+    return this.cache.get('loot', () => forkJoin([this.index(), this.dataFiles.fetchJson<RaidLootFile>(RAID_LOOT_PATH)]).pipe(
+      map(([index, file]) => decodeLootSnapshot(file, index))));
   }
 
   talents(): Observable<RaidTalentTable> {

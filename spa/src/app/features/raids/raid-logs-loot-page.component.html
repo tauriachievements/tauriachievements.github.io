@@ -1,0 +1,344 @@
+<ng-template #itemLink let-item>
+  <a class="item" [href]="itemUrl(item.id)" target="_blank" rel="noopener" [style.--quality-color]="qualityColor(item.quality)">
+    <img class="item-icon" [src]="icon(item.icon, 'medium')" [srcset]="iconSrcset(item.icon)" sizes="24px" width="24" height="24" alt="" loading="lazy" />
+    <span class="item-name">{{ item.name }}@if (itemRank(item.id); as rank) {<span class="item-rank"> Rank {{ rank }}</span>}</span>
+  </a>
+</ng-template>
+
+<main class="raid-page">
+  <h1 class="page-name">Loot analytics · {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
+
+  <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['icons:8', 'switch:4', 'tiles:4', 'cards:6']" loadingText="Reading the loot..." (retry)="loadData()" />
+
+  @if (!isLoading() && !loadError() && index()) {
+    <nav class="boss-picker" aria-label="Pick a boss" #bossPicker>
+      <button
+        type="button"
+        class="boss-pick"
+        [class.active]="!boss()"
+        [attr.aria-pressed]="!boss()"
+        (click)="setBoss(undefined)">
+        <span class="all-mark" aria-hidden="true">{{ bosses().length }}</span>
+        <span>All bosses</span>
+      </button>
+      @for (other of bosses(); track other.slug) {
+        <button
+          type="button"
+          class="boss-pick"
+          [class.active]="other === boss()"
+          [attr.aria-pressed]="other === boss()"
+          [disabled]="!bossesWithLoot().has(other)"
+          [title]="other.name"
+          (click)="setBoss(other)">
+          <img [src]="other.portrait" alt="" loading="lazy" />
+          <span>{{ other.shortName }}</span>
+        </button>
+      }
+    </nav>
+
+    <div class="controls">
+      <h2 class="page-name">{{ title() }}</h2>
+      <app-raid-difficulty-switch
+        [difficulties]="difficultyOptions()"
+        [selected]="selectedDifficulty()"
+        [killCounts]="difficultyCounts()"
+        label="Raid difficulty"
+        (selectedChange)="setDifficulty($event)" />
+      <div class="filters">
+        <button
+          type="button"
+          class="filter-reset"
+          [disabled]="!hasFilters()"
+          aria-label="Reset boss, difficulty and item type"
+          (click)="resetFilters()">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    @if (!totals().kills) {
+      <p class="empty-note">No loot in the raid logs yet.</p>
+    } @else {
+      <dl class="summary">
+        <div><dt>Kills</dt><dd>{{ totals().kills | number }}</dd></div>
+        <div><dt>Gear dropped</dt><dd>{{ totals().gear | number }}<span class="summary-note">{{ totals().gearPerKill | number: '1.1-1' }} per kill</span></dd></div>
+        @if (totals().raidersPerGear; as raiders) {
+          <div><dt>Raiders per item of gear</dt><dd>{{ raiders | number: '1.1-1' }}</dd></div>
+        }
+        <div><dt>Other drops</dt><dd>{{ totals().other | number }}<span class="summary-note">recipes, books and more</span></dd></div>
+      </dl>
+
+      @if (highlights(); as best) {
+        @if (best.common && best.rare && best.most && best.haul) {
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">What stands out</h2>
+            </div>
+            <ul class="insights">
+              <li class="insight">
+                <img class="insight-icon" [src]="icon(best.common.item.icon, 'medium')" [srcset]="iconSrcset(best.common.item.icon)" sizes="36px" width="36" height="36" alt="" loading="lazy" />
+                <span class="insight-body">
+                  <span class="insight-label">Most dropped</span>
+                  <b class="insight-title">{{ best.common.item.name }}</b>
+                  <span class="insight-text">{{ best.common.dropped | number }} copies in {{ best.common.kills | number }} kills</span>
+                </span>
+              </li>
+              <li class="insight">
+                <img class="insight-icon" [src]="icon(best.rare.item.icon, 'medium')" [srcset]="iconSrcset(best.rare.item.icon)" sizes="36px" width="36" height="36" alt="" loading="lazy" />
+                <span class="insight-body">
+                  <span class="insight-label">Rarest gear</span>
+                  <b class="insight-title">{{ best.rare.item.name }}</b>
+                  <span class="insight-text">In {{ best.rare.killsWith | number }} of {{ best.rare.kills | number }} kills ({{ formatChance(best.rare.chance) }})</span>
+                </span>
+              </li>
+              <li class="insight">
+                <img class="insight-icon" [src]="icon(best.most.item.icon, 'medium')" [srcset]="iconSrcset(best.most.item.icon)" sizes="36px" width="36" height="36" alt="" loading="lazy" />
+                <span class="insight-body">
+                  <span class="insight-label">Most copies in one kill</span>
+                  <b class="insight-title">{{ best.most.item.name }}</b>
+                  <span class="insight-text">{{ best.most.most.count }} from <a [routerLink]="logLink(best.most.most)">{{ best.most.most.encounter.boss.shortName }} {{ best.most.most.encounter.difficulty.name }}</a></span>
+                </span>
+              </li>
+              <li class="insight">
+                <img class="insight-icon" [src]="best.haul.encounter.boss.portrait" width="36" height="36" alt="" loading="lazy" />
+                <span class="insight-body">
+                  <span class="insight-label">Biggest haul</span>
+                  <b class="insight-title">{{ best.haul.count }} {{ best.haul.count === 1 ? 'piece' : 'pieces' }} of gear</b>
+                  <span class="insight-text">In one kill of <a [routerLink]="logLink(best.haul)">{{ best.haul.encounter.boss.shortName }} {{ best.haul.encounter.difficulty.name }}</a></span>
+                </span>
+              </li>
+            </ul>
+          </section>
+        }
+      }
+
+      @if (bossCards().length) {
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Boss by boss</h2>
+            <p>Pick a boss for everything it dropped.</p>
+          </div>
+          <ul class="boss-cards">
+            @for (card of bossCards(); track card.boss.slug) {
+              <li>
+                <button type="button" class="boss-card" (click)="openBoss(card.boss)">
+                  <span class="boss-card-head">
+                    <img class="boss-card-portrait" [src]="card.boss.portrait" width="40" height="40" alt="" loading="lazy" />
+                    <span class="boss-card-title">
+                      <b class="boss-card-name">{{ card.boss.shortName }}</b>
+                      <span>{{ card.kills | number }} {{ card.kills === 1 ? 'kill' : 'kills' }}</span>
+                    </span>
+                    <span class="boss-card-count">{{ card.gear | number }}<span>{{ card.gearPerKill | number: '1.1-1' }} per kill</span></span>
+                  </span>
+                  @if (card.common && card.rare) {
+                    <span class="boss-card-items">
+                      @for (entry of [{ label: 'Most dropped', row: card.common }, { label: 'Rarest', row: card.rare }]; track entry.label) {
+                        <span class="boss-card-label">{{ entry.label }}</span>
+                        <span class="item" [style.--quality-color]="qualityColor(entry.row.item.quality)">
+                          <img class="item-icon" [src]="icon(entry.row.item.icon, 'medium')" [srcset]="iconSrcset(entry.row.item.icon)" sizes="24px" width="24" height="24" alt="" loading="lazy" />
+                          <span class="boss-card-item">{{ entry.row.item.name }}</span>
+                        </span>
+                        <b class="boss-card-chance">{{ formatChance(entry.row.chance) }}</b>
+                      }
+                    </span>
+                  }
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section class="section gear">
+        <div class="section-header">
+          <h2 class="section-title">{{ boss() ? 'Loot table' : 'All gear' }}</h2>
+          <div class="type-slot">
+            <app-filter-dropdown
+              dropdownId="lootType"
+              triggerId="lootTypeTrigger"
+              ariaLabel="Filter the gear by type"
+              [options]="kindOptions"
+              [selectedValue]="kind()"
+              [widthLabels]="kindWidthLabels"
+              [highlightWhenSelected]="true"
+              (selectionChange)="setKind($event)" />
+          </div>
+        </div>
+        @if (gear().length) {
+          <div class="table-scroll">
+            <table class="gear-table">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col" class="compact-hidden">Type</th>
+                  @if (!boss()) {
+                    <th scope="col" class="compact-hidden">Boss</th>
+                  }
+                  <th scope="col" class="num">Dropped</th>
+                  <th scope="col">Drop chance</th>
+                  <th scope="col" class="num phone-hidden">Odds</th>
+                  <th scope="col" class="phone-hidden">Last dropped</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of shownGear(); track row.item.id) {
+                  <tr>
+                    <td class="item-cell">
+                      <ng-container [ngTemplateOutlet]="itemLink" [ngTemplateOutletContext]="{ $implicit: row.item }" />
+                      <span class="item-sub">{{ row.type?.label }}@if (!boss()) { · {{ row.bosses[0].shortName }}}</span>
+                    </td>
+                    <td class="compact-hidden">{{ row.type?.label }}</td>
+                    @if (!boss()) {
+                      <td class="compact-hidden">@for (other of row.bosses; track other.slug) {{{ $first ? '' : ', ' }}{{ other.shortName }}}</td>
+                    }
+                    <td class="num strong dropped">{{ row.dropped | number }}</td>
+                    <td>
+                      <span class="meter-share">
+                        <span class="meter" aria-hidden="true"><span [style.width.%]="row.chance / largestChance() * 100"></span></span>
+                        <b>{{ formatChance(row.chance) }}</b>
+                      </span>
+                    </td>
+                    <td class="num phone-hidden odds">{{ formatOdds(row.chance) }}</td>
+                    <td class="phone-hidden last"><a [routerLink]="logLink(row.last)">{{ row.last.killedAt | dateLabel:'day' }}</a></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          @if (gear().length > gearShown) {
+            <button type="button" class="show-more" (click)="showAllGear.set(!showAllGear())">
+              {{ showAllGear() ? 'Show fewer' : 'Show all ' + gear().length + ' items' }}
+            </button>
+          }
+        } @else {
+          <p class="empty-note">No {{ kindName() }} dropped here yet.</p>
+        }
+      </section>
+
+      @if (boss() && grid().rows.length) {
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Drop chance by difficulty</h2>
+            <p>The small number is how many copies dropped.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="heatmap chance-grid">
+              <thead>
+                <tr>
+                  <th scope="col"><span class="visually-hidden">Gear</span></th>
+                  @for (entry of grid().difficulties; track entry.difficulty.slug) {
+                    <th scope="col" class="difficulty-head" [class.selected]="entry.difficulty === difficulty()">
+                      <span class="difficulty-text" [class]="entry.difficulty.slug">{{ entry.difficulty.name }}</span>
+                    </th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (line of grid().rows; track line.row.item.id) {
+                  <tr>
+                    <th scope="row" class="heat-name">
+                      <span>
+                        <img [src]="icon(line.row.item.icon, 'medium')" [srcset]="iconSrcset(line.row.item.icon)" sizes="20px" width="20" height="20" alt="" loading="lazy" />
+                        <span class="heat-name-text" [style.color]="qualityColor(line.row.item.quality)">{{ line.row.item.name }}</span>
+                      </span>
+                    </th>
+                    @for (cell of line.cells; track $index) {
+                      <td
+                        class="heat-cell"
+                        [class.selected]="grid().difficulties[$index].difficulty === difficulty()"
+                        [style.background-color]="cell ? heatColor(cell.chance) : null">
+                        @if (cell) {<span>{{ formatChance(cell.chance) }}</span><small>{{ cell.dropped | number }}×</small>} @else {<span class="no-value">–</span>}
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Kills</th>
+                  @for (entry of grid().difficulties; track entry.difficulty.slug) {
+                    <td [class.selected]="entry.difficulty === difficulty()">{{ entry.kills | number }}</td>
+                  }
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      }
+
+      <div class="tables">
+        @if (kindRows().length) {
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Gear by type</h2>
+            </div>
+            <div class="table-scroll">
+              <table class="kind-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Type</th>
+                    <th scope="col" class="num">Items</th>
+                    <th scope="col" class="num">Dropped</th>
+                    <th scope="col">Of all gear</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of kindRows(); track row.kind) {
+                    <tr>
+                      <td class="strong phone-fluid">{{ row.label }}</td>
+                      <td class="num">{{ row.items }}</td>
+                      <td class="num strong">{{ row.dropped | number }}</td>
+                      <td>
+                        <span class="meter-share">
+                          <span class="meter" aria-hidden="true"><span [style.width.%]="row.size"></span></span>
+                          <b>{{ formatShare(row.share) }}</b>
+                        </span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+        }
+
+        @if (other().length) {
+          <section class="section other">
+            <div class="section-header">
+              <h2 class="section-title">Other drops</h2>
+            </div>
+            <div class="table-scroll">
+              <table class="other-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Item</th>
+                    <th scope="col" class="num">Dropped</th>
+                    <th scope="col" class="num">Odds</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of shownOther(); track row.item.id) {
+                    <tr>
+                      <td class="item-cell"><ng-container [ngTemplateOutlet]="itemLink" [ngTemplateOutletContext]="{ $implicit: row.item }" /></td>
+                      <td class="num strong">{{ row.dropped | number }}</td>
+                      <td class="num">{{ formatOdds(row.chance) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            @if (other().length > otherShown) {
+              <button type="button" class="show-more" (click)="showAllOther.set(!showAllOther())">
+                {{ showAllOther() ? 'Show fewer' : 'Show all ' + other().length + ' items' }}
+              </button>
+            }
+          </section>
+        }
+      </div>
+
+      <p class="method-note">
+        Counted from the loot in every raid log here, invalid logs left out. Drop chance is the share of kills with at least one copy of the item, and it counts only the kills of bosses and difficulties it has dropped on, so an item that never drops on Normal isn't held against its Normal kills. The logs name each item but not its item level or sockets, so every version of an item counts as one.
+      </p>
+    }
+  }
+</main>

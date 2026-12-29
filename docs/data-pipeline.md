@@ -954,6 +954,16 @@ regenerated on every build:
   difficulty, traits or not. Who counts is in [scoring.md](scoring.md#trait-analytics). The
   page downloads 38 kB gzipped (2,467 rows on 16 December 2026) instead of the boss files, whose
   Heroic files alone are 6.3 MB gzipped.
+- `raid-loot.snapshot.json`: the Loot Analytics page's drop counts, written by
+  `scripts/generate-raid-loot.js` with `buildLootSnapshot` (`raid-loot.ts`), loaded the same
+  way. The file is `{ version, generatedAt, bosses, difficulties, encounters, drops }`: boss and
+  difficulty slugs, one encounter per boss and difficulty with kills, as
+  `[boss, difficulty, kills, raiders, haul, haulRealm, haulLogId]` (the haul is the most gear in
+  one kill), and one drop row per item an encounter dropped, as
+  `[encounter, itemId, dropped, killsWith, most, mostRealm, mostLogId, lastRealm, lastLogId, lastKilledAtUnix]`
+  (`most` is the most copies in one kill). Item names and icons come from `index.json`. What
+  counts is in [scoring.md](scoring.md#loot-analytics). The page downloads 9 kB gzipped (498
+  drop rows from 19,854 kills on 29 December 2026) instead of every boss file.
 - `hall-of-fame.snapshot.json`: every season's champions for the Season Champions page, worked out
   with the site's own Mythic+, raid and arena code ([below](#hall-of-fame)).
 - `arena-characters/<key>.json`: one file per character in `arena-matches.json`, for the
@@ -1045,7 +1055,8 @@ compiling drops it. That's why the raid tier list image's header (`raidImageInfo
 `raid-display.ts` and through it the router) sits in `raid-tier-list-image.ts`, apart from
 `raid-tier-list.ts`. Over the real data the step takes about a second. Reading every Mythic boss
 file's counted kills (invalid logs left out) is `readCountedBossKills` in
-`scripts/raid-log-files.js`, which the character summaries' script shares.
+`scripts/raid-log-files.js`, which the character summaries' script shares. `readAllKills` beside
+it reads every boss file of every difficulty, for the Trait and Loot Analytics scripts.
 
 **The live season and sealed seasons.** The season the data files hold is live: its champions
 follow every deploy. A sealed season is a committed file, `spa/src/hall-of-fame-seasons/<id>.json`:

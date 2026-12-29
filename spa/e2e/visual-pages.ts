@@ -65,6 +65,8 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'raid-logs-trinkets', path: '/raid-logs/trinkets' },
   { name: 'raid-logs-trinkets-spec', path: '/raid-logs/trinkets?difficulty=mythic&spec=63' },
   { name: 'raid-logs-traits', path: '/raid-logs/traits', wide: true },
+  { name: 'raid-logs-loot', path: '/raid-logs/loot', wide: true },
+  { name: 'raid-logs-loot-boss', path: '/raid-logs/loot?boss=ilgynoth', wide: true },
   { name: 'raid-logs-leaderboard', path: '/raid-logs/leaderboard', wide: true },
   { name: 'raid-logs-leaderboard-tank', path: '/raid-logs/leaderboard?role=tank&difficulty=mythic' },
   { name: 'raid-logs-leaderboard-healer', path: '/raid-logs/leaderboard?role=healer&difficulty=heroic' },
@@ -230,6 +232,10 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'state-raid-logs-traits-healers-heroic', path: '/raid-logs/traits?difficulty=heroic&role=healer' },
   { name: 'state-raid-logs-traits-spec', path: '/raid-logs/traits?spec=103' },
   { name: 'state-raid-logs-traits-spec-menu', path: '/raid-logs/traits', clicks: ['#traitSpecTrigger'] },
+  { name: 'state-raid-logs-loot-boss-mythic', path: '/raid-logs/loot?difficulty=mythic&boss=xavius' },
+  { name: 'state-raid-logs-loot-trinkets', path: '/raid-logs/loot?difficulty=mythic&type=trinket' },
+  { name: 'state-raid-logs-loot-all', path: '/raid-logs/loot', clicks: ['.gear .show-more', '.other .show-more'] },
+  { name: 'state-raid-logs-loot-type-menu', path: '/raid-logs/loot?type=relic', clicks: ['#lootTypeTrigger'] },
   { name: 'state-raid-logs-boss-latest-invalid', path: '/raid-logs/boss/cenarius?difficulty=mythic&tab=latest' },
   { name: 'state-raid-logs-character-invalid', path: '/misiekwariat-evermoon/raids?difficulty=mythic&metric=dps' },
   { name: 'state-stats-realm-level', path: '/stats?realm=tauri&level=all' },
@@ -249,6 +255,8 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'state-loading-raid-logs-trinkets-rosters', path: '/raid-logs/trinkets', hold: ['-mythic\\.json'] },
   { name: 'state-loading-raid-logs-traits', path: '/raid-logs/traits', hold: ['raid-traits\\.snapshot\\.json'] },
   { name: 'state-error-raid-logs-traits', path: '/raid-logs/traits', fail: ['raid-traits\\.snapshot\\.json'] },
+  { name: 'state-loading-raid-logs-loot', path: '/raid-logs/loot', hold: ['raid-loot\\.snapshot\\.json'] },
+  { name: 'state-error-raid-logs-loot', path: '/raid-logs/loot', fail: ['raid-loot\\.snapshot\\.json'] },
   { name: 'state-loading-raid-logs-guilds-all-groups', path: '/raid-logs/guilds?groups=all', hold: ['-mythic\\.json'] },
   { name: 'state-loading-ladder', path: '/', hold: ['players\\.(head\\.)?snapshot\\.json'] },
   { name: 'state-loading-top-gainers', path: '/top-gainers', hold: ['players\\.history\\.snapshot\\.json'] },
@@ -284,6 +292,7 @@ export const widePageWidths = ({ wide }: VisualPage): readonly number[] => (type
 export const LEFT_COLUMNS: readonly string[] = [
   'Character', 'Name', 'Player', 'Guild', 'Guild or group', 'Realm', 'Race / class', 'Spec',
   'Boss', 'Dungeon', 'Battleground', 'Mount', 'Trinket', 'Pair', 'Build', 'Rare finds',
+  'Item', 'Type', 'Drop chance', 'Of all gear', 'Last dropped',
   'Date', 'Reached', 'First kill', 'Completed', 'Runs played',
   'Talents', 'Trinkets', 'Affixes', 'Legendaries'
 ];
@@ -293,6 +302,7 @@ export const CENTRED_COLUMNS: readonly string[] = [
   'Kill', 'Kills', 'Wipes', 'Deaths', 'Players', 'Characters', 'Time', 'Fastest', 'Clear time', 'Per second', 'HPS', 'Overhealing',
   'Score', 'Points', 'Overall', 'Level', 'Runs', 'Timed', 'Top 10%', 'Beats', 'Of best',
   'Games', 'Wins', 'Losses', 'Win rate', 'Rating', 'Matches', 'Share', 'Average', 'Range', 'MMR', 'Honor',
+  'Dropped', 'Odds', 'Items',
   'Played', 'Per day', 'Pieces', 'Found', 'Owners', 'Mounts', 'Appearances', 'Honorable kills', 'Time played'
 ];
 

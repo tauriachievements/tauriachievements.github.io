@@ -19,19 +19,6 @@ app-icon-tips { display: flex; min-width: 0; flex-direction: column; gap: 16px; 
 
 @include boss-picker(8);
 
-.all-mark {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid rgba($gold, .4);
-  border-radius: $radius-control;
-  background: $gold-surface;
-  color: $gold;
-  font-size: $size-lg;
-  font-weight: $weight-bold;
-}
-
 @include method-note;
 @include insights;
 @include spec-cards;
