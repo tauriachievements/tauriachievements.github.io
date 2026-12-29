@@ -97,12 +97,48 @@ public static class RaidLogFileReader
 
     public static IReadOnlyDictionary<int, RaidSpellTooltip> ReadTalentTooltips(
         string outputDirectory
+    ) =>
+        ReadTooltips(
+            Path.Combine(outputDirectory, RaidLogFileWriter.TalentTooltipsFileName),
+            RaidLogFileWriter.TalentTooltipsFormatVersion,
+            "spells",
+            spell => new RaidSpellTooltip(
+                spell[0].GetInt32(),
+                ReadStrings(spell[1]),
+                spell[2].GetString()!
+            ),
+            tooltip => tooltip.SpellId
+        );
+
+    public static IReadOnlyDictionary<int, RaidItemTooltip> ReadItemTooltips(
+        string outputDirectory
+    ) =>
+        ReadTooltips(
+            Path.Combine(outputDirectory, RaidLogFileWriter.ItemTooltipsFileName),
+            RaidLogFileWriter.ItemTooltipsFormatVersion,
+            "items",
+            item => new RaidItemTooltip(
+                item[0].GetInt32(),
+                ReadStrings(item[1]),
+                item[2].GetString()!
+            ),
+            tooltip => tooltip.ItemId
+        );
+
+    private static IReadOnlyList<string> ReadStrings(JsonElement array) =>
+        [.. array.EnumerateArray().Select(text => text.GetString()!)];
+
+    private static Dictionary<int, T> ReadTooltips<T>(
+        string path,
+        int formatVersion,
+        string property,
+        Func<JsonElement, T> read,
+        Func<T, int> id
     )
     {
-        var path = Path.Combine(outputDirectory, RaidLogFileWriter.TalentTooltipsFileName);
         if (!File.Exists(path))
         {
-            return new Dictionary<int, RaidSpellTooltip>();
+            return [];
         }
 
         try
@@ -112,20 +148,13 @@ public static class RaidLogFileReader
             if (
                 !root.TryGetProperty("version", out var version)
                 || !version.TryGetInt32(out var number)
-                || number != RaidLogFileWriter.TalentTooltipsFormatVersion
+                || number != formatVersion
             )
             {
-                return new Dictionary<int, RaidSpellTooltip>();
+                return [];
             }
 
-            return root.GetProperty("spells")
-                .EnumerateArray()
-                .Select(spell => new RaidSpellTooltip(
-                    spell[0].GetInt32(),
-                    [.. spell[1].EnumerateArray().Select(detail => detail.GetString()!)],
-                    spell[2].GetString()!
-                ))
-                .ToDictionary(tooltip => tooltip.SpellId);
+            return root.GetProperty(property).EnumerateArray().Select(read).ToDictionary(id);
         }
         catch (Exception error)
             when (error
@@ -138,9 +167,9 @@ public static class RaidLogFileReader
             )
         {
             Console.Error.WriteLine(
-                $"Could not read the previous talent tooltips ({error.Message}); looking every one up again."
+                $"Could not read the previous {Path.GetFileName(path)} ({error.Message}); looking every tooltip up again."
             );
-            return new Dictionary<int, RaidSpellTooltip>();
+            return [];
         }
     }
 

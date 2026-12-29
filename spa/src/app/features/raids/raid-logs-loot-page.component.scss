@@ -1,0 +1,82 @@
+@use './raid-logs-shared' as *;
+
+:host { display: block; width: 100%; }
+
+@include visually-hidden;
+@include summary-tiles;
+@include sections;
+@include raid-table;
+@include filter-reset;
+@include analytics-controls;
+@include boss-picker(8);
+@include insights;
+@include meter;
+@include meter-share;
+@include heatmap;
+@include difficulty-colors;
+@include show-more;
+@include method-note;
+
+.raid-page { @include raid-page; }
+
+app-icon-tips { display: flex; min-width: 0; flex-direction: column; gap: $space-16; }
+
+.boss-picker { scroll-margin-top: calc(var(--update-bar-height) + 16px); }
+.type-slot { width: 200px; flex: none; }
+
+.insights { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.insight-text a { color: $gold; }
+
+.gear .section-header { align-items: center; }
+
+.item {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: $space-8;
+  vertical-align: middle;
+}
+
+.item-icon { width: 24px; height: 24px; flex: none; border: 1px solid var(--quality-color); border-radius: $radius-control; }
+.item-text { display: flex; min-width: 0; flex-direction: column; }
+.item-name { line-height: 1.25; }
+.item-rank { color: $text-muted; font-weight: $weight-regular; }
+.item-sub { display: none; color: $text-muted; font-size: $size-xs; line-height: 1.25; }
+
+td.item-cell { white-space: normal; overflow-wrap: anywhere; }
+td.item-cell .item-name { font-weight: $weight-bold; }
+
+.boss-open {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-8;
+  padding: $space-4 0;
+  border: 0;
+  background: none;
+  color: $text-primary;
+  font: inherit;
+  font-weight: $weight-bold;
+  vertical-align: middle;
+  cursor: pointer;
+
+  &:hover { text-decoration: underline; }
+  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
+}
+
+.boss-open-portrait { @include boss-portrait(24px); border-radius: $radius-control; }
+
+.chance-grid {
+  .difficulty-head { width: 18%; text-align: center; }
+  .difficulty-head.selected { box-shadow: inset 0 -2px 0 $gold; }
+  .difficulty-dot { margin-right: $space-8; }
+  .heat-cell { font-weight: $weight-bold; }
+  .heat-cell small { display: block; color: $text-primary; font-size: $size-xs; font-weight: $weight-regular; line-height: 1.1; }
+}
+
+.tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: $space-16;
+  align-items: start;
+}

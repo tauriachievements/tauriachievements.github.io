@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Observable, catchError, forkJoin, map, of, switchMap } from 'rxjs';
 import {
   RAID_GENDERS_PATH,
+  RAID_ITEM_TOOLTIPS_PATH,
   RAID_LOGS_DATA_DIR,
   RAID_TALENTS_PATH,
   RAID_TALENT_TOOLTIPS_PATH,
@@ -9,6 +10,7 @@ import {
   decodeBossFile,
   decodeGenders,
   decodeIndex,
+  decodeItemTooltips,
   decodeTalentTooltips,
   decodeTalents
 } from './raid-logs';
@@ -17,16 +19,20 @@ import {
   RaidBossFile,
   RaidDifficulty,
   RaidGendersFile,
+  RaidItemTooltips,
+  RaidItemTooltipsFile,
   RaidKill,
   RaidKillDetails,
   RaidLogsIndex,
   RaidLogsIndexFile,
+  RaidLootFile,
   RaidTalentTable,
   RaidTalentTooltips,
   RaidTalentTooltipsFile,
   RaidTalentsFile,
   RaidTraitsFile
 } from './raid-logs.types';
+import { LootData, RAID_LOOT_PATH, decodeLootSnapshot } from './raid-loot';
 import { RAID_TRAITS_PATH, TraitSample, decodeTraitSnapshot } from './raid-traits';
 import { DataFileService } from '../../core/data-file.service';
 import { ObservableCache } from '../../core/observable-cache';
@@ -87,6 +93,11 @@ export class RaidLogsDataService {
       map(([index, file]) => decodeTraitSnapshot(file, index))));
   }
 
+  loot(): Observable<LootData> {
+    return this.cache.get('loot', () => forkJoin([this.index(), this.dataFiles.fetchJson<RaidLootFile>(RAID_LOOT_PATH)]).pipe(
+      map(([index, file]) => decodeLootSnapshot(file, index))));
+  }
+
   talents(): Observable<RaidTalentTable> {
     return this.cache.get('talents', () => this.dataFiles.fetchJson<RaidTalentsFile>(RAID_TALENTS_PATH).pipe(
       map(decodeTalents),
@@ -103,6 +114,16 @@ export class RaidLogsDataService {
       catchError((error: unknown) => {
         console.warn('Could not load the talent tooltips; talents show their names only.', error);
         return of(new Map() as RaidTalentTooltips);
+      })
+    ));
+  }
+
+  itemTooltips(): Observable<RaidItemTooltips> {
+    return this.cache.get('itemTooltips', () => this.dataFiles.fetchJson<RaidItemTooltipsFile>(RAID_ITEM_TOOLTIPS_PATH).pipe(
+      map(decodeItemTooltips),
+      catchError((error: unknown) => {
+        console.warn('Could not load the item tooltips; items show their names only.', error);
+        return of(new Map() as RaidItemTooltips);
       })
     ));
   }

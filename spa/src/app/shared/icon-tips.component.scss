@@ -32,7 +32,15 @@
   &:empty { display: none; }
 }
 
-.icon-tip-note { white-space: pre-line; }
+.icon-tip-note,
+.icon-tip-details,
+.icon-tip-stats,
+.icon-tip-secondary { white-space: pre-line; }
+
+.icon-tip-stats:empty,
+.icon-tip-secondary:empty { display: none; }
+
+.icon-tip-secondary { color: $quality-uncommon; }
 
 .icon-tip-description {
   margin-top: $space-4;

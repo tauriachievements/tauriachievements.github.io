@@ -49,6 +49,11 @@ export const RAIDS_ROUTES: Routes = [
       .then(module => module.RaidLogsTraitsPageComponent)
   },
   {
+    path: 'raid-logs/loot',
+    loadComponent: () => import('./raid-logs-loot-page.component')
+      .then(module => module.RaidLogsLootPageComponent)
+  },
+  {
     path: 'raid-logs/leaderboard',
     loadComponent: () => import('./raid-logs-leaderboard-page.component')
       .then(module => module.RaidLogsLeaderboardPageComponent)

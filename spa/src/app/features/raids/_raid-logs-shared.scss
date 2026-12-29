@@ -212,6 +212,19 @@ $difficulty-colors: (
     &:disabled { opacity: .35; cursor: not-allowed; }
   }
 
+  .all-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgba($gold, .4);
+    border-radius: $radius-control;
+    background: $gold-surface;
+    color: $gold;
+    font-size: $size-lg;
+    font-weight: $weight-bold;
+  }
+
   @media (max-width: $phone-breakpoint) {
     .boss-picker { gap: 4px; }
     .boss-pick { padding: 5px 2px; }
@@ -291,6 +304,23 @@ $difficulty-colors: (
 
 @mixin analytics-controls-phone {
   .filters { width: 100%; }
+}
+
+@mixin show-more {
+  .show-more {
+    align-self: center;
+    padding: 7px 16px;
+    border: 1px solid $hairline;
+    border-radius: $radius-control;
+    background: $surface-raised;
+    color: $text-primary;
+    font: inherit;
+    font-size: $size-md;
+    cursor: pointer;
+
+    &:hover { color: $text-primary; }
+    &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
+  }
 }
 
 @mixin method-note {

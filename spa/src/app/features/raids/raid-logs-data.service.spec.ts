@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Observable, firstValueFrom, of, throwError } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import { RaidLogsDataService } from './raid-logs-data.service';
-import { RaidLogsIndexFile, RaidTraitsFile } from './raid-logs.types';
+import { RaidLogsIndexFile, RaidLootFile, RaidTraitsFile } from './raid-logs.types';
 import { bossFile, indexFile } from './raid-logs.fixture';
 import { DataFileService } from '../../core/data-file.service';
 
@@ -16,6 +16,14 @@ const traitsFile: RaidTraitsFile = {
   rows: [[0, 64, 0, 0, 880, 54, 600_000, 400_000, 'Tauri', 10, 1_000]]
 };
 
+const lootFile: RaidLootFile = {
+  version: 1,
+  bosses: ['nythendra'],
+  difficulties: ['mythic'],
+  encounters: [[0, 0, 1, 20, 1, 'Tauri', 10]],
+  drops: [[0, 139236, 1, 1, 1, 'Tauri', 10, 'Tauri', 10, 1_000]]
+};
+
 class FakeDataFiles {
   fetchJson<T>(path: string): Observable<T> {
     if (path === 'raid-log-data/index.json') {
@@ -23,6 +31,9 @@ class FakeDataFiles {
     }
     if (path === 'assets/data/raid-traits.snapshot.json') {
       return of(traitsFile as T);
+    }
+    if (path === 'assets/data/raid-loot.snapshot.json') {
+      return of(lootFile as T);
     }
     return path === 'raid-log-data/nythendra-mythic.json' ? of(bossFile as T) : throwError(() => new Error(`No ${path}`));
   }
@@ -66,5 +77,14 @@ describe('RaidLogsDataService trait samples', () => {
     expect(sample.boss.slug).toBe('nythendra');
     expect(sample.difficulty.slug).toBe('mythic');
     expect(sample.spec.name).toBe('Frost');
+  });
+});
+
+describe('RaidLogsDataService loot', () => {
+  it('reads the loot snapshot against the raid index', async () => {
+    const { encounters, drops } = await firstValueFrom(service().loot());
+
+    expect(encounters.map(encounter => [encounter.boss.slug, encounter.difficulty.slug, encounter.kills])).toEqual([['nythendra', 'mythic', 1]]);
+    expect(drops.map(drop => [drop.item.name, drop.dropped, drop.type?.label])).toEqual([['Grubby Silver Ring', 1, 'Ring']]);
   });
 });

@@ -12,6 +12,8 @@ public static class RaidLogFileWriter
     public const string TalentsFileName = "talents.json";
     public const string TalentTooltipsFileName = "talent-tooltips.json";
     public const int TalentTooltipsFormatVersion = 1;
+    public const string ItemTooltipsFileName = "item-tooltips.json";
+    public const int ItemTooltipsFormatVersion = 1;
 
     public const string DataDirectoryName = "raid-log-data";
 
@@ -27,6 +29,7 @@ public static class RaidLogFileWriter
         RaidScanChanges? changes,
         IReadOnlyList<RaidSpecTalents>? talents,
         IReadOnlyList<RaidSpellTooltip>? tooltips,
+        IReadOnlyList<RaidItemTooltip> itemTooltips,
         CancellationToken cancellationToken
     )
     {
@@ -49,6 +52,12 @@ public static class RaidLogFileWriter
                 cancellationToken
             );
         }
+
+        await AtomicFile.WriteAsync(
+            Path.Combine(outputDirectory, ItemTooltipsFileName),
+            (stream, token) => WriteItemTooltipsAsync(stream, itemTooltips, token),
+            cancellationToken
+        );
 
         foreach (var encounter in dataset.Encounters.Where(encounter => encounter.Logs.Count > 0))
         {
@@ -540,6 +549,42 @@ public static class RaidLogFileWriter
         await writer.FlushAsync(cancellationToken);
     }
 
+    private static async Task WriteItemTooltipsAsync(
+        Stream stream,
+        IReadOnlyList<RaidItemTooltip> tooltips,
+        CancellationToken cancellationToken
+    )
+    {
+        await using var writer = new Utf8JsonWriter(stream, WriterOptions);
+        var line = new JsonLineWriter(WriterOptions);
+
+        writer.WriteStartObject();
+        writer.WriteNumber("version", ItemTooltipsFormatVersion);
+        writer.WriteStartArray("items");
+        foreach (var tooltip in tooltips)
+        {
+            line.WriteTo(
+                writer,
+                item =>
+                {
+                    item.WriteStartArray();
+                    item.WriteNumberValue(tooltip.ItemId);
+                    item.WriteStartArray();
+                    foreach (var stat in tooltip.Stats)
+                    {
+                        item.WriteStringValue(stat);
+                    }
+                    item.WriteEndArray();
+                    item.WriteStringValue(tooltip.Description);
+                    item.WriteEndArray();
+                }
+            );
+        }
+        writer.WriteEndArray();
+        writer.WriteEndObject();
+        await writer.FlushAsync(cancellationToken);
+    }
+
     private static void WriteGuilds(
         Utf8JsonWriter writer,
         JsonLineWriter line,
@@ -611,6 +656,7 @@ public static class RaidLogFileWriter
             .Append(IndexFileName)
             .Append(TalentsFileName)
             .Append(TalentTooltipsFileName)
+            .Append(ItemTooltipsFileName)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         foreach (var path in Directory.EnumerateFiles(outputDirectory, "*.json"))

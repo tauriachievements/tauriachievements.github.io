@@ -67,7 +67,7 @@ describe('findNavLocation', () => {
     const paths = NAV_SECTIONS.flatMap((section) => section.pages.map((page) => page.path));
 
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths).toHaveLength(32);
+    expect(paths).toHaveLength(33);
   });
 
   it('files the Season champions and the AP chest looters under Hall of Fame', () => {
@@ -100,7 +100,7 @@ describe('NAV_SECTIONS groups', () => {
 
     expect(groups).toEqual([
       ['Logs & rankings', ['Raid logs', 'Guild progression', 'Fastest clears', 'Character rankings']],
-      ['Analytics', ['Raid statistics', 'Tier list', 'Damage & healing', 'Talent analytics', 'Trinket analytics', 'Trait analytics']],
+      ['Analytics', ['Raid statistics', 'Tier list', 'Damage & healing', 'Talent analytics', 'Trinket analytics', 'Trait analytics', 'Loot analytics']],
       ['Realm first race', ['Race to Trial of Valor', 'Race to Emerald Nightmare', 'Realm first history']]
     ]);
   });

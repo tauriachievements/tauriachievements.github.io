@@ -231,7 +231,7 @@ public sealed class RaidLogExportServiceTests
     }
 
     [Fact]
-    public void ParseTooltipXml_ReadsNameQualityAndIcon()
+    public void ParseTooltipXml_ReadsNameQualityIconAndTooltip()
     {
         var item = TauriShootItemSource.ParseTooltipXml(
             """
@@ -239,12 +239,21 @@ public sealed class RaidLogExportServiceTests
             <wowhead><item id="139236"><name><![CDATA[Grubby Silver Ring]]></name>
             <quality id="4">Unknown</quality><icon displayId="1">
               inv_70_raid_ring1b
-            </icon></item></wowhead>
+            </icon>
+            <htmlTooltip><![CDATA[<span class="q i">Item Level 850</span><br /><span class="s1">+1149 Stamina</span>]]></htmlTooltip>
+            </item></wowhead>
             """,
             139236
         );
 
-        Assert.Equal(new RaidItem(139236, "Grubby Silver Ring", 4, "inv_70_raid_ring1b"), item);
+        Assert.NotNull(item);
+        Assert.Equal(
+            new RaidItem(139236, "Grubby Silver Ring", 4, "inv_70_raid_ring1b"),
+            item.Item
+        );
+        Assert.NotNull(item.Tooltip);
+        Assert.Equal(139236, item.Tooltip.ItemId);
+        Assert.Equal(["+1149 Stamina"], item.Tooltip.Stats);
     }
 
     [Fact]
@@ -351,7 +360,7 @@ public sealed class RaidLogExportServiceTests
         string expected
     )
     {
-        Assert.Equal(expected, TauriShootSpellTooltipSource.CleanDescription(text));
+        Assert.Equal(expected, TauriShootText.CleanDescription(text));
     }
 
     [Fact]
@@ -458,6 +467,7 @@ public sealed class RaidLogExportServiceTests
             Assert.Equal(
                 [
                     "index.json",
+                    "item-tooltips.json",
                     "nythendra-heroic.json",
                     "nythendra-normal.json",
                     "talent-tooltips.json",
@@ -1368,6 +1378,107 @@ public sealed class RaidLogExportServiceTests
     }
 
     [Fact]
+    public async Task ExportAsync_WritesItemTooltipsAndLooksUpOnlyNewOnes()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var api = ApiWithLoot([139236, 139225]);
+            var first = new FakeItemSource();
+            var cached = new FakeItemSource();
+            var full = new FakeItemSource();
+
+            var result = await Service(
+                    outputDirectory,
+                    api,
+                    PlayerGuildDirectory.Empty,
+                    items: first
+                )
+                .ExportAsync(Options(), CancellationToken.None);
+            await Service(outputDirectory, api, PlayerGuildDirectory.Empty, items: cached)
+                .ExportAsync(Options(), CancellationToken.None);
+            await Service(outputDirectory, api, PlayerGuildDirectory.Empty, items: full)
+                .ExportAsync(Options() with { Full = true }, CancellationToken.None);
+
+            Assert.Equal(new RaidTooltipLookup(2, 2, 2), result.ItemTooltips);
+            Assert.Equal([139225, 139236], first.Requests.Order());
+            Assert.Empty(cached.Requests);
+            Assert.Equal([139225, 139236], full.Requests.Order());
+            Assert.Equal(
+                """{"version":1,"items":[[139225,["+10 Haste"],"Equip: Item 139225."],[139236,["+10 Haste"],"Equip: Item 139236."]]}""",
+                WithoutLineBreaks(outputDirectory, "item-tooltips.json")
+            );
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ExportAsync_LooksUpAnItemItKnowsWhenItsTooltipIsMissing()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var api = ApiWithLoot([139236, 139225]);
+            var retry = new FakeItemSource();
+
+            var first = await Service(
+                    outputDirectory,
+                    api,
+                    PlayerGuildDirectory.Empty,
+                    items: new FakeItemSource(withoutTooltip: 139236)
+                )
+                .ExportAsync(Options(), CancellationToken.None);
+            var second = await Service(
+                    outputDirectory,
+                    api,
+                    PlayerGuildDirectory.Empty,
+                    items: retry
+                )
+                .ExportAsync(Options(), CancellationToken.None);
+
+            Assert.Equal(new RaidTooltipLookup(2, 1, 2), first.ItemTooltips);
+            Assert.Equal(2, first.Dataset.Items.Count);
+            Assert.Equal([139236], retry.Requests);
+            Assert.Equal(new RaidTooltipLookup(2, 2, 1), second.ItemTooltips);
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ExportAsync_KeepsAnItemItKnowsWhenTauriShootCannotGiveItsTooltip()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var api = ApiWithLoot([139236]);
+            await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options(), CancellationToken.None);
+            File.Delete(Path.Combine(outputDirectory, "item-tooltips.json"));
+
+            var result = await Service(
+                    outputDirectory,
+                    api,
+                    PlayerGuildDirectory.Empty,
+                    items: new FakeItemSource(failing: 139236)
+                )
+                .ExportAsync(Options(), CancellationToken.None);
+
+            Assert.Equal(new RaidTooltipLookup(1, 0, 1), result.ItemTooltips);
+            Assert.Equal(["Item 139236"], result.Dataset.Items.Select(item => item.Name));
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task ExportAsync_LeavesAGuildUnnamedWhenNoCandidateHasItsId()
     {
         var outputDirectory = CreateTempDirectory();
@@ -1744,6 +1855,28 @@ public sealed class RaidLogExportServiceTests
         }
     }
 
+    private static FakeRaidApiClient ApiWithLoot(int[] items)
+    {
+        var api = new FakeRaidApiClient();
+        api.Rankings[(Tauri, Nythendra, Heroic)] = [100];
+        api.Logs[(Tauri, 100)] = LogJson(
+            100,
+            Nythendra,
+            Heroic,
+            10,
+            100_000,
+            null,
+            items,
+            Member("Warrior", "", 1, 71)
+        );
+        return api;
+    }
+
+    private static string WithoutLineBreaks(string outputDirectory, string fileName) =>
+        File.ReadAllText(Path.Combine(outputDirectory, fileName))
+            .Replace("\r", "", StringComparison.Ordinal)
+            .Replace("\n", "", StringComparison.Ordinal);
+
     private static RaidLogExporterOptions Options() =>
         new([Tauri, Evermoon, WoD], Full: false, AllowShrink: false);
 
@@ -1754,12 +1887,13 @@ public sealed class RaidLogExportServiceTests
         IRaidTalentSource? talents = null,
         IRaidSpellTooltipSource? tooltips = null,
         InvalidRaidLogs? invalidLogs = null,
-        TextWriter? progress = null
+        TextWriter? progress = null,
+        IRaidItemSource? items = null
     ) =>
         new(
             outputDirectory,
             api,
-            new FakeItemSource(),
+            items ?? new FakeItemSource(),
             talents ?? new FakeTalentSource(),
             tooltips ?? new FakeTooltipSource(),
             directory,
@@ -1977,10 +2111,25 @@ public sealed class RaidLogExportServiceTests
             Task.FromResult(TauriApiResponseResult.Success(Parse(json)));
     }
 
-    private sealed class FakeItemSource : IRaidItemSource
+    private sealed class FakeItemSource(int? withoutTooltip = null, int? failing = null)
+        : IRaidItemSource
     {
-        public Task<RaidItem?> LoadAsync(int itemId, CancellationToken cancellationToken) =>
-            Task.FromResult<RaidItem?>(new RaidItem(itemId, $"Item {itemId}", 4, "icon"));
+        public ConcurrentQueue<int> Requests { get; } = new();
+
+        public Task<RaidItemDetails?> LoadAsync(int itemId, CancellationToken cancellationToken)
+        {
+            Requests.Enqueue(itemId);
+            return Task.FromResult(
+                itemId == failing
+                    ? null
+                    : new RaidItemDetails(
+                        new RaidItem(itemId, $"Item {itemId}", 4, "icon"),
+                        itemId == withoutTooltip
+                            ? null
+                            : new RaidItemTooltip(itemId, ["+10 Haste"], $"Equip: Item {itemId}.")
+                    )
+            );
+        }
     }
 
     private sealed class FakeTalentSource(bool fails = false) : IRaidTalentSource

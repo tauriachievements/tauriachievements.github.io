@@ -112,6 +112,13 @@ export interface RaidTalentTooltipsFile {
   spells: RaidTalentTooltipEntry[];
 }
 
+export type RaidItemTooltipEntry = [itemId: number, stats: string[], description: string];
+
+export interface RaidItemTooltipsFile {
+  version: number;
+  items: RaidItemTooltipEntry[];
+}
+
 export type RaidBossLogEntry = [
   realm: string,
   logId: number,
@@ -147,6 +154,38 @@ export interface RaidTraitsFile {
   difficulties: string[];
   players: Array<[name: string, realm: string, classId: number]>;
   rows: RaidTraitRowEntry[];
+}
+
+export type RaidLootEncounterEntry = [
+  boss: number,
+  difficulty: number,
+  kills: number,
+  raiders: number,
+  haul: number,
+  haulRealm: string,
+  haulLogId: number
+];
+
+export type RaidLootDropEntry = [
+  encounter: number,
+  itemId: number,
+  dropped: number,
+  killsWith: number,
+  most: number,
+  mostRealm: string,
+  mostLogId: number,
+  lastRealm: string,
+  lastLogId: number,
+  lastKilledAt: number
+];
+
+export interface RaidLootFile {
+  version: number;
+  generatedAt?: string;
+  bosses: string[];
+  difficulties: string[];
+  encounters: RaidLootEncounterEntry[];
+  drops: RaidLootDropEntry[];
 }
 
 export interface RaidGendersFile {
@@ -221,12 +260,16 @@ export interface RaidTalent {
 
 export type RaidTalentTable = ReadonlyMap<number, ReadonlyArray<ReadonlyArray<RaidTalent | undefined>>>;
 
-export interface RaidTalentTooltip {
+export interface RaidTooltipText {
   details: string;
+  stats?: string;
+  secondaryStats?: string;
   description: string;
 }
 
-export type RaidTalentTooltips = ReadonlyMap<number, RaidTalentTooltip>;
+export type RaidTalentTooltips = ReadonlyMap<number, RaidTooltipText>;
+
+export type RaidItemTooltips = ReadonlyMap<number, RaidTooltipText>;
 
 export interface RaidKill {
   realm: string;

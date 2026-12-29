@@ -163,6 +163,7 @@ public sealed class RaidLogGuildAndCharScanServiceTests
             null,
             null,
             null,
+            [],
             CancellationToken.None
         );
     }

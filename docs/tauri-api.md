@@ -178,6 +178,13 @@ response first.
   guildless in it. The exporter takes each character's current guild from Players.csv
   (`PlayerGuildDirectory`).
 - Observed 2026-10-12: LFR has no logs on any realm. LFR-only raiders therefore never appear.
+- **Loot has no item level.** `raid-log` lists each item as
+  `{ itemid, count, random_prop, random_suffix }` with a count of 1 and both random fields 0: no
+  item level, bonus ids or sockets. Checked 2026-12-29 on 1,134 items of 286 logs, every boss on
+  Normal, Heroic and Mythic, WoD's logs included. Only gear someone wears has them, in
+  `character-sheet` (`ilevel`, `bonus_list_ids`): bonus 1807 is Normal (from 850), 1805 Heroic
+  (from 865), 1806 Mythic (from 880), and 1808 a socket. That shows what raiders kept, not what
+  dropped: of 3,314 Emerald Nightmare items worn by 1,586 raiders that day, none had a socket.
 - A `raid-log` member has no artifact traits. The exporter reads them from `character-artifact`
   when it first exports the kill ([data-pipeline.md](data-pipeline.md#raid-log-traits)).
 - **One raid run, one instance.** `raid-log` has an `instance_uid`; every kill made in the same
@@ -229,7 +236,15 @@ The Legion database site. RaidLogExporter reads three of its endpoints, with no 
   If any class can't be read, the last `talents.json` and `talent-tooltips.json` stay. Code:
   `TauriShootTalentSource`. Checked 2026-10-15 against tauriprogress, which decodes the same
   raid logs: all 756 talents of the 36 specs matched.
-- `?item=<id>&xml`: an item's name, quality and icon. Code: `TauriShootItemSource`.
+- `?item=<id>&xml`: an item's name, quality, icon and tooltip, the tooltip as HTML in
+  `<htmlTooltip>`. Code: `TauriShootItemSource`, and `RaidItemTooltipParser` for the tooltip.
+  Observed 2026-12-29 over the 148 Emerald Nightmare items:
+  - It's always the item's base version. Bonus ids change nothing (`&bonus=1805`, tried on the
+    tooltip request below), so there is no Heroic or Mythic tooltip.
+  - Amounts that scale with item level come out as `0` on 16 of the 18 trinkets ("dealing 0
+    Nature damage"), and some intervals stay unresolved ("every ${10 sec1}.2 sec", "every 0.5.1
+    sec"). [data-pipeline.md](data-pipeline.md#item-tooltips) says how the exporter cleans them.
+  - A relic's tooltip has no relic type and no trait.
 - `ajax/ajax.php?spell=<id>&power2`: a spell's tooltip, the request TauriShoot's own
   `power.js` embed makes. It answers JavaScript,
   `$TauriPower.registerSpell(<id>, 0,{icon: '…',tooltip_enus: '…'}, "legion");`, with the

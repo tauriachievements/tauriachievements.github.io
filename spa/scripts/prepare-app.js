@@ -8,6 +8,7 @@ const { generatePlayedSinceLegionSnapshot } = require("./generate-played-since-l
 const { generatePlayerHistorySnapshot } = require("./generate-player-history");
 const { generatePlayerSnapshot } = require("./generate-player-snapshot");
 const { generateRaidGenders } = require("./generate-raid-genders");
+const { generateRaidLoot } = require("./generate-raid-loot");
 const { generateRaidTraits } = require("./generate-raid-traits");
 const { generateServerStatsSnapshot } = require("./generate-server-stats");
 const { loadPlayerSnapshots } = require("./load-player-snapshots");
@@ -26,6 +27,7 @@ generateArenaCharacters();
 Promise.all([
   generateHallOfFame(),
   generateRaidTraits(),
+  generateRaidLoot(),
   generateCharacterSummaries(snapshots.currentPlayers),
 ])
   .then(() => generateDataManifest())

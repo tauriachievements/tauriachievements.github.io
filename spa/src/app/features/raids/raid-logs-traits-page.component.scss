@@ -274,20 +274,7 @@ $below: #5b9cf5;
   &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
 }
 
-.show-more {
-  align-self: center;
-  padding: 7px 16px;
-  border: 1px solid $hairline;
-  border-radius: $radius-control;
-  background: $surface-raised;
-  color: $text-primary;
-  font: inherit;
-  font-size: $size-md;
-  cursor: pointer;
-
-  &:hover { color: $text-primary; }
-  &:focus-visible { outline: 2px solid $gold; outline-offset: 2px; }
-}
+@include show-more;
 
 .tables {
   display: grid;

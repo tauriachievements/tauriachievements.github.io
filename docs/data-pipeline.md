@@ -199,8 +199,10 @@ On top of that:
   `--full` refetches everything. A boss file with an older format version makes the next run
   re-read every log. A boss file it can't read, or one of a newer format, makes it start over
   as if there were no earlier export.
-- RaidLogExporter looks up each loot item's name once. An item TauriShoot can't give is left
-  out and looked up again next run; the page shows its id meanwhile.
+- RaidLogExporter looks up each loot item's name and tooltip once, in one request. An item
+  TauriShoot can't give is left out and looked up again next run; the page shows its id
+  meanwhile. So is an item whose tooltip `item-tooltips.json` lacks ([below](#item-tooltips)):
+  the page shows its name alone meanwhile.
 - RaidLogExporter looks up each talent's tooltip once and keeps it in `talent-tooltips.json`
   ([below](#talent-tooltips)). A run looks up only the spells the file lacks; `--full`, or a
   file of another `version`, looks them all up again (about 20 s). A tooltip TauriShoot can't
@@ -442,6 +444,7 @@ appearance, so a new kill is a few added lines in git.
 - `talents.json`: each spec's talent choices as `[specId, [[[spellId, name, icon], ...], ...]]`,
   tiers top to bottom and choices left to right (null where TauriShoot has none).
 - `talent-tooltips.json`: [below](#talent-tooltips).
+- `item-tooltips.json`: [below](#item-tooltips).
 
 A boss file's `players` table holds one row per realm, name and class. A name played by two
 classes over the season (a freed name taken by a new character) gets a row for each, and every
@@ -536,11 +539,39 @@ so a tooltip never shows a number it knows is wrong:
   a number, a stray minus, `1.5.1`, a four-digit percentage) is written as `""`. The tooltip
   then shows the talent's name and details only. On 2026-10-22 that was 140 of 603 spells.
 
-The rules are in `TauriShootSpellTooltipSource`. Changing them means bumping
+The rules are in `TauriShootSpellTooltipSource` (the details) and `TauriShootText` (the
+description, which item tooltips share). Changing them means bumping
 `RaidLogFileWriter.TalentTooltipsFormatVersion`, so the next run looks every tooltip up again
 with the new rules. The site decodes the file with `decodeTalentTooltips` (`raid-logs.ts`) and
 loads it through `RaidLogsDataService.talentTooltips()` once a page's kills are in, so it never
 holds up the page.
+
+## Item tooltips
+
+`raid-log-data/item-tooltips.json` holds a tooltip for every item the raid logs list, one per
+line: `{"version": 1, "items": [[itemId, [stat, ...], description], ...]}`, in item id order.
+RaidLogExporter reads them from the page it reads an item's name from (`RaidItemTooltipParser`):
+
+- The stats keep the armor, every "+N" line ("+1021 [Strength or Intellect]" loses its
+  brackets), "Requires Inscription (1)" and "Classes: Priest". Binding, durability, the level
+  and the sell price go.
+- The description is the item's Use and Equip effects, then its quote. It never shows a number
+  it knows is wrong. TauriShoot writes `0` for amounts that scale with item level, so the amount
+  goes and the sentence stays ("dealing 0 Nature damage" becomes "dealing Nature damage", "you
+  gain 0 Leech" becomes "you gain Leech"). A sentence that still holds an unresolved value is
+  left out, by the talents' rules. On 2026-12-29 that touched 16 of the 18 trinkets.
+- The stats are the Normal version's (item level 850), the only one TauriShoot has. The tooltip
+  shows no item level (owner's decision): the logs don't say which version dropped.
+- The site puts the gear's type above the stats, and splits the stats as the game colours them:
+  armor, stamina and the main stats white, the secondary stats (Critical Strike, Haste, Mastery,
+  Versatility, Leech, Avoidance, Speed) green. TauriShoot's percentages beside them are left out:
+  it gives Versatility as 0%. Relics have no stats on TauriShoot, so theirs
+  says "Relic" and nothing else.
+
+Changing the rules means bumping `RaidLogFileWriter.ItemTooltipsFormatVersion` (and the
+talents' version too when the rule is in `TauriShootText`). `--full` looks every tooltip up
+again. The site decodes the file with `decodeItemTooltips` (`raid-logs.ts`) and loads it through
+`RaidLogsDataService.itemTooltips()` once the Loot Analytics page's drops are in.
 
 ## Arena ladder files
 
@@ -954,6 +985,16 @@ regenerated on every build:
   difficulty, traits or not. Who counts is in [scoring.md](scoring.md#trait-analytics). The
   page downloads 38 kB gzipped (2,467 rows on 16 December 2026) instead of the boss files, whose
   Heroic files alone are 6.3 MB gzipped.
+- `raid-loot.snapshot.json`: the Loot Analytics page's drop counts, written by
+  `scripts/generate-raid-loot.js` with `buildLootSnapshot` (`raid-loot.ts`), loaded the same
+  way. The file is `{ version, generatedAt, bosses, difficulties, encounters, drops }`: boss and
+  difficulty slugs, one encounter per boss and difficulty with kills, as
+  `[boss, difficulty, kills, raiders, haul, haulRealm, haulLogId]` (the haul is the most gear in
+  one kill), and one drop row per item an encounter dropped, as
+  `[encounter, itemId, dropped, killsWith, most, mostRealm, mostLogId, lastRealm, lastLogId, lastKilledAtUnix]`
+  (`most` is the most copies in one kill). Item names and icons come from `index.json`. What
+  counts is in [scoring.md](scoring.md#loot-analytics). The page downloads 9 kB gzipped (498
+  drop rows from 19,854 kills on 29 December 2026) instead of every boss file.
 - `hall-of-fame.snapshot.json`: every season's champions for the Season Champions page, worked out
   with the site's own Mythic+, raid and arena code ([below](#hall-of-fame)).
 - `arena-characters/<key>.json`: one file per character in `arena-matches.json`, for the
@@ -1045,7 +1086,8 @@ compiling drops it. That's why the raid tier list image's header (`raidImageInfo
 `raid-display.ts` and through it the router) sits in `raid-tier-list-image.ts`, apart from
 `raid-tier-list.ts`. Over the real data the step takes about a second. Reading every Mythic boss
 file's counted kills (invalid logs left out) is `readCountedBossKills` in
-`scripts/raid-log-files.js`, which the character summaries' script shares.
+`scripts/raid-log-files.js`, which the character summaries' script shares. `readAllKills` beside
+it reads every boss file of every difficulty, for the Trait and Loot Analytics scripts.
 
 **The live season and sealed seasons.** The season the data files hold is live: its champions
 follow every deploy. A sealed season is a committed file, `spa/src/hall-of-fame-seasons/<id>.json`:

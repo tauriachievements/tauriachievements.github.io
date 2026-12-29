@@ -1,0 +1,29 @@
+@use './raid-logs-shared' as *;
+
+@media (max-width: 900px) {
+  .compact-hidden { display: none; }
+  .insights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  td.item-cell { width: 100%; }
+  .gear-table td { height: $table-row-height; }
+  .gear-table .item-cell { padding-block: $space-8; }
+  .item-sub { display: block; }
+}
+
+@media (max-width: 640px) {
+  .raid-page { padding-top: 32px; }
+  @include analytics-controls-phone;
+  .filters:has(.filter-reset:disabled) { display: none; }
+  .type-slot { width: 100%; }
+  .insights { grid-template-columns: minmax(0, 1fr); }
+
+  .item { font-size: $size-sm; }
+  .gear-table .meter { display: none; }
+  .kind-table .meter { width: 36px; }
+
+  .chance-grid {
+    .heat-name { width: 100%; padding: $space-4 $space-8; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
+    .difficulty-head { width: auto; padding-inline: $space-4; }
+    .difficulty-dot { display: none; }
+    .heat-cell { min-width: 56px; }
+  }
+}
