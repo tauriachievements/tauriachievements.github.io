@@ -455,7 +455,13 @@ loads, and a placeholder in each image until it downloads.
 
 - `markSettledImages()` (`core/image-placeholders.ts`, called once by the shell) listens for
   `load` and `error` on the document, in the capture phase, and marks each image that settles
-  `data-loaded`.
+  `data-loaded`. It also watches the document for added images: the `load` event of one the browser
+  still has in memory comes a frame too late, so a tab switch would flash the placeholder under
+  every icon. Those are marked before the page is drawn. An image that gets another `src` loses the
+  mark until the new picture is there.
+- A picture shows only once it has downloaded completely. The browser paints it from the top down as
+  its bytes arrive, so until `data-loaded` the rule in `styles.scss` moves it out of its box with
+  `object-position`, and only the placeholder shows.
 - `styles.scss` gives every image without `data-loaded` the skeleton's bone, so an icon still
   downloading shows a shimmering box instead of a hole. Its background is `!important`, so it
   covers the image's own background until the image has loaded. An animation of the image's own
@@ -1160,8 +1166,9 @@ list of players in Mythic+). To run only this: `npm run test:layout -- -g "table
 
 It opens every page once more at 360 and 1280 px, apart from the loading and error states, with
 every image held back. It fails on an [image placeholder](#image-placeholders) that can't be seen:
-less than 8 levels (of 255) brighter than what surrounds the image, or without a size. To run only
-this: `npm run test:layout -- -g "image placeholders"`.
+less than 8 levels (of 255) brighter than what surrounds the image, or without a size. It also fails
+on an image that would show its picture while it downloads. To run only this:
+`npm run test:layout -- -g "image placeholders"`.
 
 It needs no baseline, so it gives the same answer on every machine. Run it against
 `npm run build`, like the visual check, which shares its page setup (`e2e/page-setup.ts`).

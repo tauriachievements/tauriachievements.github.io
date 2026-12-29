@@ -229,6 +229,9 @@ function findHiddenPlaceholders({ minLift, frameEdge }: { minLift: number; frame
       problems.add(`${where} has no size until it loads`);
       continue;
     }
+    if (parseFloat(getComputedStyle(image).objectPosition) > -box.width) {
+      problems.add(`${where} shows its picture while it downloads`);
+    }
     const surroundings = ancestors.findIndex(element => {
       const frame = element.getBoundingClientRect();
       return element === document.body || frame.width - box.width > frameEdge || frame.height - box.height > frameEdge;

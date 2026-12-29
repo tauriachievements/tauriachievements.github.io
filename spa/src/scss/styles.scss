@@ -76,6 +76,7 @@ b, strong { font-weight: $weight-bold; }
 
 :where(app-root img:not([data-loaded])) {
   @include skeleton-bone(!important);
+  object-position: -9999px 0 !important;
 }
 
 app-root {
