@@ -21,10 +21,10 @@ import { formatShare, heatColor } from './raid-analytics';
 import { LootData } from './raid-loot';
 import { LOOT_KINDS, LootKind, itemRank, parseLootKind } from './raid-loot-items';
 import {
+  LootRow,
   bossLoot,
   chanceGrid,
   filterLoot,
-  formatChance,
   formatOdds,
   isGear,
   kindRows,
@@ -45,11 +45,7 @@ const NO_LOOT: LootData = { encounters: [], drops: [] };
   selector: 'app-raid-logs-loot-page',
   imports: [RouterLink, DecimalPipe, NgTemplateOutlet, DateLabelPipe, FilterDropdownComponent, LoadStateComponent, RaidDifficultySwitchComponent],
   templateUrl: './raid-logs-loot-page.component.html',
-  styleUrls: [
-    './raid-logs-loot-page.component.scss',
-    './raid-logs-loot-page.component.phone.scss',
-    './raid-logs-loot-page.motion.scss'
-  ],
+  styleUrls: ['./raid-logs-loot-page.component.scss', './raid-logs-loot-page.component.phone.scss'],
   providers: [FilterDropdownCoordinatorService],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -100,7 +96,7 @@ export class RaidLogsLootPageComponent {
   readonly filtered = computed(() => filterLoot(this.bossData(), { difficulty: this.difficulty() }));
   readonly totals = computed(() => lootTotals(this.filtered()));
   readonly highlights = computed(() => lootHighlights(this.filtered()));
-  readonly bossCards = computed(() => (this.boss() ? [] : bossLoot(this.filtered())));
+  readonly bossRows = computed(() => (this.boss() ? [] : bossLoot(this.filtered())));
   readonly grid = computed(() => chanceGrid(this.bossData()));
 
   private readonly rows = computed(() => lootRows(this.filtered().drops));
@@ -130,7 +126,6 @@ export class RaidLogsLootPageComponent {
   readonly itemRank = itemRank;
   readonly icon = itemIconUrl;
   readonly iconSrcset = iconSrcset;
-  readonly formatChance = formatChance;
   readonly formatOdds = formatOdds;
   readonly formatShare = formatShare;
   readonly heatColor = heatColor;
@@ -204,6 +199,10 @@ export class RaidLogsLootPageComponent {
 
   qualityColor(quality: number): string {
     return ITEM_QUALITY_COLORS[quality] ?? ITEM_QUALITY_COLORS[1];
+  }
+
+  itemNote(row: LootRow): string {
+    return [row.type?.label, this.boss() ? undefined : row.bosses[0].shortName].filter(part => part !== undefined).join(' · ');
   }
 
   private showFirst(): void {

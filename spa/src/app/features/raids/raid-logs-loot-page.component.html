@@ -1,14 +1,19 @@
-<ng-template #itemLink let-item>
+<ng-template #itemLink let-item let-sub="sub">
   <a class="item" [href]="itemUrl(item.id)" target="_blank" rel="noopener" [style.--quality-color]="qualityColor(item.quality)">
     <img class="item-icon" [src]="icon(item.icon, 'medium')" [srcset]="iconSrcset(item.icon)" sizes="24px" width="24" height="24" alt="" loading="lazy" />
-    <span class="item-name">{{ item.name }}@if (itemRank(item.id); as rank) {<span class="item-rank"> Rank {{ rank }}</span>}</span>
+    <span class="item-text">
+      <span class="item-name">{{ item.name }}@if (itemRank(item.id); as rank) {<span class="item-rank"> Rank {{ rank }}</span>}</span>
+      @if (sub) {
+        <span class="item-sub">{{ sub }}</span>
+      }
+    </span>
   </a>
 </ng-template>
 
 <main class="raid-page">
   <h1 class="page-name">Loot analytics · {{ index()?.raid?.name ?? 'The Emerald Nightmare' }}</h1>
 
-  <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['icons:8', 'switch:4', 'tiles:4', 'cards:6']" loadingText="Reading the loot..." (retry)="loadData()" />
+  <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['icons:8', 'switch:4', 'tiles:4', 'rows:7']" loadingText="Reading the loot..." (retry)="loadData()" />
 
   @if (!isLoading() && !loadError() && index()) {
     <nav class="boss-picker" aria-label="Pick a boss" #bossPicker>
@@ -65,7 +70,7 @@
         @if (totals().raidersPerGear; as raiders) {
           <div><dt>Raiders per item of gear</dt><dd>{{ raiders | number: '1.1-1' }}</dd></div>
         }
-        <div><dt>Other drops</dt><dd>{{ totals().other | number }}<span class="summary-note">recipes, books and more</span></dd></div>
+        <div><dt>Other drops</dt><dd>{{ totals().other | number }}<span class="summary-note">recipes, runes and books</span></dd></div>
       </dl>
 
       @if (highlights(); as best) {
@@ -76,7 +81,7 @@
             </div>
             <ul class="insights">
               <li class="insight">
-                <img class="insight-icon" [src]="icon(best.common.item.icon, 'medium')" [srcset]="iconSrcset(best.common.item.icon)" sizes="36px" width="36" height="36" alt="" loading="lazy" />
+                <img class="insight-icon" [src]="icon(best.common.item.icon, 'medium')" [srcset]="iconSrcset(best.common.item.icon)" sizes="36px" width="36" height="36" alt="" loading="lazy" [style.border-color]="qualityColor(best.common.item.quality)" />
                 <span class="insight-body">
                   <span class="insight-label">Most dropped</span>
                   <b class="insight-title">{{ best.common.item.name }}</b>
@@ -84,15 +89,15 @@
                 </span>
               </li>
               <li class="insight">
-                <img class="insight-icon" [src]="icon(best.rare.item.icon, 'medium')" [srcset]="iconSrcset(best.rare.item.icon)" sizes="36px" width="36" height="36" alt="" loading="lazy" />
+                <img class="insight-icon" [src]="icon(best.rare.item.icon, 'medium')" [srcset]="iconSrcset(best.rare.item.icon)" sizes="36px" width="36" height="36" alt="" loading="lazy" [style.border-color]="qualityColor(best.rare.item.quality)" />
                 <span class="insight-body">
                   <span class="insight-label">Rarest gear</span>
                   <b class="insight-title">{{ best.rare.item.name }}</b>
-                  <span class="insight-text">In {{ best.rare.killsWith | number }} of {{ best.rare.kills | number }} kills ({{ formatChance(best.rare.chance) }})</span>
+                  <span class="insight-text">In {{ best.rare.killsWith | number }} of {{ best.rare.kills | number }} kills ({{ formatShare(best.rare.chance) }})</span>
                 </span>
               </li>
               <li class="insight">
-                <img class="insight-icon" [src]="icon(best.most.item.icon, 'medium')" [srcset]="iconSrcset(best.most.item.icon)" sizes="36px" width="36" height="36" alt="" loading="lazy" />
+                <img class="insight-icon" [src]="icon(best.most.item.icon, 'medium')" [srcset]="iconSrcset(best.most.item.icon)" sizes="36px" width="36" height="36" alt="" loading="lazy" [style.border-color]="qualityColor(best.most.item.quality)" />
                 <span class="insight-body">
                   <span class="insight-label">Most copies in one kill</span>
                   <b class="insight-title">{{ best.most.item.name }}</b>
@@ -112,40 +117,51 @@
         }
       }
 
-      @if (bossCards().length) {
+      @if (bossRows().length) {
         <section class="section">
           <div class="section-header">
             <h2 class="section-title">Boss by boss</h2>
             <p>Pick a boss for everything it dropped.</p>
           </div>
-          <ul class="boss-cards">
-            @for (card of bossCards(); track card.boss.slug) {
-              <li>
-                <button type="button" class="boss-card" (click)="openBoss(card.boss)">
-                  <span class="boss-card-head">
-                    <img class="boss-card-portrait" [src]="card.boss.portrait" width="40" height="40" alt="" loading="lazy" />
-                    <span class="boss-card-title">
-                      <b class="boss-card-name">{{ card.boss.shortName }}</b>
-                      <span>{{ card.kills | number }} {{ card.kills === 1 ? 'kill' : 'kills' }}</span>
-                    </span>
-                    <span class="boss-card-count">{{ card.gear | number }}<span>{{ card.gearPerKill | number: '1.1-1' }} per kill</span></span>
-                  </span>
-                  @if (card.common && card.rare) {
-                    <span class="boss-card-items">
-                      @for (entry of [{ label: 'Most dropped', row: card.common }, { label: 'Rarest', row: card.rare }]; track entry.label) {
-                        <span class="boss-card-label">{{ entry.label }}</span>
-                        <span class="item" [style.--quality-color]="qualityColor(entry.row.item.quality)">
-                          <img class="item-icon" [src]="icon(entry.row.item.icon, 'medium')" [srcset]="iconSrcset(entry.row.item.icon)" sizes="24px" width="24" height="24" alt="" loading="lazy" />
-                          <span class="boss-card-item">{{ entry.row.item.name }}</span>
-                        </span>
-                        <b class="boss-card-chance">{{ formatChance(entry.row.chance) }}</b>
+          <div class="table-scroll">
+            <table class="boss-table">
+              <thead>
+                <tr>
+                  <th scope="col">Boss</th>
+                  <th scope="col" class="num">Kills</th>
+                  <th scope="col" class="num">Dropped</th>
+                  <th scope="col" class="num">Per kill</th>
+                  <th scope="col" class="phone-hidden">Most dropped</th>
+                  <th scope="col" class="compact-hidden">Rarest</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of bossRows(); track row.boss.slug) {
+                  <tr>
+                    <td>
+                      <button type="button" class="boss-open" (click)="openBoss(row.boss)">
+                        <img class="boss-open-portrait" [src]="row.boss.portrait" width="24" height="24" alt="" loading="lazy" />
+                        <span>{{ row.boss.shortName }}</span>
+                      </button>
+                    </td>
+                    <td class="num">{{ row.kills | number }}</td>
+                    <td class="num">{{ row.gear | number }}</td>
+                    <td class="num">{{ row.gearPerKill | number: '1.1-1' }}</td>
+                    <td class="phone-hidden">
+                      @if (row.common) {
+                        <ng-container [ngTemplateOutlet]="itemLink" [ngTemplateOutletContext]="{ $implicit: row.common.item }" />
                       }
-                    </span>
-                  }
-                </button>
-              </li>
-            }
-          </ul>
+                    </td>
+                    <td class="compact-hidden">
+                      @if (row.rare) {
+                        <ng-container [ngTemplateOutlet]="itemLink" [ngTemplateOutletContext]="{ $implicit: row.rare.item }" />
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         </section>
       }
 
@@ -175,7 +191,7 @@
                     <th scope="col" class="compact-hidden">Boss</th>
                   }
                   <th scope="col" class="num">Dropped</th>
-                  <th scope="col">Drop chance</th>
+                  <th scope="col"><span class="phone-hidden">Drop chance</span><span class="phone-only">Chance</span></th>
                   <th scope="col" class="num phone-hidden">Odds</th>
                   <th scope="col" class="phone-hidden">Last dropped</th>
                 </tr>
@@ -184,18 +200,17 @@
                 @for (row of shownGear(); track row.item.id) {
                   <tr>
                     <td class="item-cell">
-                      <ng-container [ngTemplateOutlet]="itemLink" [ngTemplateOutletContext]="{ $implicit: row.item }" />
-                      <span class="item-sub">{{ row.type?.label }}@if (!boss()) { · {{ row.bosses[0].shortName }}}</span>
+                      <ng-container [ngTemplateOutlet]="itemLink" [ngTemplateOutletContext]="{ $implicit: row.item, sub: itemNote(row) }" />
                     </td>
                     <td class="compact-hidden">{{ row.type?.label }}</td>
                     @if (!boss()) {
                       <td class="compact-hidden">@for (other of row.bosses; track other.slug) {{{ $first ? '' : ', ' }}{{ other.shortName }}}</td>
                     }
-                    <td class="num strong dropped">{{ row.dropped | number }}</td>
+                    <td class="num dropped">{{ row.dropped | number }}</td>
                     <td>
                       <span class="meter-share">
                         <span class="meter" aria-hidden="true"><span [style.width.%]="row.chance / largestChance() * 100"></span></span>
-                        <b>{{ formatChance(row.chance) }}</b>
+                        <b>{{ formatShare(row.chance) }}</b>
                       </span>
                     </td>
                     <td class="num phone-hidden odds">{{ formatOdds(row.chance) }}</td>
@@ -228,7 +243,7 @@
                   <th scope="col"><span class="visually-hidden">Gear</span></th>
                   @for (entry of grid().difficulties; track entry.difficulty.slug) {
                     <th scope="col" class="difficulty-head" [class.selected]="entry.difficulty === difficulty()">
-                      <span class="difficulty-text" [class]="entry.difficulty.slug">{{ entry.difficulty.name }}</span>
+                      <span class="difficulty-dot" [class]="entry.difficulty.slug" aria-hidden="true"></span>{{ entry.difficulty.name }}
                     </th>
                   }
                 </tr>
@@ -238,8 +253,8 @@
                   <tr>
                     <th scope="row" class="heat-name">
                       <span>
-                        <img [src]="icon(line.row.item.icon, 'medium')" [srcset]="iconSrcset(line.row.item.icon)" sizes="20px" width="20" height="20" alt="" loading="lazy" />
-                        <span class="heat-name-text" [style.color]="qualityColor(line.row.item.quality)">{{ line.row.item.name }}</span>
+                        <img [src]="icon(line.row.item.icon, 'medium')" [srcset]="iconSrcset(line.row.item.icon)" sizes="20px" width="20" height="20" alt="" loading="lazy" [style.border-color]="qualityColor(line.row.item.quality)" />
+                        <span class="heat-name-text">{{ line.row.item.name }}</span>
                       </span>
                     </th>
                     @for (cell of line.cells; track $index) {
@@ -247,7 +262,7 @@
                         class="heat-cell"
                         [class.selected]="grid().difficulties[$index].difficulty === difficulty()"
                         [style.background-color]="cell ? heatColor(cell.chance) : null">
-                        @if (cell) {<span>{{ formatChance(cell.chance) }}</span><small>{{ cell.dropped | number }}×</small>} @else {<span class="no-value">–</span>}
+                        @if (cell) {<span>{{ formatShare(cell.chance) }}</span><small>{{ cell.dropped | number }}×</small>} @else {<span class="no-value">–</span>}
                       </td>
                     }
                   </tr>
@@ -285,9 +300,9 @@
                 <tbody>
                   @for (row of kindRows(); track row.kind) {
                     <tr>
-                      <td class="strong phone-fluid">{{ row.label }}</td>
+                      <td class="phone-fluid">{{ row.label }}</td>
                       <td class="num">{{ row.items }}</td>
-                      <td class="num strong">{{ row.dropped | number }}</td>
+                      <td class="num">{{ row.dropped | number }}</td>
                       <td>
                         <span class="meter-share">
                           <span class="meter" aria-hidden="true"><span [style.width.%]="row.size"></span></span>
@@ -320,7 +335,7 @@
                   @for (row of shownOther(); track row.item.id) {
                     <tr>
                       <td class="item-cell"><ng-container [ngTemplateOutlet]="itemLink" [ngTemplateOutletContext]="{ $implicit: row.item }" /></td>
-                      <td class="num strong">{{ row.dropped | number }}</td>
+                      <td class="num">{{ row.dropped | number }}</td>
                       <td class="num">{{ formatOdds(row.chance) }}</td>
                     </tr>
                   }

@@ -5,7 +5,6 @@ import {
   bossLoot,
   chanceGrid,
   filterLoot,
-  formatChance,
   formatOdds,
   isGear,
   kindRows,
@@ -198,12 +197,6 @@ describe('chanceGrid', () => {
       ['Ring', [{ chance: .5, dropped: 1 }, { chance: 1, dropped: 2 }]],
       ['Boots', [undefined, { chance: 1, dropped: 1 }]]
     ]);
-  });
-});
-
-describe('formatChance', () => {
-  it('keeps one decimal under 10%', () => {
-    expect([1, .574, .0996, .052, .004, .0004].map(formatChance)).toEqual(['100%', '57%', '10%', '5.2%', '0.4%', '<0.1%']);
   });
 });
 

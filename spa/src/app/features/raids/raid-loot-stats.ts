@@ -195,14 +195,6 @@ export function chanceGrid(data: LootData): ChanceGrid {
   };
 }
 
-export function formatChance(chance: number): string {
-  const percent = chance * 100;
-  if (percent >= 9.95) {
-    return `${Math.round(percent)}%`;
-  }
-  return percent < .1 ? '<0.1%' : `${Number(percent.toFixed(1))}%`;
-}
-
 export function formatOdds(chance: number): string {
   if (chance >= 1) {
     return 'Every kill';

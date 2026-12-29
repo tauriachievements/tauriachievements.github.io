@@ -1,7 +1,0 @@
-@use './raid-logs-shared' as *;
-
-@include analytics-motion;
-
-@include motion-safe {
-  .boss-card:hover { translate: 0 -2px; }
-}

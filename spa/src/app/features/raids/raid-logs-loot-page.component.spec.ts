@@ -95,10 +95,13 @@ describe('RaidLogsLootPageComponent', () => {
     const { element } = await open('/raid-logs/loot');
 
     expect(text(element.querySelector('.controls .page-name'))).toBe('Loot from every boss on every difficulty');
-    expect(texts(element, '.summary dd')).toEqual(['150', '650.4 per kill', '46.2', '40recipes, books and more']);
+    expect(texts(element, '.summary dd')).toEqual(['150', '650.4 per kill', '46.2', '40recipes, runes and books']);
     expect(texts(element, '.gear-table .item-name')).toEqual(['Tunnel Trudger Footguards', 'Grubby Silver Ring', 'Bioluminescent Mushroom']);
     expect(texts(element, '.other-table .item-name')).toEqual(['Brief History of the Aeons']);
-    expect(texts(element, '.boss-card-name')).toEqual(['Nythendra', "Il'gynoth"]);
+    expect([...element.querySelectorAll('.boss-table tbody tr')].map(row => texts(row, 'td'))).toEqual([
+      ['Nythendra', '110', '55', '0.5', 'Tunnel Trudger Footguards', 'Grubby Silver Ring'],
+      ["Il'gynoth", '40', '10', '0.3', 'Bioluminescent Mushroom', 'Bioluminescent Mushroom']
+    ]);
   });
 
   it('shows one boss on one difficulty from the URL, with each item\'s chance and odds', async () => {
@@ -109,7 +112,7 @@ describe('RaidLogsLootPageComponent', () => {
     expect(text(element.querySelector('.gear-table .dropped'))).toBe('5');
     expect(text(element.querySelector('.gear-table .meter-share'))).toBe('40%');
     expect(text(element.querySelector('.gear-table .odds'))).toBe('1 in 2.5');
-    expect(element.querySelector('.boss-card')).toBeNull();
+    expect(element.querySelector('.boss-table')).toBeNull();
   });
 
   it('sets a boss\'s items against each other on every difficulty, whichever one is picked', async () => {
@@ -137,14 +140,32 @@ describe('RaidLogsLootPageComponent', () => {
     expect(location.path()).toBe('/raid-logs/loot');
   });
 
-  it('opens a boss from its card', async () => {
+  it('opens a boss from its row', async () => {
     const { harness, element, location } = await open('/raid-logs/loot?difficulty=heroic');
 
-    button(element, '.boss-card', "Il'gynoth").click();
+    button(element, '.boss-table button', "Il'gynoth").click();
     harness.detectChanges();
 
     expect(location.path()).toBe('/raid-logs/loot?difficulty=heroic&boss=ilgynoth');
     expect(texts(element, '.gear-table .item-name')).toEqual(['Bioluminescent Mushroom']);
+  });
+
+  it('rounds every drop chance to a whole percent', async () => {
+    const drops: RaidLootDropEntry[] = [[0, RING, 9, 8, 2, 'Tauri', 1, 'Tauri', 1, 1]];
+    const { element } = await open('/raid-logs/loot?boss=nythendra', { ...lootFile, encounters: [[0, 0, 99, 2_000, 2, 'Tauri', 1]], drops });
+
+    expect(text(element.querySelector('.gear-table .meter-share'))).toBe('8%');
+    expect(text(element.querySelector('.gear-table .odds'))).toBe('1 in 12');
+    expect(text(element.querySelector('.chance-grid .heat-cell'))).toBe('8%9×');
+  });
+
+  it('puts each item\'s type under its name, with the boss while every boss shows', async () => {
+    const overview = await open('/raid-logs/loot');
+    expect(texts(overview.element, '.gear-table .item-sub')[0]).toBe('Feet · Leather · Nythendra');
+
+    TestBed.resetTestingModule();
+    const boss = await open('/raid-logs/loot?boss=nythendra');
+    expect(texts(boss.element, '.gear-table .item-sub')[0]).toBe('Feet · Leather');
   });
 
   it('drops a boss the difficulty has no kills on', async () => {
