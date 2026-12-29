@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28 02:53:41 CET",
+  "timestamp": "2026-12-29 03:46:16 CET",
   "guild": {
     "name": "Endless",
     "realm": "Evermoon",
@@ -52,7 +52,7 @@
       "guildRank": 7,
       "guildRankName": "Family",
       "specialization": "Windwalker",
-      "playedTime": 160381,
+      "playedTime": 160434,
       "achievementPoints": 880,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 2,
@@ -81,7 +81,7 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Protection",
-      "playedTime": 1259839,
+      "playedTime": 1259918,
       "achievementPoints": 2885,
       "artifactWeapon": "Truthguard",
       "artifactRelics": 3,
@@ -123,7 +123,7 @@
       "guildRank": 4,
       "guildRankName": "Core",
       "specialization": "Unholy",
-      "playedTime": 24253432,
+      "playedTime": 24264272,
       "achievementPoints": 17200,
       "artifactWeapon": "Apocalypse",
       "artifactRelics": 3,
@@ -336,7 +336,7 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Windwalker",
-      "playedTime": 3348302,
+      "playedTime": 3351715,
       "achievementPoints": 5480,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 3,
@@ -412,7 +412,7 @@
       "guildRank": 4,
       "guildRankName": "Core",
       "specialization": "Arms",
-      "playedTime": 5171571,
+      "playedTime": 5178224,
       "achievementPoints": 17290,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 3,
@@ -459,8 +459,8 @@
       "guildRank": 8,
       "guildRankName": "Trial",
       "specialization": "Shadow",
-      "playedTime": 2939945,
-      "achievementPoints": 2985,
+      "playedTime": 2947192,
+      "achievementPoints": 2995,
       "artifactWeapon": "Xal\u0027atath, Blade of the Black Empire",
       "artifactRelics": 3,
       "artifactTraits": 54,
@@ -751,7 +751,7 @@
       "guildRank": 8,
       "guildRankName": "Trial",
       "specialization": "Discipline",
-      "playedTime": 35636203,
+      "playedTime": 35639426,
       "achievementPoints": 19010,
       "artifactWeapon": "Light\u0027s Wrath",
       "artifactRelics": 3,
@@ -900,7 +900,7 @@
       "guildRank": 5,
       "guildRankName": "Raider",
       "specialization": "Retribution",
-      "playedTime": 24758594,
+      "playedTime": 24762995,
       "achievementPoints": 18940,
       "artifactWeapon": "Ashbringer",
       "artifactRelics": 3,
@@ -947,7 +947,7 @@
       "guildRank": 7,
       "guildRankName": "Family",
       "specialization": "Discipline",
-      "playedTime": 3618255,
+      "playedTime": 3619774,
       "achievementPoints": 11825,
       "artifactWeapon": "Light\u0027s Wrath",
       "artifactRelics": 3,
@@ -1189,7 +1189,7 @@
       "guildRank": 4,
       "guildRankName": "Core",
       "specialization": "Arms",
-      "playedTime": 13296341,
+      "playedTime": 13298224,
       "achievementPoints": 8385,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 3,
@@ -1207,7 +1207,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 863.75,
+      "itemLevel": 867.5,
       "legendaries": [
         {
           "id": 137060,
@@ -1255,16 +1255,16 @@
       "guildRank": 7,
       "guildRankName": "Family",
       "specialization": "Destruction",
-      "playedTime": 3487385,
+      "playedTime": 3495238,
       "achievementPoints": 5110,
       "artifactWeapon": "Scepter of Sargeras",
       "artifactRelics": 3,
-      "artifactTraits": 38,
+      "artifactTraits": 39,
       "artifacts": [
         {
           "specialization": "Destruction",
           "name": "Scepter of Sargeras",
-          "traits": 38
+          "traits": 39
         },
         {
           "specialization": "Affliction",
@@ -1278,7 +1278,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 877.13,
+      "itemLevel": 878.8,
       "legendaries": [
         {
           "id": 132456,
@@ -1302,8 +1302,8 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Havoc",
-      "playedTime": 135758,
-      "achievementPoints": 695,
+      "playedTime": 135793,
+      "achievementPoints": 705,
       "artifactWeapon": "Twinblades of the Deceiver",
       "artifactRelics": 0,
       "artifactTraits": 1,
@@ -1498,7 +1498,7 @@
       "guildRank": 4,
       "guildRankName": "Core",
       "specialization": "Retribution",
-      "playedTime": 9380152,
+      "playedTime": 9387425,
       "achievementPoints": 11285,
       "artifactWeapon": "Ashbringer",
       "artifactRelics": 3,
@@ -1521,13 +1521,13 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 891.53,
+      "itemLevel": 885.19,
       "legendaries": [
         {
-          "id": 137059,
-          "name": "Tyr\u0027s Hand of Faith",
-          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_glove_plate_panda_b_01blue.png",
-          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003ETyr\u0027s Hand of Faith\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EHands\u003C/td\u003E\u003Cth\u003EPlate\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022ia\u0022\u003E487 Armor\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2680 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s2\u0022\u003E\u002B1786 [Strength or Intellect]\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1529 Critical Strike\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,32,1529)\u0022\u003E2.55%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s4\u0022\u003E\u002B849 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,849)\u0022\u003E2%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=206380\u0022 class=\u0022q2\u0022\u003EReduces the cooldown of Lay on Hands by -70%.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003C!--sockets--\u003EDurability 70 / 70\u003Cbr /\u003EClasses: \u003Cspan class=\u0022c2\u0022\u003EPaladin\u003C/span\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022After losing his hand to the massive proto-dragon Galakrond, Jotun forged Tyr a new one.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E44\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E58\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E96\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
+          "id": 137020,
+          "name": "Whisper of the Nathrezim",
+          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_cape_pandaria_d_04.png",
+          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003EWhisper of the Nathrezim\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EBack\u003C/td\u003E\u003Cth\u003ECloth\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022ia\u0022\u003E161 Armor\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2010 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s2\u0022\u003E\u002B1340 [Strength or Intellect]\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1147 Critical Strike\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,32,1147)\u0022\u003E1.91%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s4\u0022\u003E\u002B637 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,637)\u0022\u003E1.5%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=207633\u0022 class=\u0022q2\u0022\u003ETemplar\u0027s Verdict and Divine Storm increase the damage of your next Templar\u0027s Verdict or Divine Storm within 5 sec by 0%.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003C!--sockets--\u003EClasses: \u003Cspan class=\u0022c2\u0022\u003EPaladin\u003C/span\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022Pitiful... Is that the best you can do?\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E66\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E64\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E49\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
         },
         {
           "id": 137086,
@@ -1545,8 +1545,8 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Marksmanship",
-      "playedTime": 1874629,
-      "achievementPoints": 3785,
+      "playedTime": 1878701,
+      "achievementPoints": 3795,
       "artifactWeapon": "Thas\u0027dorah, Legacy of the Windrunners",
       "artifactRelics": 3,
       "artifactTraits": 35,
@@ -1729,7 +1729,7 @@
       "guildRank": 5,
       "guildRankName": "Raider",
       "specialization": "Holy",
-      "playedTime": 29052251,
+      "playedTime": 29057462,
       "achievementPoints": 18155,
       "artifactWeapon": "The Silver Hand",
       "artifactRelics": 3,
@@ -2243,16 +2243,16 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Windwalker",
-      "playedTime": 6784389,
-      "achievementPoints": 5250,
+      "playedTime": 6822197,
+      "achievementPoints": 5260,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 3,
-      "artifactTraits": 42,
+      "artifactTraits": 44,
       "artifacts": [
         {
           "specialization": "Windwalker",
           "name": "Fists of the Heavens",
-          "traits": 42
+          "traits": 44
         },
         {
           "specialization": "Mistweaver",
@@ -2290,7 +2290,7 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Feral",
-      "playedTime": 206334,
+      "playedTime": 206341,
       "achievementPoints": 980,
       "artifactWeapon": "Fangs of Ashamane",
       "artifactRelics": 3,
@@ -2635,7 +2635,7 @@
       "guildRank": 4,
       "guildRankName": "Core",
       "specialization": "Arms",
-      "playedTime": 10992442,
+      "playedTime": 10992652,
       "achievementPoints": 11500,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 3,
@@ -2905,16 +2905,16 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Elemental",
-      "playedTime": 12362411,
+      "playedTime": 12384463,
       "achievementPoints": 7690,
       "artifactWeapon": "The Fist of Ra-den",
       "artifactRelics": 3,
-      "artifactTraits": 29,
+      "artifactTraits": 31,
       "artifacts": [
         {
           "specialization": "Elemental",
           "name": "The Fist of Ra-den",
-          "traits": 29
+          "traits": 31
         },
         {
           "specialization": "Enhancement",
@@ -2923,7 +2923,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 861.19,
+      "itemLevel": 863.38,
       "legendaries": [
         {
           "id": 137035,
@@ -2947,7 +2947,7 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Shadow",
-      "playedTime": 6191610,
+      "playedTime": 6191957,
       "achievementPoints": 4430,
       "artifactWeapon": "Xal\u0027atath, Blade of the Black Empire",
       "artifactRelics": 2,
@@ -2964,7 +2964,7 @@
           "traits": 11
         }
       ],
-      "artifactKnowledge": 19,
+      "artifactKnowledge": 20,
       "itemLevel": 839.75,
       "legendaries": []
     },
@@ -2976,7 +2976,7 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Brewmaster",
-      "playedTime": 166925,
+      "playedTime": 166974,
       "achievementPoints": 580,
       "artifactWeapon": "Fu Zan, the Wanderer\u0027s Companion",
       "artifactRelics": 1,
@@ -3047,8 +3047,8 @@
       "guildRank": 7,
       "guildRankName": "Family",
       "specialization": "Feral",
-      "playedTime": 61566789,
-      "achievementPoints": 14570,
+      "playedTime": 61574718,
+      "achievementPoints": 14650,
       "artifactWeapon": "Fangs of Ashamane",
       "artifactRelics": 3,
       "artifactTraits": 35,
@@ -3075,7 +3075,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 858.56,
+      "itemLevel": 859.19,
       "legendaries": [
         {
           "id": 132444,
@@ -3099,7 +3099,7 @@
       "guildRank": 4,
       "guildRankName": "Core",
       "specialization": "Holy",
-      "playedTime": 21644220,
+      "playedTime": 21653159,
       "achievementPoints": 18585,
       "artifactWeapon": "T\u0027uure, Beacon of the Naaru",
       "artifactRelics": 3,
@@ -3122,7 +3122,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 886.73,
+      "itemLevel": 866.33,
       "legendaries": [
         {
           "id": 132444,
@@ -3650,8 +3650,8 @@
       "guildRank": 7,
       "guildRankName": "Family",
       "specialization": "Arms",
-      "playedTime": 17411581,
-      "achievementPoints": 12010,
+      "playedTime": 17440710,
+      "achievementPoints": 12020,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 3,
       "artifactTraits": 38,
@@ -3672,8 +3672,8 @@
           "traits": 0
         }
       ],
-      "artifactKnowledge": 23,
-      "itemLevel": 873.63,
+      "artifactKnowledge": 24,
+      "itemLevel": 874.38,
       "legendaries": [
         {
           "id": 137060,
@@ -3744,7 +3744,7 @@
       "guildRank": 7,
       "guildRankName": "Family",
       "specialization": "Enhancement",
-      "playedTime": 15083197,
+      "playedTime": 15101821,
       "achievementPoints": 17610,
       "artifactWeapon": "Doomhammer",
       "artifactRelics": 3,
@@ -3947,16 +3947,16 @@
       "guildRank": 4,
       "guildRankName": "Core",
       "specialization": "Holy",
-      "playedTime": 489102,
-      "achievementPoints": 1030,
+      "playedTime": 496531,
+      "achievementPoints": 1040,
       "artifactWeapon": "The Silver Hand",
       "artifactRelics": 3,
-      "artifactTraits": 33,
+      "artifactTraits": 34,
       "artifacts": [
         {
           "specialization": "Holy",
           "name": "The Silver Hand",
-          "traits": 33
+          "traits": 34
         },
         {
           "specialization": "Retribution",
@@ -4279,7 +4279,7 @@
       "guildRank": 5,
       "guildRankName": "Raider",
       "specialization": "Enhancement",
-      "playedTime": 1719394,
+      "playedTime": 1723471,
       "achievementPoints": 3385,
       "artifactWeapon": "Doomhammer",
       "artifactRelics": 3,
@@ -4292,13 +4292,13 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 886.93,
+      "itemLevel": 886.6,
       "legendaries": [
         {
-          "id": 132452,
-          "name": "Sephuz\u0027s Secret",
-          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_jewelry_ring_149.png",
-          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003ESephuz\u0027s Secret\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EFinger\u003C/td\u003E\u003Cth\u003E\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2010 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s2\u0022\u003E\u002B1274 Haste\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,36,1274)\u0022\u003E3%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B3185 Critical Strike\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,32,3185)\u0022\u003E5.31%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=208051\u0022 class=\u0022q2\u0022\u003EGain 10% increased movement speed and 2% Haste. Successfully applying a loss of control effect to an enemy, interrupting an enemy, or dispelling any target increases this effect to 10% increased movement speed and 12% Haste for 10 sec. This increase may occur once every 30 sec.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003E\u003C!--sockets--\u003E\u003Cspan class=\u0022sc socket-prismatic q0\u0022\u003EPrismatic Socket\u003C/span\u003E\u003Cbr /\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022Intangibility is a curious concept. The word suggests some magical ability, but in the physical world, it simply means the power to be here or there, now or later.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E55\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E47\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E82\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
+          "id": 137084,
+          "name": "Akainu\u0027s Absolute Justice",
+          "icon": "https://legion-static.tauri.hu/images/icons/large/inv_bracer_mail_pvphunter_c_02.png",
+          "tooltipHtml": "\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cb class=\u0022q5\u0022\u003EAkainu\u0027s Absolute Justice\u003C/b\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q i\u0022\u003EItem Level 910\u003C/span\u003E\u003Cbr /\u003EBinds when picked up\u003Cbr /\u003EUnique-Equipped: Legion Legendary (1)\u003Ctable width=\u0022100%\u0022\u003E\u003Ctr\u003E\u003Ctd\u003EWrist\u003C/td\u003E\u003Cth\u003EMail\u003C/th\u003E\u003C/tr\u003E\u003C/table\u003E\u003Cspan class=\u0022ia\u0022\u003E218 Armor\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s1\u0022\u003E\u002B2010 Stamina\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022s2\u0022\u003E\u002B1340 [Agility or Intellect]\u003C/span\u003E\u003Cbr /\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E\u003Ctable class=\u0022tooltip-table\u0022\u003E\u003Ctr\u003E\u003Ctd\u003E\u003Cspan class=\u0022q2 s3\u0022\u003E\u002B1147 Critical Strike\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,32,1147)\u0022\u003E1.91%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2 s4\u0022\u003E\u002B637 Mastery\u0026nbsp;\u003Csmall\u003E(\u003Ca href=\u0022javascript:;\u0022 onmousedown=\u0022return false\u0022 onclick=\u0022g_setRatingLevel(this,110,49,637)\u0022\u003E1.06%\u0026nbsp;@\u0026nbsp;L110\u003C/a\u003E)\u003C/small\u003E\u003C/span\u003E\u003Cbr /\u003E\u003Cspan class=\u0022q2\u0022\u003EEquip: \u003Ca href=\u0022?spell=213359\u0022 class=\u0022q2\u0022\u003ELava Lash deals 50% increased damage while your weapons are enhanced by both Flametongue and Frostbrand.\u003C/a\u003E\u003C/span\u003E\u003Cbr /\u003E\u003C!--sockets--\u003EDurability 70 / 70\u003Cbr /\u003EClasses: \u003Cspan class=\u0022c7\u0022\u003EShaman\u003C/span\u003E\u003Cbr /\u003ERequires Level 101\u003Cbr /\u003E\u003Cspan class=\u0022q\u0022\u003E\u0022His molten powers could shape an entire landscape.\u0022\u003C/span\u003E\u003Cbr /\u003ESell Price: \u003Cspan class=\u0022moneygold\u0022\u003E45\u003C/span\u003E \u003Cspan class=\u0022moneysilver\u0022\u003E42\u003C/span\u003E \u003Cspan class=\u0022moneycopper\u0022\u003E72\u003C/span\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/table\u003E"
         },
         {
           "id": 137050,
@@ -4316,7 +4316,7 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Holy",
-      "playedTime": 605503,
+      "playedTime": 608370,
       "achievementPoints": 2180,
       "artifactWeapon": "The Silver Hand",
       "artifactRelics": 3,
@@ -4441,7 +4441,7 @@
       "guildRank": 4,
       "guildRankName": "Core",
       "specialization": "Assassination",
-      "playedTime": 34099679,
+      "playedTime": 34133217,
       "achievementPoints": 19710,
       "artifactWeapon": "The Kingslayers",
       "artifactRelics": 3,
@@ -4464,7 +4464,7 @@
         }
       ],
       "artifactKnowledge": 25,
-      "itemLevel": 884.69,
+      "itemLevel": 885,
       "legendaries": [
         {
           "id": 137030,
@@ -4689,7 +4689,7 @@
       "guildRank": 5,
       "guildRankName": "Raider",
       "specialization": "Feral",
-      "playedTime": 51485778,
+      "playedTime": 51493416,
       "achievementPoints": 12970,
       "artifactWeapon": "Fangs of Ashamane",
       "artifactRelics": 3,
@@ -4793,7 +4793,7 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Arms",
-      "playedTime": 14426643,
+      "playedTime": 14428421,
       "achievementPoints": 14210,
       "artifactWeapon": "Strom\u0027kar, the Warbreaker",
       "artifactRelics": 3,
@@ -4907,7 +4907,7 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Fire",
-      "playedTime": 196619,
+      "playedTime": 196652,
       "achievementPoints": 530,
       "artifactWeapon": "Felo\u0027melorn",
       "artifactRelics": 1,
@@ -5274,7 +5274,7 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Feral",
-      "playedTime": 6183995,
+      "playedTime": 6185091,
       "achievementPoints": 11595,
       "artifactWeapon": "Fangs of Ashamane",
       "artifactRelics": 3,
@@ -5535,8 +5535,8 @@
       "guildRank": 9,
       "guildRankName": "Alt",
       "specialization": "Windwalker",
-      "playedTime": 534944,
-      "achievementPoints": 2015,
+      "playedTime": 534988,
+      "achievementPoints": 2025,
       "artifactWeapon": "Fists of the Heavens",
       "artifactRelics": 3,
       "artifactTraits": 32,
@@ -5625,7 +5625,7 @@
       "guildRank": 1,
       "guildRankName": "Officer",
       "specialization": "Frost",
-      "playedTime": 22425033,
+      "playedTime": 22428637,
       "achievementPoints": 20110,
       "artifactWeapon": "Blades of the Fallen Prince",
       "artifactRelics": 3,
