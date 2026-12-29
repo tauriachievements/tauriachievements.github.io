@@ -1003,6 +1003,221 @@ public sealed class RaidLogExportServiceTests
     }
 
     [Fact]
+    public void ParseLog_KeepsTheGuidOfAMemberWithoutAnArmoryLink()
+    {
+        var listed = new ListedRaidLog(new RaidLogKey("Tauri", 7), Tauri, Xavius, Mythic);
+        var response = Parse(
+            LogJson(
+                7,
+                Xavius,
+                Mythic,
+                1,
+                300_000,
+                null,
+                [],
+                Member("Cygram", "", 1, 71, guid: 2_031_930),
+                Member("Airis", "r=[HU] Tauri WoW Server&amp;n=Airis", 9, 267, guid: 22_690)
+            )
+        );
+
+        var log = RaidLogResponseParser.ParseLog(response, listed);
+
+        Assert.Equal([2_031_930L, 0L], log!.Members.Select(member => member.UnlinkedGuid));
+    }
+
+    [Fact]
+    public async Task ExportAsync_PutsAnUnlinkedRaiderOfATauriLogOnWoDWhenWoDHasTheirGuid()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var api = new FakeRaidApiClient();
+            api.Rankings[(Tauri, Nythendra, Heroic)] = [100];
+            api.Rankings[(WoD, Nythendra, Heroic)] = [200];
+            api.Logs[(Tauri, 100)] = LogJson(
+                100,
+                Nythendra,
+                Heroic,
+                10,
+                100_000,
+                null,
+                [],
+                Member("Cygram", "", 8, 63, guid: 2_031_930),
+                Member("Melchîor", "", 8, 63, guid: 3_167_991),
+                Member("Ezegyorc", "", 8, 63, guid: 2_268_625),
+                Member("Eziox", "", 8, 63, guid: 969_748),
+                Member("Airis", "r=[HU] Tauri WoW Server&amp;n=Airis", 8, 63, guid: 22_690)
+            );
+            api.Logs[(WoD, 200)] = LogJson(
+                200,
+                Nythendra,
+                Heroic,
+                20,
+                100_000,
+                null,
+                [],
+                Member("Renamed", "", 8, 63, guid: 3_350_672)
+            );
+            api.Artifacts[(WoD, "Cygram")] = OfCharacter(2_031_930, ArtifactJson((128820, 11)));
+            api.Artifacts[(WoD, "Melchîor")] = OfCharacter(3_167_991, ArtifactJson((128820, 12)));
+            api.Artifacts[(Evermoon, "Melchîor")] = OfCharacter(
+                2_455_405,
+                ArtifactJson((128820, 99))
+            );
+            api.Artifacts[(Evermoon, "Ezegyorc")] = OfCharacter(
+                2_268_625,
+                ArtifactJson((128820, 13))
+            );
+            api.Artifacts[(WoD, "Ezegyorc")] = OfCharacter(2_573_217, ArtifactJson((128820, 98)));
+            api.Artifacts[(Evermoon, "Eziox")] = OfCharacter(969_748, ArtifactJson((128820, 14)));
+            api.Artifacts[(Tauri, "Airis")] = OfCharacter(22_690, ArtifactJson((128820, 15)));
+
+            var result = await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options(), CancellationToken.None);
+
+            Assert.Equal(
+                [
+                    "Cygram WoD",
+                    "Melchîor WoD",
+                    "Ezegyorc Evermoon",
+                    "Eziox Evermoon",
+                    "Airis Tauri",
+                ],
+                RealmsOf(outputDirectory, "nythendra-heroic.json", 100)
+            );
+            Assert.Equal(
+                [11, 12, 13, 14, 15],
+                TraitsOf(outputDirectory, "nythendra-heroic.json", 100)
+            );
+            Assert.Equal(["Renamed WoD"], RealmsOf(outputDirectory, "nythendra-heroic.json", 200));
+            Assert.Equal((4, 0), (result.Realms.CharacterCount, result.Realms.Failures.Count));
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ExportAsync_ChecksTheRealmOfNewKillsRaidersOnceEach()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var api = new FakeRaidApiClient();
+            var kill = LogJson(
+                100,
+                Nythendra,
+                Heroic,
+                10,
+                100_000,
+                null,
+                [],
+                Member("Eziox", "", 8, 63, guid: 969_748)
+            );
+            api.Rankings[(Tauri, Nythendra, Heroic)] = [100, 101];
+            api.Logs[(Tauri, 100)] = kill;
+            api.Logs[(Tauri, 101)] = kill.Replace("\"log_id\": 100", "\"log_id\": 101");
+
+            await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options(), CancellationToken.None);
+            var first = api.Requests.Count(request => request == "character-artifact WoD Eziox");
+            api.Requests.Clear();
+            await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options(), CancellationToken.None);
+
+            Assert.Equal(1, first);
+            Assert.DoesNotContain("character-artifact WoD Eziox", api.Requests);
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ExportAsync_MovesAStoredRaiderToWoDWhenReadingEveryLogAgainWithoutTheNamesakesTraits()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var api = new FakeRaidApiClient();
+            api.Rankings[(Tauri, Nythendra, Heroic)] = [100];
+            api.Logs[(Tauri, 100)] = LogJson(
+                100,
+                Nythendra,
+                Heroic,
+                10,
+                100_000,
+                null,
+                [],
+                Member("Melchîor", "", 8, 63, guid: 3_167_991)
+            );
+            api.Artifacts[(Evermoon, "Melchîor")] = OfCharacter(
+                2_455_405,
+                ArtifactJson((128820, 99))
+            );
+            await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options(), CancellationToken.None);
+            Assert.Equal(
+                ["Melchîor Evermoon"],
+                RealmsOf(outputDirectory, "nythendra-heroic.json", 100)
+            );
+
+            api.Artifacts[(WoD, "Melchîor")] = OfCharacter(3_167_991, ArtifactJson((128820, 12)));
+            await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options() with { Full = true }, CancellationToken.None);
+
+            Assert.Equal(["Melchîor WoD"], RealmsOf(outputDirectory, "nythendra-heroic.json", 100));
+            Assert.Equal([null], TraitsOf(outputDirectory, "nythendra-heroic.json", 100));
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ExportAsync_TriesAFailedRealmCheckInThreeMoreRoundsThenKeepsEvermoon()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var api = new FakeRaidApiClient();
+            api.Rankings[(Tauri, Nythendra, Heroic)] = [100];
+            api.Logs[(Tauri, 100)] = LogJson(
+                100,
+                Nythendra,
+                Heroic,
+                10,
+                100_000,
+                null,
+                [],
+                Member("Slow", "", 8, 63, guid: 11),
+                Member("Stuck", "", 8, 63, guid: 12)
+            );
+            api.Artifacts[(WoD, "Slow")] = OfCharacter(11, ArtifactJson((128820, 25)));
+            api.Artifacts[(WoD, "Stuck")] = OfCharacter(12, ArtifactJson((128820, 20)));
+            api.ArtifactFailures[(WoD, "Slow")] = 3;
+            api.ArtifactFailures[(WoD, "Stuck")] = 4;
+
+            var result = await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options(), CancellationToken.None);
+
+            Assert.Equal(
+                ["Slow WoD", "Stuck Evermoon"],
+                RealmsOf(outputDirectory, "nythendra-heroic.json", 100)
+            );
+            Assert.Equal(2, result.Realms.CharacterCount);
+            Assert.Contains("Stuck", Assert.Single(result.Realms.Failures));
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task ExportAsync_WritesItsProgressToTheGivenWriter()
     {
         var outputDirectory = CreateTempDirectory();
@@ -1899,7 +2114,7 @@ public sealed class RaidLogExportServiceTests
             directory,
             invalidLogs ?? InvalidRaidLogs.Empty,
             progress: progress ?? TextWriter.Null,
-            traitRetryPause: TimeSpan.Zero
+            armoryRetryPause: TimeSpan.Zero
         );
 
     private static string ArtifactJson(params (int ItemId, int Traits)[] weapons) =>
@@ -1914,6 +2129,24 @@ public sealed class RaidLogExportServiceTests
                 )
             )}}]}
             """;
+
+    private static string OfCharacter(long guid, string artifactJson) =>
+        $$"""{"guid": {{guid}}, {{artifactJson.TrimStart()[1..]}}""";
+
+    private static string[] RealmsOf(string outputDirectory, string bossFile, int logId)
+    {
+        var file = Parse(File.ReadAllText(Path.Combine(outputDirectory, bossFile)));
+        var log = file.GetProperty("logs")
+            .EnumerateArray()
+            .Single(log => log[1].GetInt32() == logId);
+        return
+        [
+            .. log[9]
+                .EnumerateArray()
+                .Select(member => file.GetProperty("players")[member[0].GetInt32()])
+                .Select(player => $"{player[0].GetString()} {player[1].GetString()}"),
+        ];
+    }
 
     private static int?[] TraitsOf(string outputDirectory, string bossFile, int logId)
     {
@@ -1978,11 +2211,14 @@ public sealed class RaidLogExportServiceTests
         long absorb = 500_000,
         string guild = "",
         string talents = "",
-        (int Id, int ItemLevel, string Name)[]? trinkets = null
+        (int Id, int ItemLevel, string Name)[]? trinkets = null,
+        long guid = 0
     ) =>
         $$"""
             {
-              "valid_player": {{(link.Length > 0 ? "true" : "false")}}, "name": "{{name}}",
+              "valid_player": {{(
+                link.Length > 0 ? "true" : "false"
+            )}}, "guid": {{guid}}, "name": "{{name}}",
               "link": "{{link}}", "guildName": "{{guild}}", "class": {{classId}}, "spec": {{specId}},
               "race": {{race}}, "gender": 0, "ilvl": 870, "dmg_done": {{damage}},
               "heal_done": {{heal}}, "absorb_done": {{absorb}}, "overheal": 7, "dmg_taken": 8,

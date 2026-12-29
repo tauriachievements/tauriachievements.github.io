@@ -105,9 +105,10 @@ public static class RaidLogResponseParser
         }
 
         var classId = ReadInt(member, "class");
+        var link = ReadString(member, "link");
         return new RaidLogMember(
             name,
-            MemberRealm(ReadString(member, "link"), logRealm),
+            MemberRealm(link, logRealm),
             classId,
             RaidCatalog.ValidSpecId(classId, ReadInt(member, "spec")),
             ReadInt(member, "race"),
@@ -122,7 +123,8 @@ public static class RaidLogResponseParser
             ReadInt(member, "interrupts"),
             ReadInt(member, "dispells"),
             ParseTalents(ReadString(member, "talents")),
-            ParseTrinkets(member)
+            ParseTrinkets(member),
+            UnlinkedGuid: ReadLinkRealm(link) is null ? ReadLong(member, "guid") : 0
         );
     }
 

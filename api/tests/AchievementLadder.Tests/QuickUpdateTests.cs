@@ -20,7 +20,7 @@ public sealed class QuickUpdateTests
             MythicPlusResult(runs: 3, previousRunCount: 1),
             RaidLogsResult(
                 previousLogCount: 40,
-                new RaidTraitLookup(312, []),
+                new RaidArmoryLookup(312, []),
                 NewLog(1, Normal),
                 NewLog(2, Heroic),
                 NewLog(3, Heroic),
@@ -66,7 +66,7 @@ public sealed class QuickUpdateTests
             MythicPlusResult(runs: 1, previousRunCount: 1),
             RaidLogsResult(
                 previousLogCount: 40,
-                new RaidTraitLookup(1_084, ["Alpha (Tauri): timeout", "Beta (Evermoon): timeout"]),
+                new RaidArmoryLookup(1_084, ["Alpha (Tauri): timeout", "Beta (Evermoon): timeout"]),
                 NewLog(1, Mythic)
             ),
             ArenaResult((Bracket("2v2"), 10, 10), (Bracket("3v3"), 10, 10))
@@ -75,6 +75,28 @@ public sealed class QuickUpdateTests
         Assert.Equal(
             "Characters read for raid traits   1,084  (2 failed)",
             QuickUpdateReport.Summary(results, TimeSpan.Zero)[4]
+        );
+    }
+
+    [Fact]
+    public void RaidLogsSummary_SaysHowManyRaidersRealmsCouldNotBeChecked()
+    {
+        var result = RaidLogsResult(
+            previousLogCount: 40,
+            new RaidArmoryLookup(66, []),
+            NewLog(1, Mythic)
+        ) with
+        {
+            Realms = new RaidArmoryLookup(51, ["Alpha (WoD): timeout", "Beta (WoD): timeout"]),
+        };
+
+        Assert.Equal(
+            [
+                "New raid logs since last export       1  (M 1)",
+                "Characters read for raid traits      66",
+                "Raiders with an unchecked realm       2  (counted as Evermoon's)",
+            ],
+            QuickUpdateReport.RaidLogsSummary(result, TimeSpan.Zero).Skip(2)
         );
     }
 
@@ -123,7 +145,7 @@ public sealed class QuickUpdateTests
     {
         var result = RaidLogsResult(
             previousLogCount: 40,
-            new RaidTraitLookup(66, []),
+            new RaidArmoryLookup(66, []),
             NewLog(1, Normal),
             NewLog(2, Heroic)
         );
@@ -374,11 +396,11 @@ public sealed class QuickUpdateTests
     private static RaidLogExportResult RaidLogsResult(
         int previousLogCount,
         params RaidLog[] newLogs
-    ) => RaidLogsResult(previousLogCount, RaidTraitLookup.None, newLogs);
+    ) => RaidLogsResult(previousLogCount, RaidArmoryLookup.None, newLogs);
 
     private static RaidLogExportResult RaidLogsResult(
         int previousLogCount,
-        RaidTraitLookup traits,
+        RaidArmoryLookup traits,
         params RaidLog[] newLogs
     ) =>
         new(
@@ -391,7 +413,8 @@ public sealed class QuickUpdateTests
             null,
             new RaidTooltipLookup(0, 0, 0),
             newLogs,
-            traits
+            traits,
+            RaidArmoryLookup.None
         );
 
     private static RaidLog NewLog(int logId, int difficultyId) =>

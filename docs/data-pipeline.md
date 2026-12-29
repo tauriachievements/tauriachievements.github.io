@@ -151,7 +151,8 @@ So a night's run is one commit and one Pages deploy, the guild pages included.
   ([below](#raid-log-traits)), with how many of them still failed after the retry rounds, how
   many rated arena matches the collector added to the archive, and per arena bracket the change in games played (each listed player's
   season games, summed, so one 2v2 match counts up to 4). With `--raid-logs` it prints the
-  raid heading and the two raid lines only. `Run-MythicPlus.cmd`, `Run-Arena.cmd` and the
+  raid heading and the raid lines only. A third raid line says how many raiders' realms couldn't
+  be checked ([below](#raid-log-realms)), when there are any. `Run-MythicPlus.cmd`, `Run-Arena.cmd` and the
   daily update run the exporters' own programs, with their full tables. QuickUpdate leaves
   out the raid exporter's progress lines and warnings (a skipped log, a listed invalid log it
   doesn't have, a talent tooltip TauriShoot couldn't give, the characters whose traits failed);
@@ -497,6 +498,25 @@ doesn't store is lost for those logs until they're read again. Bump
 then reads every log again from the API. A member's `traits` is the exception: the API can't give
 it again for an old kill, so adding it bumped nothing, and the reader takes a member with or
 without it.
+
+## Raid log realms
+
+A Tauri log doesn't say which realm its Evermoon and WoD raiders play on
+([tauri-api.md](tauri-api.md#raid-logs-raid-rank-encounter-raid-log)), so `RaidMemberRealmResolver`
+asks the armory before anything else uses the realm (traits, guilds, player rows):
+
+- It makes one `character-artifact` request to WoD per unlinked character of the logs the run
+  reads. A character WoD has under that name with the log's `guid` is WoD's; any other is
+  Evermoon's.
+- A request that fails is made again in the same retry rounds as the traits (`RaidArmoryRounds`,
+  [below](#raid-log-traits)). A character still failing after them counts as Evermoon's, and the
+  export still publishes. RaidLogExporter's summary names those characters; QuickUpdate and
+  `Run-RaidLogs.cmd` add a line with how many, only when there are any.
+- The boss files store the realm, not the guid, so a kill already exported keeps the realm it has
+  until a run with `--full` reads its log again. When that moves a raider to the other realm, the
+  `traits` stored for them are dropped: they were read from a namesake.
+- `--full` changes more than realms: every old log comes back as the API answers today, so a
+  raider renamed, transferred or deleted since loses the name, realm or guild the kill had.
 
 ## Raid log traits
 
