@@ -681,6 +681,21 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 - **Tests:** `raid-scores.spec.ts`, `raid-display.spec.ts`, `wow-specs.spec.ts`,
   `guild-roster.spec.ts`.
 
+## Raid log page
+
+- **Code:** `rankMembers`, `overhealingShare` and `memberCounts` in
+  `spa/src/app/features/raids/raid-log-members.ts`.
+- The players are ordered by the tab's total (damage, healing and absorbs, or damage taken), then
+  by name. The share is out of the whole raid's total, and the bar is measured against the top
+  player.
+- **Overhealing** is overhealing ÷ (healing + absorbs + overhealing), as a whole percent. The
+  game's healing number already leaves overhealing out: over 68 logs read from the API, the
+  healing done came to 94% of the healing taken. A character with no healing, absorbs or
+  overhealing gets the missing-value dash. It doesn't change the order or any score.
+- **Interrupts and dispels** list the characters with at least one, the most first, then by name.
+  A list nobody is on is left out, and so is the section when both are empty.
+- **Tests:** `raid-log-members.spec.ts`, `raid-log-page.component.spec.ts`.
+
 ## Raid guild progression and kill speed
 
 - **Code:** `guildProgression`, `weeklyProgression`, `pickupGroups`, `filterProgression`, `progressionChanges`,

@@ -206,6 +206,8 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'state-raid-logs-clears-all', path: '/raid-logs/clears?difficulty=normal&groups=all' },
   { name: 'state-raid-log-clear', path: '/raid-logs/log/tauri/1753931' },
   { name: 'state-raid-log-long-guild', path: '/raid-logs/log/wod/295450', wide: true },
+  { name: 'state-raid-log-healing', path: '/raid-logs/log/wod/295450', clicks: ['[role="tab"]:text-is("Healing")'], wide: true },
+  { name: 'state-raid-log-interrupts', path: '/raid-logs/log/tauri/1705316' },
   { name: 'state-raid-logs-character-class', path: '/gankuh-evermoon/raids?difficulty=mythic&metric=dps&compare=class' },
   { name: 'state-raid-logs-character-tank', path: '/bobabrew-evermoon/raids?difficulty=mythic&metric=dps&compare=tank' },
   { name: 'state-raid-logs-character-predict', path: '/gankuh-evermoon/raids?difficulty=mythic&metric=dps&predict=1', clicks: ['button.detail-toggle >> nth=0'] },
@@ -288,7 +290,7 @@ export const LEFT_COLUMNS: readonly string[] = [
 
 export const CENTRED_COLUMNS: readonly string[] = [
   '#', 'Item level', 'Ilvl', 'Avg ilvl', 'Median ilvl', 'Traits', 'Avg traits', 'Median traits', 'AK',
-  'Kill', 'Kills', 'Wipes', 'Deaths', 'Players', 'Characters', 'Time', 'Fastest', 'Clear time', 'Per second', 'HPS',
+  'Kill', 'Kills', 'Wipes', 'Deaths', 'Players', 'Characters', 'Time', 'Fastest', 'Clear time', 'Per second', 'HPS', 'Overhealing',
   'Score', 'Points', 'Overall', 'Level', 'Runs', 'Timed', 'Top 10%', 'Beats', 'Of best',
   'Games', 'Wins', 'Losses', 'Win rate', 'Rating', 'Matches', 'Share', 'Average', 'Range', 'MMR', 'Honor',
   'Played', 'Per day', 'Pieces', 'Found', 'Owners', 'Mounts', 'Appearances', 'Honorable kills', 'Time played'

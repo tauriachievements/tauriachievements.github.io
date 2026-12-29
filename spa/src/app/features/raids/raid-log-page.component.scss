@@ -79,7 +79,8 @@ $loadout-breakpoint: 1160px;
 
 .view-switch { @include segmented-switch; }
 
-.bar-col { width: 42%; min-width: 220px; }
+.bar-col { width: 42%; min-width: 160px; }
+.cell-note { color: $text-muted; font-size: $size-xs; font-weight: $weight-regular; }
 
 .bar-track {
   position: relative;
@@ -99,6 +100,19 @@ $loadout-breakpoint: 1160px;
   tbody[data-reveal='pending'] .bar { transform: scaleX(0); }
 
   tbody[data-reveal='in'] .bar { animation: mp-grow-x 700ms var(--ease-out) both; }
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  align-items: start;
+  gap: 12px;
+
+  table { table-layout: fixed; }
+  th:first-child { width: 42%; }
+  td { height: $table-row-height-dense; }
+  .character { display: flex; }
+  .character-name { @include truncate; }
 }
 
 .loot {
@@ -146,6 +160,7 @@ $loadout-breakpoint: 1160px;
   .bar-col { width: auto; min-width: 96px; }
   .rank { display: none; }
   .bar-label .muted { display: none; }
+  .cell-note { display: block; }
 }
 
 @media (max-width: $narrow-phone-breakpoint) {

@@ -82,8 +82,11 @@
             <tr>
               <th class="rank" scope="col">#</th>
               <th scope="col">Character</th>
-              <th scope="col" class="bar-col">{{ metric() === 'taken' ? 'Damage taken' : metric() === 'healing' ? 'Healing and absorbs' : 'Damage done' }}</th>
+              <th scope="col" class="bar-col">@switch (metric()) { @case ('healing') {Healing<span class="phone-hidden"> and absorbs</span>} @case ('taken') {Damage taken} @default {Damage done} }</th>
               <th scope="col" class="num">Per second</th>
+              @if (metric() === 'healing') {
+                <th scope="col" class="num phone-hidden" title="Overhealing as a share of healing, absorbs and overhealing together">Overhealing</th>
+              }
               <th scope="col" class="num phone-hidden">Item level</th>
               <th scope="col" class="num phone-hidden" title="Artifact traits of the spec, read from the armory when the kill was logged">Traits</th>
               <th scope="col" class="narrow-hidden">Talents</th>
@@ -99,22 +102,18 @@
                     <img [src]="row.member.spec?.icon || classIcon(row.member.character.classId)" [title]="row.member.spec?.name ?? ''" alt="" loading="lazy" />
                     <img class="race-icon" [src]="raceIcon(row.member.character)" alt="" loading="lazy" />
                     <span class="character-text">
-                      <a
-                        class="character-name"
-                        [style.color]="classColor(row.member.character.classId)"
-                        [routerLink]="characterLink(row.member.character)"
-                        [queryParams]="{ difficulty: current.difficulty.slug, class: row.member.character.former ? row.member.character.classId : null }">{{ row.member.character.name }}</a>
+                      <ng-container *ngTemplateOutlet="characterName; context: { $implicit: row.member.character }" />
                       <span class="character-sub">@if (row.member.character.guild; as guild) {@if (memberGuildLink(row.member.character); as link) {<a [routerLink]="link" [queryParams]="{ difficulty: current.difficulty.slug }">&lt;{{ guild }}&gt;</a>} @else {&lt;{{ guild }}&gt;}} @else {{{ row.member.character.realm }}}</span>
                     </span>
                   </span>
                 </td>
                 <td class="bar-col">
-                  <span class="bar-track">
-                    <span class="bar" [style.width.%]="row.bar" [style.background]="classColor(row.member.character.classId)"></span>
-                    <span class="bar-label">{{ formatAmount(row.amount) }} <span class="muted">{{ row.share | number:'1.1-1' }}%</span></span>
-                  </span>
+                  <ng-container *ngTemplateOutlet="amountBar; context: { $implicit: row, share: row.share }" />
                 </td>
-                <td class="num strong">{{ formatPerSecond(row.perSecond) }}</td>
+                <td class="num strong">{{ formatPerSecond(row.perSecond) }}@if (metric() === 'healing' && row.overhealing !== undefined) {<span class="cell-note phone-only">{{ row.overhealing | number:'1.0-0' }}% overheal</span>}</td>
+                @if (metric() === 'healing') {
+                  <td class="num phone-hidden">@if (row.overhealing !== undefined) {{{ row.overhealing | number:'1.0-0' }}%} @else {<span class="no-value">–</span>}</td>
+                }
                 <td class="num phone-hidden">{{ row.member.itemLevel }}</td>
                 <td class="num phone-hidden">@if (row.member.traits !== undefined) {{{ row.member.traits }}} @else {<span class="no-value">–</span>}</td>
                 <td class="narrow-hidden"><app-raid-talent-icons [talents]="row.talents" /></td>
@@ -122,13 +121,49 @@
               </tr>
               <tr class="phone-detail-row">
                 <td class="rank"></td>
-                <td class="loadout" colspan="7"><app-raid-talent-icons [talents]="row.talents" /><app-raid-trinket-icons [trinkets]="row.member.trinkets" /></td>
+                <td class="loadout" [attr.colspan]="metric() === 'healing' ? 8 : 7"><app-raid-talent-icons [talents]="row.talents" /><app-raid-trinket-icons [trinkets]="row.member.trinkets" /></td>
               </tr>
             }
           </tbody>
         </table>
       </app-icon-tips>
     </section>
+
+    @if (counts().length) {
+      <section class="section" aria-labelledby="counts-title">
+        <header class="section-header">
+          <h2 class="section-title" id="counts-title">{{ countsTitle() }}</h2>
+          <p>{{ countsTotal() }}</p>
+        </header>
+        <div class="counts">
+          @for (count of counts(); track count.id) {
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Character</th>
+                    <th scope="col">{{ count.label }}</th>
+                  </tr>
+                </thead>
+                <tbody [appReveal]="900">
+                  @for (row of count.rows; track characterKey(row.member.character)) {
+                    <tr>
+                      <td>
+                        <span class="character">
+                          <img [src]="row.member.spec?.icon || classIcon(row.member.character.classId)" [title]="row.member.spec?.name ?? ''" alt="" loading="lazy" />
+                          <ng-container *ngTemplateOutlet="characterName; context: { $implicit: row.member.character }" />
+                        </span>
+                      </td>
+                      <td><ng-container *ngTemplateOutlet="amountBar; context: { $implicit: row }" /></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+      </section>
+    }
 
     <section class="section" aria-labelledby="loot-title">
       <header class="section-header">
@@ -152,5 +187,20 @@
         <p class="empty-note">No loot was logged for this kill.</p>
       }
     </section>
+
+    <ng-template #characterName let-character>
+      <a
+        class="character-name"
+        [style.color]="classColor(character.classId)"
+        [routerLink]="characterLink(character)"
+        [queryParams]="{ difficulty: current.difficulty.slug, class: character.former ? character.classId : null }">{{ character.name }}</a>
+    </ng-template>
+
+    <ng-template #amountBar let-row let-share="share">
+      <span class="bar-track">
+        <span class="bar" [style.width.%]="row.bar" [style.background]="classColor(row.member.character.classId)"></span>
+        <span class="bar-label">{{ formatAmount(row.amount) }} @if (share !== undefined) {<span class="muted">{{ share | number:'1.1-1' }}%</span>}</span>
+      </span>
+    </ng-template>
   }
 </main>

@@ -37,7 +37,7 @@ A file's name says what it is:
 |---|---|
 | `<name>-page.component.{ts,html,scss}` | a routed page |
 | `<name>.component.*` | a child or shared component |
-| `<feature>.ts` + `<feature>.spec.ts` | pure logic: types, parsing, ranking, formatting (e.g. `mythic-plus.ts`, `raid-scores.ts`, `arena-games.ts`). A big area splits it by job: the Raids keep the file formats in `raid-logs.types.ts`, decoding in `raid-logs.ts`, scores in `raid-scores.ts`, guild progression in `raid-progression.ts`, a character's kills of a boss over time in `raid-kill-history.ts`, what Talent and Trinket Analytics share in `raid-analytics.ts` (each character's best kill per boss and spec, the top players, the notable-pick and edge thresholds, the spec order and the share formats), talents in `raid-talents.ts`, trinkets in `raid-trinkets.ts` and display helpers in `raid-display.ts`, with their test fixtures in `raid-logs.fixture.ts` |
+| `<feature>.ts` + `<feature>.spec.ts` | pure logic: types, parsing, ranking, formatting (e.g. `mythic-plus.ts`, `raid-scores.ts`, `arena-games.ts`). A big area splits it by job: the Raids keep the file formats in `raid-logs.types.ts`, decoding in `raid-logs.ts`, scores in `raid-scores.ts`, guild progression in `raid-progression.ts`, a character's kills of a boss over time in `raid-kill-history.ts`, what Talent and Trinket Analytics share in `raid-analytics.ts` (each character's best kill per boss and spec, the top players, the notable-pick and edge thresholds, the spec order and the share formats), talents in `raid-talents.ts`, trinkets in `raid-trinkets.ts` and the log page's member ranking, overhealing and interrupt and dispel counts in `raid-log-members.ts` and display helpers in `raid-display.ts`, with their test fixtures in `raid-logs.fixture.ts` |
 | `<feature>-views.ts` | pure functions that turn the logic's results into what a page shows: rows, tiles, labels, insight text (`mythic-plus-views.ts`, `raid-talents-views.ts`) |
 | `<name>.directive.ts` | an attribute directive (`app` prefix: `[appReveal]`) |
 | `<name>.service.ts` | data loading shared by several pages |
@@ -758,8 +758,13 @@ leaves them. Its entries in `e2e/visual-pages.ts` are marked `wide`, so the layo
 those widths ([below](#phone-layout-check)). The raid log page's players table takes steps 1
 and 3 up to 1160 px: the name cell gives way (38% of the width from 641 px, so the damage bar
 grows with it) and the Talents and Trinkets columns move under the name. The Item level and
-Traits columns hide on phones. A guild name sets the name cell's width, and with the longest
-one in the data (WoD log 295450) the full table needs about 1140 px. Its `state-raid-log-long-guild` entry opens that log. On narrow phones (≤359 px) the
+Traits columns hide on phones, and so does the Healing tab's Overhealing column, whose number
+moves under the healing per second ("36% overheal"). A guild name sets the name cell's width, and
+with the longest one in the data (WoD log 295450) the Healing tab, which has one column more than
+the others, needs about 1060 px once its bar has shrunk to its 160 px minimum. The
+`state-raid-log-long-guild` and `state-raid-log-healing` entries open that log. Its interrupts
+and dispels are two small tables side by side, one above the other on phones, that list only the
+characters who did some: on most bosses a column for them would be mostly zeros. On narrow phones (≤359 px) the
 `character-cell` mixin hides the race icon, so the name keeps room; that covers the log page and
 the boss page's rankings. Its `raid-log` entry is marked `wide`. The boss page's kills table
 hides its View log column up to 900 px, since the time already links to the log, so its Avg
