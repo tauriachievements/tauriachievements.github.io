@@ -41,6 +41,15 @@ public static class QuickUpdateReport
         [
             Line("New raid logs since last export", RaidLogsValue(result)),
             Line("Characters read for raid traits", TraitsValue(result)),
+            .. result is { Realms.Failures.Count: > 0 and var uncheckedCount }
+                ?
+                [
+                    Line(
+                        "Raiders with an unchecked realm",
+                        (Count(uncheckedCount), "counted as Evermoon's")
+                    ),
+                ]
+                : Array.Empty<string>(),
         ];
 
     private static (string Count, string Note) MythicPlusValue(MythicPlusExportResult? result) =>

@@ -13,7 +13,8 @@ public sealed record RaidLogExportResult(
     RaidTooltipLookup? TalentTooltips,
     RaidTooltipLookup ItemTooltips,
     IReadOnlyList<RaidLog> NewLogs,
-    RaidTraitLookup Traits
+    RaidArmoryLookup Traits,
+    RaidArmoryLookup Realms
 );
 
 public sealed record RaidTooltipLookup(int Count, int WrittenCount, int LookedUpCount);
@@ -28,7 +29,7 @@ public sealed class RaidLogExportService(
     InvalidRaidLogs invalidLogs,
     TimeProvider? timeProvider = null,
     TextWriter? progress = null,
-    TimeSpan? traitRetryPause = null
+    TimeSpan? armoryRetryPause = null
 )
 {
     private const double MaxShrinkFraction = 0.02;
@@ -39,10 +40,15 @@ public sealed class RaidLogExportService(
     private readonly TextWriter _progress = progress ?? Console.Out;
     private readonly RaidLogReader _reader = new(apiClient, progress);
     private readonly RaidGuildResolver _guildResolver = new(apiClient, guildDirectory, progress);
+    private readonly RaidMemberRealmResolver _realmResolver = new(
+        apiClient,
+        progress ?? Console.Out,
+        armoryRetryPause ?? TimeSpan.FromSeconds(15)
+    );
     private readonly RaidTraitReader _traitReader = new(
         apiClient,
         progress ?? Console.Out,
-        traitRetryPause ?? TimeSpan.FromSeconds(15)
+        armoryRetryPause ?? TimeSpan.FromSeconds(15)
     );
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
 
@@ -87,7 +93,8 @@ public sealed class RaidLogExportService(
             );
         }
 
-        var fetched = details.Logs.ToDictionary(log => log.Key);
+        var realms = await _realmResolver.ResolveAsync(details.Logs, cancellationToken);
+        var fetched = realms.Logs.ToDictionary(log => log.Key);
         var logs = await _guildResolver.ResolveAsync(
             [
                 .. rankings
@@ -163,7 +170,8 @@ public sealed class RaidLogExportService(
             tooltips?.Lookup,
             items.Lookup,
             [.. dataset.Logs.Where(log => !previous.Logs.ContainsKey(log.Key))],
-            traits.Lookup
+            traits.Lookup,
+            realms.Lookup
         );
     }
 

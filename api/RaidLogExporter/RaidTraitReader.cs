@@ -6,14 +6,9 @@ namespace RaidLogExporter;
 
 public readonly record struct RaidTraitKey(string Realm, string Name, int SpecId);
 
-public sealed record RaidTraitLookup(int CharacterCount, IReadOnlyList<string> Failures)
-{
-    public static readonly RaidTraitLookup None = new(0, []);
-}
-
 public sealed record RaidTraits(
     IReadOnlyDictionary<RaidTraitKey, int> BySpec,
-    RaidTraitLookup Lookup
+    RaidArmoryLookup Lookup
 );
 
 public sealed class RaidTraitReader(
@@ -22,10 +17,10 @@ public sealed class RaidTraitReader(
     TimeSpan retryPause
 )
 {
-    public const int RetryRounds = 3;
-
     private const string ArtifactEndpoint = "character-artifact";
-    private const int MaxParallelCharacters = 8;
+
+    private readonly TextWriter _progress = progress;
+    private readonly RaidArmoryRounds _rounds = new(progress, retryPause);
 
     public async Task<RaidTraits> ReadAsync(
         IEnumerable<RaidLogMember> members,
@@ -43,72 +38,21 @@ public sealed class RaidTraitReader(
             .ThenBy(character => character.Name, StringComparer.Ordinal)
             .ToList();
         var traits = new ConcurrentDictionary<RaidTraitKey, int>();
-        if (characters.Count == 0)
-        {
-            return new RaidTraits(traits, RaidTraitLookup.None);
-        }
-
-        progress.WriteLine($"Reading the traits of {characters.Count} characters...");
-        var failures = await ReadRoundAsync(characters, traits, cancellationToken);
-        for (var round = 1; round <= RetryRounds && failures.Count > 0; round++)
-        {
-            progress.WriteLine(
-                $"  Reading the traits of {failures.Count} characters again (round {round} of {RetryRounds})..."
-            );
-            await Task.Delay(retryPause, cancellationToken);
-            failures = await ReadRoundAsync(
-                [.. failures.Select(failure => failure.Character)],
-                traits,
-                cancellationToken
-            );
-        }
-
-        if (failures.Count > 0)
-        {
-            progress.WriteLine(
-                $"  Could not read the traits of {failures.Count} characters; their kills show none."
-            );
-        }
-
-        return new RaidTraits(
-            traits,
-            new RaidTraitLookup(
-                characters.Count,
-                [
-                    .. failures
-                        .Select(failure =>
-                            $"{failure.Character.Name} ({failure.Character.Realm}): {failure.Message}"
-                        )
-                        .Order(StringComparer.Ordinal),
-                ]
-            )
-        );
-    }
-
-    private async Task<List<(TraitCharacter Character, string Message)>> ReadRoundAsync(
-        IReadOnlyList<TraitCharacter> characters,
-        ConcurrentDictionary<RaidTraitKey, int> traits,
-        CancellationToken cancellationToken
-    )
-    {
-        var failures = new ConcurrentBag<(TraitCharacter, string)>();
-        await Parallel.ForEachAsync(
+        var lookup = await _rounds.RunAsync(
+            "Reading the traits of",
             characters,
-            new ParallelOptions
-            {
-                MaxDegreeOfParallelism = MaxParallelCharacters,
-                CancellationToken = cancellationToken,
-            },
-            async (character, token) =>
-            {
-                if (await ReadCharacterAsync(character, traits, token) is { } failure)
-                {
-                    failures.Add((character, failure));
-                }
-            }
+            character => $"{character.Name} ({character.Realm})",
+            (character, token) => ReadCharacterAsync(character, traits, token),
+            cancellationToken
         );
+        if (lookup.Failures.Count > 0)
+        {
+            _progress.WriteLine(
+                $"  Could not read the traits of {lookup.Failures.Count} characters; their kills show none."
+            );
+        }
 
-        return [.. failures];
+        return new RaidTraits(traits, lookup);
     }
 
     private async Task<string?> ReadCharacterAsync(

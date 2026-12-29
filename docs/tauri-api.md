@@ -52,7 +52,7 @@ response first.
   spec). Code: `CharacterArtifactReader` in `Tauri.Core`, used by GuildAnalysisExporter,
   RatedBgRosterExporter and RaidLogExporter (`RaidTraitReader`, the traits of a raid kill's
   members). Observed 2026-11-24: its response also carries the `character-sheet`
-  fields (`name` as the armory spells it, `race`, `gender`, `class`, `level`, `avgitemlevel`,
+  fields (`guid`, `name` as the armory spells it, `race`, `gender`, `class`, `level`, `avgitemlevel`,
   `activeSpec`, `talents_legion_<n>`), so RatedBgRosterExporter makes this one request per
   character.
   - **Traits** = the sum of `purchasedrank` over `artifacts[].artifact.artifactpowers`, for the
@@ -160,8 +160,9 @@ response first.
 - Only The Emerald Nightmare is tracked (map 1520). Difficulties: 14 Normal, 15 Heroic,
   16 Mythic, 17 LFR. Code: `RaidCatalog`.
 - Legion raids of Evermoon and Tauri characters are all logged under `[HU] Tauri WoW Server`.
-  WoD logs its own. Log ids are per realm. Code: `RaidLogExporterOptions` (checked
-  2026-10-12). Evermoon lists none, but the exporter still asks it: that costs little, and it
+  WoD logged its own until 29 November 2026; the raids WoD characters have joined since
+  2 December are under Tauri too, and WoD's list has no newer kill (checked 2026-12-29). Log ids
+  are per realm. Code: `RaidLogExporterOptions` (checked 2026-10-12). Evermoon lists none, but the exporter still asks it: that costs little, and it
   could change.
 - `raid-rank-encounter` takes a realm, boss and difficulty and lists every kill of that boss.
   Checked 2026-10-12: all 540 Emerald Nightmare kills in the realm's last 20,000 `raid-last`
@@ -170,12 +171,18 @@ response first.
   `RaidLogResponseParser`.
 - **A member's realm.** A member with an armory link (`link`, HTML-escaped:
   `r=[HU] Tauri WoW Server&amp;n=Name`) plays on the realm it names. On Tauri's logs the
-  Evermoon characters come without one (`valid_player: false`), so an unlinked member of a
-  Tauri log is taken as Evermoon, and elsewhere as the log's realm. Checked 2026-10-12 against
-  the Mythic+ player list: 98,869 such members were Evermoon characters and 169 matched a
-  Tauri name. Code: `RaidLogResponseParser.MemberRealm`.
-- A log names only the guild of members with an armory link, so Evermoon raiders look
-  guildless in it. The exporter takes each character's current guild from Players.csv
+  Evermoon and WoD characters come without one (`valid_player: false`), and nothing else in the
+  log names their realm. Their `guid` tells: it's the one the armory gives the character on its
+  own realm (`guid` in `character-artifact`). A name can't tell, since the same name, class, race
+  and gender can exist on both realms (Melchîor does). Checked 2026-12-29 on 3,121 unlinked
+  characters of 415 Tauri logs: 2,952 guids matched on Evermoon, 37 on WoD (the first in a kill
+  of 2 December 2026), none on Tauri and none on two realms. The other 132 matched nowhere: the
+  character was renamed, transferred or deleted since. So an unlinked member of a Tauri log is
+  WoD's when WoD has that name with that guid, else Evermoon's
+  ([data-pipeline.md](data-pipeline.md#raid-log-realms)); on another realm's log it's the log's
+  realm. Code: `RaidLogResponseParser.MemberRealm`, `RaidMemberRealmResolver`.
+- A log names only the guild of members with an armory link, so Evermoon and WoD
+  raiders look guildless in it. The exporter takes each character's current guild from Players.csv
   (`PlayerGuildDirectory`).
 - Observed 2026-10-12: LFR has no logs on any realm. LFR-only raiders therefore never appear.
 - **Loot has no item level.** `raid-log` lists each item as

@@ -101,6 +101,15 @@ internal static class Program
                 PrintTooltips("Talent tooltips", "spells", tooltips);
             }
             Console.WriteLine(
+                $"Realms: checked for {result.Realms.CharacterCount} characters the logs give none for"
+            );
+            foreach (var failure in result.Realms.Failures)
+            {
+                Console.Error.WriteLine(
+                    $"Could not check the realm of {failure}; they count as Evermoon's until a run with --full."
+                );
+            }
+            Console.WriteLine(
                 $"Traits: read for the {result.Traits.CharacterCount} characters of the new kills"
             );
             foreach (var failure in result.Traits.Failures)
