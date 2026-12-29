@@ -31,6 +31,7 @@ interface GuildRealmFirstCellView {
 interface GuildRealmFirstExpansionView {
   name: string;
   logoUrl: string;
+  logoHeight: number;
 }
 
 interface GuildRealmFirstAchievementView {
@@ -48,35 +49,40 @@ const EXPANSION_GROUPS_BY_START_ACHIEVEMENT = new Map<string, GuildRealmFirstExp
     'Realm First! Helya',
     {
       name: 'Legion',
-      logoUrl: 'assets/expansion-logos/legion.png'
+      logoUrl: 'assets/expansion-logos/legion.png',
+      logoHeight: 82
     }
   ],
   [
     'Realm First! Imperator\'s Fall',
     {
       name: 'Warlords of Draenor',
-      logoUrl: 'assets/expansion-logos/warlords-of-draenor.png'
+      logoUrl: 'assets/expansion-logos/warlords-of-draenor.png',
+      logoHeight: 85
     }
   ],
   [
     'Realm First! Garrosh Hellscream (25 player)',
     {
       name: 'Mists of Pandaria',
-      logoUrl: 'assets/expansion-logos/mists-of-pandaria.png'
+      logoUrl: 'assets/expansion-logos/mists-of-pandaria.png',
+      logoHeight: 81
     }
   ],
   [
     'Realm First! Deathwing',
     {
       name: 'Cataclysm',
-      logoUrl: 'assets/expansion-logos/cataclysm.png'
+      logoUrl: 'assets/expansion-logos/cataclysm.png',
+      logoHeight: 83
     }
   ],
   [
     'Realm First! Fall of the Lich King',
     {
       name: 'Wrath of the Lich King',
-      logoUrl: 'assets/expansion-logos/wrath-of-the-lich-king.png'
+      logoUrl: 'assets/expansion-logos/wrath-of-the-lich-king.png',
+      logoHeight: 90
     }
   ]
 ]);

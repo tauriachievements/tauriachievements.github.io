@@ -457,8 +457,22 @@ loads, and a placeholder in each image until it downloads.
   `load` and `error` on the document, in the capture phase, and marks each image that settles
   `data-loaded`.
 - `styles.scss` gives every image without `data-loaded` the skeleton's bone, so an icon still
-  downloading shows a shimmering box instead of a hole. The rule sits in `:where()`, so a
-  component's own background or animation on its images wins.
+  downloading shows a shimmering box instead of a hole. Its background is `!important`, so it
+  covers the image's own background until the image has loaded. An animation of the image's own
+  still wins, because the rule sits in `:where()`.
+- A page can still hide the bone, so three things are up to it:
+  - No dark box right behind an image. The bone is translucent, and on `$surface-page` it comes
+    out as dark as the card around the box. If the box belongs to the loaded look, clear it until
+    then: `&:has(> img:not([data-loaded])) { background: none; }`.
+  - An image that is faded on purpose (a locked artifact, a spec nobody plays) fades only once it
+    has loaded: `img.empty[data-loaded] { opacity: .35; }`.
+  - An image has its size before it loads: both sides in CSS, or `width` and `height` attributes
+    with the file's own size when CSS leaves the height `auto`. Without them there's no box to
+    show, and the page jumps when the image arrives.
+
+  The [layout check](#phone-layout-check) finds all three.
+- Only `<img>` gets a placeholder. CSS background images and the images inside the guild badges'
+  SVGs don't.
 
 ### The look
 
@@ -1143,6 +1157,11 @@ aligned differently, or when a column named in `LEFT_COLUMNS` or `CENTRED_COLUMN
 (`e2e/visual-pages.ts`) isn't aligned that way. Add a new column's header to one of the two, unless
 the same word heads a different kind of column on another page (DPS is a number in raids and a
 list of players in Mythic+). To run only this: `npm run test:layout -- -g "table columns"`.
+
+It opens every page once more at 360 and 1280 px, apart from the loading and error states, with
+every image held back. It fails on an [image placeholder](#image-placeholders) that can't be seen:
+less than 8 levels (of 255) brighter than what surrounds the image, or without a size. To run only
+this: `npm run test:layout -- -g "image placeholders"`.
 
 It needs no baseline, so it gives the same answer on every machine. Run it against
 `npm run build`, like the visual check, which shares its page setup (`e2e/page-setup.ts`).

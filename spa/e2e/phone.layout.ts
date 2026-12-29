@@ -1,6 +1,6 @@
 import { Page, expect, test } from '@playwright/test';
-import { openPage } from './page-setup';
-import { CENTRED_COLUMNS, LEFT_COLUMNS, PHONE_WIDTHS, SIDEWAYS_BY_DESIGN, VISUAL_PAGES, VisualPage, widePageWidths } from './visual-pages';
+import { openPage, openPageBeforeImages } from './page-setup';
+import { CENTRED_COLUMNS, LEFT_COLUMNS, PHONE_WIDTHS, SIDEWAYS_BY_DESIGN, VISUAL_PAGES, VISUAL_VIEWPORTS, VisualPage, widePageWidths } from './visual-pages';
 
 interface Finding {
   readonly rule: 'scrolls-sideways' | 'cut-off' | 'text-cut' | 'covered-at-page-end';
@@ -193,6 +193,67 @@ test.describe('table columns', () => {
     });
   }
 });
+
+function findHiddenPlaceholders({ minLift, frameEdge }: { minLift: number; frameEdge: number }): string[] {
+  const channels = (color: string) => {
+    const [red, green, blue, alpha = 1] = (color.match(/[\d.]+/g) ?? []).map(Number);
+    const scale = color.startsWith('color(') ? 255 : 1;
+    return { rgb: [red * scale, green * scale, blue * scale], alpha };
+  };
+  const brightness = (layers: Element[]) => {
+    const painted = layers.reduceRight((under, element) => {
+      const { rgb, alpha } = channels(getComputedStyle(element).backgroundColor);
+      return under.map((value, index) => rgb[index] * alpha + value * (1 - alpha));
+    }, [0, 0, 0]);
+    return 0.2126 * painted[0] + 0.7152 * painted[1] + 0.0722 * painted[2];
+  };
+  const ancestorsOf = (element: Element) => {
+    const ancestors: Element[] = [];
+    for (let ancestor = element.parentElement; ancestor; ancestor = ancestor.parentElement) {
+      ancestors.push(ancestor);
+    }
+    return ancestors;
+  };
+  const nameOf = (element: Element) => [element.tagName.toLowerCase(), ...Array.from(element.classList)].join('.');
+  const problems = new Set<string>();
+
+  for (const image of Array.from(document.querySelectorAll('app-root img:not([data-loaded])'))) {
+    const ancestors = ancestorsOf(image);
+    const opacity = [image, ...ancestors].reduce((product, element) => product * Number(getComputedStyle(element).opacity), 1);
+    if (!image.checkVisibility() || opacity === 0) {
+      continue;
+    }
+    const where = `${ancestors.find(element => element.tagName.startsWith('APP-'))?.tagName.toLowerCase()} ${nameOf(ancestors[0])} > ${nameOf(image)}`;
+    const box = image.getBoundingClientRect();
+    if (box.width < 2 || box.height < 2) {
+      problems.add(`${where} has no size until it loads`);
+      continue;
+    }
+    const surroundings = ancestors.findIndex(element => {
+      const frame = element.getBoundingClientRect();
+      return element === document.body || frame.width - box.width > frameEdge || frame.height - box.height > frameEdge;
+    });
+    const lift = (brightness([image, ...ancestors]) - brightness(ancestors.slice(surroundings))) * opacity;
+    if (lift < minLift) {
+      problems.add(`${where} is ${Math.round(lift)} brighter than what surrounds it, not ${minLift}`);
+    }
+  }
+  return [...problems];
+}
+
+for (const viewport of VISUAL_VIEWPORTS) {
+  test.describe(`image placeholders on ${viewport.name}`, () => {
+    const isPhone = viewport.name === 'phone';
+    test.use({ viewport: { width: viewport.width, height: viewport.height }, isMobile: isPhone, hasTouch: isPhone });
+
+    for (const visualPage of VISUAL_PAGES.filter(entry => !entry.fail && !entry.hold && (!entry.only || entry.only === viewport.name))) {
+      test(visualPage.name, async ({ page }) => {
+        await openPageBeforeImages(page, visualPage);
+        expect(await page.evaluate(findHiddenPlaceholders, { minLift: 8, frameEdge: 8 }), visualPage.path).toEqual([]);
+      });
+    }
+  });
+}
 
 for (const width of [...new Set(VISUAL_PAGES.flatMap(widePageWidths))].sort((left, right) => left - right)) {
   test.describe(`${width} px`, () => {

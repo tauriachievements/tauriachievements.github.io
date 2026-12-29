@@ -98,20 +98,42 @@ async function settle(page: Page, visualPage?: VisualPage): Promise<void> {
   await page.waitForTimeout(300);
 }
 
-export async function openPage(page: Page, visualPage: VisualPage): Promise<void> {
+async function prepare(page: Page, visualPage: VisualPage): Promise<void> {
   await page.clock.setFixedTime(visualPage.date ? new Date(visualPage.date) : FIXED_TIME);
   await serveExternalFromCache(page);
   await interceptData(page, visualPage);
-  await page.goto(visualPage.path);
-  await settle(page, visualPage);
+}
+
+async function reachState(page: Page, visualPage: VisualPage, settlePage: () => Promise<void>): Promise<void> {
   for (const selector of visualPage.clicks ?? []) {
     await page.locator(selector).click();
     await page.waitForTimeout(400);
-    await settle(page);
+    await settlePage();
   }
   if (visualPage.fill) {
     await page.locator(visualPage.fill.selector).fill(visualPage.fill.value);
     await page.waitForTimeout(400);
-    await settle(page);
+    await settlePage();
   }
+}
+
+export async function openPage(page: Page, visualPage: VisualPage): Promise<void> {
+  await prepare(page, visualPage);
+  await page.goto(visualPage.path);
+  await settle(page, visualPage);
+  await reachState(page, visualPage, () => settle(page));
+}
+
+async function settleWithoutImages(page: Page): Promise<void> {
+  await page.waitForFunction(() => document.querySelector('app-root router-outlet + *') && !document.querySelector('app-skeleton'));
+  await page.waitForTimeout(700);
+}
+
+export async function openPageBeforeImages(page: Page, visualPage: VisualPage): Promise<void> {
+  await prepare(page, visualPage);
+  await page.route(() => true, route =>
+    route.request().resourceType() === 'image' ? new Promise<void>(() => undefined) : route.fallback());
+  await page.goto(visualPage.path, { waitUntil: 'domcontentloaded' });
+  await settleWithoutImages(page);
+  await reachState(page, visualPage, () => settleWithoutImages(page));
 }

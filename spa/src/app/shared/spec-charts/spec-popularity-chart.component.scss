@@ -137,7 +137,7 @@ $empty-bar: #3a3a3a;
   margin-top: $space-4;
 
   img, .icon-placeholder { width: 20px; height: 20px; margin: 0 1px; border-radius: $radius-control; }
-  img.empty { opacity: .35; filter: grayscale(1); }
+  img.empty[data-loaded] { opacity: .35; filter: grayscale(1); }
 
   .filter-match {
     box-shadow: 0 0 8px 2px color-mix(in srgb, var(--class-color) 75%, transparent);
