@@ -256,3 +256,5 @@ There is no root package manager; each half has its own toolchain.
   leave node holding the port; kill it by PID.
 - In a `.cmd` script a successful `set` resets ERRORLEVEL to 0, so of two `if errorlevel 1`
   lines in a row only the first runs. Put both commands in one `if errorlevel 1 ( … )` block.
+- `exit /b 1` in a block inside another block ends a `.cmd` with exit code 0. Where the code
+  matters, `goto` a label outside the blocks and exit there.

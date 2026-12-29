@@ -164,11 +164,39 @@ So a night's run is one commit and one Pages deploy, the guild pages included.
 - Before the export, each of these scripts checks that the push at the end will be accepted:
   you're on `main` and level with `origin/main`. When you aren't, it asks you to type `1` to
   fix it, by switching to `main` (only when nothing is uncommitted) or by pulling with
-  `--ff-only`, and then goes on. After the switch or pull the script starts itself again from
-  the top, because cmd.exe reads a running script from disk by byte offset: a checkout or pull
-  that changes the script would otherwise leave it running from the middle of a different
-  file. They all commit with `git commit --only` on their data files, so unrelated staged work
-  never rides along. Their commit messages aren't `sync data`, so they don't post to Discord.
+  `--ff-only`, and then goes on. `Run-QuickUpdate.cmd` asks only about the pull: off `main` it
+  runs in a worktree ([below](#the-quick-update-off-main)). After the switch or pull the script
+  starts itself again from the top, because cmd.exe reads a running script from disk by byte
+  offset: a checkout or pull that changes the script would otherwise leave it running from the
+  middle of a different file. They all commit with `git commit --only` on their data files, so
+  unrelated staged work never rides along. Their commit messages aren't `sync data`, so they
+  don't post to Discord.
+
+### The quick update off main
+
+`Run-QuickUpdate.cmd` runs from Windows Task Scheduler while the repository may be on a feature
+branch. When the branch isn't `main` it asks nothing and leaves that folder alone, uncommitted
+work included: it runs in a git worktree next to the repository, named after it with
+`-quick-update` at the end.
+
+- The first such run makes the worktree and later ones reuse it, so only the first pays for the
+  checkout and a full build. Each run starts by resetting it to `origin/main` and deleting its
+  untracked files (git-ignored ones, such as the build output, stay). Don't work in that folder:
+  the next run throws the changes away. Deleting it is safe; the next run makes a new one.
+- It's on a detached `HEAD`, not on `main`, because git lets only one worktree have a branch
+  checked out: with `main` there, `git switch main` in the repository would fail. So the run
+  pushes `HEAD:main`.
+- The run starts from `origin/main`, so commits on the local `main` that aren't pushed stay out of
+  it. After the push it fast-forwards the local `main`, so the next run on `main` isn't behind.
+  When that can't be done (`main` has unpushed commits, or was checked out during the run) it
+  says so and leaves `main` as it is.
+- The worktree's own copy of the script does the run (`--in-worktree`), so switching branches in
+  the repository meanwhile doesn't change the running script. The branch you're on only needs a
+  `Run-QuickUpdate.cmd` that knows about the worktree: one from before that still asks.
+- `appsettings.json` is git-ignored, so each run copies it from the repository. It's the only
+  git-ignored file the exports read; one that starts to need another has to have it copied too.
+- When the push is rejected, because something was merged during the run, that commit is dropped
+  by the next run, which reads the same data again.
 
 ## Publishing safety
 

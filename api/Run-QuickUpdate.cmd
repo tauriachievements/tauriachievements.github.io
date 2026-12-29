@@ -1,36 +1,18 @@
 @echo off
 setlocal
 
-set "REPO_ROOT=%~dp0.."
+for %%r in ("%~dp0..") do set "REPO_ROOT=%%~fr"
+set "PUSH_REF=main"
 set "MYTHIC_PLUS_DIR=spa/src/mythic-plus-data"
 set "RAID_LOGS_DIR=spa/src/raid-log-data"
 set "ARENA_FILES=spa/src/arena-ladder-2v2.json spa/src/arena-ladder-3v3.json spa/src/arena-matches.json spa/src/battlegrounds.json spa/src/battleground-collector-state.json spa/src/rated-battlegrounds.json api/AchievementLadder/Data/Guilds/tauri-guilds.txt api/AchievementLadder/Data/Guilds/evermoon-guilds.txt api/AchievementLadder/Data/Guilds/wod-guilds.txt api/AchievementLadder/Data/GuildCharacters/guildless-characters.txt"
 set "ARENA_MATCH_FILES=spa/src/arena-matches.json spa/src/battlegrounds.json spa/src/battleground-collector-state.json spa/src/rated-battlegrounds.json api/AchievementLadder/Data/Guilds/tauri-guilds.txt api/AchievementLadder/Data/Guilds/evermoon-guilds.txt api/AchievementLadder/Data/Guilds/wod-guilds.txt api/AchievementLadder/Data/GuildCharacters/guildless-characters.txt"
 
-for /f "delims=" %%b in ('git -C "%REPO_ROOT%" rev-parse --abbrev-ref HEAD') do set "BRANCH=%%b"
-if /i "%BRANCH%"=="main" goto :OnMain
-
-echo Current branch is "%BRANCH%".
-for /f %%s in ('git -C "%REPO_ROOT%" status --porcelain') do (
-    echo It has uncommitted changes, so it can't switch to main. Commit or stash them first.
-    pause
-    exit /b 1
-)
-set "CHOICE="
-set /p "CHOICE=Type 1 and press Enter to switch to main and continue, or just press Enter to stop: "
-if not "%CHOICE%"=="1" exit /b 1
-(
-    git -C "%REPO_ROOT%" checkout --quiet main
-    if errorlevel 1 (
-        echo.
-        echo git checkout main failed.
-        pause
-        exit /b 1
-    )
-    "%~f0" %*
+if "%~1"=="--in-worktree" (
+    set "PUSH_REF=HEAD:main"
+    goto :Export
 )
 
-:OnMain
 git -C "%REPO_ROOT%" fetch --quiet origin main
 if errorlevel 1 (
     echo.
@@ -39,6 +21,31 @@ if errorlevel 1 (
     exit /b 1
 )
 
+for /f "delims=" %%b in ('git -C "%REPO_ROOT%" rev-parse --abbrev-ref HEAD') do set "BRANCH=%%b"
+if /i "%BRANCH%"=="main" goto :OnMain
+
+for /f "delims=" %%g in ('git -C "%REPO_ROOT%" rev-parse --path-format^=absolute --git-common-dir') do for %%r in ("%%g\..") do set "MAIN_FOLDER=%%~fr"
+set "WORKTREE=%MAIN_FOLDER%-quick-update"
+set "SETTINGS=api\AchievementLadder\appsettings.json"
+echo Current branch is "%BRANCH%", so the update runs from origin/main in "%WORKTREE%".
+(
+    if exist "%WORKTREE%\.git" (
+        git -C "%WORKTREE%" checkout --quiet --force --detach origin/main && git -C "%WORKTREE%" clean --quiet --force -d
+    ) else (
+        git -C "%REPO_ROOT%" worktree add --quiet --force --detach "%WORKTREE%" origin/main
+    )
+    if errorlevel 1 goto :WorktreeFailed
+    if exist "%MAIN_FOLDER%\%SETTINGS%" copy /y "%MAIN_FOLDER%\%SETTINGS%" "%WORKTREE%\%SETTINGS%" >nul
+    "%WORKTREE%\api\Run-QuickUpdate.cmd" --in-worktree
+)
+
+:WorktreeFailed
+echo.
+echo Could not set up the worktree "%WORKTREE%". Delete that folder and the next run makes a new one.
+pause
+exit /b 1
+
+:OnMain
 for /f %%n in ('git -C "%REPO_ROOT%" rev-list --count HEAD..origin/main') do set "BEHIND=%%n"
 if "%BEHIND%"=="0" goto :Export
 
@@ -127,14 +134,17 @@ if errorlevel 1 (
     exit /b 1
 )
 
-git -C "%REPO_ROOT%" push --quiet origin main
+git -C "%REPO_ROOT%" push --quiet origin %PUSH_REF%
 if errorlevel 1 (
-    echo Committed "%MESSAGE%", but the push failed. Run "git push origin main" to retry.
+    echo Committed "%MESSAGE%", but the push failed. Run "git push origin %PUSH_REF%" in "%REPO_ROOT%" to retry.
     pause
     exit /b 1
 )
 
 echo Committed and pushed "%MESSAGE%"; GitHub Pages is building.
+if "%PUSH_REF%"=="main" goto :Finish
+git -C "%REPO_ROOT%" fetch --quiet . HEAD:main 2>nul
+if errorlevel 1 echo Your local main did not follow origin/main. Pull it before the next run on main.
 
 :Finish
 if defined MYTHIC_PLUS_FAILED echo The Mythic+ export failed, so its data was left out. Its error is further up.
