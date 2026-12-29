@@ -93,7 +93,7 @@
               <th scope="col" class="narrow-hidden">Trinkets</th>
             </tr>
           </thead>
-          <tbody [appReveal]="900">
+          <tbody [appReveal]="900" appRowImages=".icon img">
             @for (row of rows(); track characterKey(row.member.character); let position = $index) {
               <tr>
                 <td class="rank">{{ position + 1 }}</td>

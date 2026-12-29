@@ -13,6 +13,7 @@ import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-d
 import { GlideDirective } from '../../shared/motion/glide.directive';
 import { IconTipsComponent } from '../../shared/icon-tips.component';
 import { RoleFilterComponent } from '../../shared/role-filter.component';
+import { RowImagesDirective } from '../../shared/row-images.directive';
 import { RaidDifficultySwitchComponent } from './raid-difficulty-switch.component';
 import { RaidTalentIconsComponent } from './raid-talent-icons.component';
 import { RaidTrinketIconsComponent } from './raid-trinket-icons.component';
@@ -102,6 +103,7 @@ interface SummaryTile {
     RaidTrinketIconsComponent,
     GuildBadgeComponent,
     GlideDirective,
+    RowImagesDirective,
     IconTipsComponent,
     DateLabelPipe,
     DecimalPipe,

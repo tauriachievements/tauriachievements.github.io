@@ -12,7 +12,7 @@ folders:
 | Folder | Holds |
 |---|---|
 | `core/` | what the whole app runs on: the header (`update-bar`, `nav-sections.ts`, `page-header.ts`), the back-to-top button, the Christmas theme (`christmas.ts`, `app-snowfall`; [below](#the-christmas-theme)), `url-state.ts`, `page-links.ts` (links into one feature's pages from another's), `DataFileService`, `ObservableCache`, `time-zone-label.ts`, `image-placeholders.ts` |
-| `shared/` | building blocks any page may use: the filter dropdown, the role filter, the mobile filter toggle, `app-load-state`, `app-skeleton` with `skeleton.ts` and `_skeleton.scss`, `app-pager` and `pager.ts`, `app-search-suggestions` and `search-suggestions.ts`, `app-guild-badge` and `guild-badge.ts`, `fnv1a.ts` (`fnv1a`, `characterHash`: the hash that names a character's file), `app-icon-tips`, `appTapTooltip`, `compact-viewport.ts`, `time-format.ts`, `missing-value.ts`, `score-quality.ts`, `scan-change.ts`, `places.ts`, `_tokens.scss` ([below](#shared-values)), `_mythic-plus-shared.scss`, `explainer-page.scss` |
+| `shared/` | building blocks any page may use: the filter dropdown, the role filter, the mobile filter toggle, `app-load-state`, `app-skeleton` with `skeleton.ts` and `_skeleton.scss`, `app-pager` and `pager.ts`, `app-search-suggestions` and `search-suggestions.ts`, `appRowImages` and `row-images.ts`, `app-guild-badge` and `guild-badge.ts`, `fnv1a.ts` (`fnv1a`, `characterHash`: the hash that names a character's file), `app-icon-tips`, `appTapTooltip`, `compact-viewport.ts`, `time-format.ts`, `missing-value.ts`, `score-quality.ts`, `scan-change.ts`, `places.ts`, `_tokens.scss` ([below](#shared-values)), `_mythic-plus-shared.scss`, `explainer-page.scss` |
 | `shared/spec-charts/` | the spec and race charts the Mythic+, Raids and Arena statistics share: `spec-popularity.ts`, `spec-performance.ts`, `race-popularity.ts`, `app-race-by-spec`, `app-spec-popularity-chart` (a popularity chart's bars, axis, tooltips and class labels), and `spec-chart.scss`, the chart card's look (frame, header, switches, Reset, the base tooltip) every spec chart lists first in its `styleUrls`. The bars' look is `spec-popularity-chart.component.scss`. The Mythic+ and Raids charts still draw their own bars, so they list it second |
 | `shared/tier-list/` | the spec tier lists the Raids and Mythic+ Tier List pages share: `tier-list.ts` (the tiers and how a role's list is built, [scoring.md](scoring.md#spec-tier-lists)), `app-spec-tier-list` (the tables), `app-tier-list-download` and `tier-list-image.ts` (the PNG) |
 | `shared/motion/` | the motion directives and their helpers (`motion.ts`, `count-up.ts`, `decode-text.ts`) |
@@ -480,6 +480,28 @@ loads, and a placeholder in each image until it downloads.
 - Only `<img>` gets a placeholder. CSS background images and the images inside the guild badges'
   SVGs don't.
 
+### Icons row by row
+
+The talents and trinkets of a raid log's players and of the boss rankings load from the top row
+down. A row's icons appear together, once all of them have downloaded, and never before the row
+above. `appRowImages` (`shared/row-images.directive.ts`) goes on the `<tbody>`, and its value
+finds the images of a row: `<tbody appRowImages=".icon img">`. The element right around each image
+needs the `waiting-image` mixin of `_skeleton.scss`, which `raid-icons` already includes. The
+order is worked out in `row-images.ts`.
+
+- An image that waits for its turn has `data-held="waiting"`. It is `display: none`, so the
+  browser doesn't download it, and its frame shows the bone. When its turn comes it gets
+  `data-held="loading"` and `loading="eager"`, and it keeps its own bone until its row is shown.
+- Six images download at once. The icon server speaks HTTP/1.1, so a browser opens six connections
+  to it at most, and Chrome picks its own order among the images it has to queue.
+- An image starts only when its frame is on the screen or within 600 px below it. A frame in a
+  column the page hides never is, so a phone doesn't download the icons of a hidden column and no
+  row waits for them.
+- An image that hasn't arrived after 10 seconds no longer holds its row back.
+- An image the reader has seen since opening the site isn't queued again, so a tab, a filter or a
+  page change doesn't put the bones back over icons the browser already has.
+- The spec and race icons beside a name load on their own.
+
 ### The look
 
 - `_skeleton.scss` holds the colours and the `skeleton-bone` and `skeleton-frame` mixins. The
@@ -523,6 +545,7 @@ decision (ask first).
 | `app-back-to-top-button` | the floating back-to-top button |
 | `app-pager` (`pager.component`) | every list split into pages: « First, ‹ Prev, Next ›, Last ». `<app-pager [page]="currentPage()" [pages]="pages()" [count]="(total() \| number) + ' characters'" [scrollTarget]="listSection" (pageChange)="goToPage($event)" />`. With `count`, it shows "Page 3 of 41 · 2,034 characters" after the buttons, and anything inside it (the M+ dungeon timer) sits there too. It emits only a page in range that differs from the current one, and the page writes it to `?page=`. Given a `scrollTarget`, the pager under a list scrolls back to the list's top after a change; give that element a `scroll-margin-top` that clears the header. `pageCount` and `pageSlice` (`pager.ts`) do the page maths. The Mythic+ leaderboard, a Mythic+ character page's runs (25 a page), the Raids Rankings, Guilds and boss pages, a Raids guild or character page's kill history, Arena, Rated Battlegrounds, Played Since Legion and Rare Items use it. The Rare mounts page pages the owners of its one open mount, 50 a page, under the mount's row: which mount is open isn't in the URL (like an opened Mythic+ run's details), so its page isn't either, and opening a mount starts on page 1. On Arena a page that opens inside a title's players repeats that title's heading (`arenaGroupHeadings`). The kill history's pages hold whole raid weeks, so they differ in length: `killWeekPage` (`raid-kill-weeks.ts`) cuts them, not `pageSlice` ([scoring.md](scoring.md#raid-guild-progression-and-kill-speed)). A list that grows in place ("Show 50 more") isn't a pager |
 | `app-search-suggestions` (`search-suggestions.component`) | a search box that suggests as you type and opens the page you pick: the Mythic+ character page's header search (inside `app-mythic-plus-character-search`) and the Raids Guilds page's guild search. `<app-search-suggestions label="Find a guild" listLabel="Matching guilds" noMatchText="No guild by that name in this list." [suggestions]="guildSuggestions()" [ready]="pickupsReady()" [(query)]="guildQuery" />`. The page works out the suggestions from `query`, each a `SearchSuggestion` (`search-suggestions.ts`): its link and query parameters, then the row's cells, which are an `icon` image or a `mark` colour square, the `name` (in `color`), a grey `detail`, an optional `#rank`, and the `value` (in `valueColor`). A missing value is `NO_VALUE` with a `noValueLabel` that is read out in its place. Enter opens the top suggestion, Escape empties the box, and so does a pick. It shows `noMatchText` only while `ready` is true, so a list still loading never reads as "no match". The page sizes its host: 300 px in the Mythic+ header; on Guilds, whatever the toolbar row leaves after Weekly (about 170 px at full page width), or the next line when less than 160 px is left; the full row on phones. The list is as wide as the box, or as wide as `--search-suggestions-width` when that's wider, and then grows leftward from the box's right edge: Guilds sets 360 px above the phone breakpoint, so long guild names fit, and 0 on phones |
+| `appRowImages` (`row-images.directive`) | shows a table's icons row by row from the top, each row once all its icons have downloaded: `<tbody appRowImages=".icon img">` ([below](#icons-row-by-row)). The log page's players and the boss rankings use it |
 | `appBottomBar` (`core/bottom-bar.directive.ts`) | a bar fixed to the bottom of the screen. It publishes its height as `--bottom-bar-height`, so on phones the page end and the back-to-top button stay above it ([below](#the-app-shell-and-the-header-height-contract)) |
 | `app-load-state` | a page's loading skeleton and its error box with "Try again": `<app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['tiles:5', 'rows:10']" loadingText="Reading the logs..." (retry)="loadData()" />`. It renders nothing once loaded; content inside it shows in the error box (the character page's difficulty switch). Without `[skeleton]` it shows a spinner. The Mythic+ and Raids pages use it; the older pages and the themed Arena, raid race and Rare Items pages keep their own error boxes and use `app-skeleton` directly |
 | `app-skeleton` | the shape of a page while its data loads: `<app-skeleton [blocks]="['rows:12']" label="Loading guild rankings..." />`, `bare` inside a card that is already on screen ([Loading skeletons](#loading-skeletons)) |
@@ -1167,7 +1190,8 @@ list of players in Mythic+). To run only this: `npm run test:layout -- -g "table
 It opens every page once more at 360 and 1280 px, apart from the loading and error states, with
 every image held back. It fails on an [image placeholder](#image-placeholders) that can't be seen:
 less than 8 levels (of 255) brighter than what surrounds the image, or without a size. It also fails
-on an image that would show its picture while it downloads. To run only this:
+on an image that would show its picture while it downloads. An icon that
+[waits for its row](#icons-row-by-row) is measured by its frame. To run only this:
 `npm run test:layout -- -g "image placeholders"`.
 
 It needs no baseline, so it gives the same answer on every machine. Run it against
