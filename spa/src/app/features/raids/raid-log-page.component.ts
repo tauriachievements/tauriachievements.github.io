@@ -42,6 +42,7 @@ import { guildBadge } from '../../shared/guild-badge';
 import { speedRank } from './raid-progression';
 import { clearEndedBy } from './raid-clears';
 import { RevealDirective } from '../../shared/motion/reveal.directive';
+import { RowImagesDirective } from '../../shared/row-images.directive';
 import { RaidLogsDataService } from './raid-logs-data.service';
 import { Role } from '../../game/wow';
 import { LoadStateComponent } from '../../shared/load-state.component';
@@ -77,7 +78,7 @@ interface SummaryTile {
 
 @Component({
   selector: 'app-raid-log-page',
-  imports: [RouterLink, GlideDirective, RevealDirective, IconTipsComponent, RaidTalentIconsComponent, RaidTrinketIconsComponent, GuildBadgeComponent, DateLabelPipe, DecimalPipe, NgTemplateOutlet, LoadStateComponent],
+  imports: [RouterLink, GlideDirective, RevealDirective, RowImagesDirective, IconTipsComponent, RaidTalentIconsComponent, RaidTrinketIconsComponent, GuildBadgeComponent, DateLabelPipe, DecimalPipe, NgTemplateOutlet, LoadStateComponent],
   templateUrl: './raid-log-page.component.html',
   styleUrl: './raid-log-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

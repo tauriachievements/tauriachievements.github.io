@@ -219,24 +219,27 @@ function findHiddenPlaceholders({ minLift, frameEdge }: { minLift: number; frame
 
   for (const image of Array.from(document.querySelectorAll('app-root img:not([data-loaded])'))) {
     const ancestors = ancestorsOf(image);
-    const opacity = [image, ...ancestors].reduce((product, element) => product * Number(getComputedStyle(element).opacity), 1);
-    if (!image.checkVisibility() || opacity === 0) {
+    const isWaiting = image.getAttribute('data-held') === 'waiting';
+    const placeholder = isWaiting ? ancestors[0] : image;
+    const layers = isWaiting ? ancestors : [image, ...ancestors];
+    const opacity = layers.reduce((product, element) => product * Number(getComputedStyle(element).opacity), 1);
+    if (!placeholder.checkVisibility() || opacity === 0) {
       continue;
     }
     const where = `${ancestors.find(element => element.tagName.startsWith('APP-'))?.tagName.toLowerCase()} ${nameOf(ancestors[0])} > ${nameOf(image)}`;
-    const box = image.getBoundingClientRect();
+    const box = placeholder.getBoundingClientRect();
     if (box.width < 2 || box.height < 2) {
       problems.add(`${where} has no size until it loads`);
       continue;
     }
-    if (parseFloat(getComputedStyle(image).objectPosition) > -box.width) {
+    if (!isWaiting && parseFloat(getComputedStyle(image).objectPosition) > -box.width) {
       problems.add(`${where} shows its picture while it downloads`);
     }
     const surroundings = ancestors.findIndex(element => {
       const frame = element.getBoundingClientRect();
       return element === document.body || frame.width - box.width > frameEdge || frame.height - box.height > frameEdge;
     });
-    const lift = (brightness([image, ...ancestors]) - brightness(ancestors.slice(surroundings))) * opacity;
+    const lift = (brightness(layers) - brightness(ancestors.slice(surroundings))) * opacity;
     if (lift < minLift) {
       problems.add(`${where} is ${Math.round(lift)} brighter than what surrounds it, not ${minLift}`);
     }

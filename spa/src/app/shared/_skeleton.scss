@@ -17,6 +17,11 @@ $skeleton-line: $hairline;
   }
 }
 
+@mixin waiting-image {
+  &:has(> img[data-held='waiting']) { @include skeleton-bone; }
+  > img[data-held='waiting'] { display: none; }
+}
+
 @mixin skeleton-frame {
   border: 1px solid $skeleton-line;
   border-radius: $radius-card;

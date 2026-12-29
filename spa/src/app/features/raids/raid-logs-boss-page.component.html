@@ -128,7 +128,7 @@
                 <th scope="col" class="phone-hidden">Trinkets</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody appRowImages=".icon img">
               @for (entry of shownRankings(); track characterKey(entry.member.character)) {
                 <tr>
                   <td class="rank">{{ entry.rank | number }}</td>
