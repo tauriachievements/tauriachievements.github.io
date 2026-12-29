@@ -201,19 +201,26 @@ describe('decodeTalentTooltips', () => {
 });
 
 describe('decodeItemTooltips', () => {
-  it("gives gear its Normal item level, type and stats, and anything else only what it needs", () => {
+  it("gives gear its type, with the secondary stats apart, and anything else only what it needs", () => {
     const tooltips = decodeItemTooltips({
       version: 1,
       items: [
-        [139321, 850, ['+1295 Haste'], 'Equip: A swarm of carrion insects.'],
-        [139249, 850, [], ''],
-        [139635, 110, ['Requires Inscription (800)'], 'Use: Teaches you how to craft a Vantus Rune: Ursoc.']
+        [139321, ['+1295 Haste'], 'Equip: A swarm of carrion insects.'],
+        [138221, ['130 Armor', '+766 Agility or Strength or Intellect', '+1149 Stamina', '+597 Mastery', '+422 Critical Strike'], ''],
+        [139249, [], ''],
+        [139635, ['Requires Inscription (800)'], 'Use: Teaches you how to craft a Vantus Rune: Ursoc.']
       ]
     });
 
-    expect(tooltips.get(139321)).toEqual({ details: 'Item level 850 (Normal)\nTrinket\n+1295 Haste', description: 'Equip: A swarm of carrion insects.' });
-    expect(tooltips.get(139249)).toEqual({ details: 'Item level 850 (Normal)\nRelic', description: '' });
-    expect(tooltips.get(139635)).toEqual({ details: 'Requires Inscription (800)', description: 'Use: Teaches you how to craft a Vantus Rune: Ursoc.' });
+    expect(tooltips.get(139321)).toEqual({ details: 'Trinket', stats: '', secondaryStats: '+1295 Haste', description: 'Equip: A swarm of carrion insects.' });
+    expect(tooltips.get(138221)).toEqual({
+      details: 'Cloak',
+      stats: '130 Armor\n+766 Agility or Strength or Intellect\n+1149 Stamina',
+      secondaryStats: '+597 Mastery\n+422 Critical Strike',
+      description: ''
+    });
+    expect(tooltips.get(139249)).toEqual({ details: 'Relic', stats: '', secondaryStats: '', description: '' });
+    expect(tooltips.get(139635)).toEqual({ details: 'Requires Inscription (800)', stats: '', secondaryStats: '', description: 'Use: Teaches you how to craft a Vantus Rune: Ursoc.' });
     expect(tooltips.get(1)).toBeUndefined();
   });
 });

@@ -538,7 +538,8 @@ decision (ask first).
   - for a talent, the element's `data-tip-spell` looked up in the `[spells]` input: its details
     line and description, from `talent-tooltips.json`
     ([data-pipeline.md](data-pipeline.md#talent-tooltips));
-  - for an item, its `data-tip-item` looked up in the `[items]` input the same way, from
+  - for an item, its `data-tip-item` looked up in the `[items]` input the same way, with its
+    stats in white and its secondary stats in green, from
     `item-tooltips.json` ([data-pipeline.md](data-pipeline.md#item-tooltips)). Loot Analytics
     describes every item it names this way: in the tables, the drop chance grid and What stands
     out.

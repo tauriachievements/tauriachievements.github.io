@@ -569,7 +569,6 @@ public static class RaidLogFileWriter
                 {
                     item.WriteStartArray();
                     item.WriteNumberValue(tooltip.ItemId);
-                    item.WriteNumberValue(tooltip.ItemLevel);
                     item.WriteStartArray();
                     foreach (var stat in tooltip.Stats)
                     {

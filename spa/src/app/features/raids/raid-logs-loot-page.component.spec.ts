@@ -50,9 +50,9 @@ const lootFile: RaidLootFile = {
 const tooltipsFile: RaidItemTooltipsFile = {
   version: 1,
   items: [
-    [RING, 850, ['+1149 Stamina'], ''],
-    [BOOTS, 850, ['159 Armor'], ''],
-    [HISTORY, 110, [], 'Use: Grants 75 Artifact Power to your currently equipped Artifact.']
+    [RING, ['+1149 Stamina', '+1456 Critical Strike'], ''],
+    [BOOTS, ['159 Armor'], ''],
+    [HISTORY, [], 'Use: Grants 75 Artifact Power to your currently equipped Artifact.']
   ]
 };
 
@@ -104,7 +104,7 @@ async function hover(harness: RouterTestingHarness, target: Element): Promise<st
   Object.defineProperty(event, 'pointerType', { value: 'mouse' });
   target.dispatchEvent(event);
   const tip = (harness.routeNativeElement as HTMLElement).querySelector('.icon-tip.shown');
-  return tip ? ['b', '.icon-tip-details', '.icon-tip-description'].map(part => tip.querySelector(part)!.textContent) : [];
+  return tip ? ['b', '.icon-tip-details', '.icon-tip-stats', '.icon-tip-secondary', '.icon-tip-description'].map(part => tip.querySelector(part)!.textContent) : [];
 }
 
 function named(element: Element, selector: string, name: string): Element {
@@ -131,23 +131,23 @@ describe('RaidLogsLootPageComponent', () => {
 
   it('describes an item in a tooltip wherever it is named', async () => {
     const { harness, element } = await open('/raid-logs/loot?boss=nythendra');
-    const ring = ['Grubby Silver Ring', 'Item level 850 (Normal)\nRing\n+1149 Stamina', ''];
+    const ring = ['Grubby Silver Ring', 'Ring', '+1149 Stamina', '+1456 Critical Strike', ''];
 
     expect(await hover(harness, named(element, '.gear-table .item', 'Grubby Silver Ring'))).toEqual(ring);
     expect(await hover(harness, named(element, '.chance-grid .heat-name > span', 'Grubby Silver Ring'))).toEqual(ring);
     expect(await hover(harness, named(element, '.insight', 'Most dropped')))
-      .toEqual(['Tunnel Trudger Footguards', 'Item level 850 (Normal)\nFeet · Leather\n159 Armor', '']);
+      .toEqual(['Tunnel Trudger Footguards', 'Feet · Leather', '159 Armor', '', '']);
   });
 
   it('describes the other drops too, and shows the name alone when there are no tooltips', async () => {
     const withTooltips = await open('/raid-logs/loot');
     expect(await hover(withTooltips.harness, withTooltips.element.querySelector('.other-table .item')!))
-      .toEqual(['Brief History of the Aeons', '', 'Use: Grants 75 Artifact Power to your currently equipped Artifact.']);
+      .toEqual(['Brief History of the Aeons', '', '', '', 'Use: Grants 75 Artifact Power to your currently equipped Artifact.']);
 
     TestBed.resetTestingModule();
     const without = await open('/raid-logs/loot', lootFile, null);
     expect(await hover(without.harness, named(without.element, '.gear-table .item', 'Grubby Silver Ring')))
-      .toEqual(['Grubby Silver Ring', '', '']);
+      .toEqual(['Grubby Silver Ring', '', '', '', '']);
   });
 
   it('shows one boss on one difficulty from the URL, with each item\'s chance and odds', async () => {

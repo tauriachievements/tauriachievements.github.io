@@ -4,12 +4,14 @@ import { tipPosition } from './icon-tips';
 
 export interface IconTipText {
   details: string;
+  stats?: string;
+  secondaryStats?: string;
   description: string;
 }
 
 @Component({
   selector: 'app-icon-tips',
-  template: `<ng-content /><span #tip class="icon-tip" [class.instant]="instant()" aria-hidden="true"><b #name></b><span #note class="icon-tip-note"></span><span #details class="icon-tip-details"></span><span #description class="icon-tip-description"></span></span>`,
+  template: `<ng-content /><span #tip class="icon-tip" [class.instant]="instant()" aria-hidden="true"><b #name></b><span #note class="icon-tip-note"></span><span #details class="icon-tip-details"></span><span #stats class="icon-tip-stats"></span><span #secondary class="icon-tip-secondary"></span><span #description class="icon-tip-description"></span></span>`,
   styleUrl: './icon-tips.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -24,6 +26,8 @@ export class IconTipsComponent {
   private readonly name = viewChild.required<ElementRef<HTMLElement>>('name');
   private readonly note = viewChild.required<ElementRef<HTMLElement>>('note');
   private readonly details = viewChild.required<ElementRef<HTMLElement>>('details');
+  private readonly stats = viewChild.required<ElementRef<HTMLElement>>('stats');
+  private readonly secondary = viewChild.required<ElementRef<HTMLElement>>('secondary');
   private readonly description = viewChild.required<ElementRef<HTMLElement>>('description');
   private anchor?: HTMLElement;
   private shownByFocus = false;
@@ -106,6 +110,8 @@ export class IconTipsComponent {
     this.name().nativeElement.style.color = anchor.dataset['tipColor'] ?? '';
     this.note().nativeElement.textContent = anchor.dataset['tipNote'] ?? '';
     this.details().nativeElement.textContent = text?.details ?? '';
+    this.stats().nativeElement.textContent = text?.stats ?? '';
+    this.secondary().nativeElement.textContent = text?.secondaryStats ?? '';
     this.description().nativeElement.textContent = text?.description ?? '';
     this.place(tip, anchor);
     tip.classList.add('shown');

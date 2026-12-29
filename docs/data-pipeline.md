@@ -549,9 +549,8 @@ holds up the page.
 ## Item tooltips
 
 `raid-log-data/item-tooltips.json` holds a tooltip for every item the raid logs list, one per
-line: `{"version": 1, "items": [[itemId, itemLevel, [stat, ...], description], ...]}`, in item id
-order. RaidLogExporter reads them from the page it reads an item's name from
-(`RaidItemTooltipParser`):
+line: `{"version": 1, "items": [[itemId, [stat, ...], description], ...]}`, in item id order.
+RaidLogExporter reads them from the page it reads an item's name from (`RaidItemTooltipParser`):
 
 - The stats keep the armor, every "+N" line ("+1021 [Strength or Intellect]" loses its
   brackets), "Requires Inscription (1)" and "Classes: Priest". Binding, durability, the level
@@ -561,9 +560,13 @@ order. RaidLogExporter reads them from the page it reads an item's name from
   goes and the sentence stays ("dealing 0 Nature damage" becomes "dealing Nature damage", "you
   gain 0 Leech" becomes "you gain Leech"). A sentence that still holds an unresolved value is
   left out, by the talents' rules. On 2026-12-29 that touched 16 of the 18 trinkets.
-- The item level and the stats are the Normal version's (850), because the logs don't say which
-  version dropped. The site writes "Item level 850 (Normal)", for gear only.
-- Relics have no stats on TauriShoot, so theirs is the item level and "Relic".
+- The stats are the Normal version's (item level 850), the only one TauriShoot has. The tooltip
+  shows no item level (owner's decision): the logs don't say which version dropped.
+- The site puts the gear's type above the stats, and splits the stats as the game colours them:
+  armor, stamina and the main stats white, the secondary stats (Critical Strike, Haste, Mastery,
+  Versatility, Leech, Avoidance, Speed) green. TauriShoot's percentages beside them are left out:
+  it gives Versatility as 0%. Relics have no stats on TauriShoot, so theirs
+  says "Relic" and nothing else.
 
 Changing the rules means bumping `RaidLogFileWriter.ItemTooltipsFormatVersion` (and the
 talents' version too when the rule is in `TauriShootText`). `--full` looks every tooltip up

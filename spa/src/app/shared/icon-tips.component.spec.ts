@@ -19,7 +19,7 @@ class HostComponent {
     [123986, { details: '40 yd range · 1 sec cast', description: 'Hurls a torrent of Chi energy.' }]
   ]);
   items: ReadonlyMap<number, IconTipText> = new Map([
-    [123986, { details: 'Trinket\n+1295 Haste', description: 'Equip: A swarm of carrion insects.' }]
+    [123986, { details: 'Trinket', stats: '+766 Intellect', secondaryStats: '+1295 Haste', description: 'Equip: A swarm of carrion insects.' }]
   ]);
 }
 
@@ -54,8 +54,11 @@ describe('IconTipsComponent', () => {
 
     hover(element.querySelector('.loot')!);
 
-    expect([text('.icon-tip b'), text('.icon-tip-details'), text('.icon-tip-description')])
-      .toEqual(['Swarming Plaguehive', 'Trinket\n+1295 Haste', 'Equip: A swarm of carrion insects.']);
+    expect([text('.icon-tip b'), text('.icon-tip-details'), text('.icon-tip-stats'), text('.icon-tip-secondary'), text('.icon-tip-description')])
+      .toEqual(['Swarming Plaguehive', 'Trinket', '+766 Intellect', '+1295 Haste', 'Equip: A swarm of carrion insects.']);
+
+    hover(element.querySelector('.talent')!);
+    expect([text('.icon-tip-stats'), text('.icon-tip-secondary')]).toEqual(['', '']);
   });
 
   it('clears them for an icon without a spell', async () => {

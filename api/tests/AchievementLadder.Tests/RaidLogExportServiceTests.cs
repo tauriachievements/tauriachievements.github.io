@@ -252,7 +252,7 @@ public sealed class RaidLogExportServiceTests
             item.Item
         );
         Assert.NotNull(item.Tooltip);
-        Assert.Equal((139236, 850), (item.Tooltip.ItemId, item.Tooltip.ItemLevel));
+        Assert.Equal(139236, item.Tooltip.ItemId);
         Assert.Equal(["+1149 Stamina"], item.Tooltip.Stats);
     }
 
@@ -1405,7 +1405,7 @@ public sealed class RaidLogExportServiceTests
             Assert.Empty(cached.Requests);
             Assert.Equal([139225, 139236], full.Requests.Order());
             Assert.Equal(
-                """{"version":1,"items":[[139225,850,["+10 Haste"],"Equip: Item 139225."],[139236,850,["+10 Haste"],"Equip: Item 139236."]]}""",
+                """{"version":1,"items":[[139225,["+10 Haste"],"Equip: Item 139225."],[139236,["+10 Haste"],"Equip: Item 139236."]]}""",
                 WithoutLineBreaks(outputDirectory, "item-tooltips.json")
             );
         }
@@ -2126,12 +2126,7 @@ public sealed class RaidLogExportServiceTests
                         new RaidItem(itemId, $"Item {itemId}", 4, "icon"),
                         itemId == withoutTooltip
                             ? null
-                            : new RaidItemTooltip(
-                                itemId,
-                                850,
-                                ["+10 Haste"],
-                                $"Equip: Item {itemId}."
-                            )
+                            : new RaidItemTooltip(itemId, ["+10 Haste"], $"Equip: Item {itemId}.")
                     )
             );
         }

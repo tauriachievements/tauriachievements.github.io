@@ -17,12 +17,12 @@ public class RaidItemTooltipParserTests
         """;
 
     [Fact]
-    public void Parse_KeepsTheItemLevelAndTheStats()
+    public void Parse_KeepsTheStats()
     {
         var tooltip = RaidItemTooltipParser.Parse(Gauntlets, 139225);
 
         Assert.NotNull(tooltip);
-        Assert.Equal((139225, 850), (tooltip.ItemId, tooltip.ItemLevel));
+        Assert.Equal(139225, tooltip.ItemId);
         Assert.Equal(
             ["427 Armor", "+1532 Stamina", "+1021 Strength or Intellect", "+884 Haste"],
             tooltip.Stats

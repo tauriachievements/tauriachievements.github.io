@@ -112,7 +112,7 @@ export interface RaidTalentTooltipsFile {
   spells: RaidTalentTooltipEntry[];
 }
 
-export type RaidItemTooltipEntry = [itemId: number, itemLevel: number, stats: string[], description: string];
+export type RaidItemTooltipEntry = [itemId: number, stats: string[], description: string];
 
 export interface RaidItemTooltipsFile {
   version: number;
@@ -262,6 +262,8 @@ export type RaidTalentTable = ReadonlyMap<number, ReadonlyArray<ReadonlyArray<Ra
 
 export interface RaidTooltipText {
   details: string;
+  stats?: string;
+  secondaryStats?: string;
   description: string;
 }
 

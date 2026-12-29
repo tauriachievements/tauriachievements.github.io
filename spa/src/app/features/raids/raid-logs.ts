@@ -40,6 +40,10 @@ export const RAID_TALENT_TOOLTIPS_PATH = `${RAID_LOGS_DATA_DIR}/talent-tooltips.
 
 export const RAID_ITEM_TOOLTIPS_PATH = `${RAID_LOGS_DATA_DIR}/item-tooltips.json`;
 
+const STAT_AMOUNT = /^\+?\d/;
+
+const SECONDARY_STAT = /^\+\d+ (?:Critical Strike|Haste|Mastery|Versatility|Leech|Avoidance|Speed)$/;
+
 export const RAID_GENDERS_PATH = 'assets/data/raid-genders.json';
 
 const BOSS_PORTRAITS: Readonly<Record<string, string>> = {
@@ -257,10 +261,15 @@ export function decodeTalentTooltips(file: RaidTalentTooltipsFile): RaidTalentTo
 }
 
 export function decodeItemTooltips(file: RaidItemTooltipsFile): RaidItemTooltips {
-  return new Map(file.items.map(([itemId, itemLevel, stats, description]) => {
+  return new Map(file.items.map(([itemId, stats, description]) => {
     const type = lootType(itemId);
-    const gear = type ? [`Item level ${itemLevel} (Normal)`, type.label] : [];
-    return [itemId, { details: [...gear, ...stats].join('\n'), description }];
+    const amounts = stats.filter(stat => STAT_AMOUNT.test(stat));
+    return [itemId, {
+      details: [...(type ? [type.label] : []), ...stats.filter(stat => !STAT_AMOUNT.test(stat))].join('\n'),
+      stats: amounts.filter(stat => !SECONDARY_STAT.test(stat)).join('\n'),
+      secondaryStats: amounts.filter(stat => SECONDARY_STAT.test(stat)).join('\n'),
+      description
+    }];
   }));
 }
 

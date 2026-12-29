@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text.RegularExpressions;
 
 namespace RaidLogExporter;
@@ -7,8 +6,7 @@ public static partial class RaidItemTooltipParser
 {
     public static RaidItemTooltip? Parse(string html, int itemId)
     {
-        var itemLevel = ItemLevel().Match(html);
-        if (!itemLevel.Success)
+        if (!html.Contains("Item Level ", StringComparison.Ordinal))
         {
             return null;
         }
@@ -27,7 +25,6 @@ public static partial class RaidItemTooltipParser
 
         return new RaidItemTooltip(
             itemId,
-            int.Parse(itemLevel.Groups[1].Value, CultureInfo.InvariantCulture),
             [.. stats],
             string.Join('\n', effects.Concat(flavour).Where(text => text.Length > 0))
         );
@@ -48,9 +45,6 @@ public static partial class RaidItemTooltipParser
             .ToList();
         return sentences.Count > 0 ? trigger + string.Join(' ', sentences) : "";
     }
-
-    [GeneratedRegex(@"Item Level (\d+)")]
-    private static partial Regex ItemLevel();
 
     [GeneratedRegex(@"<br\s*/?>|</?table[^>]*>|</td>|</th>", RegexOptions.IgnoreCase)]
     private static partial Regex LineEnd();

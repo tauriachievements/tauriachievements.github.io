@@ -119,9 +119,8 @@ public static class RaidLogFileReader
             "items",
             item => new RaidItemTooltip(
                 item[0].GetInt32(),
-                item[1].GetInt32(),
-                ReadStrings(item[2]),
-                item[3].GetString()!
+                ReadStrings(item[1]),
+                item[2].GetString()!
             ),
             tooltip => tooltip.ItemId
         );
