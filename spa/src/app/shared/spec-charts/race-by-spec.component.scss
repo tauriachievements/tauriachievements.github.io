@@ -83,7 +83,7 @@ $other-races: #3a3a3a;
 
 .top-share { margin-left: auto; color: $gold; font-weight: $weight-bold; font-variant-numeric: tabular-nums; }
 
-.nobody .spec-icon { opacity: .35; filter: grayscale(1); }
+.nobody .spec-icon[data-loaded] { opacity: .35; filter: grayscale(1); }
 
 .track {
   position: relative;

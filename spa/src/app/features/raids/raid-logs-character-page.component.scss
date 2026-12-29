@@ -36,6 +36,7 @@
   border-radius: 50%;
   background: $surface-page;
 
+  &:has(> img:not([data-loaded])) { background: none; }
   img { width: 42px; height: 42px; }
 }
 

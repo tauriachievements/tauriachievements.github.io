@@ -1,5 +1,6 @@
 @forward '../../shared/mythic-plus-shared';
 @use '../../shared/mythic-plus-shared' as *;
+@use '../../shared/skeleton' as *;
 
 $pickup-silver: #b9c3d0;
 $difficulty-heroic: #a335ee;
@@ -156,9 +157,9 @@ $difficulty-colors: (
     overflow: hidden;
     border: 1px solid #000;
     border-radius: $radius-control;
-    background: $surface-page;
 
     img { display: block; width: 100%; height: 100%; }
+    @include waiting-image;
   }
 
   a.icon:hover img { filter: brightness(1.25); }
