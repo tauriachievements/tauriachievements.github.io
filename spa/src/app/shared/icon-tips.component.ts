@@ -1,10 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, afterNextRender, inject, input, viewChild } from '@angular/core';
+import { tipPosition } from './icon-tips';
 
-const VIEWPORT_MARGIN = 8;
-const ANCHOR_GAP = 6;
-
-export interface IconTipSpell {
+export interface IconTipText {
   details: string;
   description: string;
 }
@@ -16,7 +14,8 @@ export interface IconTipSpell {
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class IconTipsComponent {
-  readonly spells = input<ReadonlyMap<number, IconTipSpell>>(new Map());
+  readonly spells = input<ReadonlyMap<number, IconTipText>>(new Map());
+  readonly items = input<ReadonlyMap<number, IconTipText>>(new Map());
   readonly instant = input(false);
 
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
@@ -53,7 +52,7 @@ export class IconTipsComponent {
     view?.cancelAnimationFrame(this.followFrame);
     this.followFrame = view?.requestAnimationFrame(() => {
       if (this.anchor) {
-        this.place(this.tip().nativeElement, this.anchor.getBoundingClientRect());
+        this.place(this.tip().nativeElement, this.anchor);
       }
     }) ?? 0;
   };
@@ -102,13 +101,13 @@ export class IconTipsComponent {
     }
 
     const tip = this.tip().nativeElement;
-    const spell = this.spells().get(Number(anchor.dataset['tipSpell']));
+    const text = this.spells().get(Number(anchor.dataset['tipSpell'])) ?? this.items().get(Number(anchor.dataset['tipItem']));
     this.name().nativeElement.textContent = anchor.dataset['tip'] ?? '';
     this.name().nativeElement.style.color = anchor.dataset['tipColor'] ?? '';
     this.note().nativeElement.textContent = anchor.dataset['tipNote'] ?? '';
-    this.details().nativeElement.textContent = spell?.details ?? '';
-    this.description().nativeElement.textContent = spell?.description ?? '';
-    this.place(tip, anchor.getBoundingClientRect());
+    this.details().nativeElement.textContent = text?.details ?? '';
+    this.description().nativeElement.textContent = text?.description ?? '';
+    this.place(tip, anchor);
     tip.classList.add('shown');
 
     if (!this.anchor) {
@@ -121,17 +120,13 @@ export class IconTipsComponent {
     this.shownByFocus = byFocus;
   }
 
-  private place(tip: HTMLElement, anchor: DOMRect): void {
-    const viewportWidth = this.document.documentElement.clientWidth;
-    const viewportHeight = this.document.defaultView?.innerHeight ?? 0;
-    const { width, height } = tip.getBoundingClientRect();
-
-    const below = anchor.bottom + ANCHOR_GAP;
-    const top = below + height + VIEWPORT_MARGIN > viewportHeight ? anchor.top - ANCHOR_GAP - height : below;
-    const centred = anchor.left + anchor.width / 2 - width / 2;
-    const left = Math.max(VIEWPORT_MARGIN, Math.min(centred, viewportWidth - width - VIEWPORT_MARGIN));
-
-    tip.style.top = `${Math.max(VIEWPORT_MARGIN, top)}px`;
+  private place(tip: HTMLElement, anchor: HTMLElement): void {
+    const viewport = {
+      width: this.document.documentElement.clientWidth,
+      height: this.document.defaultView?.innerHeight ?? 0
+    };
+    const { left, top } = tipPosition(tip.getBoundingClientRect(), anchor.getBoundingClientRect(), viewport, 'tipBeside' in anchor.dataset);
+    tip.style.top = `${top}px`;
     tip.style.left = `${left}px`;
   }
 }

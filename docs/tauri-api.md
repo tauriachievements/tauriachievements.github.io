@@ -236,7 +236,15 @@ The Legion database site. RaidLogExporter reads three of its endpoints, with no 
   If any class can't be read, the last `talents.json` and `talent-tooltips.json` stay. Code:
   `TauriShootTalentSource`. Checked 2026-10-15 against tauriprogress, which decodes the same
   raid logs: all 756 talents of the 36 specs matched.
-- `?item=<id>&xml`: an item's name, quality and icon. Code: `TauriShootItemSource`.
+- `?item=<id>&xml`: an item's name, quality, icon and tooltip, the tooltip as HTML in
+  `<htmlTooltip>`. Code: `TauriShootItemSource`, and `RaidItemTooltipParser` for the tooltip.
+  Observed 2026-12-29 over the 148 Emerald Nightmare items:
+  - It's always the item's base version. Bonus ids change nothing (`&bonus=1805`, tried on the
+    tooltip request below), so there is no Heroic or Mythic tooltip.
+  - Amounts that scale with item level come out as `0` on 16 of the 18 trinkets ("dealing 0
+    Nature damage"), and some intervals stay unresolved ("every ${10 sec1}.2 sec", "every 0.5.1
+    sec"). [data-pipeline.md](data-pipeline.md#item-tooltips) says how the exporter cleans them.
+  - A relic's tooltip has no relic type and no trait.
 - `ajax/ajax.php?spell=<id>&power2`: a spell's tooltip, the request TauriShoot's own
   `power.js` embed makes. It answers JavaScript,
   `$TauriPower.registerSpell(<id>, 0,{icon: '…',tooltip_enus: '…'}, "legion");`, with the

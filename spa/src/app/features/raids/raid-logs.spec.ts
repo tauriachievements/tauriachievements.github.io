@@ -6,6 +6,7 @@ import {
   decodeBossFile,
   decodeGenders,
   decodeIndex,
+  decodeItemTooltips,
   decodeTalentTooltips,
   decodeTalents,
   formerCharactersOf,
@@ -195,6 +196,24 @@ describe('decodeTalentTooltips', () => {
 
     expect(tooltips.get(123986)).toEqual({ details: '40 yd range · 1 sec cast · 30 sec cooldown', description: 'Hurls a torrent of Chi energy.' });
     expect(tooltips.get(202297)).toEqual({ details: '', description: '' });
+    expect(tooltips.get(1)).toBeUndefined();
+  });
+});
+
+describe('decodeItemTooltips', () => {
+  it("gives gear its Normal item level, type and stats, and anything else only what it needs", () => {
+    const tooltips = decodeItemTooltips({
+      version: 1,
+      items: [
+        [139321, 850, ['+1295 Haste'], 'Equip: A swarm of carrion insects.'],
+        [139249, 850, [], ''],
+        [139635, 110, ['Requires Inscription (800)'], 'Use: Teaches you how to craft a Vantus Rune: Ursoc.']
+      ]
+    });
+
+    expect(tooltips.get(139321)).toEqual({ details: 'Item level 850 (Normal)\nTrinket\n+1295 Haste', description: 'Equip: A swarm of carrion insects.' });
+    expect(tooltips.get(139249)).toEqual({ details: 'Item level 850 (Normal)\nRelic', description: '' });
+    expect(tooltips.get(139635)).toEqual({ details: 'Requires Inscription (800)', description: 'Use: Teaches you how to craft a Vantus Rune: Ursoc.' });
     expect(tooltips.get(1)).toBeUndefined();
   });
 });

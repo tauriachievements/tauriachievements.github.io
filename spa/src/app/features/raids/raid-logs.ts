@@ -7,6 +7,8 @@ import {
   RaidPerformerEntry,
   RaidLogsIndexFile,
   RaidTalentsFile,
+  RaidItemTooltips,
+  RaidItemTooltipsFile,
   RaidTalentTooltipsFile,
   RaidGendersFile,
   RaidBossFile,
@@ -28,12 +30,15 @@ import {
   RaidClearEntry,
   RaidFullClear
 } from './raid-logs.types';
+import { lootType } from './raid-loot-items';
 
 export const RAID_LOGS_DATA_DIR = 'raid-log-data';
 
 export const RAID_TALENTS_PATH = `${RAID_LOGS_DATA_DIR}/talents.json`;
 
 export const RAID_TALENT_TOOLTIPS_PATH = `${RAID_LOGS_DATA_DIR}/talent-tooltips.json`;
+
+export const RAID_ITEM_TOOLTIPS_PATH = `${RAID_LOGS_DATA_DIR}/item-tooltips.json`;
 
 export const RAID_GENDERS_PATH = 'assets/data/raid-genders.json';
 
@@ -249,6 +254,14 @@ export function decodeTalents(file: RaidTalentsFile): RaidTalentTable {
 
 export function decodeTalentTooltips(file: RaidTalentTooltipsFile): RaidTalentTooltips {
   return new Map(file.spells.map(([spellId, details, description]) => [spellId, { details: details.join(' · '), description }]));
+}
+
+export function decodeItemTooltips(file: RaidItemTooltipsFile): RaidItemTooltips {
+  return new Map(file.items.map(([itemId, itemLevel, stats, description]) => {
+    const type = lootType(itemId);
+    const gear = type ? [`Item level ${itemLevel} (Normal)`, type.label] : [];
+    return [itemId, { details: [...gear, ...stats].join('\n'), description }];
+  }));
 }
 
 export function memberTalents(member: Pick<RaidMember, 'spec' | 'talents'>, table: RaidTalentTable): Array<RaidTalent | undefined> {

@@ -73,3 +73,12 @@ public sealed record RaidScanChanges(
 );
 
 public sealed record RaidItem(int Id, string Name, int Quality, string Icon);
+
+public sealed record RaidItemTooltip(
+    int ItemId,
+    int ItemLevel,
+    IReadOnlyList<string> Stats,
+    string Description
+);
+
+public sealed record RaidItemDetails(RaidItem Item, RaidItemTooltip? Tooltip);

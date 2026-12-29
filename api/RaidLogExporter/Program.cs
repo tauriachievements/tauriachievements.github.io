@@ -90,6 +90,7 @@ internal static class Program
                 );
             }
 
+            PrintTooltips("Item tooltips", "items", result.ItemTooltips);
             Console.WriteLine(
                 result.TalentSpecCount > 0
                     ? $"Talents: {result.TalentSpecCount} specs"
@@ -97,16 +98,7 @@ internal static class Program
             );
             if (result.TalentTooltips is { } tooltips)
             {
-                Console.WriteLine(
-                    $"Talent tooltips: {tooltips.WrittenCount} of {tooltips.SpellCount} spells, "
-                        + $"{tooltips.LookedUpCount} looked up on TauriShoot"
-                );
-                if (tooltips.WrittenCount < tooltips.SpellCount)
-                {
-                    Console.Error.WriteLine(
-                        $"{tooltips.SpellCount - tooltips.WrittenCount} talent tooltips could not be read; they are looked up again next run."
-                    );
-                }
+                PrintTooltips("Talent tooltips", "spells", tooltips);
             }
             Console.WriteLine(
                 $"Traits: read for the {result.Traits.CharacterCount} characters of the new kills"
@@ -130,6 +122,20 @@ internal static class Program
         {
             Console.Error.WriteLine($"Raid log export failed: {ex.Message}");
             return 1;
+        }
+    }
+
+    private static void PrintTooltips(string label, string unit, RaidTooltipLookup lookup)
+    {
+        Console.WriteLine(
+            $"{label}: {lookup.WrittenCount} of {lookup.Count} {unit}, "
+                + $"{lookup.LookedUpCount} looked up on TauriShoot"
+        );
+        if (lookup.WrittenCount < lookup.Count)
+        {
+            Console.Error.WriteLine(
+                $"{lookup.Count - lookup.WrittenCount} {label.ToLowerInvariant()} could not be read; they are looked up again next run."
+            );
         }
     }
 

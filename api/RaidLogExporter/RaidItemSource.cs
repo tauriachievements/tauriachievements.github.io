@@ -5,7 +5,7 @@ namespace RaidLogExporter;
 
 public interface IRaidItemSource
 {
-    Task<RaidItem?> LoadAsync(int itemId, CancellationToken cancellationToken);
+    Task<RaidItemDetails?> LoadAsync(int itemId, CancellationToken cancellationToken);
 }
 
 public sealed class TauriShootItemSource : IRaidItemSource, IDisposable
@@ -13,7 +13,7 @@ public sealed class TauriShootItemSource : IRaidItemSource, IDisposable
     private const string BaseUrl = "https://legion-shoot.tauri.hu/";
     private readonly HttpClient _httpClient = new() { Timeout = TimeSpan.FromSeconds(30) };
 
-    public async Task<RaidItem?> LoadAsync(int itemId, CancellationToken cancellationToken)
+    public async Task<RaidItemDetails?> LoadAsync(int itemId, CancellationToken cancellationToken)
     {
         try
         {
@@ -33,7 +33,7 @@ public sealed class TauriShootItemSource : IRaidItemSource, IDisposable
         }
     }
 
-    public static RaidItem? ParseTooltipXml(string xml, int itemId)
+    public static RaidItemDetails? ParseTooltipXml(string xml, int itemId)
     {
         var item = XDocument.Parse(xml).Root?.Element("item");
         var name = item?.Element("name")?.Value.Trim();
@@ -48,7 +48,10 @@ public sealed class TauriShootItemSource : IRaidItemSource, IDisposable
         )
             ? Math.Clamp(parsedQuality, 0, 7)
             : 1;
-        return new RaidItem(itemId, name, quality, item.Element("icon")?.Value.Trim() ?? "");
+        return new RaidItemDetails(
+            new RaidItem(itemId, name, quality, item.Element("icon")?.Value.Trim() ?? ""),
+            RaidItemTooltipParser.Parse(item.Element("htmlTooltip")?.Value ?? "", itemId)
+        );
     }
 
     public void Dispose() => _httpClient.Dispose();

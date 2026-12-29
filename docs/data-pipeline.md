@@ -199,8 +199,10 @@ On top of that:
   `--full` refetches everything. A boss file with an older format version makes the next run
   re-read every log. A boss file it can't read, or one of a newer format, makes it start over
   as if there were no earlier export.
-- RaidLogExporter looks up each loot item's name once. An item TauriShoot can't give is left
-  out and looked up again next run; the page shows its id meanwhile.
+- RaidLogExporter looks up each loot item's name and tooltip once, in one request. An item
+  TauriShoot can't give is left out and looked up again next run; the page shows its id
+  meanwhile. So is an item whose tooltip `item-tooltips.json` lacks ([below](#item-tooltips)):
+  the page shows its name alone meanwhile.
 - RaidLogExporter looks up each talent's tooltip once and keeps it in `talent-tooltips.json`
   ([below](#talent-tooltips)). A run looks up only the spells the file lacks; `--full`, or a
   file of another `version`, looks them all up again (about 20 s). A tooltip TauriShoot can't
@@ -442,6 +444,7 @@ appearance, so a new kill is a few added lines in git.
 - `talents.json`: each spec's talent choices as `[specId, [[[spellId, name, icon], ...], ...]]`,
   tiers top to bottom and choices left to right (null where TauriShoot has none).
 - `talent-tooltips.json`: [below](#talent-tooltips).
+- `item-tooltips.json`: [below](#item-tooltips).
 
 A boss file's `players` table holds one row per realm, name and class. A name played by two
 classes over the season (a freed name taken by a new character) gets a row for each, and every
@@ -536,11 +539,36 @@ so a tooltip never shows a number it knows is wrong:
   a number, a stray minus, `1.5.1`, a four-digit percentage) is written as `""`. The tooltip
   then shows the talent's name and details only. On 2026-10-22 that was 140 of 603 spells.
 
-The rules are in `TauriShootSpellTooltipSource`. Changing them means bumping
+The rules are in `TauriShootSpellTooltipSource` (the details) and `TauriShootText` (the
+description, which item tooltips share). Changing them means bumping
 `RaidLogFileWriter.TalentTooltipsFormatVersion`, so the next run looks every tooltip up again
 with the new rules. The site decodes the file with `decodeTalentTooltips` (`raid-logs.ts`) and
 loads it through `RaidLogsDataService.talentTooltips()` once a page's kills are in, so it never
 holds up the page.
+
+## Item tooltips
+
+`raid-log-data/item-tooltips.json` holds a tooltip for every item the raid logs list, one per
+line: `{"version": 1, "items": [[itemId, itemLevel, [stat, ...], description], ...]}`, in item id
+order. RaidLogExporter reads them from the page it reads an item's name from
+(`RaidItemTooltipParser`):
+
+- The stats keep the armor, every "+N" line ("+1021 [Strength or Intellect]" loses its
+  brackets), "Requires Inscription (1)" and "Classes: Priest". Binding, durability, the level
+  and the sell price go.
+- The description is the item's Use and Equip effects, then its quote. It never shows a number
+  it knows is wrong. TauriShoot writes `0` for amounts that scale with item level, so the amount
+  goes and the sentence stays ("dealing 0 Nature damage" becomes "dealing Nature damage", "you
+  gain 0 Leech" becomes "you gain Leech"). A sentence that still holds an unresolved value is
+  left out, by the talents' rules. On 2026-12-29 that touched 16 of the 18 trinkets.
+- The item level and the stats are the Normal version's (850), because the logs don't say which
+  version dropped. The site writes "Item level 850 (Normal)", for gear only.
+- Relics have no stats on TauriShoot, so theirs is the item level and "Relic".
+
+Changing the rules means bumping `RaidLogFileWriter.ItemTooltipsFormatVersion` (and the
+talents' version too when the rule is in `TauriShootText`). `--full` looks every tooltip up
+again. The site decodes the file with `decodeItemTooltips` (`raid-logs.ts`) and loads it through
+`RaidLogsDataService.itemTooltips()` once the Loot Analytics page's drops are in.
 
 ## Arena ladder files
 

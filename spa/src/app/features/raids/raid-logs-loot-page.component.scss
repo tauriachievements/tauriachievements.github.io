@@ -19,6 +19,8 @@
 
 .raid-page { @include raid-page; }
 
+app-icon-tips { display: flex; min-width: 0; flex-direction: column; gap: $space-16; }
+
 .boss-picker { scroll-margin-top: calc(var(--update-bar-height) + 16px); }
 .type-slot { width: 200px; flex: none; }
 

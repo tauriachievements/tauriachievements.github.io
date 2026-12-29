@@ -389,6 +389,7 @@ public sealed class QuickUpdateTests
             "out",
             36,
             null,
+            new RaidTooltipLookup(0, 0, 0),
             newLogs,
             traits
         );

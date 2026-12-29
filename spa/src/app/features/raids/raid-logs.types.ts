@@ -112,6 +112,13 @@ export interface RaidTalentTooltipsFile {
   spells: RaidTalentTooltipEntry[];
 }
 
+export type RaidItemTooltipEntry = [itemId: number, itemLevel: number, stats: string[], description: string];
+
+export interface RaidItemTooltipsFile {
+  version: number;
+  items: RaidItemTooltipEntry[];
+}
+
 export type RaidBossLogEntry = [
   realm: string,
   logId: number,
@@ -253,12 +260,14 @@ export interface RaidTalent {
 
 export type RaidTalentTable = ReadonlyMap<number, ReadonlyArray<ReadonlyArray<RaidTalent | undefined>>>;
 
-export interface RaidTalentTooltip {
+export interface RaidTooltipText {
   details: string;
   description: string;
 }
 
-export type RaidTalentTooltips = ReadonlyMap<number, RaidTalentTooltip>;
+export type RaidTalentTooltips = ReadonlyMap<number, RaidTooltipText>;
+
+export type RaidItemTooltips = ReadonlyMap<number, RaidTooltipText>;
 
 export interface RaidKill {
   realm: string;

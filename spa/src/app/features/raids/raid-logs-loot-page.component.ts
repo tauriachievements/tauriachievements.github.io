@@ -9,12 +9,13 @@ import { raidLogLink } from '../../core/page-links';
 import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
+import { IconTipsComponent } from '../../shared/icon-tips.component';
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
 import { LoadStateComponent } from '../../shared/load-state.component';
 import { prefersReducedMotion } from '../../shared/motion/motion';
 import { RaidDifficultySwitchComponent } from './raid-difficulty-switch.component';
 import { RaidLogsDataService } from './raid-logs-data.service';
-import { RaidBoss, RaidDifficulty, RaidLogsIndex } from './raid-logs.types';
+import { RaidBoss, RaidDifficulty, RaidItemTooltips, RaidLogsIndex } from './raid-logs.types';
 import { bossesInKillOrder } from './raid-logs';
 import { ITEM_QUALITY_COLORS, iconSrcset, itemIconUrl, itemUrl } from './raid-display';
 import { formatShare, heatColor } from './raid-analytics';
@@ -43,7 +44,7 @@ const NO_LOOT: LootData = { encounters: [], drops: [] };
 
 @Component({
   selector: 'app-raid-logs-loot-page',
-  imports: [RouterLink, DecimalPipe, NgTemplateOutlet, DateLabelPipe, FilterDropdownComponent, LoadStateComponent, RaidDifficultySwitchComponent],
+  imports: [RouterLink, DecimalPipe, NgTemplateOutlet, DateLabelPipe, FilterDropdownComponent, IconTipsComponent, LoadStateComponent, RaidDifficultySwitchComponent],
   templateUrl: './raid-logs-loot-page.component.html',
   styleUrls: ['./raid-logs-loot-page.component.scss', './raid-logs-loot-page.component.phone.scss'],
   providers: [FilterDropdownCoordinatorService],
@@ -58,6 +59,7 @@ export class RaidLogsLootPageComponent {
 
   readonly index = signal<RaidLogsIndex | undefined>(undefined);
   readonly loot = signal<LootData>(NO_LOOT);
+  readonly itemTooltips = signal<RaidItemTooltips>(new Map());
   readonly isLoading = signal(true);
   readonly loadError = signal<string | undefined>(undefined);
   readonly lastEdited = computed(() => this.index()?.generatedAt);
@@ -154,6 +156,7 @@ export class RaidLogsLootPageComponent {
           this.index.set(index);
           this.loot.set(loot);
           this.isLoading.set(false);
+          this.loadItemTooltips();
         },
         error: error => {
           console.error('Failed to load the raid loot:', error);
@@ -203,6 +206,12 @@ export class RaidLogsLootPageComponent {
 
   itemNote(row: LootRow): string {
     return [row.type?.label, this.boss() ? undefined : row.bosses[0].shortName].filter(part => part !== undefined).join(' · ');
+  }
+
+  private loadItemTooltips(): void {
+    this.data.itemTooltips()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(tooltips => this.itemTooltips.set(tooltips));
   }
 
   private showFirst(): void {

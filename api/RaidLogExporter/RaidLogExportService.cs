@@ -11,11 +11,12 @@ public sealed record RaidLogExportResult(
     string OutputDirectory,
     int TalentSpecCount,
     RaidTooltipLookup? TalentTooltips,
+    RaidTooltipLookup ItemTooltips,
     IReadOnlyList<RaidLog> NewLogs,
     RaidTraitLookup Traits
 );
 
-public sealed record RaidTooltipLookup(int SpellCount, int WrittenCount, int LookedUpCount);
+public sealed record RaidTooltipLookup(int Count, int WrittenCount, int LookedUpCount);
 
 public sealed class RaidLogExportService(
     string outputDirectory,
@@ -120,8 +121,15 @@ public sealed class RaidLogExportService(
         );
         logs = [.. logs.Select(log => WithTraits(log, fetched, previous.Logs, traits))];
 
-        var items = await LoadItemsAsync(logs, previous.Items, cancellationToken);
-        var dataset = RaidLogDatasetBuilder.Build(logs, items, guildDirectory, invalidLogs);
+        var items = await LoadItemsAsync(
+            logs,
+            previous.Items,
+            options.Full
+                ? new Dictionary<int, RaidItemTooltip>()
+                : RaidLogFileReader.ReadItemTooltips(outputDirectory),
+            cancellationToken
+        );
+        var dataset = RaidLogDatasetBuilder.Build(logs, items.Items, guildDirectory, invalidLogs);
 
         var talents = await talentSource.LoadAsync(cancellationToken);
         (IReadOnlyList<RaidSpellTooltip> Tooltips, RaidTooltipLookup Lookup)? tooltips = talents
@@ -142,6 +150,7 @@ public sealed class RaidLogExportService(
             ScanChanges(previous, dataset),
             talents,
             tooltips?.Tooltips,
+            items.Tooltips,
             cancellationToken
         );
         return new RaidLogExportResult(
@@ -152,6 +161,7 @@ public sealed class RaidLogExportService(
             outputDirectory,
             talents?.Count ?? 0,
             tooltips?.Lookup,
+            items.Lookup,
             [.. dataset.Logs.Where(log => !previous.Logs.ContainsKey(log.Key))],
             traits.Lookup
         );
@@ -265,19 +275,23 @@ public sealed class RaidLogExportService(
         return added.Count > 0 ? new RaidScanChanges(previousGeneratedAt, added) : previous.Changes;
     }
 
-    private async Task<IReadOnlyDictionary<int, RaidItem>> LoadItemsAsync(
+    private async Task<(
+        IReadOnlyDictionary<int, RaidItem> Items,
+        IReadOnlyList<RaidItemTooltip> Tooltips,
+        RaidTooltipLookup Lookup
+    )> LoadItemsAsync(
         IReadOnlyList<RaidLog> logs,
         IReadOnlyDictionary<int, RaidItem> known,
+        IReadOnlyDictionary<int, RaidItemTooltip> knownTooltips,
         CancellationToken cancellationToken
     )
     {
         var items = new Dictionary<int, RaidItem>(known);
-        var missing = logs.SelectMany(log => log.Items)
-            .Distinct()
-            .Where(id => !items.ContainsKey(id))
-            .Order()
+        var itemIds = logs.SelectMany(log => log.Items).Distinct().Order().ToList();
+        var missing = itemIds
+            .Where(id => !known.ContainsKey(id) || !knownTooltips.ContainsKey(id))
             .ToList();
-        var loaded = new ConcurrentBag<RaidItem>();
+        var loaded = new ConcurrentDictionary<int, RaidItemDetails>();
 
         await Parallel.ForEachAsync(
             missing,
@@ -288,18 +302,28 @@ public sealed class RaidLogExportService(
             },
             async (id, token) =>
             {
-                if (await itemSource.LoadAsync(id, token) is { } item)
+                if (await itemSource.LoadAsync(id, token) is { } details)
                 {
-                    loaded.Add(item);
+                    loaded[id] = details;
                 }
             }
         );
 
-        foreach (var item in loaded)
+        foreach (var (id, details) in loaded)
         {
-            items[item.Id] = item;
+            items[id] = details.Item;
         }
 
-        return items;
+        var tooltips = itemIds
+            .Select(id =>
+                loaded.GetValueOrDefault(id)?.Tooltip ?? knownTooltips.GetValueOrDefault(id)
+            )
+            .OfType<RaidItemTooltip>()
+            .ToList();
+        return (
+            items,
+            tooltips,
+            new RaidTooltipLookup(itemIds.Count, tooltips.Count, missing.Count)
+        );
     }
 }

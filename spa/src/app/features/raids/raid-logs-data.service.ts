@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Observable, catchError, forkJoin, map, of, switchMap } from 'rxjs';
 import {
   RAID_GENDERS_PATH,
+  RAID_ITEM_TOOLTIPS_PATH,
   RAID_LOGS_DATA_DIR,
   RAID_TALENTS_PATH,
   RAID_TALENT_TOOLTIPS_PATH,
@@ -9,6 +10,7 @@ import {
   decodeBossFile,
   decodeGenders,
   decodeIndex,
+  decodeItemTooltips,
   decodeTalentTooltips,
   decodeTalents
 } from './raid-logs';
@@ -17,6 +19,8 @@ import {
   RaidBossFile,
   RaidDifficulty,
   RaidGendersFile,
+  RaidItemTooltips,
+  RaidItemTooltipsFile,
   RaidKill,
   RaidKillDetails,
   RaidLogsIndex,
@@ -110,6 +114,16 @@ export class RaidLogsDataService {
       catchError((error: unknown) => {
         console.warn('Could not load the talent tooltips; talents show their names only.', error);
         return of(new Map() as RaidTalentTooltips);
+      })
+    ));
+  }
+
+  itemTooltips(): Observable<RaidItemTooltips> {
+    return this.cache.get('itemTooltips', () => this.dataFiles.fetchJson<RaidItemTooltipsFile>(RAID_ITEM_TOOLTIPS_PATH).pipe(
+      map(decodeItemTooltips),
+      catchError((error: unknown) => {
+        console.warn('Could not load the item tooltips; items show their names only.', error);
+        return of(new Map() as RaidItemTooltips);
       })
     ));
   }

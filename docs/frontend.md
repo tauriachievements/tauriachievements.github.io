@@ -486,7 +486,7 @@ decision (ask first).
 | `app-mobile-filter-toggle` | folds a page's filters behind one button on phones |
 | `injectCompactViewport()` (`compact-viewport.ts`) | a signal that's true on phone-sized screens (`(max-width: 640px)`, or a wider query you pass) |
 | `appTapTooltip` | makes a hover tooltip open on tap on touch screens |
-| `app-icon-tips` | one fixed tooltip for every talent or trinket icon inside it ([below](#app-icon-tips)) |
+| `app-icon-tips` | one fixed tooltip for every talent, trinket or item inside it ([below](#app-icon-tips)) |
 | `app-raid-difficulty-switch` | the Raids pages' difficulty switch |
 | `app-raid-kill-week` | one raid week of a kill history: its heading (This week / Last week and the dates), its kills and bosses, the fastest full clear linked to its log, and the page's own rows for the week inside it. `@for (week of history().weeks; track week.start) { <app-raid-kill-week [week]="week" [bossCount]="bossCount()">…rows…</app-raid-kill-week> }`, then an `app-pager` on `history().page` and `history().pages`, where `history` is `killWeekPage(killWeeks(rows, row => kill, clears), page, now)` (`raid-kill-weeks.ts`). The page keeps its own row layout: the guild page's kill history lists cards, the character page's a table per week |
 | `app-guild-badge` + `guildBadge` (`guild-badge.ts`) | a guild's own little animated badge: deeznuts' hanging nuts, Punishers' skull, Outlaws' hooded rogue, Endless' silver infinity logo, Miracle's green demon head, The Echoes' brushed white E. The first three are drawn as SVG; a badge made from a guild's own logo keeps the image, and any copies of it the badge animates, in `assets/guild-badges/` and shows them with SVG `<image>`s. `@if (guildBadge(guild); as badge) { <app-guild-badge [badge]="badge" /> }`, with `size="heading"` beside a page heading. `guildBadge` takes a guild's name and realm and returns the badge, or `null`. `GUILD_BADGES` lists which guild gets which; a new badge is a new `@case` in the component's template, and every page that shows badges picks it up. Where they show and how they move: [motion-and-rendering.md](motion-and-rendering.md) |
@@ -537,7 +537,11 @@ decision (ask first).
   - a `data-tip-note` line;
   - for a talent, the element's `data-tip-spell` looked up in the `[spells]` input: its details
     line and description, from `talent-tooltips.json`
-    ([data-pipeline.md](data-pipeline.md#talent-tooltips)).
+    ([data-pipeline.md](data-pipeline.md#talent-tooltips));
+  - for an item, its `data-tip-item` looked up in the `[items]` input the same way, from
+    `item-tooltips.json` ([data-pipeline.md](data-pipeline.md#item-tooltips)). Loot Analytics
+    describes every item it names this way: in the tables, the drop chance grid and What stands
+    out.
 - Every talent icon on the Raids pages carries `data-tip-spell` (`app-raid-talent-icons` sets
   it on its icons). A page passes its
   `talentTooltips()` signal to `[spells]`; until the file loads, tooltips show the name only.
@@ -547,6 +551,9 @@ decision (ask first).
   browser shows only after a delay.
 - One element serves every icon, so a table of 25 rows doesn't carry hundreds of hidden
   tooltips.
+- It opens under its icon, or over it when there is no room. An element with `data-tip-beside`
+  gets it to the right instead when it fits there: a name in a list, so the names under it stay
+  readable. `tipPosition` (`icon-tips.ts`) works the place out.
 - The tooltip is fixed to the viewport, at z-index 2001 over the header, because the tables it
   sits in scroll sideways and would clip it.
 - Touch screens get no tooltip: the icons link to TauriShoot, which describes them in full.

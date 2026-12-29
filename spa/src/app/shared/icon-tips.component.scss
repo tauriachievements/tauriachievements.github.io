@@ -32,7 +32,8 @@
   &:empty { display: none; }
 }
 
-.icon-tip-note { white-space: pre-line; }
+.icon-tip-note,
+.icon-tip-details { white-space: pre-line; }
 
 .icon-tip-description {
   margin-top: $space-4;

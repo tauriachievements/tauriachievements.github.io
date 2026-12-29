@@ -5,7 +5,7 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { Observable, of, throwError } from 'rxjs';
 import { describe, expect, it } from 'vitest';
-import { RaidLogsIndexFile, RaidLootDropEntry, RaidLootFile } from './raid-logs.types';
+import { RaidItemTooltipsFile, RaidLogsIndexFile, RaidLootDropEntry, RaidLootFile } from './raid-logs.types';
 import { RaidLogsLootPageComponent } from './raid-logs-loot-page.component';
 import { indexFile } from './raid-logs.fixture';
 import { DataFileService } from '../../core/data-file.service';
@@ -47,14 +47,26 @@ const lootFile: RaidLootFile = {
   ]
 };
 
+const tooltipsFile: RaidItemTooltipsFile = {
+  version: 1,
+  items: [
+    [RING, 850, ['+1149 Stamina'], ''],
+    [BOOTS, 850, ['159 Armor'], ''],
+    [HISTORY, 110, [], 'Use: Grants 75 Artifact Power to your currently equipped Artifact.']
+  ]
+};
+
 const emptyFile: RaidLootFile = { version: 1, bosses: [], difficulties: [], encounters: [], drops: [] };
 
 class FakeDataFiles {
-  constructor(private readonly loot: RaidLootFile | null) {}
+  constructor(private readonly loot: RaidLootFile | null, private readonly tooltips: RaidItemTooltipsFile | null) {}
 
   fetchJson<T>(path: string): Observable<T> {
     if (path === 'raid-log-data/index.json') {
       return of(raidIndex as T);
+    }
+    if (path === 'raid-log-data/item-tooltips.json' && this.tooltips) {
+      return of(this.tooltips as T);
     }
     return path === 'assets/data/raid-loot.snapshot.json' && this.loot
       ? of(this.loot as T)
@@ -64,12 +76,12 @@ class FakeDataFiles {
   refresh(): void {}
 }
 
-async function open(url: string, loot: RaidLootFile | null = lootFile) {
+async function open(url: string, loot: RaidLootFile | null = lootFile, tooltips: RaidItemTooltipsFile | null = tooltipsFile) {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([{ path: 'raid-logs/loot', component: RaidLogsLootPageComponent }]),
       provideLocationMocks(),
-      { provide: DataFileService, useValue: new FakeDataFiles(loot) }
+      { provide: DataFileService, useValue: new FakeDataFiles(loot, tooltips) }
     ]
   });
   const harness = await RouterTestingHarness.create();
@@ -84,6 +96,19 @@ function text(element: Element | null | undefined): string {
 
 function texts(element: Element, selector: string): string[] {
   return [...element.querySelectorAll(selector)].map(text);
+}
+
+async function hover(harness: RouterTestingHarness, target: Element): Promise<string[]> {
+  await harness.fixture.whenStable();
+  const event = new MouseEvent('pointerover', { bubbles: true });
+  Object.defineProperty(event, 'pointerType', { value: 'mouse' });
+  target.dispatchEvent(event);
+  const tip = (harness.routeNativeElement as HTMLElement).querySelector('.icon-tip.shown');
+  return tip ? ['b', '.icon-tip-details', '.icon-tip-description'].map(part => tip.querySelector(part)!.textContent) : [];
+}
+
+function named(element: Element, selector: string, name: string): Element {
+  return [...element.querySelectorAll(selector)].find(entry => text(entry).includes(name))!;
 }
 
 function button(element: Element, selector: string, label: string): HTMLButtonElement {
@@ -102,6 +127,27 @@ describe('RaidLogsLootPageComponent', () => {
       ['Nythendra', '110', '55', '0.5', 'Tunnel Trudger Footguards', 'Grubby Silver Ring'],
       ["Il'gynoth", '40', '10', '0.3', 'Bioluminescent Mushroom', 'Bioluminescent Mushroom']
     ]);
+  });
+
+  it('describes an item in a tooltip wherever it is named', async () => {
+    const { harness, element } = await open('/raid-logs/loot?boss=nythendra');
+    const ring = ['Grubby Silver Ring', 'Item level 850 (Normal)\nRing\n+1149 Stamina', ''];
+
+    expect(await hover(harness, named(element, '.gear-table .item', 'Grubby Silver Ring'))).toEqual(ring);
+    expect(await hover(harness, named(element, '.chance-grid .heat-name > span', 'Grubby Silver Ring'))).toEqual(ring);
+    expect(await hover(harness, named(element, '.insight', 'Most dropped')))
+      .toEqual(['Tunnel Trudger Footguards', 'Item level 850 (Normal)\nFeet · Leather\n159 Armor', '']);
+  });
+
+  it('describes the other drops too, and shows the name alone when there are no tooltips', async () => {
+    const withTooltips = await open('/raid-logs/loot');
+    expect(await hover(withTooltips.harness, withTooltips.element.querySelector('.other-table .item')!))
+      .toEqual(['Brief History of the Aeons', '', 'Use: Grants 75 Artifact Power to your currently equipped Artifact.']);
+
+    TestBed.resetTestingModule();
+    const without = await open('/raid-logs/loot', lootFile, null);
+    expect(await hover(without.harness, named(without.element, '.gear-table .item', 'Grubby Silver Ring')))
+      .toEqual(['Grubby Silver Ring', '', '']);
   });
 
   it('shows one boss on one difficulty from the URL, with each item\'s chance and odds', async () => {
