@@ -1,4 +1,4 @@
-import { DecimalPipe } from '@angular/common';
+import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -34,6 +34,7 @@ import {
   RaidTalentTooltips
 } from './raid-logs.types';
 import { characterKey, memberTalents } from './raid-logs';
+import { RankedMember, memberCounts, overhealingShare, rankMembers } from './raid-log-members';
 import { RaidTalentIconsComponent } from './raid-talent-icons.component';
 import { RaidTrinketIconsComponent } from './raid-trinket-icons.component';
 import { GuildBadgeComponent } from '../../shared/guild-badge.component';
@@ -56,12 +57,9 @@ const METRICS: ReadonlyArray<{ id: LogMetric; label: string }> = [
 
 const ROLE_ORDER: ReadonlyArray<Role> = ['tank', 'healer', 'dps'];
 
-interface MemberRow {
-  member: RaidMember;
-  amount: number;
+interface MemberRow extends RankedMember {
   perSecond: number;
-  share: number;
-  bar: number;
+  overhealing?: number;
   talents: Array<RaidTalent | undefined>;
 }
 
@@ -79,7 +77,7 @@ interface SummaryTile {
 
 @Component({
   selector: 'app-raid-log-page',
-  imports: [RouterLink, GlideDirective, RevealDirective, IconTipsComponent, RaidTalentIconsComponent, RaidTrinketIconsComponent, GuildBadgeComponent, DateLabelPipe, DecimalPipe, LoadStateComponent],
+  imports: [RouterLink, GlideDirective, RevealDirective, IconTipsComponent, RaidTalentIconsComponent, RaidTrinketIconsComponent, GuildBadgeComponent, DateLabelPipe, DecimalPipe, NgTemplateOutlet, LoadStateComponent],
   templateUrl: './raid-log-page.component.html',
   styleUrl: './raid-log-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -121,20 +119,20 @@ export class RaidLogPageComponent {
     const metric = this.metric();
     const talents = this.talentTable();
     const seconds = kill.fightMs / 1000;
-    const amounts = kill.members.map(member => ({ member, amount: amountOf(member, metric) }));
-    const total = amounts.reduce((sum, entry) => sum + entry.amount, 0);
-    const top = Math.max(1, ...amounts.map(entry => entry.amount));
-    return amounts
-      .sort((a, b) => b.amount - a.amount || a.member.character.name.localeCompare(b.member.character.name))
-      .map(({ member, amount }) => ({
-        member,
-        amount,
-        perSecond: seconds > 0 ? amount / seconds : 0,
-        share: total > 0 ? (amount / total) * 100 : 0,
-        bar: (amount / top) * 100,
-        talents: memberTalents(member, talents)
-      }));
+    return rankMembers(kill.members, member => amountOf(member, metric)).map(row => ({
+      ...row,
+      perSecond: seconds > 0 ? row.amount / seconds : 0,
+      overhealing: overhealingShare(row.member),
+      talents: memberTalents(row.member, talents)
+    }));
   });
+
+  readonly counts = computed(() => memberCounts(this.kill()?.members ?? []));
+  readonly countsTitle = computed(() => {
+    const [first, ...others] = this.counts().map(count => count.label);
+    return [first, ...others.map(label => label.toLowerCase())].join(' and ');
+  });
+  readonly countsTotal = computed(() => this.counts().map(count => count.total).join(' · '));
 
   readonly composition = computed(() => {
     const members = this.kill()?.members ?? [];
