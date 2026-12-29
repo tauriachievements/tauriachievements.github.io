@@ -104,7 +104,11 @@ export const TESTIMONIALS: readonly Testimonial[] = [
     names: [{ name: 'Ratillas', classId: 4, realm: 'evermoon' }],
     from: 'ingame'
   },
-  { quote: 'absolutely amazing work', names: [{ name: 'Bragorn', classId: 1, realm: 'evermoon' }], from: 'stoat' },
+  {
+    quote: 'Absolutely amazing work. you are making server better they should pay you something 😄 mounts etc at least',
+    names: [{ name: 'Bragorn', classId: 1, realm: 'evermoon' }],
+    from: 'stoat'
+  },
   { quote: 'ridiculously good work', names: [{ name: 'hecker' }], from: 'stoat' },
   { quote: 'Ty Xyhop, god\'s work', names: [{ name: 'Tomir' }], from: 'stoat' },
   { quote: 'ngl Xyhop, this website you did is sick af', names: [{ name: 'Hutas' }], from: 'stoat' },
