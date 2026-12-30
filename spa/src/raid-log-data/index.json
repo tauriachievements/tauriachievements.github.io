@@ -1,7 +1,7 @@
-{"version":4,"generatedAt":"2026-12-30T15:45:01Z","previousGeneratedAt":"2026-12-30T11:02:01Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
+{"version":4,"generatedAt":"2026-12-30T17:02:03Z","previousGeneratedAt":"2026-12-30T15:45:01Z","raid":{"id":1520,"slug":"emerald-nightmare","name":"The Emerald Nightmare"},"difficulties":[
 {"id":17,"slug":"lfr","name":"Looking For Raid","shortName":"LFR","kills":0},
-{"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":7558},
-{"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":10374},
+{"id":14,"slug":"normal","name":"Normal","shortName":"N","kills":7559},
+{"id":15,"slug":"heroic","name":"Heroic","shortName":"HC","kills":10375},
 {"id":16,"slug":"mythic","name":"Mythic","shortName":"M","kills":1977}],"bosses":[
 {"id":1853,"slug":"nythendra","name":"Nythendra"},
 {"id":1873,"slug":"ilgynoth","name":"Il'gynoth, The Heart of Corruption"},
@@ -20122,14 +20122,11 @@
 ["Tauri",2245660,2,14,1798631995,202243,-1,0,1,0,9],
 ["Tauri",2245717,1,14,1798632431,187928,-1,0,0,0,10],
 ["Tauri",2245786,5,14,1798632939,198905,-1,0,0,0,10],
-["Tauri",2245872,6,14,1798633511,277151,-1,0,0,1,10]],"newLogs":[
-["Tauri",2245428],
-["Tauri",2245495],
-["Tauri",2245542],
-["Tauri",2245660],
-["Tauri",2245717],
-["Tauri",2245786],
-["Tauri",2245872]],"invalidLogs":[
+["Tauri",2245872,6,14,1798633511,277151,-1,0,0,1,10],
+["Tauri",2248434,0,14,1798647672,153852,1,1,0,2,20],
+["Tauri",2248610,0,15,1798648521,173222,-1,0,0,3,30]],"newLogs":[
+["Tauri",2248434],
+["Tauri",2248610]],"invalidLogs":[
 ["Tauri",1565371,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684227,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
 ["Tauri",1684463,"Invalid log. Reason: Warlock Enslave Demon on Taintheart Tormenter"],
