@@ -55,7 +55,7 @@
             <p class="record-date">
               <time [attr.datetime]="run.completedAt">{{ run.completedAt | dateLabel:'day' }}</time> · {{ record.heldFor }}
             </p>
-            <app-mythic-plus-run-group class="group" [roster]="run.roster" />
+            <ng-container *ngTemplateOutlet="group; context: { $implicit: run }"></ng-container>
             <button
               type="button"
               class="details-toggle"
@@ -120,7 +120,7 @@
                 {{ first.run.clearClock }}
                 <span class="timer-of">of {{ first.run.timerClock }}</span>
               </span>
-              <app-mythic-plus-run-group class="group" [roster]="first.run.roster" />
+              <ng-container *ngTemplateOutlet="group; context: { $implicit: first.run }"></ng-container>
               <button
                 type="button"
                 class="row-toggle"
@@ -234,6 +234,22 @@
 }
 </main>
 
+<ng-template #group let-run>
+  <ul class="group" aria-label="Group">
+    @for (member of run.roster; track `${member.name}-${member.realm}`) {
+      <li>
+        <img [src]="member.classIcon" alt="" />
+        <a
+          [routerLink]="member.profileLink"
+          [style.color]="member.color"
+          [title]="member.spec + ' ' + member.className"
+          [attr.aria-label]="member.name + ', ' + member.spec + ' ' + member.className"
+          (click)="$event.stopPropagation()">{{ member.name }}</a>
+      </li>
+    }
+  </ul>
+</ng-template>
+
 <ng-template #attempt let-bounty>
   @if (bounty.closest; as run) {
     <p class="bounty-closest">
@@ -244,7 +260,7 @@
   <p class="bounty-attempts">
     {{ bounty.attempts | number }} {{ bounty.attempts === 1 ? 'attempt' : 'attempts' }} at +{{ bounty.level }} or higher
   </p>
-  <app-mythic-plus-run-group class="group" [roster]="run.roster" />
+  <ng-container *ngTemplateOutlet="group; context: { $implicit: run }"></ng-container>
 } @else {
   <p class="bounty-closest none">No attempts yet</p>
 }
@@ -256,7 +272,7 @@
       +{{ run.keyLevel }}@if (!bounty.dungeon) { {{ run.dungeon.shortName }}}
     claimed on <time [attr.datetime]="run.completedAt">{{ run.completedAt | dateLabel:'day' }}</time> by
   </p>
-  <app-mythic-plus-run-group class="group" [roster]="run.roster" />
+  <ng-container *ngTemplateOutlet="group; context: { $implicit: run }"></ng-container>
 </div>
 }
 </ng-template>

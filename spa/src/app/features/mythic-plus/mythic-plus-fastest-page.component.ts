@@ -1,12 +1,17 @@
+import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MythicPlusDungeon, MythicPlusIndex, MythicPlusRun, exportedAt, formatKeyLevel, seasonScoreColors } from './mythic-plus';
 import { fastestByLevel } from './mythic-plus-fastest';
 import { MythicPlusDataService, mythicPlusLoadError } from './mythic-plus-data.service';
-import { MythicPlusRunGroupComponent } from './mythic-plus-run-group.component';
+import { MythicPlusAffixIconsComponent } from './mythic-plus-affix-icons.component';
+import { MythicPlusMemberLinksComponent } from './mythic-plus-member-links.component';
+import { MythicPlusRoleIconComponent } from './mythic-plus-role-icon.component';
+import { injectRunAge } from './mythic-plus-run-age';
 import { MythicPlusTimerBarComponent } from './mythic-plus-timer-bar.component';
 import { RunView, toRunView } from './mythic-plus-views';
 import { seasonName } from './mythic-plus-seasons';
+import { injectCompactViewport } from '../../shared/compact-viewport';
 import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
@@ -14,6 +19,8 @@ import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-d
 import { LoadStateComponent } from '../../shared/load-state.component';
 import { injectQueryParamMap, injectReplaceUrl, parseInteger } from '../../core/url-state';
 import { setPageHeader } from '../../core/page-header';
+
+const FASTEST_CARDS_QUERY = '(max-width: 1199px)';
 
 interface ClearRow {
   dungeon: MythicPlusDungeon;
@@ -28,7 +35,17 @@ interface LevelSection {
 
 @Component({
   selector: 'app-mythic-plus-fastest-page',
-  imports: [DateLabelPipe, FilterDropdownComponent, LoadStateComponent, MythicPlusRunGroupComponent, MythicPlusTimerBarComponent],
+  imports: [
+    DateLabelPipe,
+    DecimalPipe,
+    FilterDropdownComponent,
+    LoadStateComponent,
+    MythicPlusAffixIconsComponent,
+    MythicPlusMemberLinksComponent,
+    MythicPlusRoleIconComponent,
+    MythicPlusTimerBarComponent,
+    NgTemplateOutlet
+  ],
   templateUrl: './mythic-plus-fastest-page.component.html',
   styleUrl: './mythic-plus-fastest-page.component.scss',
   providers: [FilterDropdownCoordinatorService],
@@ -38,6 +55,9 @@ export class MythicPlusFastestPageComponent implements OnInit {
   private readonly mythicPlusData = inject(MythicPlusDataService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly replaceUrl = injectReplaceUrl();
+
+  readonly cards = injectCompactViewport(FASTEST_CARDS_QUERY);
+  readonly completedAgo = injectRunAge();
 
   readonly index = signal<MythicPlusIndex | undefined>(undefined);
   readonly seasonLabel = computed(() => seasonName(this.index()?.season));

@@ -57,6 +57,29 @@ $shine: #fff3c2;
 .timer-of { color: $text-muted; font-size: $size-md; }
 .timer-delta { color: $good; font-size: $size-md; font-weight: $weight-bold; }
 
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: $size-md;
+
+  li { display: inline-flex; min-width: 0; align-items: center; gap: 5px; }
+  img { width: 16px; height: 16px; flex: none; border-radius: $radius-control; }
+
+  a {
+    min-width: 0;
+    padding: 3px 0;
+    font-weight: $weight-bold;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+
+    &:hover, &:focus-visible { text-decoration: underline; }
+  }
+}
+
 .record-grid {
   display: grid;
   grid-auto-flow: row dense;

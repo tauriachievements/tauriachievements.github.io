@@ -478,9 +478,13 @@ level first.
 - **Levels:** every level somebody has finished, so the list grows by itself when a higher key falls.
 - **Dungeons:** all of the season's under each level, in the season's order, with the ones nobody
   has finished at that level last.
+- **Columns:** affixes, tank, healer, DPS, score and completed, as on the leaderboard's runs list:
+  the score is the run's halved points ([above](#mythic)), with the full run score on hover. Below
+  1200 px, where the table doesn't fit, each dungeon is a card with the same values.
 - **Timer bar** (`app-mythic-plus-timer-bar`, also in a run's details): the share of the timer used,
   full once it ran out, with marks at the +3 and +2 cutoffs.
-- **Tests:** `mythic-plus-fastest.spec.ts`, `mythic-plus-fastest-page.component.spec.ts`.
+- **Tests:** `mythic-plus-fastest.spec.ts`, `mythic-plus-fastest-page.component.spec.ts`,
+  `mythic-plus-run-age.spec.ts`.
 
 ## Invalid Mythic+ runs
 

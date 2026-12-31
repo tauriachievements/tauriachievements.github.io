@@ -1,0 +1,18 @@
+@use '../../shared/mythic-plus-shared' as *;
+
+:host {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  place-items: center;
+  border: 1px solid $hairline;
+  border-radius: 50%;
+  background: $surface-page;
+}
+
+:host(.tank) { color: $role-tank; }
+:host(.healer) { color: $role-healer; }
+:host(.dps) { color: $role-dps; }
+
+svg { width: 12px; height: 12px; fill: currentColor; }

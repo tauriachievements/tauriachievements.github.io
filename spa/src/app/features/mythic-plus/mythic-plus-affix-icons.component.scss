@@ -1,0 +1,23 @@
+@use '../../shared/mythic-plus-shared' as *;
+
+:host { display: contents; }
+
+.affix {
+  position: relative;
+  display: inline-block;
+  margin: 0 3px;
+  vertical-align: middle;
+
+  &:first-child { margin-left: 0; }
+
+  @media (hover: hover) {
+    &:hover .affix-tooltip { opacity: 1; visibility: visible; }
+  }
+}
+
+.affix-icon { @include affix-icon; }
+
+.affix-tooltip {
+  @include name-tooltip;
+  padding-left: $space-8;
+}

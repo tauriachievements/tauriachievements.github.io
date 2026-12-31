@@ -16,9 +16,9 @@ const index: MythicPlusIndex = {
     { id: 'nl', challengeId: 206, shortName: 'NL', name: "Neltharion's Lair", timerSeconds: 1980, icon: 'nl.png', runCount: 3, bestScore: 190 },
     { id: 'mos', challengeId: 208, shortName: 'MOS', name: 'Maw of Souls', timerSeconds: 1440, icon: 'mos.png', runCount: 3, bestScore: 180 }
   ],
-  affixes: [],
-  specs: [{ class: 10, name: 'Windwalker', role: 'dps' }, { class: 6, name: 'Blood', role: 'tank' }],
-  players: [['Progtrix', 'Evermoon', '', 10, 10, 1], ['Tank', 'Tauri', '', 6, 1, 0]]
+  affixes: [{ id: 10, name: 'Fortified', level: 10, icon: 'fortified.png', description: '' }, { id: 7, name: 'Bolstering', level: 4, icon: 'bolstering.png', description: '' }],
+  specs: [{ class: 10, name: 'Windwalker', role: 'dps' }, { class: 6, name: 'Blood', role: 'tank' }, { class: 5, name: 'Holy', role: 'healer' }],
+  players: [['Progtrix', 'Evermoon', '', 10, 10, 1], ['Tank', 'Tauri', '', 6, 1, 0], ['Healer', 'WoD', '', 5, 1, 0]]
 };
 
 const completedAt = Date.parse('2026-10-05T12:00:00Z') / 1000;
@@ -29,7 +29,7 @@ const runs: Record<string, MythicPlusRunEntry[]> = {
     [22, 1000000, completedAt, 220, [], [[0, 0]], 'Too fast']
   ],
   mos: [
-    [18, 1500000, completedAt, 175, [], [[0, 0], [1, 1]]],
+    [18, 1500000, completedAt, 175, [10, 7], [[0, 0], [1, 1], [2, 2]]],
     [17, 720000, completedAt, 176, [], [[1, 1]]]
   ]
 };
@@ -74,10 +74,16 @@ const trigger = (element: HTMLElement) => element.querySelector<HTMLButtonElemen
 
 describe('MythicPlusFastestPageComponent', () => {
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-08T13:00:00Z'));
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
   });
 
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
 
   it('lists every level from the highest key down, each with all the dungeons', async () => {
     const { element } = await open('/mythic-plus/fastest');
@@ -100,11 +106,34 @@ describe('MythicPlusFastestPageComponent', () => {
     expect(fills[2].style.width).toBe('50%');
   });
 
-  it('links the group to their Mythic+ pages', async () => {
+  it('shows the affixes, tank, healer, DPS, score and age of a clear under their headers', async () => {
     const { element } = await open('/mythic-plus/fastest?level=18');
+    const row = element.querySelector('.clear')!;
+    const links = (column: string) => [...row.querySelectorAll(`${column} a`)].map(link => link.getAttribute('href'));
 
-    expect([...element.querySelectorAll('.clear-group a')].map(link => link.getAttribute('href')))
-      .toEqual(['/tank-tauri/mythic-plus', '/progtrix-evermoon/mythic-plus']);
+    expect(texts(element, 'thead th')).toEqual(['Dungeon', 'Timer', 'Affixes', 'Tank', 'Healer', 'DPS', 'Score', 'Completed']);
+    expect([...row.querySelectorAll<HTMLImageElement>('.col-affixes img')].map(image => image.alt)).toEqual(['Bolstering', 'Fortified']);
+    expect(links('.col-tank')).toEqual(['/tank-tauri/mythic-plus']);
+    expect(links('.col-healer')).toEqual(['/healer-wod/mythic-plus']);
+    expect(links('.col-dps')).toEqual(['/progtrix-evermoon/mythic-plus']);
+    expect(texts(row, '.col-score')).toEqual(['87.5']);
+    expect(texts(row, '.col-completed')).toEqual(['3 d ago']);
+  });
+
+  it('shows the same on cards where the table does not fit', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: () => undefined, removeEventListener: () => undefined }));
+    const { element } = await open('/mythic-plus/fastest?level=18');
+    const card = element.querySelector('.clear')!;
+
+    expect(element.querySelector('table')).toBeNull();
+    expect(texts(card, '.clear-dungeon')).toEqual(['Maw of Souls']);
+    expect(texts(card, '.card-score')).toEqual(['Score 87.5']);
+    expect(texts(card, '.card-completed')).toEqual(['3 d ago']);
+    expect(card.querySelectorAll('.card-affixes img')).toHaveLength(2);
+    expect([...card.querySelectorAll('.card-role')].map(role => role.querySelector('.visually-hidden')?.textContent?.trim()))
+      .toEqual(['Tank', 'Healer', 'DPS']);
+    expect([...card.querySelectorAll('.card-role a')].map(link => link.getAttribute('href')))
+      .toEqual(['/tank-tauri/mythic-plus', '/healer-wod/mythic-plus', '/progtrix-evermoon/mythic-plus']);
   });
 
   it('shows only the picked level and keeps it in the URL', async () => {
