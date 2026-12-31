@@ -28,6 +28,7 @@ import {
   serverFirsts
 } from './mythic-plus-records';
 import { MythicPlusRunDetailsComponent } from './mythic-plus-run-details.component';
+import { MythicPlusRunGroupComponent } from './mythic-plus-run-group.component';
 import { MemberView, RunView, toMemberView, toRunView } from './mythic-plus-views';
 import { seasonName } from './mythic-plus-seasons';
 import { CountUpDirective } from '../../shared/motion/count-up.directive';
@@ -90,6 +91,7 @@ interface SummaryTile {
     RouterLink,
     FilterDropdownComponent,
     MythicPlusRunDetailsComponent,
+    MythicPlusRunGroupComponent,
     RevealDirective,
     CountUpDirective,
     SpotlightDirective,

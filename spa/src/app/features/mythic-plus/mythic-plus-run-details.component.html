@@ -39,12 +39,7 @@
         <span class="timer-of">of {{ row.timerClock }}</span>
         <span class="timer-delta" [class.over]="row.upgrades === 0">{{ row.timerDelta }}</span>
       </p>
-      <div class="timer-bar" aria-hidden="true">
-        <span class="timer-fill" [class.over]="row.upgrades === 0" [style.width.%]="row.timerPercent"></span>
-        @for (mark of cutoffMarks; track mark) {
-          <span class="timer-mark" [style.left.%]="mark.percent"></span>
-        }
-      </div>
+      <app-mythic-plus-timer-bar [run]="row" />
       <p class="timer-cutoffs">
         @for (cutoff of row.cutoffs; track cutoff) {
           <span>+{{ cutoff.upgrades }} within {{ cutoff.time }}</span>

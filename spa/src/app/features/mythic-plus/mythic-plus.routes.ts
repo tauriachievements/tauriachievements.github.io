@@ -28,6 +28,11 @@ export const MYTHIC_PLUS_ROUTES: Routes = [
       .then(module => module.MythicPlusRecordsPageComponent)
   },
   {
+    path: 'mythic-plus/fastest',
+    loadComponent: () => import('./mythic-plus-fastest-page.component')
+      .then(module => module.MythicPlusFastestPageComponent)
+  },
+  {
     path: 'mythic-plus/invalid',
     loadComponent: () => import('./mythic-plus-invalid-page.component')
       .then(module => module.MythicPlusInvalidPageComponent)

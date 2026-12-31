@@ -1,0 +1,91 @@
+@use '../../shared/mythic-plus-shared' as *;
+
+:host { display: block; width: 100%; }
+
+.fastest-page {
+  display: flex;
+  width: min($page-standard, 100%);
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 auto;
+  padding: 48px 16px;
+  color: $text-primary;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+
+  p { flex: 1 1 320px; color: $text-secondary; font-size: $size-md; line-height: 1.5; }
+  app-filter-dropdown { width: 180px; flex: none; }
+}
+
+.level-section { display: flex; min-width: 0; flex-direction: column; gap: 8px; margin-top: 8px; }
+
+.clears { @include card; margin: 0; padding: 0; list-style: none; }
+
+.clear {
+  display: grid;
+  grid-template-areas: 'dungeon bar time date group';
+  grid-template-columns: 190px minmax(120px, 1fr) 160px 44px minmax(0, 500px);
+  align-items: center;
+  gap: 4px 16px;
+  min-height: $table-row-height-dense;
+  padding: 6px 16px;
+
+  &:not(:last-child) { border-bottom: 1px solid $hairline; }
+}
+
+.clear-dungeon {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  font-size: $size-md;
+  font-weight: $weight-bold;
+  grid-area: dungeon;
+
+  img { width: 24px; height: 24px; flex: none; border-radius: $radius-control; }
+}
+
+.clear-bar { grid-area: bar; }
+
+.clear-time {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: $size-md;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  grid-area: time;
+}
+
+.timer-of { color: $text-muted; }
+.timer-delta { color: $good; font-weight: $weight-bold; }
+.timer-delta.over { color: $bad; }
+.clear-date { color: $text-muted; font-size: $size-xs; white-space: nowrap; grid-area: date; }
+.clear-group { grid-area: group; }
+.clear-empty { color: $text-muted; font-size: $size-sm; grid-column: 2 / -1; }
+.empty { @include empty-cards; }
+
+@media (max-width: $cards-breakpoint) {
+  .clear {
+    grid-template-areas:
+      'dungeon date'
+      'bar bar'
+      'time time'
+      'group group';
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 10px 12px;
+  }
+
+  .clear-empty { grid-column: 1 / -1; }
+}
+
+@media (max-width: $phone-breakpoint) {
+  .fastest-page { padding-top: 32px; }
+  .toolbar app-filter-dropdown { width: 100%; }
+}

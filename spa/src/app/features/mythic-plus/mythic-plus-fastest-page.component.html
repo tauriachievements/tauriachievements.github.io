@@ -1,0 +1,50 @@
+<main class="fastest-page">
+  <h1 class="page-name">Fastest Mythic+ keys@if (seasonLabel(); as season) { · {{ season }}}</h1>
+
+  <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['toolbar:1', 'rows:9']" loadingText="Checking the timers..." (retry)="loadData()" />
+
+  @if (!isLoading() && !loadError()) {
+    <header class="toolbar">
+      <p>
+        The fastest clear of each dungeon at every key level, on every realm. The bar shows how much of the timer
+        it used, with marks at the +3 and +2 cutoffs. A red bar ran out of time.
+      </p>
+      <app-filter-dropdown
+        dropdownId="fastestLevel"
+        triggerId="fastestLevelTrigger"
+        ariaLabel="Key level"
+        [options]="levelOptions()"
+        [selectedValue]="level()"
+        [widthLabels]="levelLabels()"
+        [highlightWhenSelected]="true"
+        (selectionChange)="setLevel($event)" />
+    </header>
+
+    @for (section of shownLevels(); track section.level) {
+      <section class="level-section" [attr.aria-labelledby]="'fastest-' + section.level">
+        <h2 class="section-title" [id]="'fastest-' + section.level">{{ section.title }}</h2>
+        <ul class="clears">
+          @for (clear of section.clears; track clear.dungeon.id) {
+            <li class="clear">
+              <span class="clear-dungeon"><img [src]="clear.dungeon.icon" alt="" loading="lazy" />{{ clear.dungeon.name }}</span>
+              @if (clear.run; as run) {
+                <app-mythic-plus-timer-bar class="clear-bar" [run]="run" />
+                <span class="clear-time">
+                  <strong>{{ run.clearClock }}</strong>
+                  <span class="timer-of">of {{ run.timerClock }}</span>
+                  <span class="timer-delta" [class.over]="run.upgrades === 0">{{ run.timerDelta }}</span>
+                </span>
+                <time class="clear-date" [attr.datetime]="run.completedAt">{{ run.completedAt | dateLabel:'day' }}</time>
+                <app-mythic-plus-run-group class="clear-group" [roster]="run.roster" />
+              } @else {
+                <span class="clear-empty">Nobody has finished it yet</span>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    } @empty {
+      <p class="empty">Nobody has finished a key yet.</p>
+    }
+  }
+</main>

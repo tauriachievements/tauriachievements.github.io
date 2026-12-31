@@ -1,8 +1,5 @@
 @use '../../shared/mythic-plus-shared' as *;
 
-$timed-start: #2f9e44;
-$depleted-start: #a61e1e;
-
 :host { display: block; background: $surface-card; cursor: default; }
 
 .run-details {
@@ -66,11 +63,6 @@ $depleted-start: #a61e1e;
 .timer-of { color: $text-muted; }
 .timer-delta { color: $good; font-weight: $weight-bold; }
 .timer-delta.over { color: $bad; }
-
-.timer-bar { position: relative; height: 10px; overflow: hidden; border-radius: $radius-control; background: $surface-hover; }
-.timer-fill { display: block; height: 100%; border-radius: $radius-control; background: linear-gradient(90deg, $timed-start, $good); }
-.timer-fill.over { background: linear-gradient(90deg, $depleted-start, $bad); }
-.timer-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(0, 0, 0, .75); }
 
 .timer-cutoffs {
   display: flex;
