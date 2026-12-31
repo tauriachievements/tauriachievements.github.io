@@ -1,0 +1,25 @@
+@if (stacked()) {
+  <span class="member-stack">
+    @for (member of members(); track member.name + '-' + member.realm) {
+      <ng-container *ngTemplateOutlet="memberLink; context: { $implicit: member }" />
+    }
+  </span>
+} @else {
+  @for (member of members(); track member.name + '-' + member.realm) {
+    <ng-container *ngTemplateOutlet="memberLink; context: { $implicit: member }" />&#8203;}
+}
+
+<ng-template #memberLink let-member>
+  <a
+    class="member-link"
+    [routerLink]="member.profileLink"
+    [style.color]="member.color"
+    [attr.aria-label]="member.name + ', ' + member.spec + ' ' + member.className"
+    (click)="$event.stopPropagation()">{{ member.name }}<span class="member-tooltip" aria-hidden="true">
+      <img [src]="member.classIcon" alt="" />
+      @if (member.specIcon) {
+        <span class="member-tooltip-spec"><img [src]="member.specIcon" alt="" /></span>
+      }
+      <span>{{ member.spec }} {{ member.className }}</span>
+    </span></a>
+</ng-template>

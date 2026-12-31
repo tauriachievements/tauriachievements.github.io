@@ -1,0 +1,43 @@
+@use '../../shared/mythic-plus-shared' as *;
+
+:host { display: contents; }
+
+.member-link {
+  position: relative;
+  margin: 0 5px 0 -5px;
+  padding: 8px 5px;
+  font-size: $size-md;
+  text-decoration: none;
+
+  .member-tooltip { bottom: calc(100% - 2px); }
+
+  &:focus-visible { text-decoration: underline; }
+  &:focus-visible .member-tooltip { opacity: 1; visibility: visible; }
+
+  @media (hover: hover) {
+    &:hover { text-decoration: underline; }
+    &:hover .member-tooltip { opacity: 1; visibility: visible; }
+  }
+}
+
+.member-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  .member-link:not(:only-child) {
+    padding-block: 2px;
+
+    .member-tooltip { bottom: calc(100% + 4px); }
+  }
+}
+
+.member-tooltip { @include name-tooltip; }
+
+.member-tooltip-spec {
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+
+  img { transform: scale(1.2); }
+}

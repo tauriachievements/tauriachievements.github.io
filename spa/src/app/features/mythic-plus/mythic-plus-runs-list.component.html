@@ -84,25 +84,19 @@
           <th scope="col" class="col-member">
             <span class="role-heading">
               Tank
-              <span class="role-icon tank" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2 4 5v6.1c0 5 3.4 9.6 8 10.9 4.6-1.3 8-5.9 8-10.9V5l-8-3z" /></svg>
-              </span>
+              <app-mythic-plus-role-icon role="tank" />
             </span>
           </th>
           <th scope="col" class="col-member">
             <span class="role-heading">
               Healer
-              <span class="role-icon healer" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false"><path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z" /></svg>
-              </span>
+              <app-mythic-plus-role-icon role="healer" />
             </span>
           </th>
           <th scope="col" class="col-dps">
             <span class="role-heading">
               DPS
-              <span class="role-icon dps" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false"><path d="M21 3l-7.5 1.6-7.8 7.8-1.9-1.9-1.4 1.4 2.6 2.6-2.4 2.4a1.5 1.5 0 1 0 2.1 2.1l2.4-2.4 2.6 2.6 1.4-1.4-1.9-1.9 7.8-7.8z" /></svg>
-              </span>
+              <app-mythic-plus-role-icon role="dps" />
             </span>
           </th>
           <th scope="col">Score</th>
@@ -153,25 +147,10 @@
               </span>
             </td>
             <td class="col-time" [title]="row.upgrades === 0 ? 'Over time' : ''">{{ row.clearTime }}</td>
-            <td class="col-affixes">
-              @for (affix of row.affixes; track affix) {
-                <span class="affix">
-                  <span class="affix-icon"><img [src]="affix.icon" [alt]="affix.name" loading="lazy" /></span>
-                  <span class="affix-tooltip" aria-hidden="true">{{ affix.name }}</span>
-                </span>
-              }
-            </td>
-            <td class="col-member">
-              <ng-container *ngTemplateOutlet="memberStack; context: { $implicit: row.tanks }"></ng-container>
-            </td>
-            <td class="col-member">
-              <ng-container *ngTemplateOutlet="memberStack; context: { $implicit: row.healers }"></ng-container>
-            </td>
-            <td class="col-dps">
-              @for (member of row.dps; track `${member.name}-${member.realm}`) {
-                <ng-container *ngTemplateOutlet="memberLink; context: { $implicit: member }"></ng-container>
-              }
-            </td>
+            <td class="col-affixes"><app-mythic-plus-affix-icons [affixes]="row.affixes" /></td>
+            <td class="col-member"><app-mythic-plus-member-links [members]="row.tanks" [stacked]="true" /></td>
+            <td class="col-member"><app-mythic-plus-member-links [members]="row.healers" [stacked]="true" /></td>
+            <td class="col-dps"><app-mythic-plus-member-links [members]="row.dps" /></td>
             @if (row.invalid; as reason) {
               <td class="col-score"><span class="invalid-tag" [title]="reason">Invalid</span></td>
             } @else {
@@ -213,28 +192,3 @@
     </table>
   </div>
 }
-
-<ng-template #memberStack let-members>
-  <span class="member-stack">
-    @for (member of members; track `${member.name}-${member.realm}`) {
-      <ng-container *ngTemplateOutlet="memberLink; context: { $implicit: member }"></ng-container>
-    }
-  </span>
-</ng-template>
-
-<ng-template #memberLink let-member>
-  @if (member) {
-    <a
-      class="member-link"
-      [routerLink]="member.profileLink"
-      [style.color]="member.color"
-      [attr.aria-label]="member.name + ', ' + member.spec + ' ' + member.className"
-      (click)="$event.stopPropagation()">{{ member.name }}<span class="member-tooltip" aria-hidden="true">
-        <img [src]="member.classIcon" alt="" />
-        @if (member.specIcon) {
-          <span class="member-tooltip-spec"><img [src]="member.specIcon" alt="" /></span>
-        }
-        <span>{{ member.spec }} {{ member.className }}</span>
-      </span></a>
-  }
-</ng-template>

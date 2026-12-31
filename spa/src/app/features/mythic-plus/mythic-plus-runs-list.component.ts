@@ -1,15 +1,25 @@
-import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, output, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { DateLabelPipe } from '../../shared/date-label.pipe';
 import { upgradeStars } from './mythic-plus';
+import { MythicPlusAffixIconsComponent } from './mythic-plus-affix-icons.component';
+import { MythicPlusMemberLinksComponent } from './mythic-plus-member-links.component';
+import { MythicPlusRoleIconComponent } from './mythic-plus-role-icon.component';
+import { injectRunAge } from './mythic-plus-run-age';
 import { MythicPlusRunDetailsComponent } from './mythic-plus-run-details.component';
 import { VIDEO_ICON_PATH } from './mythic-plus-videos';
 import { RunRow, rankWidth } from './mythic-plus-views';
 
 @Component({
   selector: 'app-mythic-plus-runs-list',
-  imports: [RouterLink, MythicPlusRunDetailsComponent, DateLabelPipe, DecimalPipe, NgTemplateOutlet],
+  imports: [
+    MythicPlusAffixIconsComponent,
+    MythicPlusMemberLinksComponent,
+    MythicPlusRoleIconComponent,
+    MythicPlusRunDetailsComponent,
+    DateLabelPipe,
+    DecimalPipe
+  ],
   templateUrl: './mythic-plus-runs-list.component.html',
   styleUrl: './mythic-plus-runs-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -29,24 +39,7 @@ export class MythicPlusRunsListComponent {
 
   readonly rankWidth = computed(() => rankWidth(this.rows()));
 
-  private readonly now = signal(Date.now());
-
-  constructor() {
-    const clock = setInterval(() => this.now.set(Date.now()), 60_000);
-    inject(DestroyRef).onDestroy(() => clearInterval(clock));
-  }
-
-  completedAgo(completedAt: string): string {
-    const minutes = Math.max(0, Math.floor((this.now() - Date.parse(completedAt)) / 60_000));
-    if (minutes < 1) {
-      return 'just now';
-    }
-    if (minutes < 60) {
-      return `${minutes} min ago`;
-    }
-    const hours = Math.floor(minutes / 60);
-    return hours < 24 ? `${hours} h ago` : `${Math.floor(hours / 24)} d ago`;
-  }
+  readonly completedAgo = injectRunAge();
 
   readonly upgradeStars = upgradeStars;
   readonly videoIconPath = VIDEO_ICON_PATH;

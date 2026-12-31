@@ -1,7 +1,7 @@
 import { MythicPlusDungeon, MythicPlusMember, MythicPlusRun, characterKey } from './mythic-plus';
 import { DungeonTimers, dungeonTimers, isTimed } from './mythic-plus-activity';
 
-type RecordRun = Pick<MythicPlusRun, 'id' | 'dungeon' | 'keyLevel' | 'clearTimeSeconds' | 'completedAt'>;
+export type RecordRun = Pick<MythicPlusRun, 'id' | 'dungeon' | 'keyLevel' | 'clearTimeSeconds' | 'completedAt'>;
 
 const LOWEST_KEY_LEVEL = 2;
 

@@ -1,0 +1,102 @@
+@use '../../shared/mythic-plus-shared' as *;
+
+:host { display: block; width: 100%; }
+
+@include visually-hidden;
+
+.fastest-page {
+  display: flex;
+  width: min($page-standard, 100%);
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 auto;
+  padding: 48px 16px;
+  color: $text-primary;
+}
+
+.levels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 12px; }
+
+.level-filter {
+  z-index: 1;
+  width: 200px;
+  grid-area: 1 / 1;
+  justify-self: end;
+}
+
+.level-section { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
+
+.level-filter + .level-section {
+  grid-area: 1 / 1;
+
+  .section-title { line-height: 40px; }
+}
+
+.clears { @include card; margin: 0; padding: 0; list-style: none; }
+
+table {
+  @include leaderboard-table(0);
+  table-layout: fixed;
+
+  .col-dungeon, .col-timer, .col-affixes, .col-tank, .col-healer, .col-dps, .col-completed, .clear-empty { text-align: left; }
+  .col-dungeon { width: 192px; padding-left: 16px; }
+  .col-affixes { width: 100px; }
+  .col-tank, .col-healer { width: 108px; }
+  .col-dps { width: 268px; }
+  .col-score { width: 60px; }
+  .col-completed { width: 88px; }
+  td.col-dps { line-height: 1.6; white-space: normal; }
+}
+
+.role-heading { display: inline-flex; align-items: center; gap: 6px; }
+
+.timer { display: flex; align-items: center; gap: 12px; }
+.timer app-mythic-plus-timer-bar { min-width: 0; flex: 1; }
+.timer .clear-time { width: 158px; flex: none; }
+
+.col-score, .col-completed { font-variant-numeric: tabular-nums; }
+td.col-score, .card-score { color: $text-primary; font-size: $size-lg; }
+
+.clear-dungeon {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  font-size: $size-md;
+  font-weight: $weight-bold;
+
+  img { width: 24px; height: 24px; flex: none; border-radius: $radius-control; }
+}
+
+.clear-time {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: $size-md;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.timer-of { color: $text-muted; }
+.timer-delta { color: $good; font-weight: $weight-bold; }
+.timer-delta.over { color: $bad; }
+.clear-empty { color: $text-muted; font-size: $size-sm; }
+.empty { @include empty-cards; }
+
+.clear-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+
+  &:not(:last-child) { border-bottom: 1px solid $hairline; }
+}
+
+.card-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card-score { font-variant-numeric: tabular-nums; }
+.card-completed { color: $text-muted; font-size: $size-xs; white-space: nowrap; }
+.card-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.card-role { display: inline-flex; min-width: 0; align-items: center; gap: 10px; line-height: 1.8; }
+
+@media (max-width: $phone-breakpoint) {
+  .fastest-page { padding-top: 32px; }
+}

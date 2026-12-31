@@ -74,6 +74,22 @@ $week-tyrannical-over-time: #998572;
   pointer-events: none;
 }
 
+@mixin name-tooltip {
+  @include tooltip-box;
+  z-index: 5;
+  bottom: calc(100% + #{$space-4});
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: $space-8;
+  padding: $space-4 $space-8 $space-4 $space-4;
+  font-size: $size-md;
+  white-space: nowrap;
+  transform: translateX(-50%);
+
+  img { display: block; width: 20px; height: 20px; }
+}
+
 @mixin quality-colors {
   .q-artifact { color: $quality-artifact; }
   .q-legendary { color: $quality-legendary; }

@@ -466,6 +466,26 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   name. A character shows in their most-played spec.
 - **Tests:** `mythic-plus-records.spec.ts`.
 
+## Fastest Mythic+ keys
+
+`/mythic-plus/fastest` (issue #466): the fastest clear of each dungeon at each key level, highest
+level first.
+
+- **Code:** `fastestByLevel` in `mythic-plus-fastest.ts`. Every realm shares one list.
+- **Fastest:** the shortest time at that exact level; at the same time, the group that set it first
+  (`compareRecords`, as on the [records](#mythic-records)).
+- **Over the timer counts too**, with a red bar: at the highest levels it is often the only clear.
+- **Levels:** every level somebody has finished, so the list grows by itself when a higher key falls.
+- **Dungeons:** all of the season's under each level, in the season's order, with the ones nobody
+  has finished at that level last.
+- **Columns:** affixes, tank, healer, DPS, score and completed, as on the leaderboard's runs list:
+  the score is the run's halved points ([above](#mythic)), with the full run score on hover. Below
+  1200 px, where the table doesn't fit, each dungeon is a card with the same values.
+- **Timer bar** (`app-mythic-plus-timer-bar`, also in a run's details): the share of the timer used,
+  full once it ran out, with marks at the +3 and +2 cutoffs.
+- **Tests:** `mythic-plus-fastest.spec.ts`, `mythic-plus-fastest-page.component.spec.ts`,
+  `mythic-plus-run-age.spec.ts`.
+
 ## Invalid Mythic+ runs
 
 - **Code:** `MythicPlusInvalidRuns` in MythicPlusExporter
@@ -484,7 +504,7 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
   with a Brewmaster Monk in the group.
 - An invalid run counts nowhere, for any of its players: not in the scores, the leaderboard's
   runs and players, the guild ladder, the records, bounties, server firsts and most runs, the
-  stats page, the dungeons' run counts and best scores, the dungeon ranks on the profile, or the
+  fastest keys, the stats page, the dungeons' run counts and best scores, the dungeon ranks on the profile, or the
   rank and score changes since the last scan. The whole run is out, not only the players who
   abused something.
 - The profile's run history still lists it, tagged "Invalid" in place of its score with the

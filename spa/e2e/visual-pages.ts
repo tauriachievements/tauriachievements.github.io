@@ -95,6 +95,8 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'mythic-plus-tier-list-plus-15', path: '/mythic-plus/tier-list?level=15' },
   { name: 'mythic-plus-tier-list-season-2', path: '/mythic-plus/tier-list?season=legion-s2' },
   { name: 'mythic-plus-records', path: '/mythic-plus/records' },
+  { name: 'mythic-plus-fastest', path: '/mythic-plus/fastest', wide: true },
+  { name: 'mythic-plus-fastest-level', path: '/mythic-plus/fastest?level=17', wide: true },
   { name: 'mythic-plus-invalid', path: '/mythic-plus/invalid', wide: true },
   { name: 'mythic-plus-character', path: '/pashao-evermoon/mythic-plus', wide: true },
   {
@@ -158,6 +160,7 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'state-mythic-plus-season-menu', path: '/mythic-plus?period=week', clicks: ['#mythicPlusSeasonTrigger'] },
   { name: 'state-mythic-plus-guild-role-menu', path: '/mythic-plus/guild/evermoon/Miracle?role=ranged', clicks: ['#guildLadderRoleTrigger'] },
   { name: 'state-mythic-plus-records-dungeon', path: '/mythic-plus/records?dungeon=brh' },
+  { name: 'state-mythic-plus-fastest-level-menu', path: '/mythic-plus/fastest', clicks: ['#fastestLevelTrigger'] },
   { name: 'state-mythic-plus-invalid-details', path: '/mythic-plus/invalid', clicks: ['.run-card-summary, .run-row >> nth=0'] },
   { name: 'state-mythic-plus-character-dungeon', path: '/pashao-evermoon/mythic-plus?dungeon=mos', wide: true },
   { name: 'state-mythic-plus-character-dungeon-menu', path: '/pashao-evermoon/mythic-plus', clicks: ['#profileRunsDungeonTrigger'] },
