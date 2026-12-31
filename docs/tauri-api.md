@@ -27,6 +27,9 @@ response first.
 - An error is HTTP 400 with a body like
   `{"success":false,"errorcode":13,"errorstring":"guild not found"}`.
   `TauriApiResponseResult.ApiErrorCode` exposes the code. Code: `TauriApiClient`.
+- `TauriApiClient` prints a "Skipping …" line for every request that fails. A caller for which one
+  error code is a normal answer passes it as `expectedErrorCode`: the result is the same, but that
+  error prints nothing.
 - `13` (`GuildNotFoundErrorCode`): the guild doesn't exist on that realm.
   GuildCharacterExporter removes such guilds, at most 5% of the guilds per run.
 - `6` (`CharacterNotFoundErrorCode`): the character doesn't exist on that realm (renamed,

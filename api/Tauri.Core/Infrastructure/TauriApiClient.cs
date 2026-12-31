@@ -46,10 +46,26 @@ public sealed class TauriApiClient : ITauriApiClient, IDisposable
         };
     }
 
-    public async Task<TauriApiResponseResult> FetchResponseElementAsync(
+    public Task<TauriApiResponseResult> FetchResponseElementAsync(
         string endpoint,
         object parameters,
         string requestLabel,
+        CancellationToken cancellationToken
+    ) => FetchAsync(endpoint, parameters, requestLabel, null, cancellationToken);
+
+    public Task<TauriApiResponseResult> FetchResponseElementAsync(
+        string endpoint,
+        object parameters,
+        string requestLabel,
+        int expectedErrorCode,
+        CancellationToken cancellationToken
+    ) => FetchAsync(endpoint, parameters, requestLabel, expectedErrorCode, cancellationToken);
+
+    private async Task<TauriApiResponseResult> FetchAsync(
+        string endpoint,
+        object parameters,
+        string requestLabel,
+        int? expectedErrorCode,
         CancellationToken cancellationToken
     )
     {
@@ -161,9 +177,13 @@ public sealed class TauriApiClient : ITauriApiClient, IDisposable
             await Task.Delay(retryDelay ?? GetRetryDelay(attempt), cancellationToken);
         }
 
-        Console.Error.WriteLine(
-            $"[{endpoint}] Skipping {requestLabel}: {lastFailure ?? "Unknown failure."}"
-        );
+        if (expectedErrorCode is null || lastApiErrorCode != expectedErrorCode)
+        {
+            Console.Error.WriteLine(
+                $"[{endpoint}] Skipping {requestLabel}: {lastFailure ?? "Unknown failure."}"
+            );
+        }
+
         return TauriApiResponseResult.Failure(lastFailure ?? "Unknown failure.", lastApiErrorCode);
     }
 
