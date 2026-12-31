@@ -4,104 +4,106 @@
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['toolbar:1', 'rows:9']" loadingText="Checking the timers..." (retry)="loadData()" />
 
   @if (!isLoading() && !loadError()) {
-    <app-filter-dropdown
-      class="level-filter"
-      dropdownId="fastestLevel"
-      triggerId="fastestLevelTrigger"
-      ariaLabel="Key level"
-      [options]="levelOptions()"
-      [selectedValue]="level()"
-      [widthLabels]="levelLabels()"
-      [highlightWhenSelected]="true"
-      (selectionChange)="setLevel($event)" />
+    <div class="levels">
+      <app-filter-dropdown
+        class="level-filter"
+        dropdownId="fastestLevel"
+        triggerId="fastestLevelTrigger"
+        ariaLabel="Key level"
+        [options]="levelOptions()"
+        [selectedValue]="level()"
+        [widthLabels]="levelLabels()"
+        [highlightWhenSelected]="true"
+        (selectionChange)="setLevel($event)" />
 
-    @for (section of shownLevels(); track section.level) {
-      <section class="level-section" [attr.aria-labelledby]="'fastest-' + section.level">
-        <h2 class="section-title" [id]="'fastest-' + section.level">{{ section.title }}</h2>
-        @if (cards()) {
-          <ul class="clears">
-            @for (clear of section.clears; track clear.dungeon.id) {
-              <li class="clear clear-card">
-                <div class="card-line">
-                  <ng-container *ngTemplateOutlet="dungeon; context: { $implicit: clear.dungeon }" />
-                  @if (clear.run; as run) {
-                    <span class="card-score" [title]="'Run score ' + (run.score | number:'1.0-1')"><span class="visually-hidden">Score </span>{{ run.points | number:'1.0-1' }}</span>
-                  }
-                </div>
-                @if (clear.run; as run) {
-                  <app-mythic-plus-timer-bar [run]="run" />
+      @for (section of shownLevels(); track section.level) {
+        <section class="level-section" [attr.aria-labelledby]="'fastest-' + section.level">
+          <h2 class="section-title" [id]="'fastest-' + section.level">{{ section.title }}</h2>
+          @if (cards()) {
+            <ul class="clears">
+              @for (clear of section.clears; track clear.dungeon.id) {
+                <li class="clear clear-card">
                   <div class="card-line">
-                    <ng-container *ngTemplateOutlet="time; context: { $implicit: run }" />
-                    <time class="card-completed" [attr.datetime]="run.completedAt" [title]="run.completedAt | dateLabel:'weekdayDateTime'">{{ completedAgo(run.completedAt) }}</time>
-                  </div>
-                  <div class="card-group">
-                    <span class="card-affixes"><app-mythic-plus-affix-icons [affixes]="run.affixes" /></span>
-                    <span class="card-role">
-                      <app-mythic-plus-role-icon role="tank" /><span class="visually-hidden">Tank</span>
-                      <span><app-mythic-plus-member-links [members]="run.tanks" /></span>
-                    </span>
-                    <span class="card-role">
-                      <app-mythic-plus-role-icon role="healer" /><span class="visually-hidden">Healer</span>
-                      <span><app-mythic-plus-member-links [members]="run.healers" /></span>
-                    </span>
-                    <span class="card-role">
-                      <app-mythic-plus-role-icon role="dps" /><span class="visually-hidden">DPS</span>
-                      <span><app-mythic-plus-member-links [members]="run.dps" /></span>
-                    </span>
-                  </div>
-                } @else {
-                  <p class="clear-empty">Nobody has finished it yet</p>
-                }
-              </li>
-            }
-          </ul>
-        } @else {
-          <div class="clears">
-            <table [attr.aria-labelledby]="'fastest-' + section.level">
-              <thead>
-                <tr>
-                  <th scope="col" class="col-dungeon">Dungeon</th>
-                  <th scope="col" class="col-timer">Timer</th>
-                  <th scope="col" class="col-affixes">Affixes</th>
-                  <th scope="col" class="col-tank"><span class="role-heading">Tank <app-mythic-plus-role-icon role="tank" /></span></th>
-                  <th scope="col" class="col-healer"><span class="role-heading">Healer <app-mythic-plus-role-icon role="healer" /></span></th>
-                  <th scope="col" class="col-dps"><span class="role-heading">DPS <app-mythic-plus-role-icon role="dps" /></span></th>
-                  <th scope="col" class="col-score">Score</th>
-                  <th scope="col" class="col-completed">Completed</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (clear of section.clears; track clear.dungeon.id) {
-                  <tr class="clear">
-                    <td class="col-dungeon"><ng-container *ngTemplateOutlet="dungeon; context: { $implicit: clear.dungeon }" /></td>
+                    <ng-container *ngTemplateOutlet="dungeon; context: { $implicit: clear.dungeon }" />
                     @if (clear.run; as run) {
-                      <td class="col-timer">
-                        <div class="timer">
-                          <app-mythic-plus-timer-bar [run]="run" />
-                          <ng-container *ngTemplateOutlet="time; context: { $implicit: run }" />
-                        </div>
-                      </td>
-                      <td class="col-affixes"><app-mythic-plus-affix-icons [affixes]="run.affixes" /></td>
-                      <td class="col-tank"><app-mythic-plus-member-links [members]="run.tanks" [stacked]="true" /></td>
-                      <td class="col-healer"><app-mythic-plus-member-links [members]="run.healers" [stacked]="true" /></td>
-                      <td class="col-dps"><app-mythic-plus-member-links [members]="run.dps" /></td>
-                      <td class="col-score" [title]="'Run score ' + (run.score | number:'1.0-1')">{{ run.points | number:'1.0-1' }}</td>
-                      <td class="col-completed" [title]="run.completedAt | dateLabel:'weekdayDateTime'">
-                        <time [attr.datetime]="run.completedAt">{{ completedAgo(run.completedAt) }}</time>
-                      </td>
-                    } @else {
-                      <td class="clear-empty" colspan="7">Nobody has finished it yet</td>
+                      <span class="card-score" [title]="'Run score ' + (run.score | number:'1.0-1')"><span class="visually-hidden">Score </span>{{ run.points | number:'1.0-1' }}</span>
                     }
+                  </div>
+                  @if (clear.run; as run) {
+                    <app-mythic-plus-timer-bar [run]="run" />
+                    <div class="card-line">
+                      <ng-container *ngTemplateOutlet="time; context: { $implicit: run }" />
+                      <time class="card-completed" [attr.datetime]="run.completedAt" [title]="run.completedAt | dateLabel:'weekdayDateTime'">{{ completedAgo(run.completedAt) }}</time>
+                    </div>
+                    <div class="card-group">
+                      <span class="card-affixes"><app-mythic-plus-affix-icons [affixes]="run.affixes" /></span>
+                      <span class="card-role">
+                        <app-mythic-plus-role-icon role="tank" /><span class="visually-hidden">Tank</span>
+                        <span><app-mythic-plus-member-links [members]="run.tanks" /></span>
+                      </span>
+                      <span class="card-role">
+                        <app-mythic-plus-role-icon role="healer" /><span class="visually-hidden">Healer</span>
+                        <span><app-mythic-plus-member-links [members]="run.healers" /></span>
+                      </span>
+                      <span class="card-role">
+                        <app-mythic-plus-role-icon role="dps" /><span class="visually-hidden">DPS</span>
+                        <span><app-mythic-plus-member-links [members]="run.dps" /></span>
+                      </span>
+                    </div>
+                  } @else {
+                    <p class="clear-empty">Nobody has finished it yet</p>
+                  }
+                </li>
+              }
+            </ul>
+          } @else {
+            <div class="clears">
+              <table [attr.aria-labelledby]="'fastest-' + section.level">
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-dungeon">Dungeon</th>
+                    <th scope="col" class="col-timer">Timer</th>
+                    <th scope="col" class="col-affixes">Affixes</th>
+                    <th scope="col" class="col-tank"><span class="role-heading">Tank <app-mythic-plus-role-icon role="tank" /></span></th>
+                    <th scope="col" class="col-healer"><span class="role-heading">Healer <app-mythic-plus-role-icon role="healer" /></span></th>
+                    <th scope="col" class="col-dps"><span class="role-heading">DPS <app-mythic-plus-role-icon role="dps" /></span></th>
+                    <th scope="col" class="col-score">Score</th>
+                    <th scope="col" class="col-completed">Completed</th>
                   </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        }
-      </section>
-    } @empty {
-      <p class="empty">Nobody has finished a key yet.</p>
-    }
+                </thead>
+                <tbody>
+                  @for (clear of section.clears; track clear.dungeon.id) {
+                    <tr class="clear">
+                      <td class="col-dungeon"><ng-container *ngTemplateOutlet="dungeon; context: { $implicit: clear.dungeon }" /></td>
+                      @if (clear.run; as run) {
+                        <td class="col-timer">
+                          <div class="timer">
+                            <app-mythic-plus-timer-bar [run]="run" />
+                            <ng-container *ngTemplateOutlet="time; context: { $implicit: run }" />
+                          </div>
+                        </td>
+                        <td class="col-affixes"><app-mythic-plus-affix-icons [affixes]="run.affixes" /></td>
+                        <td class="col-tank"><app-mythic-plus-member-links [members]="run.tanks" [stacked]="true" /></td>
+                        <td class="col-healer"><app-mythic-plus-member-links [members]="run.healers" [stacked]="true" /></td>
+                        <td class="col-dps"><app-mythic-plus-member-links [members]="run.dps" /></td>
+                        <td class="col-score" [title]="'Run score ' + (run.score | number:'1.0-1')">{{ run.points | number:'1.0-1' }}</td>
+                        <td class="col-completed" [title]="run.completedAt | dateLabel:'weekdayDateTime'">
+                          <time [attr.datetime]="run.completedAt">{{ completedAgo(run.completedAt) }}</time>
+                        </td>
+                      } @else {
+                        <td class="clear-empty" colspan="7">Nobody has finished it yet</td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </section>
+      } @empty {
+        <p class="empty">Nobody has finished a key yet.</p>
+      }
+    </div>
   }
 </main>
 

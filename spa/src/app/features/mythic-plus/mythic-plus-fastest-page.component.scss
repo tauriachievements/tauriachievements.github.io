@@ -14,9 +14,22 @@
   color: $text-primary;
 }
 
-.level-filter { width: 180px; }
+.levels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 12px; }
 
-.level-section { display: flex; min-width: 0; flex-direction: column; gap: 8px; margin-top: 8px; }
+.level-filter {
+  z-index: 1;
+  width: 200px;
+  grid-area: 1 / 1;
+  justify-self: end;
+}
+
+.level-section { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
+
+.level-filter + .level-section {
+  grid-area: 1 / 1;
+
+  .section-title { line-height: 40px; }
+}
 
 .clears { @include card; margin: 0; padding: 0; list-style: none; }
 
@@ -86,5 +99,4 @@ td.col-score, .card-score { color: $text-primary; font-size: $size-lg; }
 
 @media (max-width: $phone-breakpoint) {
   .fastest-page { padding-top: 32px; }
-  .level-filter { width: 100%; }
 }
