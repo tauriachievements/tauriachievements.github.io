@@ -1136,6 +1136,37 @@ public sealed class RaidLogExportServiceTests
     }
 
     [Fact]
+    public async Task ExportAsync_ExpectsRaidersMissingOnWoDOnlyWhenCheckingTheirRealm()
+    {
+        var outputDirectory = CreateTempDirectory();
+        try
+        {
+            var api = new FakeRaidApiClient();
+            api.Rankings[(Tauri, Nythendra, Heroic)] = [100];
+            api.Logs[(Tauri, 100)] = LogJson(
+                100,
+                Nythendra,
+                Heroic,
+                10,
+                100_000,
+                null,
+                [],
+                Member("Eziox", "", 8, 63, guid: 969_748)
+            );
+
+            await Service(outputDirectory, api, PlayerGuildDirectory.Empty)
+                .ExportAsync(Options(), CancellationToken.None);
+
+            Assert.Contains("character-artifact Evermoon Eziox", api.Requests);
+            Assert.Equal(["realm of 'Eziox' on WoD: 6"], api.ExpectedErrors);
+        }
+        finally
+        {
+            Directory.Delete(outputDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task ExportAsync_MovesAStoredRaiderToWoDWhenReadingEveryLogAgainWithoutTheNamesakesTraits()
     {
         var outputDirectory = CreateTempDirectory();
@@ -2264,7 +2295,20 @@ public sealed class RaidLogExportServiceTests
         public ConcurrentDictionary<(string Realm, string Name), int> ArtifactFailures { get; } =
             new();
         public ConcurrentQueue<string> Requests { get; } = new();
+        public ConcurrentQueue<string> ExpectedErrors { get; } = new();
         public bool FailRankings { get; init; }
+
+        public Task<TauriApiResponseResult> FetchResponseElementAsync(
+            string endpoint,
+            object parameters,
+            string requestLabel,
+            int expectedErrorCode,
+            CancellationToken cancellationToken
+        )
+        {
+            ExpectedErrors.Enqueue($"{requestLabel}: {expectedErrorCode}");
+            return FetchResponseElementAsync(endpoint, parameters, requestLabel, cancellationToken);
+        }
 
         public Task<TauriApiResponseResult> FetchResponseElementAsync(
             string endpoint,

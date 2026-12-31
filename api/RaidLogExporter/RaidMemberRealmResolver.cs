@@ -88,6 +88,7 @@ public sealed class RaidMemberRealmResolver(
             ArtifactEndpoint,
             new { r = apiRealm, n = character.Name },
             $"realm of '{character.Name}' on {RaidCatalog.WoD}",
+            TauriApiResponseResult.CharacterNotFoundErrorCode,
             cancellationToken
         );
         if (!result.Succeeded || result.ResponseElement is not { } response)

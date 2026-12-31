@@ -507,7 +507,8 @@ asks the armory before anything else uses the realm (traits, guilds, player rows
 
 - It makes one `character-artifact` request to WoD per unlinked character of the logs the run
   reads. A character WoD has under that name with the log's `guid` is WoD's; any other is
-  Evermoon's.
+  Evermoon's. Most aren't on WoD at all, so "character not found" is the expected answer there and
+  prints nothing.
 - A request that fails is made again in the same retry rounds as the traits (`RaidArmoryRounds`,
   [below](#raid-log-traits)). A character still failing after them counts as Evermoon's, and the
   export still publishes. RaidLogExporter's summary names those characters; QuickUpdate and
