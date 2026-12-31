@@ -14,16 +14,7 @@
   color: $text-primary;
 }
 
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-
-  p { flex: 1 1 320px; color: $text-secondary; font-size: $size-md; line-height: 1.5; }
-  app-filter-dropdown { width: 180px; flex: none; }
-}
+.level-filter { width: 180px; }
 
 .level-section { display: flex; min-width: 0; flex-direction: column; gap: 8px; margin-top: 8px; }
 
@@ -95,5 +86,5 @@ td.col-score, .card-score { color: $text-primary; font-size: $size-lg; }
 
 @media (max-width: $phone-breakpoint) {
   .fastest-page { padding-top: 32px; }
-  .toolbar app-filter-dropdown { width: 100%; }
+  .level-filter { width: 100%; }
 }

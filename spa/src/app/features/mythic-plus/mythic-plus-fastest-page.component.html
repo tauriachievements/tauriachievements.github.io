@@ -4,21 +4,16 @@
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['toolbar:1', 'rows:9']" loadingText="Checking the timers..." (retry)="loadData()" />
 
   @if (!isLoading() && !loadError()) {
-    <header class="toolbar">
-      <p>
-        The fastest clear of each dungeon at every key level, on every realm. The bar shows how much of the timer
-        it used, with marks at the +3 and +2 cutoffs. A red bar ran out of time.
-      </p>
-      <app-filter-dropdown
-        dropdownId="fastestLevel"
-        triggerId="fastestLevelTrigger"
-        ariaLabel="Key level"
-        [options]="levelOptions()"
-        [selectedValue]="level()"
-        [widthLabels]="levelLabels()"
-        [highlightWhenSelected]="true"
-        (selectionChange)="setLevel($event)" />
-    </header>
+    <app-filter-dropdown
+      class="level-filter"
+      dropdownId="fastestLevel"
+      triggerId="fastestLevelTrigger"
+      ariaLabel="Key level"
+      [options]="levelOptions()"
+      [selectedValue]="level()"
+      [widthLabels]="levelLabels()"
+      [highlightWhenSelected]="true"
+      (selectionChange)="setLevel($event)" />
 
     @for (section of shownLevels(); track section.level) {
       <section class="level-section" [attr.aria-labelledby]="'fastest-' + section.level">
