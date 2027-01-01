@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { MythicPlusIndex, MythicPlusMember, MythicPlusRun, WeekType, characterKey, playerRanks, rankPlayers, rankRuns, scopeRank } from './mythic-plus';
+import { MythicPlusAffix, MythicPlusIndex, MythicPlusMember, MythicPlusRun, WeekType, characterKey, playerRanks, rankPlayers, rankRuns, scopeRank } from './mythic-plus';
 import {
+  affixPairs,
+  affixesParam,
   characterParam,
   characterSuggestion,
   dungeonRankLabel,
@@ -9,11 +11,14 @@ import {
   formatTopPercent,
   frequentTeammates,
   pageOfRank,
+  pairedAffixes,
   parseCharacterParam,
+  parsePickedAffixes,
   profileScanChange,
   rankChangeLabel,
   runSummary,
   runTimeSpan,
+  runsWithAffixes,
   scoreChangeLabel,
   scoreChart,
   scoreOverTime,
@@ -32,6 +37,85 @@ function run(dungeon: string, score: number, roster: MythicPlusMember[], complet
   week: WeekType = 'fortified'): MythicPlusRun {
   return { id: `${dungeon}-${++nextId}`, dungeon, keyLevel: 15, clearTimeSeconds, score, completedAt, affixes: [], week, roster };
 }
+
+describe('affix filters', () => {
+  const affix = (id: number, name: string): MythicPlusAffix => ({ id, name, level: 4, icon: '', description: '' });
+  const teeming = affix(5, 'Teeming');
+  const raging = affix(6, 'Raging');
+  const bolstering = affix(7, 'Bolstering');
+  const sanguine = affix(8, 'Sanguine');
+  const overflowing = affix(1, 'Overflowing');
+  const skittish = affix(2, 'Skittish');
+  const volcanic = affix(3, 'Volcanic');
+  const necrotic = affix(4, 'Necrotic');
+  const tyrannical = affix(9, 'Tyrannical');
+  const fortified = affix(10, 'Fortified');
+  const season = [teeming, raging, bolstering, sanguine, overflowing, skittish, volcanic, necrotic, tyrannical, fortified];
+  const withAffixes = (...affixes: MythicPlusAffix[]) =>
+    ({ ...run('nl', 100, [member('Progtrix')]), affixes: affixes.map(({ id }) => id) });
+  const pairs = affixPairs([
+    withAffixes(raging, necrotic, fortified),
+    withAffixes(teeming, skittish, fortified),
+    withAffixes(sanguine, overflowing, tyrannical),
+    withAffixes(bolstering, skittish, fortified),
+    withAffixes(raging, volcanic, tyrannical),
+    withAffixes(teeming, necrotic, tyrannical),
+    withAffixes(sanguine, volcanic, fortified),
+    withAffixes(bolstering, overflowing, tyrannical),
+    withAffixes(raging, necrotic),
+    withAffixes(raging),
+    withAffixes()
+  ]);
+
+  it('offers beside an affix only those it appeared with this season, whichever of them is picked first', () => {
+    expect(pairedAffixes(season, pairs, raging)).toEqual([volcanic, necrotic, tyrannical, fortified]);
+    expect(pairedAffixes(season, pairs, teeming)).toEqual([skittish, necrotic, tyrannical, fortified]);
+    expect(pairedAffixes(season, pairs, bolstering)).toEqual([overflowing, skittish, tyrannical, fortified]);
+    expect(pairedAffixes(season, pairs, sanguine)).toEqual([overflowing, volcanic, tyrannical, fortified]);
+    expect(pairedAffixes(season, pairs, overflowing)).toEqual([bolstering, sanguine, tyrannical]);
+    expect(pairedAffixes(season, pairs, skittish)).toEqual([teeming, bolstering, fortified]);
+    expect(pairedAffixes(season, pairs, volcanic)).toEqual([raging, sanguine, tyrannical, fortified]);
+    expect(pairedAffixes(season, pairs, necrotic)).toEqual([teeming, raging, tyrannical, fortified]);
+    expect(pairedAffixes(season, pairs, fortified)).toEqual([teeming, raging, bolstering, sanguine, skittish, volcanic, necrotic]);
+  });
+
+  it('offers nothing beside no affix, or beside one without a run with another', () => {
+    expect(pairedAffixes(season, pairs, undefined)).toEqual([]);
+    expect(pairedAffixes(season, affixPairs([withAffixes(raging)]), raging)).toEqual([]);
+  });
+
+  it('writes and reads the picked affixes in the order they were picked', () => {
+    expect(affixesParam([volcanic, sanguine])).toBe('volcanic,sanguine');
+    expect(affixesParam([])).toBeNull();
+    expect(parsePickedAffixes('sanguine,volcanic', season, pairs)).toEqual([sanguine, volcanic]);
+    expect(parsePickedAffixes('Volcanic,sanguine', season, pairs)).toEqual([volcanic, sanguine]);
+    expect(parsePickedAffixes('fortified', season, pairs)).toEqual([fortified]);
+  });
+
+  it('ignores an unknown affix, and a second one that never appeared with the first', () => {
+    expect(parsePickedAffixes(null, season, pairs)).toEqual([]);
+    expect(parsePickedAffixes('nope', season, pairs)).toEqual([]);
+    expect(parsePickedAffixes('nope,volcanic', season, pairs)).toEqual([volcanic]);
+    expect(parsePickedAffixes('raging,skittish', season, pairs)).toEqual([raging]);
+    expect(parsePickedAffixes('raging,raging', season, pairs)).toEqual([raging]);
+    expect(parsePickedAffixes('raging,volcanic,tyrannical', season, pairs)).toEqual([raging, volcanic]);
+  });
+
+  it('keeps the runs that had every picked affix, whatever else they had', () => {
+    const plain = withAffixes();
+    const low = withAffixes(sanguine);
+    const middle = withAffixes(sanguine, volcanic);
+    const inFortified = withAffixes(sanguine, volcanic, fortified);
+    const inTyrannical = withAffixes(sanguine, volcanic, tyrannical);
+    const other = withAffixes(teeming, volcanic, fortified);
+    const runs = [plain, low, middle, inFortified, inTyrannical, other];
+
+    expect(runsWithAffixes(runs, [])).toEqual(runs);
+    expect(runsWithAffixes(runs, [sanguine])).toEqual([low, middle, inFortified, inTyrannical]);
+    expect(runsWithAffixes(runs, [volcanic, sanguine])).toEqual([middle, inFortified, inTyrannical]);
+    expect(runsWithAffixes(runs, [fortified])).toEqual([inFortified, other]);
+  });
+});
 
 describe('profile links', () => {
   it('writes and reads the leaderboard character parameter', () => {

@@ -229,19 +229,51 @@
     </div>
 
   <section class="history" aria-labelledby="history-title" #historySection>
-    <header class="history-header">
-      <h2 class="section-title" id="history-title">Runs</h2>
-      <p>{{ dungeonRuns().length | number }}@if (selectedDungeon(); as dungeon) { in {{ dungeon.name }}}@if (selectedSpec(); as spec) { as {{ spec }}} this season, {{ historyOrder() === 'best' ? 'best rank first' : 'newest first' }}. Rank is the run's place among every run of the season.</p>
-      <div class="history-filter">
-        <app-filter-dropdown
-          dropdownId="profileRunsDungeon"
-          triggerId="profileRunsDungeonTrigger"
-          ariaLabel="Show the runs of one dungeon"
-          [options]="dungeonOptions()"
-          [selectedValue]="selectedDungeonId()"
-          [showIcons]="true"
-          [highlightWhenSelected]="true"
-          (selectionChange)="setDungeon($event)" />
+    <header>
+      <h2 class="visually-hidden" id="history-title">Runs</h2>
+      <div class="history-filters">
+        <button
+          type="button"
+          class="filter-reset"
+          [disabled]="!hasRunFilters()"
+          aria-label="Reset the dungeon and affix filters"
+          (click)="resetRunFilters()">
+          Reset
+        </button>
+        <div class="dungeon-filter">
+          <app-filter-dropdown
+            dropdownId="profileRunsDungeon"
+            triggerId="profileRunsDungeonTrigger"
+            ariaLabel="Show the runs of one dungeon"
+            [options]="dungeonOptions()"
+            [selectedValue]="selectedDungeonId()"
+            [showIcons]="true"
+            [highlightWhenSelected]="true"
+            (selectionChange)="setDungeon($event)" />
+        </div>
+        <div class="affix-filter">
+          <app-filter-dropdown
+            dropdownId="profileRunsFirstAffix"
+            triggerId="profileRunsFirstAffixTrigger"
+            ariaLabel="Show the runs with one affix"
+            [options]="firstAffixOptions()"
+            [selectedValue]="firstAffixId()"
+            [showIcons]="true"
+            [highlightWhenSelected]="true"
+            (selectionChange)="setFirstAffix($event)" />
+        </div>
+        <div class="affix-filter">
+          <app-filter-dropdown
+            dropdownId="profileRunsSecondAffix"
+            triggerId="profileRunsSecondAffixTrigger"
+            ariaLabel="Show the runs that also had a second affix"
+            [options]="secondAffixOptions()"
+            [selectedValue]="secondAffixId()"
+            [disabled]="secondAffixOptions().length === 1"
+            [showIcons]="true"
+            [highlightWhenSelected]="true"
+            (selectionChange)="setSecondAffix($event)" />
+        </div>
       </div>
       </header>
       <app-mythic-plus-runs-list

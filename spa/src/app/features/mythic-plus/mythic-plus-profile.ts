@@ -2,6 +2,7 @@ import { formatNumber } from '@angular/common';
 import { countTicks, dungeonTimers, isTimed, localDay } from './mythic-plus-activity';
 import {
   formatKeyLevel,
+  MythicPlusAffix,
   MythicPlusDungeon,
   MythicPlusIndex,
   MythicPlusMember,
@@ -48,6 +49,60 @@ export function findCharacters<T extends Character>(candidates: readonly T[], re
 
   const folded = foldCase(name);
   return onRealm.filter(candidate => foldCase(candidate.name) === folded);
+}
+
+const affixSlug = (affix: MythicPlusAffix) => affix.name.toLowerCase();
+
+export function affixesParam(affixes: readonly MythicPlusAffix[]): string | null {
+  return affixes.map(affixSlug).join(',') || null;
+}
+
+export type AffixPairs = ReadonlyMap<number, ReadonlySet<number>>;
+
+export function affixPairs(runs: readonly Pick<MythicPlusRun, 'affixes'>[]): AffixPairs {
+  const pairs = new Map<number, Set<number>>();
+  for (const { affixes } of runs) {
+    for (const first of affixes) {
+      let seconds = pairs.get(first);
+      if (!seconds) {
+        seconds = new Set();
+        pairs.set(first, seconds);
+      }
+      for (const second of affixes) {
+        if (second !== first) {
+          seconds.add(second);
+        }
+      }
+    }
+  }
+  return pairs;
+}
+
+export function pairedAffixes(
+  affixes: readonly MythicPlusAffix[],
+  pairs: AffixPairs,
+  first: MythicPlusAffix | undefined
+): MythicPlusAffix[] {
+  const seconds = first && pairs.get(first.id);
+  return seconds ? affixes.filter(affix => seconds.has(affix.id)) : [];
+}
+
+export function parsePickedAffixes(
+  value: string | null | undefined,
+  affixes: readonly MythicPlusAffix[],
+  pairs: AffixPairs
+): MythicPlusAffix[] {
+  const [first, second] = (value?.toLowerCase().split(',') ?? [])
+    .flatMap(slug => affixes.find(affix => affixSlug(affix) === slug) ?? []);
+  if (!first) {
+    return [];
+  }
+
+  return second && pairedAffixes(affixes, pairs, first).includes(second) ? [first, second] : [first];
+}
+
+export function runsWithAffixes(runs: readonly MythicPlusRun[], affixes: readonly MythicPlusAffix[]): MythicPlusRun[] {
+  return runs.filter(run => affixes.every(affix => run.affixes.includes(affix.id)));
 }
 
 export interface CharacterLink {

@@ -164,6 +164,9 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'state-mythic-plus-invalid-details', path: '/mythic-plus/invalid', clicks: ['.run-card-summary, .run-row >> nth=0'] },
   { name: 'state-mythic-plus-character-dungeon', path: '/pashao-evermoon/mythic-plus?dungeon=mos', wide: true },
   { name: 'state-mythic-plus-character-dungeon-menu', path: '/pashao-evermoon/mythic-plus', clicks: ['#profileRunsDungeonTrigger'] },
+  { name: 'state-mythic-plus-character-affixes', path: '/pashao-evermoon/mythic-plus?affixes=bolstering,overflowing', wide: true },
+  { name: 'state-mythic-plus-character-affix-menu', path: '/pashao-evermoon/mythic-plus', clicks: ['#profileRunsFirstAffixTrigger'], wide: true },
+  { name: 'state-mythic-plus-character-second-affix-menu', path: '/pashao-evermoon/mythic-plus?affixes=fortified', clicks: ['#profileRunsSecondAffixTrigger'], wide: true },
   { name: 'state-mythic-plus-character-invalid', path: '/pretz-evermoon/mythic-plus', wide: true },
   {
     name: 'state-mythic-plus-character-search',

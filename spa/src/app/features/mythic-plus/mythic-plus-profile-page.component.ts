@@ -16,6 +16,7 @@ import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
 import { getClassCrestPath } from '../../game/classIconHelper';
 import { injectCompactViewport } from '../../shared/compact-viewport';
 import {
+  MythicPlusAffix,
   MythicPlusIndex,
   MythicPlusRun,
   PlayerScore,
@@ -41,6 +42,8 @@ import {
 import { scoreColor } from '../../shared/score-quality';
 import {
   CharacterLink,
+  affixPairs,
+  affixesParam,
   characterParam,
   dungeonRankLabel,
   dungeonRanks,
@@ -48,10 +51,13 @@ import {
   formatTopPercent,
   frequentTeammates,
   pageOfRank,
+  pairedAffixes,
+  parsePickedAffixes,
   profileScanChange,
   rankChangeLabel,
   runSummary,
   runTimeSpan,
+  runsWithAffixes,
   scoreChangeLabel,
   scoreChart,
   scoreOverTime,
@@ -90,6 +96,13 @@ import { PagerComponent } from '../../shared/pager.component';
 import { pageCount, pageSlice } from '../../shared/pager';
 import { setPageHeader } from '../../core/page-header';
 import { characterSegment, mythicPlusProfileLink } from '../../core/page-links';
+
+function affixOptions(affixes: readonly MythicPlusAffix[]): FilterDropdownOption[] {
+  return [
+    { value: undefined, label: 'All affixes' },
+    ...affixes.map(affix => ({ value: affix.id, label: affix.name, icon: affix.icon }))
+  ];
+}
 
 const TEAMMATE_COUNT = 8;
 const SEARCH_RESULT_COUNT = 20;
@@ -245,16 +258,32 @@ export class MythicPlusProfilePageComponent implements OnInit {
     ...this.dungeons().map(dungeon => ({ value: dungeon.id, label: dungeon.name, icon: dungeon.icon }))
   ]);
 
+  private readonly affixes = computed(() => this.index()?.affixes ?? []);
+  private readonly affixPairs = computed(() => affixPairs(this.allRuns()));
+  private readonly pickedAffixes = linkedSignal<{ key?: string; affixes: string | null }, string | null>({
+    source: () => ({ key: this.key(), affixes: this.queryParams().get('affixes') }),
+    computation: ({ affixes }) => affixes
+  });
+  private readonly selectedAffixes = computed(() => parsePickedAffixes(this.pickedAffixes(), this.affixes(), this.affixPairs()));
+  readonly firstAffixId = computed(() => this.selectedAffixes()[0]?.id);
+  readonly secondAffixId = computed(() => this.selectedAffixes()[1]?.id);
+  readonly firstAffixOptions = computed(() => affixOptions(this.affixes()));
+  readonly secondAffixOptions = computed(() =>
+    affixOptions(pairedAffixes(this.affixes(), this.affixPairs(), this.selectedAffixes()[0])));
+
+  readonly hasRunFilters = computed(() => !!this.selectedDungeon() || this.selectedAffixes().length > 0);
+
   readonly specRuns = computed(() => this.inSelectedSpec(this.runs()));
-  readonly dungeonRuns = computed(() => this.inSelectedDungeon(this.specRuns()));
+  private readonly filteredRuns = computed(() => this.inRunFilters(this.specRuns()));
   private readonly listedRuns = computed(() => {
-    const invalid = this.inSelectedDungeon(this.inSelectedSpec(this.invalidRuns()));
-    return invalid.length ? [...this.dungeonRuns(), ...invalid].sort(latestFirst) : this.dungeonRuns();
+    const invalid = this.inRunFilters(this.inSelectedSpec(this.invalidRuns()));
+    return invalid.length ? [...this.filteredRuns(), ...invalid].sort(latestFirst) : this.filteredRuns();
   });
   readonly noRunsLabel = computed(() => {
     const dungeon = this.selectedDungeon();
+    const affixes = this.selectedAffixes().map(affix => affix.name).join(' and ');
     const spec = this.selectedSpec();
-    return `No ${dungeon ? `${dungeon.name} ` : ''}runs${spec ? ` as ${spec}` : ''} this season.`;
+    return `No ${dungeon ? `${dungeon.name} ` : ''}runs${affixes ? ` with ${affixes}` : ''}${spec ? ` as ${spec}` : ''} this season.`;
   });
 
   private readonly specRanking = computed(() => {
@@ -465,6 +494,7 @@ export class MythicPlusProfilePageComponent implements OnInit {
       this.replaceUrl({
         spec: this.selectedSpec() ?? null,
         dungeon: this.selectedDungeonId() ?? null,
+        affixes: affixesParam(this.selectedAffixes()),
         page: page > 1 ? page : null
       }, { path: mythicPlusProfileLink(member) });
     }
@@ -494,6 +524,18 @@ export class MythicPlusProfilePageComponent implements OnInit {
     this.writeUrl();
   }
 
+  setFirstAffix(value: FilterDropdownValue): void {
+    const first = this.affixes().find(affix => affix.id === value);
+    this.pickAffixes(first ? [first, ...this.selectedAffixes().slice(1)] : []);
+  }
+
+  setSecondAffix(value: FilterDropdownValue): void {
+    this.pickAffixes([
+      ...this.selectedAffixes().slice(0, 1),
+      ...this.affixes().filter(affix => affix.id === value)
+    ]);
+  }
+
   toggleRun(runId: string): void {
     this.expandedRunId.update(current => current === runId ? undefined : runId);
   }
@@ -518,14 +560,27 @@ export class MythicPlusProfilePageComponent implements OnInit {
     this.searchQuery.set((event.target as HTMLInputElement).value);
   }
 
+  resetRunFilters(): void {
+    this.pickedDungeon.set(undefined);
+    this.pickAffixes([]);
+  }
+
+  private pickAffixes(affixes: readonly MythicPlusAffix[]): void {
+    this.pickedAffixes.set(affixesParam(affixes));
+    this.pickedRunsPage.set(1);
+    this.expandedRunId.set(undefined);
+    this.writeUrl();
+  }
+
   private characterRuns(runs: readonly MythicPlusRun[]): MythicPlusRun[] {
     const key = this.key();
     return key ? runs.filter(run => runIncludesCharacter(run, key)).sort(latestFirst) : [];
   }
 
-  private inSelectedDungeon(runs: MythicPlusRun[]): MythicPlusRun[] {
+  private inRunFilters(runs: MythicPlusRun[]): MythicPlusRun[] {
     const dungeon = this.selectedDungeon();
-    return dungeon ? runs.filter(run => run.dungeon === dungeon.id) : runs;
+    const inDungeon = dungeon ? runs.filter(run => run.dungeon === dungeon.id) : runs;
+    return runsWithAffixes(inDungeon, this.selectedAffixes());
   }
 
   private inSelectedSpec(runs: MythicPlusRun[]): MythicPlusRun[] {

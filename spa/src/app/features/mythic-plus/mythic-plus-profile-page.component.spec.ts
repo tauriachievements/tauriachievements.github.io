@@ -63,6 +63,32 @@ const thirtyRuns: Record<string, MythicPlusRunEntry[]> = {
   cos: []
 };
 
+const affixIndex: MythicPlusIndex = {
+  ...index,
+  affixes: [
+    { id: 5, name: 'Teeming', level: 4, icon: 'teeming.png', description: '' },
+    { id: 8, name: 'Sanguine', level: 4, icon: 'sanguine.png', description: '' },
+    { id: 3, name: 'Volcanic', level: 7, icon: 'volcanic.png', description: '' },
+    { id: 2, name: 'Skittish', level: 7, icon: 'skittish.png', description: '' },
+    { id: 9, name: 'Tyrannical', level: 10, icon: 'tyrannical.png', description: '' },
+    { id: 10, name: 'Fortified', level: 10, icon: 'fortified.png', description: '' }
+  ]
+};
+
+const affixRuns: Record<string, MythicPlusRunEntry[]> = {
+  nl: [
+    [15, 1500000, unix('2026-09-21T18:00:00Z'), 150, [8, 3, 10], [[0, 0], [1, 1]]],
+    [12, 1500000, unix('2026-09-20T18:00:00Z'), 120, [8, 3, 9], [[0, 4], [1, 1]]],
+    [11, 1500000, unix('2026-09-19T18:00:00Z'), 110, [5, 3, 10], [[0, 0], [1, 1]], 'Finished too fast'],
+    [6, 1500000, unix('2026-09-18T18:00:00Z'), 60, [8], [[0, 0], [1, 1]]]
+  ],
+  dht: [
+    [8, 1500000, unix('2026-09-17T18:00:00Z'), 80, [8, 3], [[0, 0], [1, 1]]],
+    [2, 1500000, unix('2026-09-16T18:00:00Z'), 20, [], [[0, 0], [1, 1]]]
+  ],
+  cos: [[10, 1500000, unix('2026-09-15T18:00:00Z'), 100, [5, 2, 10], [[2, 2], [3, 3]]]]
+};
+
 const keyLevelsFrom = (highest: number, lowest: number) =>
   Array.from({ length: highest - lowest + 1 }, (_, offset) => highest - offset);
 
@@ -382,7 +408,6 @@ describe('MythicPlusProfilePageComponent', () => {
     expect(element.textContent).toContain('Not played as Mistweaver');
     expect(page.teammates().map(mate => mate.member.name)).toEqual(['Lili']);
     expect(page.historyRows().map(row => row.completedAt.slice(0, 10))).toEqual(['2026-09-18']);
-    expect(element.querySelector('.history-header p')?.textContent).toContain('1 as Mistweaver this season');
     expect(page.timeline().at(-1)?.score).toBe(60);
 
     click(2);
@@ -631,11 +656,9 @@ describe('MythicPlusProfilePageComponent', () => {
     const shownRuns = (page: MythicPlusProfilePageComponent) => page.historyRows().map(row => [row.dungeon.id, row.keyLevel]);
     const everyRun = [['dht', 14], ['nl', 12], ['nl', 15]];
     const triggerLabel = (element: HTMLElement) =>
-      element.querySelector('.history-filter .dropdown-trigger .option-label')?.textContent?.trim();
-    const historyLine = (element: HTMLElement) =>
-      element.querySelector('.history-header p')?.textContent?.replace(/\s+/g, ' ').trim();
+      element.querySelector('.dungeon-filter .dropdown-trigger .option-label')?.textContent?.trim();
     const pick = (harness: RouterTestingHarness, element: HTMLElement, label: string) => {
-      [...element.querySelectorAll<HTMLButtonElement>('.history-filter .dropdown-option')]
+      [...element.querySelectorAll<HTMLButtonElement>('.dungeon-filter .dropdown-option')]
         .find(option => option.textContent?.trim() === label)?.click();
       harness.detectChanges();
     };
@@ -645,13 +668,12 @@ describe('MythicPlusProfilePageComponent', () => {
       const location = TestBed.inject(Location);
       expect(shownRuns(page)).toEqual(everyRun);
       expect(triggerLabel(element)).toBe('All dungeons');
-      expect([...element.querySelectorAll('.history-filter .dropdown-option')].map(option => option.textContent?.trim()))
+      expect([...element.querySelectorAll('.dungeon-filter .dropdown-option')].map(option => option.textContent?.trim()))
         .toEqual(['All dungeons', "Neltharion's Lair", 'Darkheart Thicket', 'Court of Stars']);
 
       pick(harness, element, "Neltharion's Lair");
       expect(shownRuns(page)).toEqual([['nl', 12], ['nl', 15]]);
       expect(triggerLabel(element)).toBe("Neltharion's Lair");
-      expect(historyLine(element)).toMatch(/^2 in Neltharion's Lair this season, newest first\./);
       expect(location.path()).toBe('/progtrix-evermoon/mythic-plus?dungeon=nl');
 
       pick(harness, element, 'All dungeons');
@@ -702,6 +724,179 @@ describe('MythicPlusProfilePageComponent', () => {
       await harness.navigateByUrl('/tank-evermoon/mythic-plus', MythicPlusProfilePageComponent);
 
       expect(shownRuns(page)).toEqual([['dht', 14], ['nl', 15]]);
+    });
+  });
+
+  describe('affix filters', () => {
+    const openRuns = (url: string) => open(url, new FakeDataFiles(undefined, false, affixIndex, affixRuns));
+    const levels = (page: MythicPlusProfilePageComponent) => page.historyRows().map(row => row.keyLevel);
+    const affixFilters = (element: HTMLElement) => [...element.querySelectorAll<HTMLElement>('.affix-filter')];
+    const triggerLabels = (element: HTMLElement) =>
+      affixFilters(element).map(filter => filter.querySelector('.dropdown-trigger .option-label')?.textContent?.trim());
+    const offered = (element: HTMLElement) => affixFilters(element).map(filter =>
+      [...filter.querySelectorAll('.dropdown-option')].map(option => option.textContent?.trim()));
+    const pick = (harness: RouterTestingHarness, element: HTMLElement, dropdown: 'first' | 'second', label: string) => {
+      const filter = affixFilters(element)[dropdown === 'first' ? 0 : 1];
+      [...(filter?.querySelectorAll<HTMLButtonElement>('.dropdown-option') ?? [])]
+        .find(option => option.textContent?.trim() === label)?.click();
+      harness.detectChanges();
+    };
+    const secondIsDisabled = (element: HTMLElement) =>
+      affixFilters(element)[1]?.querySelector<HTMLButtonElement>('.dropdown-trigger')?.disabled;
+    const everyLevel = [15, 12, 11, 6, 8, 2];
+    const everyAffix = ['All affixes', 'Teeming', 'Sanguine', 'Volcanic', 'Skittish', 'Tyrannical', 'Fortified'];
+
+    it('offers every affix first, and nothing second until one is picked', async () => {
+      const { page, element } = await openRuns('/progtrix-evermoon/mythic-plus');
+
+      expect(offered(element)).toEqual([everyAffix, ['All affixes']]);
+      expect(secondIsDisabled(element)).toBe(true);
+      expect(triggerLabels(element)).toEqual(['All affixes', 'All affixes']);
+      expect(levels(page)).toEqual(everyLevel);
+    });
+
+    it('offers second only the affixes that appeared with the first this season, in any order', async () => {
+      const { harness, element } = await openRuns('/progtrix-evermoon/mythic-plus');
+
+      pick(harness, element, 'first', 'Sanguine');
+      expect(offered(element)).toEqual([everyAffix, ['All affixes', 'Volcanic', 'Tyrannical', 'Fortified']]);
+      expect(secondIsDisabled(element)).toBe(false);
+
+      pick(harness, element, 'first', 'Volcanic');
+      expect(offered(element)[1]).toEqual(['All affixes', 'Sanguine', 'Tyrannical', 'Fortified']);
+
+      pick(harness, element, 'first', 'Skittish');
+      expect(offered(element)[1]).toEqual(['All affixes', 'Teeming', 'Fortified']);
+    });
+
+    it('lists the runs with one affix, then with both in Fortified and Tyrannical weeks alike, then every run', async () => {
+      const { harness, page, element } = await openRuns('/progtrix-evermoon/mythic-plus');
+      const location = TestBed.inject(Location);
+
+      pick(harness, element, 'first', 'Sanguine');
+      expect(levels(page)).toEqual([15, 12, 6, 8]);
+      expect(triggerLabels(element)).toEqual(['Sanguine', 'All affixes']);
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus?affixes=sanguine');
+
+      pick(harness, element, 'second', 'Volcanic');
+      expect(levels(page)).toEqual([15, 12, 8]);
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus?affixes=sanguine,volcanic');
+
+      pick(harness, element, 'second', 'All affixes');
+      expect(levels(page)).toEqual([15, 12, 6, 8]);
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus?affixes=sanguine');
+
+      pick(harness, element, 'first', 'All affixes');
+      expect(levels(page)).toEqual(everyLevel);
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus');
+    });
+
+    it('keeps the second affix while it still fits a new first one, and drops it otherwise', async () => {
+      const { harness, page, element } = await openRuns('/progtrix-evermoon/mythic-plus?affixes=sanguine,fortified');
+      const location = TestBed.inject(Location);
+      expect(levels(page)).toEqual([15]);
+
+      pick(harness, element, 'first', 'Volcanic');
+      expect(triggerLabels(element)).toEqual(['Volcanic', 'Fortified']);
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus?affixes=volcanic,fortified');
+
+      pick(harness, element, 'first', 'Tyrannical');
+      expect(triggerLabels(element)).toEqual(['Tyrannical', 'All affixes']);
+      expect(levels(page)).toEqual([12]);
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus?affixes=tyrannical');
+
+      pick(harness, element, 'second', 'Volcanic');
+      pick(harness, element, 'first', 'All affixes');
+      expect(triggerLabels(element)).toEqual(['All affixes', 'All affixes']);
+      expect(location.path()).toBe('/progtrix-evermoon/mythic-plus');
+    });
+
+    it('opens on the affixes in the URL, together with the dungeon and the spec', async () => {
+      const { harness, page, element } = await openRuns('/progtrix-evermoon/mythic-plus?dungeon=nl&affixes=volcanic,sanguine');
+
+      expect(triggerLabels(element)).toEqual(['Volcanic', 'Sanguine']);
+      expect(levels(page)).toEqual([15, 12]);
+
+      page.selectSpec('Mistweaver');
+      harness.detectChanges();
+      expect(levels(page)).toEqual([12]);
+      expect(TestBed.inject(Location).path())
+        .toBe('/progtrix-evermoon/mythic-plus?spec=Mistweaver&dungeon=nl&affixes=volcanic,sanguine');
+    });
+
+    it('filters only the run list', async () => {
+      const { harness, page, element } = await openRuns('/progtrix-evermoon/mythic-plus');
+      const before = [page.summary(), page.dungeonBests(), page.shownScore()?.score];
+
+      pick(harness, element, 'first', 'Skittish');
+
+      expect(levels(page)).toEqual([]);
+      expect([page.summary(), page.dungeonBests(), page.shownScore()?.score]).toEqual(before);
+    });
+
+    it('says when no run had the affixes', async () => {
+      const { element } = await openRuns('/progtrix-evermoon/mythic-plus?dungeon=dht&affixes=skittish,teeming');
+
+      expect(element.querySelector('.history')?.textContent)
+        .toContain('No Darkheart Thicket runs with Skittish and Teeming this season.');
+    });
+
+    it('goes back to the first page and closes the open run', async () => {
+      const { harness, page, element } = await open('/progtrix-evermoon/mythic-plus?page=2',
+        new FakeDataFiles(undefined, false, affixIndex, thirtyRuns));
+      page.toggleRun(page.historyRows()[0].id);
+
+      pick(harness, element, 'first', 'Sanguine');
+
+      expect(page.runsPage()).toBe(1);
+      expect(page.expandedRunId()).toBeUndefined();
+      expect(TestBed.inject(Location).path()).toBe('/progtrix-evermoon/mythic-plus?affixes=sanguine');
+    });
+
+    it('opens another character with every affix', async () => {
+      const { harness, page, element } = await openRuns('/progtrix-evermoon/mythic-plus?affixes=teeming');
+
+      await harness.navigateByUrl('/tank-evermoon/mythic-plus', MythicPlusProfilePageComponent);
+      harness.detectChanges();
+
+      expect(triggerLabels(element)).toEqual(['All affixes', 'All affixes']);
+      expect(levels(page)).toEqual(everyLevel);
+    });
+  });
+
+  describe('runs toolbar', () => {
+    const openRuns = (url: string) => open(url, new FakeDataFiles(undefined, false, affixIndex, affixRuns));
+    const reset = (element: HTMLElement) => element.querySelector<HTMLButtonElement>('.history .filter-reset');
+
+    it('names the section for screen readers only and has no line of text', async () => {
+      const { element } = await openRuns('/progtrix-evermoon/mythic-plus');
+
+      expect(element.querySelector('#history-title')?.className).toBe('visually-hidden');
+      expect(element.querySelector('.history > header p')).toBeNull();
+    });
+
+    it('has nothing to reset until a run filter is picked', async () => {
+      const { harness, page, element } = await openRuns('/progtrix-evermoon/mythic-plus');
+      expect(reset(element)?.disabled).toBe(true);
+
+      page.setDungeon('nl');
+      harness.detectChanges();
+      expect(reset(element)?.disabled).toBe(false);
+    });
+
+    it('resets the dungeon and both affixes, and keeps the spec', async () => {
+      const { harness, page, element } = await openRuns(
+        '/progtrix-evermoon/mythic-plus?spec=Windwalker&dungeon=nl&affixes=sanguine,volcanic');
+      expect(page.historyRows().map(row => row.keyLevel)).toEqual([15]);
+
+      reset(element)?.click();
+      harness.detectChanges();
+
+      expect(page.historyRows().map(row => row.keyLevel)).toEqual([15, 11, 6, 8, 2]);
+      expect([...element.querySelectorAll('.history-filters .dropdown-trigger .option-label')].map(label => label.textContent?.trim()))
+        .toEqual(['All dungeons', 'All affixes', 'All affixes']);
+      expect(reset(element)?.disabled).toBe(true);
+      expect(TestBed.inject(Location).path()).toBe('/progtrix-evermoon/mythic-plus?spec=Windwalker');
     });
   });
 
