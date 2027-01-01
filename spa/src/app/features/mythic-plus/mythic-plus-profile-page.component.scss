@@ -6,6 +6,7 @@
 @include key-level;
 @include visually-hidden;
 @include back-link;
+@include filter-reset;
 
 .profile-page {
   display: flex;
@@ -466,16 +467,9 @@ button.spec-pill {
 
 .history { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: calc(var(--update-bar-height) + 16px); }
 
-.history-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 12px;
-
-  p { flex: 1 1 320px; color: $text-muted; font-size: $size-sm; }
-}
-
-.history-filter { width: 220px; flex: none; }
+.history-filters { display: flex; justify-content: flex-end; gap: 8px; }
+.dungeon-filter { width: 220px; }
+.affix-filter { width: 200px; }
 
 .not-found {
   @include card;

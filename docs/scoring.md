@@ -333,6 +333,20 @@ everyone who shows the same number has the same rank, and the places they take a
   ranks only its runs, from 1, in the same order, for all dungeons or the one picked. A run's
   week type is `run.week`, so keys below +10 count in their week's type. The switch filters
   runs only; Players and Guilds keep scoring both week types, and the spec chart keeps every run.
+- **Affix filters** (profile, the Runs list's two dropdowns, `?affixes=`, issue #469, `affixPairs`,
+  `pairedAffixes` and `runsWithAffixes` in `mythic-plus-profile.ts`): the first offers every affix
+  of the season, and the second only those that appeared in a run together with the first, whichever
+  of the two is picked first. The pairs come from every counted run of the season, so a new week's
+  combination appears with its first run. A run is listed when it had every picked affix itself, so
+  picking two without Fortified or Tyrannical lists both week types, and a key below +10 doesn't
+  match Fortified or Tyrannical (unlike the Runs view's switch above, which goes by the week).
+  The dungeon and affix filters change the run list only: ranks, scores, bests and teammates keep
+  every run. Reset clears those filters and keeps the spec.
+- **Run order** (profile, the Runs list, `sortRuns` in `mythic-plus-profile.ts`): newest first by
+  default. Rank, Level, Time, Score and Completed sort, best first (highest key, shortest clear
+  time, highest score, newest), and a second click reverses. Time compares the clear times as
+  shown, across dungeons with different timers. Equal keys or times go by `compareRuns`. Invalid
+  runs stay last in every order except by date.
 - **Dungeon rank** (profile, "Best run per dungeon", `dungeonRanks` in
   `mythic-plus-profile.ts`): the best run's place among every run of that dungeon this season,
   in `compareRuns` order. It is the number the runs leaderboard shows with that dungeon picked.

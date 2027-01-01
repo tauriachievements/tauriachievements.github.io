@@ -44,6 +44,8 @@ import {
   GuildRow,
   PlayerRow,
   RunRow,
+  RunSort,
+  RunSortKey,
   bestRunCells,
   ScoreGainScope,
   scoreGainMembers,
@@ -299,6 +301,9 @@ export class MythicPlusPageComponent implements OnInit {
     this.expandedRunId.set(undefined);
     this.syncQueryParams();
   }
+
+  readonly runSortKeys: readonly RunSortKey[] = ['rank', 'completed'];
+  readonly runSort = computed<RunSort>(() => ({ key: this.runOrder() === 'latest' ? 'completed' : 'rank', reversed: false }));
 
   setRunOrder(order: RunOrder): void {
     if (order === this.runOrder()) {

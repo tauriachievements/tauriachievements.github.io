@@ -3,7 +3,18 @@ import { MythicPlusDungeon, MythicPlusMember, MythicPlusRun, WeekType } from './
 import { dungeonTimers } from './mythic-plus-activity';
 import { rankGuilds } from './mythic-plus-guild';
 import {
-  bestRunCells, bestRunTitle, keyLabel, rankWidth, scoreGainMembers, scoreGains, toGuildRow, toMemberView, toRunView, viewScoreGain
+  bestRunCells,
+  bestRunTitle,
+  keyLabel,
+  nextRunSort,
+  rankWidth,
+  runSortLabel,
+  scoreGainMembers,
+  scoreGains,
+  toGuildRow,
+  toMemberView,
+  toRunView,
+  viewScoreGain
 } from './mythic-plus-views';
 
 function dungeon(id: string): MythicPlusDungeon {
@@ -282,5 +293,21 @@ describe('scoreGainMembers', () => {
 
   it('checks no row where the keys are not shown', () => {
     expect(scoreGainMembers(players, changes, 'off')).toEqual([]);
+  });
+});
+
+describe('run sorting', () => {
+  it('names each order', () => {
+    const labels = (reversed: boolean) =>
+      (['rank', 'level', 'time', 'score', 'completed'] as const).map(key => runSortLabel({ key, reversed }));
+
+    expect(labels(false)).toEqual(['Best rank first', 'Highest key first', 'Fastest first', 'Highest score first', 'Newest first']);
+    expect(labels(true)).toEqual(['Worst rank first', 'Lowest key first', 'Slowest first', 'Lowest score first', 'Oldest first']);
+  });
+
+  it('reverses the column already sorted by, and starts another one best first', () => {
+    expect(nextRunSort({ key: 'time', reversed: false }, 'time')).toEqual({ key: 'time', reversed: true });
+    expect(nextRunSort({ key: 'time', reversed: true }, 'time')).toEqual({ key: 'time', reversed: false });
+    expect(nextRunSort({ key: 'time', reversed: true }, 'level')).toEqual({ key: 'level', reversed: false });
   });
 });
