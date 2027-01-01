@@ -5,7 +5,8 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { Observable, of, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MythicPlusDungeonFile, MythicPlusIndex, MythicPlusRunEntry } from './mythic-plus';
-import { MythicPlusFastestPageComponent } from './mythic-plus-fastest-page.component';
+import { FASTEST_KEYS, SLOWEST_KEYS } from './mythic-plus-key-lists';
+import { MythicPlusKeyTimesPageComponent } from './mythic-plus-key-times-page.component';
 import { DataFileService } from '../../core/data-file.service';
 
 const index: MythicPlusIndex = {
@@ -57,12 +58,15 @@ class FakeDataFiles {
 async function open(url: string, dataFiles = new FakeDataFiles()) {
   TestBed.configureTestingModule({
     providers: [
-      provideRouter([{ path: 'mythic-plus/fastest', component: MythicPlusFastestPageComponent }]),
+      provideRouter([
+        { path: 'mythic-plus/fastest', component: MythicPlusKeyTimesPageComponent, data: { list: FASTEST_KEYS } },
+        { path: 'mythic-plus/slowest', component: MythicPlusKeyTimesPageComponent, data: { list: SLOWEST_KEYS } }
+      ]),
       { provide: DataFileService, useValue: dataFiles }
     ]
   });
   const harness = await RouterTestingHarness.create();
-  await harness.navigateByUrl(url, MythicPlusFastestPageComponent);
+  await harness.navigateByUrl(url, MythicPlusKeyTimesPageComponent);
   harness.detectChanges();
   return { harness, element: harness.routeNativeElement as HTMLElement, location: TestBed.inject(Location) };
 }
@@ -70,9 +74,9 @@ async function open(url: string, dataFiles = new FakeDataFiles()) {
 const texts = (element: ParentNode, selector: string) =>
   [...element.querySelectorAll(selector)].map(node => node.textContent?.replace(/\s+/g, ' ').trim());
 
-const trigger = (element: HTMLElement) => element.querySelector<HTMLButtonElement>('#fastestLevelTrigger')!;
+const trigger = (element: HTMLElement) => element.querySelector<HTMLButtonElement>('#keyTimesLevelTrigger')!;
 
-describe('MythicPlusFastestPageComponent', () => {
+describe('MythicPlusKeyTimesPageComponent', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-10-08T13:00:00Z'));
@@ -104,6 +108,21 @@ describe('MythicPlusFastestPageComponent', () => {
     ]);
     expect(fills.map(fill => fill.classList.contains('over'))).toEqual([true, false, false]);
     expect(fills[2].style.width).toBe('50%');
+  });
+
+  it('lists the slowest clears on the slowest page', async () => {
+    const { harness, element, location } = await open('/mythic-plus/slowest');
+
+    expect(texts(element, 'h1')[0]).toContain('Slowest Mythic+ keys');
+    expect([...element.querySelectorAll('.clear-time')].map(time => texts(time, ':scope > *'))).toEqual([
+      ['25:00', 'of 24:00', '+1:00'], ['25:00', 'of 33:00', '-8:00'], ['12:00', 'of 24:00', '-12:00']
+    ]);
+
+    trigger(element).click();
+    harness.detectChanges();
+    element.querySelectorAll<HTMLButtonElement>('.dropdown-option')[2].click();
+    harness.detectChanges();
+    expect(location.path()).toBe('/mythic-plus/slowest?level=17');
   });
 
   it('shows the affixes, tank, healer, DPS, score and age of a clear under their headers', async () => {

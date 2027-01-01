@@ -1,14 +1,14 @@
-<main class="fastest-page">
-  <h1 class="page-name">Fastest Mythic+ keys@if (seasonLabel(); as season) { · {{ season }}}</h1>
+<main class="key-times-page">
+  <h1 class="page-name">{{ list.title }}@if (seasonLabel(); as season) { · {{ season }}}</h1>
 
   <app-load-state [loading]="isLoading()" [error]="loadError()" [skeleton]="['toolbar:1', 'rows:9']" loadingText="Checking the timers..." (retry)="loadData()" />
 
   @if (!isLoading() && !loadError()) {
-    <div class="levels">
+    <div class="levels" [class.slowest]="list.order === 'slowest'">
       <app-filter-dropdown
         class="level-filter"
-        dropdownId="fastestLevel"
-        triggerId="fastestLevelTrigger"
+        dropdownId="keyTimesLevel"
+        triggerId="keyTimesLevelTrigger"
         ariaLabel="Key level"
         [options]="levelOptions()"
         [selectedValue]="level()"
@@ -17,8 +17,8 @@
         (selectionChange)="setLevel($event)" />
 
       @for (section of shownLevels(); track section.level) {
-        <section class="level-section" [attr.aria-labelledby]="'fastest-' + section.level">
-          <h2 class="section-title" [id]="'fastest-' + section.level">{{ section.title }}</h2>
+        <section class="level-section" [attr.aria-labelledby]="'level-' + section.level">
+          <h2 class="section-title" [id]="'level-' + section.level">{{ section.title }}</h2>
           @if (cards()) {
             <ul class="clears">
               @for (clear of section.clears; track clear.dungeon.id) {
@@ -58,7 +58,7 @@
             </ul>
           } @else {
             <div class="clears">
-              <table [attr.aria-labelledby]="'fastest-' + section.level">
+              <table [attr.aria-labelledby]="'level-' + section.level">
                 <thead>
                   <tr>
                     <th scope="col" class="col-dungeon">Dungeon</th>

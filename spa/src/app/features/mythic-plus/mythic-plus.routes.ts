@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { FASTEST_KEYS, SLOWEST_KEYS } from './mythic-plus-key-lists';
 import { characterMatcher, legacyCharacterRedirect } from '../../core/page-links';
 
 export const MYTHIC_PLUS_ROUTES: Routes = [
@@ -29,8 +30,15 @@ export const MYTHIC_PLUS_ROUTES: Routes = [
   },
   {
     path: 'mythic-plus/fastest',
-    loadComponent: () => import('./mythic-plus-fastest-page.component')
-      .then(module => module.MythicPlusFastestPageComponent)
+    data: { list: FASTEST_KEYS },
+    loadComponent: () => import('./mythic-plus-key-times-page.component')
+      .then(module => module.MythicPlusKeyTimesPageComponent)
+  },
+  {
+    path: 'mythic-plus/slowest',
+    data: { list: SLOWEST_KEYS },
+    loadComponent: () => import('./mythic-plus-key-times-page.component')
+      .then(module => module.MythicPlusKeyTimesPageComponent)
   },
   {
     path: 'mythic-plus/invalid',

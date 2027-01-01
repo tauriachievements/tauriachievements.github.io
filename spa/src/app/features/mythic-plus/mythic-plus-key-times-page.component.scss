@@ -4,7 +4,7 @@
 
 @include visually-hidden;
 
-.fastest-page {
+.key-times-page {
   display: flex;
   width: min($page-standard, 100%);
   flex-direction: column;
@@ -52,6 +52,7 @@ table {
 .timer { display: flex; align-items: center; gap: 12px; }
 .timer app-mythic-plus-timer-bar { min-width: 0; flex: 1; }
 .timer .clear-time { width: 158px; flex: none; }
+.slowest .timer .clear-time { width: 172px; }
 
 .col-score, .col-completed { font-variant-numeric: tabular-nums; }
 td.col-score, .card-score { color: $text-primary; font-size: $size-lg; }
@@ -98,5 +99,5 @@ td.col-score, .card-score { color: $text-primary; font-size: $size-lg; }
 .card-role { display: inline-flex; min-width: 0; align-items: center; gap: 10px; line-height: 1.8; }
 
 @media (max-width: $phone-breakpoint) {
-  .fastest-page { padding-top: 32px; }
+  .key-times-page { padding-top: 32px; }
 }
