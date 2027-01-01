@@ -167,6 +167,8 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'state-mythic-plus-character-affixes', path: '/pashao-evermoon/mythic-plus?affixes=bolstering,overflowing', wide: true },
   { name: 'state-mythic-plus-character-affix-menu', path: '/pashao-evermoon/mythic-plus', clicks: ['#profileRunsFirstAffixTrigger'], wide: true },
   { name: 'state-mythic-plus-character-second-affix-menu', path: '/pashao-evermoon/mythic-plus?affixes=fortified', clicks: ['#profileRunsSecondAffixTrigger'], wide: true },
+  { name: 'state-mythic-plus-character-sort-menu', path: '/pashao-evermoon/mythic-plus', clicks: ['#profileRunsSortTrigger'], only: 'phone' },
+  { name: 'state-mythic-plus-character-sort-level', path: '/pashao-evermoon/mythic-plus', clicks: ['.runs-table th button >> nth=1'], only: 'desktop' },
   { name: 'state-mythic-plus-character-invalid', path: '/pretz-evermoon/mythic-plus', wide: true },
   {
     name: 'state-mythic-plus-character-search',

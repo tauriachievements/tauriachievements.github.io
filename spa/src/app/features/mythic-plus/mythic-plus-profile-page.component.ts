@@ -62,6 +62,7 @@ import {
   scoreChart,
   scoreOverTime,
   searchCharacters,
+  sortRuns,
   specsPlayed,
   toCharacterLink
 } from './mythic-plus-profile';
@@ -75,6 +76,10 @@ import {
   MYTHIC_PLUS_PAGE_SIZE,
   MemberView,
   RunRow,
+  RunSort,
+  RunSortKey,
+  nextRunSort,
+  runSortLabel,
   toMemberView,
   toRunView
 } from './mythic-plus-views';
@@ -103,6 +108,11 @@ function affixOptions(affixes: readonly MythicPlusAffix[]): FilterDropdownOption
     ...affixes.map(affix => ({ value: affix.id, label: affix.name, icon: affix.icon }))
   ];
 }
+
+const RUN_SORT_KEYS: readonly RunSortKey[] = ['rank', 'level', 'time', 'score', 'completed'];
+
+const CARD_SORTS: readonly RunSort[] = (['completed', 'score', 'level', 'time'] as const)
+  .flatMap(key => [{ key, reversed: false }, { key, reversed: true }]);
 
 const TEAMMATE_COUNT = 8;
 const SEARCH_RESULT_COUNT = 20;
@@ -277,7 +287,7 @@ export class MythicPlusProfilePageComponent implements OnInit {
   private readonly filteredRuns = computed(() => this.inRunFilters(this.specRuns()));
   private readonly listedRuns = computed(() => {
     const invalid = this.inRunFilters(this.inSelectedSpec(this.invalidRuns()));
-    return invalid.length ? [...this.filteredRuns(), ...invalid].sort(latestFirst) : this.filteredRuns();
+    return [...this.filteredRuns(), ...invalid];
   });
   readonly noRunsLabel = computed(() => {
     const dungeon = this.selectedDungeon();
@@ -430,13 +440,18 @@ export class MythicPlusProfilePageComponent implements OnInit {
     source: () => ({ key: this.key(), page: this.queryParams().get('page') }),
     computation: ({ page }) => parsePage(page)
   });
-  readonly historyOrder = linkedSignal<string | undefined, 'best' | 'latest'>({ source: this.key, computation: () => 'latest' });
-  readonly historyRuns = computed(() => {
-    const runs = this.listedRuns();
-    const ranks = this.runRanks();
-    const rankOf = (id: string) => ranks.get(id) || Number.MAX_SAFE_INTEGER;
-    return this.historyOrder() === 'best' ? [...runs].sort((a, b) => rankOf(a.id) - rankOf(b.id)) : runs;
+  readonly runSort = linkedSignal<string | undefined, RunSort>({
+    source: this.key,
+    computation: () => ({ key: 'completed', reversed: false })
   });
+  readonly runSortKeys = RUN_SORT_KEYS;
+  readonly runSortOptions: FilterDropdownOption[] = CARD_SORTS.map(sort => ({ value: runSortLabel(sort), label: runSortLabel(sort) }));
+  readonly selectedRunSort = computed(() => {
+    const { key, reversed } = this.runSort();
+    return runSortLabel({ key: key === 'rank' ? 'score' : key, reversed });
+  });
+  readonly runsCaption = computed(() => `Mythic+ runs, ${runSortLabel(this.runSort()).toLowerCase()}`);
+  readonly historyRuns = computed(() => sortRuns(this.listedRuns(), this.runSort()));
   readonly runsPages = computed(() => pageCount(this.historyRuns().length, RUNS_PAGE_SIZE));
   readonly runsPage = computed(() => Math.min(this.pickedRunsPage(), this.runsPages()));
   readonly historyRows = computed<RunRow[]>(() => {
@@ -540,11 +555,19 @@ export class MythicPlusProfilePageComponent implements OnInit {
     this.expandedRunId.update(current => current === runId ? undefined : runId);
   }
 
-  setHistoryOrder(order: 'best' | 'latest'): void {
-    if (order === this.historyOrder()) {
-      return;
+  sortRunsBy(key: RunSortKey): void {
+    this.setRunSort(nextRunSort(this.runSort(), key));
+  }
+
+  pickRunSort(value: FilterDropdownValue): void {
+    const sort = CARD_SORTS.find(option => runSortLabel(option) === value);
+    if (sort) {
+      this.setRunSort(sort);
     }
-    this.historyOrder.set(order);
+  }
+
+  private setRunSort(sort: RunSort): void {
+    this.runSort.set(sort);
     this.pickedRunsPage.set(1);
     this.expandedRunId.set(undefined);
     this.writeUrl();

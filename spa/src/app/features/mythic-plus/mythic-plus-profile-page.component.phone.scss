@@ -1,9 +1,10 @@
 @use '../../shared/mythic-plus-shared' as *;
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .history-filters { flex-wrap: wrap; }
   .dungeon-filter { width: auto; min-width: 0; flex: 1 1 60%; }
   .affix-filter { width: auto; min-width: 0; flex: 1 1 40%; order: 2; }
+  .sort-filter { flex: 1 1 100%; order: 3; }
   .filter-reset { order: 1; }
   .filter-reset:disabled { display: none; }
 }

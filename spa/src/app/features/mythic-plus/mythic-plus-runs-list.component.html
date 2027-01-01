@@ -66,20 +66,16 @@
       <thead>
         <tr>
           <th scope="col" class="col-toggle"><span class="visually-hidden">Details</span></th>
-          @if (!runOrder()) {
-            <th scope="col">Rank</th>
-          }
-          @if (runOrder(); as order) {
-            <th scope="col" [attr.aria-sort]="order === 'best' ? 'ascending' : null">
-              <button type="button" class="completed-sort" (click)="runOrderChange.emit('best')"
-                [title]="order === 'best' ? 'Best rank first.' : 'Click for best rank first.'">
-                Rank<span aria-hidden="true">{{ order === 'best' ? ' ▼' : '' }}</span>
-              </button>
-            </th>
-          }
+          <th scope="col" [attr.aria-sort]="ariaSort('rank')">
+            <ng-container *ngTemplateOutlet="heading; context: { $implicit: 'rank', label: 'Rank' }" />
+          </th>
           <th scope="col" class="col-dungeon">Dungeon</th>
-          <th scope="col">Level</th>
-          <th scope="col">Time</th>
+          <th scope="col" [attr.aria-sort]="ariaSort('level')">
+            <ng-container *ngTemplateOutlet="heading; context: { $implicit: 'level', label: 'Level' }" />
+          </th>
+          <th scope="col" [attr.aria-sort]="ariaSort('time')">
+            <ng-container *ngTemplateOutlet="heading; context: { $implicit: 'time', label: 'Time' }" />
+          </th>
           <th scope="col" class="col-affixes">Affixes</th>
           <th scope="col" class="col-member">
             <span class="role-heading">
@@ -99,16 +95,12 @@
               <app-mythic-plus-role-icon role="dps" />
             </span>
           </th>
-          <th scope="col">Score</th>
+          <th scope="col" [attr.aria-sort]="ariaSort('score')">
+            <ng-container *ngTemplateOutlet="heading; context: { $implicit: 'score', label: 'Score' }" />
+          </th>
           @if (completed()) {
-            <th scope="col" class="col-completed">
-              @if (runOrder(); as order) {
-                <button type="button" class="completed-sort"
-                  (click)="runOrderChange.emit('latest')" [attr.aria-sort]="order === 'latest' ? 'descending' : null"
-                  [title]="order === 'latest' ? 'Newest first.' : 'Click for newest first.'">
-                  Completed<span aria-hidden="true">{{ order === 'latest' ? ' ▼' : '' }}</span>
-                </button>
-              } @else {Completed}
+            <th scope="col" class="col-completed" [attr.aria-sort]="ariaSort('completed')">
+              <ng-container *ngTemplateOutlet="heading; context: { $implicit: 'completed', label: 'Completed' }" />
             </th>
             <th scope="col" class="col-video"><span class="visually-hidden">Video</span></th>
           }
@@ -192,3 +184,13 @@
     </table>
   </div>
 }
+
+<ng-template #heading let-key let-label="label">
+  @if (sortKeys().includes(key)) {
+    <button type="button" class="column-sort" [title]="sortHint(key)" (click)="sortChange.emit(key)">
+      {{ label }}<span aria-hidden="true">{{ sortArrow(key) }}</span>
+    </button>
+  } @else {
+    {{ label }}
+  }
+</ng-template>

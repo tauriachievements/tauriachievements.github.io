@@ -274,17 +274,30 @@
             [highlightWhenSelected]="true"
             (selectionChange)="setSecondAffix($event)" />
         </div>
+        @if (cards()) {
+          <div class="sort-filter">
+            <app-filter-dropdown
+              dropdownId="profileRunsSort"
+              triggerId="profileRunsSortTrigger"
+              ariaLabel="Sort the runs"
+              [options]="runSortOptions"
+              [selectedValue]="selectedRunSort()"
+              (selectionChange)="pickRunSort($event)" />
+          </div>
+        }
       </div>
       </header>
       <app-mythic-plus-runs-list
-        [caption]="historyOrder() === 'best' ? 'Mythic+ runs, best rank first' : 'Mythic+ runs, newest first'"
+        [caption]="runsCaption()"
         [emptyMessage]="noRunsLabel()"
         [rows]="historyRows()"
         [expandedRunId]="expandedRunId()"
         [cards]="cards()"
         [completed]="true"
-        [runOrder]="historyOrder()"
-        (runOrderChange)="setHistoryOrder($event)"
+        [sort]="runSort()"
+        [sortKeys]="runSortKeys"
+        [reversible]="true"
+        (sortChange)="sortRunsBy($event)"
         (toggleRun)="toggleRun($event)" />
       @if (runsPages() > 1) {
         <app-pager

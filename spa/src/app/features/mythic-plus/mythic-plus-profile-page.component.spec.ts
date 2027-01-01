@@ -141,6 +141,14 @@ const dungeonRankCells = (element: HTMLElement) =>
 const fortifiedScores = (page: MythicPlusProfilePageComponent) =>
   page.dungeonBests().map(best => best.weeks.find(entry => entry.week === 'fortified')?.run?.score);
 
+const sortHeadings = (element: HTMLElement) =>
+  [...element.querySelectorAll<HTMLButtonElement>('.runs-table th button')];
+
+function sortBy(harness: RouterTestingHarness, element: HTMLElement, column: string): void {
+  sortHeadings(element).find(button => button.textContent?.trim().startsWith(column))?.click();
+  harness.detectChanges();
+}
+
 const searchBox = (element: HTMLElement) =>
   element.querySelector('app-mythic-plus-character-search input') as HTMLInputElement;
 
@@ -290,8 +298,7 @@ describe('MythicPlusProfilePageComponent', () => {
     harness.detectChanges();
     expect(element.querySelector('.details-row .run-invalid')?.textContent).toContain(reason);
 
-    page.setHistoryOrder('best');
-    harness.detectChanges();
+    sortBy(harness, element, 'Rank');
     expect(page.historyRows().map(row => row.invalid)).toEqual([undefined, undefined, undefined, reason]);
   });
 
@@ -624,8 +631,7 @@ describe('MythicPlusProfilePageComponent', () => {
       const { harness, page, element } = await openThirty('/progtrix-evermoon/mythic-plus?page=2');
       const location = TestBed.inject(Location);
 
-      page.setHistoryOrder('best');
-      harness.detectChanges();
+      sortBy(harness, element, 'Rank');
       expect(location.path()).toBe('/progtrix-evermoon/mythic-plus');
       expect(pagerStatus(element)).toBe('Page 1 of 2 · 30 runs');
 
@@ -861,6 +867,80 @@ describe('MythicPlusProfilePageComponent', () => {
 
       expect(triggerLabels(element)).toEqual(['All affixes', 'All affixes']);
       expect(levels(page)).toEqual(everyLevel);
+    });
+  });
+
+  describe('run sorting', () => {
+    const openRuns = (url: string) => open(url, new FakeDataFiles(undefined, false, affixIndex, {
+      nl: [
+        [15, 1900000, unix('2026-09-18T18:00:00Z'), 148, [8, 3, 10], [[0, 0], [1, 1]]],
+        [10, 1100000, unix('2026-09-19T18:00:00Z'), 101, [8, 3, 10], [[0, 0], [1, 1]]],
+        [12, 1300000, unix('2026-09-20T18:00:00Z'), 125, [5, 2, 10], [[0, 0], [1, 1]]]
+      ],
+      dht: [],
+      cos: []
+    }));
+    const levels = (page: MythicPlusProfilePageComponent) => page.historyRows().map(row => row.keyLevel);
+    const sortedHeadings = (element: HTMLElement) => [...element.querySelectorAll('.runs-table th[aria-sort]')]
+      .map(heading => [heading.textContent?.trim(), heading.getAttribute('aria-sort')]);
+
+    it('sorts by a column heading, and reverses it on a second click', async () => {
+      const { harness, page, element } = await openRuns('/progtrix-evermoon/mythic-plus');
+      expect(sortHeadings(element).map(button => button.textContent?.trim())).toEqual(['Rank', 'Level', 'Time', 'Score', 'Completed ▼']);
+      expect(levels(page)).toEqual([12, 10, 15]);
+
+      sortBy(harness, element, 'Level');
+      expect(levels(page)).toEqual([15, 12, 10]);
+      expect(sortedHeadings(element)).toEqual([['Level ▼', 'descending']]);
+
+      sortBy(harness, element, 'Level');
+      expect(levels(page)).toEqual([10, 12, 15]);
+      expect(sortedHeadings(element)).toEqual([['Level ▲', 'ascending']]);
+
+      sortBy(harness, element, 'Time');
+      expect(levels(page)).toEqual([10, 12, 15]);
+      expect(sortedHeadings(element)).toEqual([['Time ▼', 'ascending']]);
+
+      sortBy(harness, element, 'Score');
+      expect(levels(page)).toEqual([15, 12, 10]);
+      expect(sortedHeadings(element)).toEqual([['Score ▼', 'descending']]);
+    });
+
+    it('keeps the order through the filters and their reset', async () => {
+      const { harness, page, element } = await openRuns('/progtrix-evermoon/mythic-plus?affixes=sanguine');
+      sortBy(harness, element, 'Level');
+      expect(levels(page)).toEqual([15, 10]);
+
+      element.querySelector<HTMLButtonElement>('.history .filter-reset')?.click();
+      harness.detectChanges();
+      expect(levels(page)).toEqual([15, 12, 10]);
+    });
+
+    it('has no sort dropdown beside the table, whose headings sort', async () => {
+      const { element } = await openRuns('/progtrix-evermoon/mythic-plus');
+
+      expect(element.querySelector('.sort-filter')).toBeNull();
+    });
+
+    it('sorts the cards, which have no headings, with a dropdown', async () => {
+      vi.stubGlobal('matchMedia', (media: string) => ({
+        media,
+        matches: media.includes('max-width: 900px') || media.includes('prefers-reduced-motion: reduce'),
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined
+      }));
+      const { harness, page, element } = await openRuns('/progtrix-evermoon/mythic-plus');
+      const options = [...element.querySelectorAll<HTMLButtonElement>('.sort-filter .dropdown-option')];
+      expect(options.map(option => option.textContent?.trim())).toEqual([
+        'Newest first', 'Oldest first', 'Highest score first', 'Lowest score first',
+        'Highest key first', 'Lowest key first', 'Fastest first', 'Slowest first'
+      ]);
+
+      options.find(option => option.textContent?.trim() === 'Slowest first')?.click();
+      harness.detectChanges();
+
+      expect(levels(page)).toEqual([15, 12, 10]);
+      expect(element.querySelector('.sort-filter .dropdown-trigger')?.textContent?.trim()).toBe('Slowest first');
     });
   });
 

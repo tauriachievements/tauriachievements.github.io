@@ -257,8 +257,9 @@
             [emptyMessage]="emptyMessage()"
             [cards]="cards()"
             [completed]="true"
-            [runOrder]="runOrder()"
-            (runOrderChange)="setRunOrder($event)"
+            [sort]="runSort()"
+            [sortKeys]="runSortKeys"
+            (sortChange)="setRunOrder($event === 'completed' ? 'latest' : 'best')"
             (toggleRun)="toggleRun($event)" />
         }
 

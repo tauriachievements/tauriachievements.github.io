@@ -54,6 +54,35 @@ export interface CutoffView {
   time: string;
 }
 
+export type RunSortKey = 'rank' | 'level' | 'time' | 'score' | 'completed';
+
+export interface RunSort {
+  key: RunSortKey;
+  reversed: boolean;
+}
+
+const RUN_SORT_LABELS: Readonly<Record<RunSortKey, readonly [first: string, reversed: string]>> = {
+  rank: ['Best rank first', 'Worst rank first'],
+  level: ['Highest key first', 'Lowest key first'],
+  time: ['Fastest first', 'Slowest first'],
+  score: ['Highest score first', 'Lowest score first'],
+  completed: ['Newest first', 'Oldest first']
+};
+
+const ASCENDING_RUN_SORTS: readonly RunSortKey[] = ['rank', 'time'];
+
+export function runSortLabel({ key, reversed }: RunSort): string {
+  return RUN_SORT_LABELS[key][reversed ? 1 : 0];
+}
+
+export function runAriaSort({ key, reversed }: RunSort): 'ascending' | 'descending' {
+  return ASCENDING_RUN_SORTS.includes(key) === reversed ? 'descending' : 'ascending';
+}
+
+export function nextRunSort(current: RunSort, key: RunSortKey): RunSort {
+  return { key, reversed: current.key === key && !current.reversed };
+}
+
 export interface RunView {
   id: string;
   dungeon: MythicPlusDungeon;

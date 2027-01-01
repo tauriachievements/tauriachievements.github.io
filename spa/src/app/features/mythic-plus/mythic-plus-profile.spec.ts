@@ -23,6 +23,7 @@ import {
   scoreChart,
   scoreOverTime,
   searchCharacters,
+  sortRuns,
   specsPlayed
 } from './mythic-plus-profile';
 
@@ -114,6 +115,44 @@ describe('affix filters', () => {
     expect(runsWithAffixes(runs, [sanguine])).toEqual([low, middle, inFortified, inTyrannical]);
     expect(runsWithAffixes(runs, [volcanic, sanguine])).toEqual([middle, inFortified, inTyrannical]);
     expect(runsWithAffixes(runs, [fortified])).toEqual([inFortified, other]);
+  });
+});
+
+describe('sortRuns', () => {
+  const keyRun = (id: string, keyLevel: number, clearTimeSeconds: number, score: number, day: number, invalid?: string): MythicPlusRun =>
+    ({ ...run('nl', score, [member('Progtrix')], at(9, day), clearTimeSeconds), id, keyLevel, invalid });
+  const runs = [
+    keyRun('twelve', 12, 1300, 125, 24),
+    keyRun('invalid', 20, 500, 300, 23, 'Finished too fast'),
+    keyRun('slow-fifteen', 15, 1900, 148, 22),
+    keyRun('ten', 10, 1100, 101, 21),
+    keyRun('fast-fifteen', 15, 1500, 155, 20)
+  ];
+  const order = (key: 'rank' | 'level' | 'time' | 'score' | 'completed', reversed = false) =>
+    sortRuns([...runs].reverse(), { key, reversed }).map(({ id }) => id);
+
+  it('puts the best score first for Rank and Score', () => {
+    expect(order('score')).toEqual(['fast-fifteen', 'slow-fifteen', 'twelve', 'ten', 'invalid']);
+    expect(order('rank')).toEqual(order('score'));
+  });
+
+  it('puts the highest key first, and the better score first within a key', () => {
+    expect(order('level')).toEqual(['fast-fifteen', 'slow-fifteen', 'twelve', 'ten', 'invalid']);
+    expect(order('level', true)).toEqual(['ten', 'twelve', 'slow-fifteen', 'fast-fifteen', 'invalid']);
+  });
+
+  it('puts the fastest run first', () => {
+    expect(order('time')).toEqual(['ten', 'twelve', 'fast-fifteen', 'slow-fifteen', 'invalid']);
+  });
+
+  it('reverses the order but keeps the runs that do not count last', () => {
+    expect(order('score', true)).toEqual(['ten', 'twelve', 'slow-fifteen', 'fast-fifteen', 'invalid']);
+    expect(order('time', true)).toEqual(['slow-fifteen', 'fast-fifteen', 'twelve', 'ten', 'invalid']);
+  });
+
+  it('lists every run by date, the runs that do not count in their place', () => {
+    expect(order('completed')).toEqual(['twelve', 'invalid', 'slow-fifteen', 'ten', 'fast-fifteen']);
+    expect(order('completed', true)).toEqual(['fast-fifteen', 'ten', 'slow-fifteen', 'invalid', 'twelve']);
   });
 });
 

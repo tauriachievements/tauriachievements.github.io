@@ -15,11 +15,12 @@ import {
   foldedMemberName,
   hasScanChanges,
   isBetterRun,
+  latestFirst,
   splitScore,
   standingChanges,
   WeekBests
 } from './mythic-plus';
-import { MemberView, toMemberView } from './mythic-plus-views';
+import { MemberView, RunSort, RunSortKey, toMemberView } from './mythic-plus-views';
 import { realmSlug } from '../../game/wow';
 import { dateLabel } from '../../shared/date-format';
 import { SearchSuggestion, searchByName } from '../../shared/search-suggestions';
@@ -103,6 +104,23 @@ export function parsePickedAffixes(
 
 export function runsWithAffixes(runs: readonly MythicPlusRun[], affixes: readonly MythicPlusAffix[]): MythicPlusRun[] {
   return runs.filter(run => affixes.every(affix => run.affixes.includes(affix.id)));
+}
+
+const RUN_COMPARERS: Readonly<Record<RunSortKey, (a: MythicPlusRun, b: MythicPlusRun) => number>> = {
+  rank: compareRuns,
+  score: compareRuns,
+  level: (a, b) => b.keyLevel - a.keyLevel || compareRuns(a, b),
+  time: (a, b) => a.clearTimeSeconds - b.clearTimeSeconds || compareRuns(a, b),
+  completed: latestFirst
+};
+
+export function sortRuns(runs: readonly MythicPlusRun[], sort: RunSort): MythicPlusRun[] {
+  const compare = RUN_COMPARERS[sort.key];
+  const ordered = (list: readonly MythicPlusRun[]) =>
+    [...list].sort((a, b) => sort.reversed ? compare(b, a) : compare(a, b));
+  return sort.key === 'completed'
+    ? ordered(runs)
+    : [...ordered(runs.filter(run => !run.invalid)), ...ordered(runs.filter(run => run.invalid))];
 }
 
 export interface CharacterLink {

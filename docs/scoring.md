@@ -342,6 +342,11 @@ everyone who shows the same number has the same rank, and the places they take a
   match Fortified or Tyrannical (unlike the Runs view's switch above, which goes by the week).
   The dungeon and affix filters change the run list only: ranks, scores, bests and teammates keep
   every run. Reset clears those filters and keeps the spec.
+- **Run order** (profile, the Runs list, `sortRuns` in `mythic-plus-profile.ts`): newest first by
+  default. Rank, Level, Time, Score and Completed sort, best first (highest key, shortest clear
+  time, highest score, newest), and a second click reverses. Time compares the clear times as
+  shown, across dungeons with different timers. Equal keys or times go by `compareRuns`. Invalid
+  runs stay last in every order except by date.
 - **Dungeon rank** (profile, "Best run per dungeon", `dungeonRanks` in
   `mythic-plus-profile.ts`): the best run's place among every run of that dungeon this season,
   in `compareRuns` order. It is the number the runs leaderboard shows with that dungeon picked.
