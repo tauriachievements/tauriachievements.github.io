@@ -223,7 +223,7 @@ difficulty, the page number. Defaults are left out of it.
   that its own link should reset reads its parameters through `injectQueryParamMap()`
   (`url-state.ts`), which hands over the route's parameters after every navigation. The ladder,
   Raid Statistics, Tier List, Damage & Healing, Talent Analytics, Trinket Analytics, Trait Analytics, Loot Analytics, Realm Stats, Arena, Arena
-  Statistics, Played Since Legion, Season Champions, the Mythic+ Tier List and Fastest Keys do this.
+  Statistics, Played Since Legion, Season Champions, the Mythic+ Tier List, Fastest Keys and Slowest Keys do this.
 
 The query parameters each page reads:
 
@@ -246,7 +246,7 @@ The query parameters each page reads:
 | `/mythic-plus/stats` | `season`, `period` |
 | `/mythic-plus/tier-list` | `season`, `level` (the minimum key level: `5`, `10` or `15`; every key by default, and any other value reads as every key; [scoring.md](scoring.md#mythic-spec-tier-list)) |
 | `/mythic-plus/records` | `dungeon` (the server firsts' filter) |
-| `/mythic-plus/fastest` | `level` (one key level; every level by default, and a level nobody has finished reads as every level; [scoring.md](scoring.md#fastest-mythic-keys)) |
+| `/mythic-plus/fastest`, `/mythic-plus/slowest` | `level` (one key level; every level by default, and a level nobody has finished reads as every level; [scoring.md](scoring.md#fastest-mythic-keys)) |
 | `/<name>-<realm>/mythic-plus` | `spec`, `dungeon` (a dungeon id: the Runs dropdown's dungeon, which only filters the run history; an unknown id is dropped), `affixes` (the Runs list's two affix dropdowns: the picked affix names in lower case, first dropdown first, `sanguine,volcanic`; an unknown name is dropped, and so is a second affix that never appeared with the first; [scoring.md](scoring.md#mythic)), `page` (the run history) |
 | `/mythic-plus/guild/:realm/:guild` | `season`, `period`, `dungeon`, `class`, `spec`, `role`, `character` |
 | a guild page (unlisted) | `role` |
@@ -286,7 +286,7 @@ it shows ("Season 1 - Patch 7.0.3"). `seasonChoices` lists the exported season, 
 `season`, first, then the seasons after it in that list, which haven't started ("Season 2 - Patch
 7.1.0"). `seasonName` gives a season the name the list holds for its id, or the exported `name`
 when the list doesn't hold it; the dropdown and every Mythic+ heading that names the season
-(Stats, Records, Fastest keys, a character's score, a guild ladder, the leaderboard's spec chart) show that
+(Stats, Records, Fastest keys, Slowest keys, a character's score, a guild ladder, the leaderboard's spec chart) show that
 name, so a rename shows as soon as the site deploys. The exporter's `MythicPlusCatalog.Season`
 carries the same name. The exported season is the default and is never written to the URL;
 picking an upcoming one writes `?season=legion-s2`, turns This week off and shows
@@ -314,7 +314,7 @@ loaded `index.json` only: the dungeon files load when a season with data is pick
   `ObservableCache` (`core/observable-cache.ts`), which forgets a failed load so a retry
   fetches again.
 - `MythicPlusDataService` loads the Mythic+ files: `season()` (the index and every dungeon's
-  runs) for the stats, records, fastest keys, profile and guild pages; `index()` and
+  runs) for the stats, records, fastest keys, slowest keys, profile and guild pages; `index()` and
   `dungeonRuns()` for the leaderboard (through `MythicPlusPageStore`), which loads only the
   dungeons its scope shows. The leaderboard, stats and guild pages load the index first and
   no dungeon file while a season that hasn't started is picked ([Mythic+ seasons](#mythic-seasons)). Both leave the invalid runs out
@@ -542,8 +542,8 @@ decision (ask first).
 | `tier-list/` | `roleTierList(summary, { role, title, scoreName, rankingsQuery })` turns a role's `summarizeSpecScores` result into its tier list, and `TIER_LIST_ROLES` names the three lists. `<app-spec-tier-list [lists]="tierLists()" link="/mythic-plus" [scope]="scope()" />` draws them: `link` is where a spec's icon goes, with its `rankingsQuery`, and `scope` ends "Not played …" and "No DPS scores were logged …" ("on Mythic", "on keys +10 and higher"). `<app-tier-list-download [lists]="tierLists()" [info]="imageInfo()" [disabled]="…" />` is the "Download Tier List Image" button; its host is `display: contents`, so the button is an item of the page's controls row (the image itself: [Where things go](#where-things-go)) |
 | `app-mythic-plus-week-affixes` | this week's affixes with their descriptions (leaderboard and stats page). On phones it shows icons only and its tooltips position against the row around it, which needs `position: relative` |
 | `app-mythic-plus-season-switch` | the season dropdown and the This week toggle of the Mythic+ leaderboard, Stats and guild pages ([Mythic+ seasons](#mythic-seasons)): `<app-mythic-plus-season-switch [seasons]="seasons()" [selected]="season()" [week]="period() === 'week'" [weekReady]="!!affixWeek()" (seasonChange)="pickSeason($event)" (weekChange)="setPeriod($event ? 'week' : 'season')" />`. Its host is `display: contents`, so the dropdown and the toggle are items of the page's period bar and wrap with the affixes and links on phones. The toggle is disabled until there is an affix week, and off and disabled for a season that hasn't started; `[weekToggle]="false"` leaves it out (the Tier List). The page lists `FilterDropdownCoordinatorService` in its `providers` |
-| `app-mythic-plus-member-links`, `app-mythic-plus-affix-icons`, `app-mythic-plus-role-icon`, `injectRunAge()` (`mythic-plus-run-age.ts`) | the cells of a Mythic+ runs table, shared by the leaderboard's runs list and Fastest keys: players in class colour, linked, with a spec tooltip (`stacked` puts several tanks or healers under each other); a run's affixes with name tooltips; the tank, healer or DPS sign; "38 d ago", kept up to date every minute. The tooltips' look is the `name-tooltip` mixin |
-| `app-mythic-plus-timer-bar` | how much of the timer a Mythic+ run used, green in time and red over it, with marks at the +3 and +2 cutoffs: `<app-mythic-plus-timer-bar [run]="run" />` (a run's details and Fastest keys). It's `aria-hidden`, so write the time beside it |
+| `app-mythic-plus-member-links`, `app-mythic-plus-affix-icons`, `app-mythic-plus-role-icon`, `injectRunAge()` (`mythic-plus-run-age.ts`) | the cells of a Mythic+ runs table, shared by the leaderboard's runs list, Fastest keys and Slowest keys: players in class colour, linked, with a spec tooltip (`stacked` puts several tanks or healers under each other); a run's affixes with name tooltips; the tank, healer or DPS sign; "38 d ago", kept up to date every minute. The tooltips' look is the `name-tooltip` mixin |
+| `app-mythic-plus-timer-bar` | how much of the timer a Mythic+ run used, green in time and red over it, with marks at the +3 and +2 cutoffs: `<app-mythic-plus-timer-bar [run]="run" />` (a run's details, Fastest keys and Slowest keys). It's `aria-hidden`, so write the time beside it |
 | `app-mythic-plus-season-waiting` | what those pages show for a season that hasn't started, in place of their data: the season's name, a queue card whose time in queue counts up every second, and Leave queue, which emits the exported season's id: `<app-mythic-plus-season-waiting [season]="upcoming" [current]="seasons()[0]" (leave)="pickSeason($event)" />` |
 | `app-back-to-top-button` | the floating back-to-top button |
 | `app-pager` (`pager.component`) | every list split into pages: « First, ‹ Prev, Next ›, Last ». `<app-pager [page]="currentPage()" [pages]="pages()" [count]="(total() \| number) + ' characters'" [scrollTarget]="listSection" (pageChange)="goToPage($event)" />`. With `count`, it shows "Page 3 of 41 · 2,034 characters" after the buttons, and anything inside it (the M+ dungeon timer) sits there too. It emits only a page in range that differs from the current one, and the page writes it to `?page=`. Given a `scrollTarget`, the pager under a list scrolls back to the list's top after a change; give that element a `scroll-margin-top` that clears the header. `pageCount` and `pageSlice` (`pager.ts`) do the page maths. The Mythic+ leaderboard, a Mythic+ character page's runs (25 a page), the Raids Rankings, Guilds and boss pages, a Raids guild or character page's kill history, Arena, Rated Battlegrounds, Played Since Legion and Rare Items use it. The Rare mounts page pages the owners of its one open mount, 50 a page, under the mount's row: which mount is open isn't in the URL (like an opened Mythic+ run's details), so its page isn't either, and opening a mount starts on page 1. On Arena a page that opens inside a title's players repeats that title's heading (`arenaGroupHeadings`). The kill history's pages hold whole raid weeks, so they differ in length: `killWeekPage` (`raid-kill-weeks.ts`) cuts them, not `pageSlice` ([scoring.md](scoring.md#raid-guild-progression-and-kill-speed)). A list that grows in place ("Show 50 more") isn't a pager |

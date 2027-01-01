@@ -207,7 +207,7 @@ function compareAttempts(a: RecordRun, b: RecordRun, timers: DungeonTimers): num
   return timerShare(a, timers) - timerShare(b, timers) || b.keyLevel - a.keyLevel || compareFinish(a, b);
 }
 
-function compareFinish(a: RecordRun, b: RecordRun): number {
+export function compareFinish(a: RecordRun, b: RecordRun): number {
   return compareText(a.completedAt, b.completedAt) || a.clearTimeSeconds - b.clearTimeSeconds || compareText(a.id, b.id);
 }
 

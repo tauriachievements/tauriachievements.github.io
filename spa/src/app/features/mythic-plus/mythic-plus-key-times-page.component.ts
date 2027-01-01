@@ -1,8 +1,10 @@
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 import { MythicPlusDungeon, MythicPlusIndex, MythicPlusRun, exportedAt, formatKeyLevel, seasonScoreColors } from './mythic-plus';
-import { fastestByLevel } from './mythic-plus-fastest';
+import { KeyList } from './mythic-plus-key-lists';
+import { keyTimesByLevel } from './mythic-plus-key-times';
 import { MythicPlusDataService, mythicPlusLoadError } from './mythic-plus-data.service';
 import { MythicPlusAffixIconsComponent } from './mythic-plus-affix-icons.component';
 import { MythicPlusMemberLinksComponent } from './mythic-plus-member-links.component';
@@ -20,7 +22,7 @@ import { LoadStateComponent } from '../../shared/load-state.component';
 import { injectQueryParamMap, injectReplaceUrl, parseInteger } from '../../core/url-state';
 import { setPageHeader } from '../../core/page-header';
 
-const FASTEST_CARDS_QUERY = '(max-width: 1199px)';
+const KEY_TIMES_CARDS_QUERY = '(max-width: 1199px)';
 
 interface ClearRow {
   dungeon: MythicPlusDungeon;
@@ -34,7 +36,7 @@ interface LevelSection {
 }
 
 @Component({
-  selector: 'app-mythic-plus-fastest-page',
+  selector: 'app-mythic-plus-key-times-page',
   imports: [
     DateLabelPipe,
     DecimalPipe,
@@ -46,17 +48,18 @@ interface LevelSection {
     MythicPlusTimerBarComponent,
     NgTemplateOutlet
   ],
-  templateUrl: './mythic-plus-fastest-page.component.html',
-  styleUrl: './mythic-plus-fastest-page.component.scss',
+  templateUrl: './mythic-plus-key-times-page.component.html',
+  styleUrl: './mythic-plus-key-times-page.component.scss',
   providers: [FilterDropdownCoordinatorService],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class MythicPlusFastestPageComponent implements OnInit {
+export class MythicPlusKeyTimesPageComponent implements OnInit {
   private readonly mythicPlusData = inject(MythicPlusDataService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly replaceUrl = injectReplaceUrl();
 
-  readonly cards = injectCompactViewport(FASTEST_CARDS_QUERY);
+  readonly list = inject(ActivatedRoute).snapshot.data['list'] as KeyList;
+  readonly cards = injectCompactViewport(KEY_TIMES_CARDS_QUERY);
   readonly completedAgo = injectRunAge();
 
   readonly index = signal<MythicPlusIndex | undefined>(undefined);
@@ -70,7 +73,7 @@ export class MythicPlusFastestPageComponent implements OnInit {
     const index = this.index();
     const affixes = new Map((index?.affixes ?? []).map(affix => [affix.id, affix]));
     const colors = seasonScoreColors(index);
-    return fastestByLevel(this.runs(), index?.dungeons ?? []).map(({ level, clears }) => ({
+    return keyTimesByLevel(this.runs(), index?.dungeons ?? [], this.list.order).map(({ level, clears }) => ({
       level,
       title: formatKeyLevel(level),
       clears: clears.map(({ dungeon, run }) => ({ dungeon, run: run && toRunView(run, dungeon, affixes, colors) }))
@@ -111,7 +114,7 @@ export class MythicPlusFastestPageComponent implements OnInit {
           this.isLoading.set(false);
         },
         error: error => {
-          console.error('Failed to load the fastest Mythic+ keys:', error);
+          console.error(`Failed to load the ${this.list.order} Mythic+ keys:`, error);
           this.loadError.set(mythicPlusLoadError(error));
           this.isLoading.set(false);
         }

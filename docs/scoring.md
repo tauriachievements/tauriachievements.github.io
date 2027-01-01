@@ -483,11 +483,12 @@ The Guilds view of `/mythic-plus` (`?view=guilds`, issue #337), the owner's choi
 ## Fastest Mythic+ keys
 
 `/mythic-plus/fastest` (issue #466): the fastest clear of each dungeon at each key level, highest
-level first.
+level first. `/mythic-plus/slowest` (issue #470) is the same page with the slowest clear of each
+([below](#slowest-mythic-keys)).
 
-- **Code:** `fastestByLevel` in `mythic-plus-fastest.ts`. Every realm shares one list.
+- **Code:** `keyTimesByLevel` in `mythic-plus-key-times.ts`. Every realm shares one list.
 - **Fastest:** the shortest time at that exact level; at the same time, the group that set it first
-  (`compareRecords`, as on the [records](#mythic-records)).
+  (`compareFinish`, as on the [records](#mythic-records)).
 - **Over the timer counts too**, with a red bar: at the highest levels it is often the only clear.
 - **Levels:** every level somebody has finished, so the list grows by itself when a higher key falls.
 - **Dungeons:** all of the season's under each level, in the season's order, with the ones nobody
@@ -497,8 +498,17 @@ level first.
   1200 px, where the table doesn't fit, each dungeon is a card with the same values.
 - **Timer bar** (`app-mythic-plus-timer-bar`, also in a run's details): the share of the timer used,
   full once it ran out, with marks at the +3 and +2 cutoffs.
-- **Tests:** `mythic-plus-fastest.spec.ts`, `mythic-plus-fastest-page.component.spec.ts`,
+- **Tests:** `mythic-plus-key-times.spec.ts`, `mythic-plus-key-times-page.component.spec.ts`,
   `mythic-plus-run-age.spec.ts`.
+
+### Slowest Mythic+ keys
+
+- **Code:** both pages are `MythicPlusKeyTimesPageComponent`. The route's `data` picks the list
+  (`FASTEST_KEYS` or `SLOWEST_KEYS` in `mythic-plus-key-lists.ts`).
+- **Slowest:** the longest time at that exact level, with no upper limit; at the same time, the
+  group that set it first.
+- Everything else, invalid runs included, follows the fastest list. A dungeon finished once at a
+  level shows that run on both pages.
 
 ## Invalid Mythic+ runs
 
@@ -518,7 +528,7 @@ level first.
   with a Brewmaster Monk in the group.
 - An invalid run counts nowhere, for any of its players: not in the scores, the leaderboard's
   runs and players, the guild ladder, the records, bounties, server firsts and most runs, the
-  fastest keys, the stats page, the dungeons' run counts and best scores, the dungeon ranks on the profile, or the
+  fastest and slowest keys, the stats page, the dungeons' run counts and best scores, the dungeon ranks on the profile, or the
   rank and score changes since the last scan. The whole run is out, not only the players who
   abused something.
 - The profile's run history still lists it, tagged "Invalid" in place of its score with the

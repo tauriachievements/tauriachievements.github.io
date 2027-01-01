@@ -42,6 +42,7 @@ describe('findNavLocation', () => {
     expect(locate('/raid-logs/tier-list?difficulty=normal')).toBe('Raids / Tier list');
     expect(locate('/mythic-plus/records')).toBe('Mythic+ / Records');
     expect(locate('/mythic-plus/fastest?level=20')).toBe('Mythic+ / Fastest keys');
+    expect(locate('/mythic-plus/slowest?level=20')).toBe('Mythic+ / Slowest keys');
     expect(locate('/mythic-plus/tier-list?level=15')).toBe('Mythic+ / Tier list');
     expect(locate('/legion-key-history-addon')).toBe('Mythic+ / Addon');
     expect(locate('/arena/stats?bracket=3v3')).toBe('PvP / Arena statistics');
@@ -68,7 +69,7 @@ describe('findNavLocation', () => {
     const paths = NAV_SECTIONS.flatMap((section) => section.pages.map((page) => page.path));
 
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths).toHaveLength(34);
+    expect(paths).toHaveLength(35);
   });
 
   it('files the Season champions and the AP chest looters under Hall of Fame', () => {

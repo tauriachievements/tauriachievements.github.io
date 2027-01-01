@@ -154,6 +154,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
       { label: 'Tier list', path: '/mythic-plus/tier-list' },
       { label: 'Records', path: '/mythic-plus/records' },
       { label: 'Fastest keys', tab: 'Fastest', path: '/mythic-plus/fastest' },
+      { label: 'Slowest keys', tab: 'Slowest', path: '/mythic-plus/slowest' },
       { label: 'Addon', path: '/legion-key-history-addon' }
     ]
   },
