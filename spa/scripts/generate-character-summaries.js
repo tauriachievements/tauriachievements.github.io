@@ -31,13 +31,15 @@ function loadModules() {
     importAppModule("features/raids/raid-logs.ts"),
     importAppModule("features/raids/raid-scores.ts"),
     importAppModule("features/pvp/arena-games.ts"),
-  ]).then(([mythicPlus, activity, seasons, raidLogs, raidScores, arena]) => ({
+    importAppModule("shared/score-quality.ts"),
+  ]).then(([mythicPlus, activity, seasons, raidLogs, raidScores, arena, scoreQuality]) => ({
     mythicPlus,
     activity,
     seasons,
     raidLogs,
     raidScores,
     arena,
+    scoreQuality,
   }));
 }
 
@@ -65,10 +67,11 @@ class Characters {
   }
 }
 
-function addRaid(characters, srcDir, { raidLogs, raidScores }) {
+function addRaid(characters, srcDir, { raidLogs, raidScores, scoreQuality }) {
   const file = readJson(srcDir, `${raidLogs.RAID_LOGS_DATA_DIR}/index.json`);
   const index = raidLogs.decodeIndex(file);
   const easiestFirst = index.difficulties.filter((difficulty) => difficulty.kills > 0);
+  const scoreTiers = {};
 
   for (const difficulty of easiestFirst) {
     const { bossKills } = readCountedBossKills(srcDir, raidLogs, difficulty.slug);
@@ -107,6 +110,9 @@ function addRaid(characters, srcDir, { raidLogs, raidScores }) {
         Object.assign(entry.raid, { difficulty: difficulty.slug, role, ...standing });
       }
     }
+
+    scoreTiers[difficulty.slug] = Object.fromEntries([...ranked].map(([role, { byKey }]) =>
+      [role, scoreQuality.scoreTiers([...byKey.values()].map((entry) => entry.score))]));
   }
 
   return {
@@ -116,6 +122,7 @@ function addRaid(characters, srcDir, { raidLogs, raidScores }) {
       bosses: index.bosses.length,
       difficulties: [...easiestFirst].reverse().map(({ slug, name, shortName }) => ({ slug, name, shortName })),
     },
+    scoreTiers,
   };
 }
 
@@ -185,6 +192,7 @@ function addMythicPlus(characters, srcDir, { mythicPlus, activity, seasons }) {
     generatedAt: index.generatedAt,
     season: { name: seasons.seasonName(index.season) },
     dungeons: Object.fromEntries(index.dungeons.map((dungeon) => [dungeon.id, dungeon.name])),
+    scoreTiers: mythicPlus.seasonScoreColors(index).tiers,
   };
 }
 
@@ -244,11 +252,13 @@ async function buildCharacterSummaries(srcDir = SRC_DIR, ladderPlayers = []) {
       dungeons: mythicPlus.dungeons,
     },
     characters: characters.values(),
+    scoreTiers: { mythicPlus: mythicPlus.scoreTiers, raid: raid.scoreTiers },
   };
 }
 
 async function generateCharacterSummaries(ladderPlayers, { srcDir = SRC_DIR, outputDir = OUTPUT_DIR } = {}) {
-  const { meta, characters } = await buildCharacterSummaries(srcDir, ladderPlayers);
+  const summaries = await buildCharacterSummaries(srcDir, ladderPlayers);
+  const { meta, characters } = summaries;
   const buckets = new Map();
   for (const character of characters) {
     const bucket = bucketOf(character.realm, character.name);
@@ -267,6 +277,7 @@ async function generateCharacterSummaries(ladderPlayers, { srcDir = SRC_DIR, out
   }
 
   console.log(`Generated ${path.relative(process.cwd(), outputDir)} (${characters.length} characters in ${buckets.size} files, ${(totalBytes / 1024).toFixed(0)} kB, largest ${(largestBytes / 1024).toFixed(1)} kB)`);
+  return summaries;
 }
 
-module.exports = { bucketOf, buildCharacterSummaries, generateCharacterSummaries };
+module.exports = { bucketOf, buildCharacterSummaries, generateCharacterSummaries, nameKey };

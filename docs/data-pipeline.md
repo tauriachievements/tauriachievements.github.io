@@ -1082,6 +1082,16 @@ regenerated on every build:
   identity (class, race, gender, guild, its spelling of the name) and rank to those. On
   2026-12-18 that was 20,713 characters, 7.1 MB in all, 3.8–6.1 kB gzipped per bucket (median
   5.0 kB), in about 3 s of build time.
+- `guild-scores/<key>.json`: the Mythic+ and raid scores of one guild page's members
+  (`scripts/generate-guild-scores.js`), one file per roster in `guild-analysis/`, with the same
+  name. It takes them from the character summaries the step before it built, so the numbers match
+  the character overviews and the leaderboards, and follow every deploy, not only the daily guild
+  scan. A file is `{ v, mythicPlusTiers?, difficulties, players }`: `mythicPlusTiers` the colour
+  stops of the Mythic+ leaderboard (`scoreTiers`), `difficulties` the raid's difficulties with a
+  kill, hardest first, each `{ slug, name, shortName, tiers: { <role>: stops } }`, and `players`
+  `{ <name>: { mythicPlus?, raid?: { score, difficulty, role } } }`, without the members who have
+  neither score. On 2027-01-02 the 12 files were 145 kB in all; the largest, Skill Issue's, was
+  8.6 kB gzipped. What the page shows is in [scoring.md](scoring.md#guild-page-scores).
 - `data-manifest.json`: a content hash for every data file, generated last.
 
 **The previous scans come from git history.** Every `sync data` commit is one scan.

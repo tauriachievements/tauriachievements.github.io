@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { RoleFilter } from '../../game/wow';
 import { GuildAnalysisPlayer } from './guild-analysis';
+import { RosterRaidScore } from './guild-scores';
 import {
   RosterFilters,
   countClasses,
@@ -35,10 +36,13 @@ const allPlayers: RosterFilters = { classId: null, guildRank: '' };
 describe('sorting choices', () => {
   it('knows the sortable columns and sorts names and ranks A to Z, numbers high to low', () => {
     expect(isSortColumn('itemLevel')).toBe(true);
+    expect(isSortColumn('mythicPlusScore')).toBe(true);
+    expect(isSortColumn('raidScore')).toBe(true);
     expect(isSortColumn('playedTime')).toBe(false);
     expect(defaultSortDirection('name')).toBe('asc');
     expect(defaultSortDirection('guildRankName')).toBe('asc');
     expect(defaultSortDirection('artifactTraits')).toBe('desc');
+    expect(defaultSortDirection('raidScore')).toBe('desc');
   });
 });
 
@@ -92,6 +96,32 @@ describe('rosterRows', () => {
     expect(names(rosterRows(roster, { ...allPlayers, classId: 8 }, 'name', 'asc', order))).toEqual(['Bob', 'Cid']);
     expect(names(rosterRows(roster, { ...allPlayers, guildRank: 'RAIDER' }, 'name', 'asc', order))).toEqual(['Bob', 'Cid']);
     expect(names(rosterRows(roster, { ...allPlayers, role: 'tank' }, 'name', 'asc', order))).toEqual(['Ann']);
+  });
+
+  it('finds members by any part of their name, ignoring case and accents, within the other filters', () => {
+    const accented = [player('Sósa', { class: 8 }), player('Masosa', { class: 1 }), player('Bob', { class: 8 })];
+    const found = (filters: Partial<RosterFilters>) => names(rosterRows(accented, { ...allPlayers, ...filters }, 'name', 'asc', order));
+
+    expect(found({ query: ' SOSA ' })).toEqual(['Masosa', 'Sósa']);
+    expect(found({ query: 'sosa', classId: 8 })).toEqual(['Sósa']);
+    expect(found({ query: '  ' })).toEqual(['Bob', 'Masosa', 'Sósa']);
+  });
+
+  it('sorts by either score, a harder raid difficulty first, and keeps members without one last', () => {
+    const raid = (difficultyPlace: number, score: number): RosterRaidScore =>
+      ({ difficultyPlace, score, color: '', shortName: '', label: '' });
+    const scored = [
+      { ...player('None') },
+      { ...player('Heroic'), mythicPlus: { score: 1200, color: '' }, raid: raid(1, 6000) },
+      { ...player('Mythic'), mythicPlus: { score: 900.5, color: '' }, raid: raid(0, 2000) }
+    ];
+    const sorted = (column: 'mythicPlusScore' | 'raidScore', direction: 'asc' | 'desc') =>
+      names(rosterRows(scored, allPlayers, column, direction, order));
+
+    expect(sorted('mythicPlusScore', 'desc')).toEqual(['Heroic', 'Mythic', 'None']);
+    expect(sorted('mythicPlusScore', 'asc')).toEqual(['Mythic', 'Heroic', 'None']);
+    expect(sorted('raidScore', 'desc')).toEqual(['Mythic', 'Heroic', 'None']);
+    expect(sorted('raidScore', 'asc')).toEqual(['Heroic', 'Mythic', 'None']);
   });
 
   it('reads the role from the class and specialization, melee or ranged for a damage spec', () => {

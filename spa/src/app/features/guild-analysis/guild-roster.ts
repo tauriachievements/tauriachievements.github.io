@@ -1,15 +1,21 @@
 import { CLASS_NAMES, RoleFilter, matchesRoleFilter } from '../../game/wow';
 import { specFor } from '../../game/wow-specs';
+import { foldName } from '../../shared/search-suggestions';
 import { GuildAnalysisLegendary, GuildAnalysisPlayer, GuildAnalysisRank } from './guild-analysis';
+import { RosterPlayer, RosterRaidScore, compareRaidScores } from './guild-scores';
 
 export type SortColumn =
   | 'name'
   | 'guildRankName'
   | 'artifactTraits'
   | 'artifactKnowledge'
-  | 'itemLevel';
+  | 'itemLevel'
+  | 'mythicPlusScore'
+  | 'raidScore';
 
 export type SortDirection = 'asc' | 'desc';
+
+type SortValue = string | number | RosterRaidScore;
 
 export interface ClassCountEntry {
   id: number;
@@ -22,6 +28,7 @@ export interface RosterFilters {
   classId: number | null;
   guildRank: string;
   role?: RoleFilter;
+  query?: string;
 }
 
 const LEGACY_GUILD_RANK_ORDER = [
@@ -40,7 +47,9 @@ const SORT_COLUMNS = new Set<string>([
   'guildRankName',
   'artifactTraits',
   'artifactKnowledge',
-  'itemLevel'
+  'itemLevel',
+  'mythicPlusScore',
+  'raidScore'
 ]);
 
 export function isSortColumn(column: string): column is SortColumn {
@@ -108,12 +117,12 @@ export function guildRankNames(players: readonly GuildAnalysisPlayer[], ranks: r
 }
 
 export function rosterRows(
-  players: readonly GuildAnalysisPlayer[],
+  players: readonly RosterPlayer[],
   filters: RosterFilters,
   column: SortColumn,
   direction: SortDirection,
   rankOrder: ReadonlyMap<string, number>
-): GuildAnalysisPlayer[] {
+): RosterPlayer[] {
   const multiplier = direction === 'asc' ? 1 : -1;
   const classFilteredPlayers = filters.classId === null
     ? players
@@ -127,9 +136,13 @@ export function rosterRows(
         ) === 0
       )
     : classFilteredPlayers;
-  const visiblePlayers = filters.role
+  const roleFilteredPlayers = filters.role
     ? rankFilteredPlayers.filter((player) => playsRole(player, filters.role))
     : rankFilteredPlayers;
+  const needle = foldName(filters.query?.trim() ?? '');
+  const visiblePlayers = needle
+    ? roleFilteredPlayers.filter((player) => foldName(player.name).includes(needle))
+    : roleFilteredPlayers;
 
   return [...visiblePlayers].sort((left, right) => {
     const leftValue = sortValue(left, column, rankOrder);
@@ -145,12 +158,20 @@ export function rosterRows(
       return -1;
     }
 
-    const comparison = typeof leftValue === 'string'
-      ? leftValue.localeCompare(rightValue as string, undefined, { sensitivity: 'base' })
-      : leftValue - (rightValue as number);
+    const comparison = compareSortValues(leftValue, rightValue);
 
     return comparison === 0 ? left.name.localeCompare(right.name) : comparison * multiplier;
   });
+}
+
+function compareSortValues(left: SortValue, right: SortValue): number {
+  if (typeof left === 'string') {
+    return left.localeCompare(right as string, undefined, { sensitivity: 'base' });
+  }
+
+  return typeof left === 'number'
+    ? left - (right as number)
+    : compareRaidScores(left, right as RosterRaidScore);
 }
 
 function playsRole(player: GuildAnalysisPlayer, role: RoleFilter | undefined): boolean {
@@ -208,10 +229,10 @@ function guildRankOrderIndex(rankName: string): number {
 }
 
 function sortValue(
-  player: GuildAnalysisPlayer,
+  player: RosterPlayer,
   column: SortColumn,
   rankOrder: ReadonlyMap<string, number>
-): string | number | null {
+): SortValue | null {
   switch (column) {
     case 'name':
       return player.name;
@@ -227,6 +248,10 @@ function sortValue(
       return rankOrder.get(
         player.guildRankName.trim().toLocaleLowerCase()
       ) ?? guildRankOrderIndex(player.guildRankName);
+    case 'mythicPlusScore':
+      return player.mythicPlus?.score ?? null;
+    case 'raidScore':
+      return player.raid ?? null;
     default:
       return player[column] ?? null;
   }

@@ -34,6 +34,7 @@ import {
   timeZoneLabelOf,
   timeZoneOffset
 } from './guild-roster';
+import { GuildScoresFile, RosterPlayer, withScores } from './guild-scores';
 import { getRaceIconPath } from '../../game/raceIconHelper';
 import { ArtifactSpecTraits, artifactSpecTraits } from './guild-artifact-specs';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
@@ -73,7 +74,10 @@ export class GuildAnalysisPageComponent {
   private readonly guild = this.routeData['guild'] as GuildPage;
   private readonly loadedAnalysis = this.routeData['analysis'] as GuildAnalysis | null | undefined;
   private readonly analysis: GuildAnalysis = this.loadedAnalysis ?? { timestamp: '', players: [] };
-  private readonly sourcePlayers = this.analysis.players;
+  private readonly sourcePlayers = withScores(
+    this.analysis.players,
+    this.routeData['scores'] as GuildScoresFile | null | undefined
+  );
   private readonly specTraitsByPlayer = new Map(
     this.sourcePlayers.map((player) => [player.name, artifactSpecTraits(player)])
   );
@@ -82,7 +86,7 @@ export class GuildAnalysisPageComponent {
   readonly guildName = this.analysis.guild?.name ?? this.guild.name;
   readonly realmName = this.analysis.guild?.realm ?? this.guild.realm;
   readonly loadFailed = !this.loadedAnalysis;
-  readonly players = signal<GuildAnalysisPlayer[]>([]);
+  readonly players = signal<RosterPlayer[]>([]);
   private readonly isCompactViewport = injectCompactViewport();
   private readonly mobileRosterLimit = signal(MOBILE_ROSTER_PAGE_SIZE);
   readonly renderedPlayers = computed(() =>
@@ -99,6 +103,7 @@ export class GuildAnalysisPageComponent {
   readonly selectedClassId = signal<number | null>(null);
   readonly selectedGuildRank = signal('');
   readonly selectedRole = signal<RoleFilter | undefined>(parseRoleFilter(this.route.queryParamMap.get('role')));
+  readonly query = signal('');
   readonly filtersOpen = signal(false);
   readonly classBreakdownOpen = signal(false);
   readonly guildRanks = guildRankNames(this.sourcePlayers, this.analysis.ranks ?? []);
@@ -287,7 +292,13 @@ export class GuildAnalysisPageComponent {
     this.writeUrl();
   }
 
+  setQuery(query: string): void {
+    this.query.set(query);
+    this.applySort();
+  }
+
   resetFilters(): void {
+    this.query.set('');
     this.selectedClassId.set(null);
     this.selectedGuildRank.set('');
     this.selectedRole.set(undefined);
@@ -309,7 +320,7 @@ export class GuildAnalysisPageComponent {
     this.mobileRosterLimit.set(MOBILE_ROSTER_PAGE_SIZE);
     this.players.set(rosterRows(
       this.sourcePlayers,
-      { classId: this.selectedClassId(), guildRank: this.selectedGuildRank(), role: this.selectedRole() },
+      { classId: this.selectedClassId(), guildRank: this.selectedGuildRank(), role: this.selectedRole(), query: this.query() },
       this.sortColumn(),
       this.sortDirection(),
       this.guildRankOrderByName

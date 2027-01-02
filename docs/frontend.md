@@ -274,7 +274,8 @@ contain it, each group in list order, up to a limit.
 The two searches that open a page, the Mythic+ header search and the Guilds search, are one
 shared component, `app-search-suggestions` ([Shared building blocks](#shared-building-blocks)).
 The leaderboard, guild ladder, Raids Rankings and boss page searches filter their tables
-instead.
+instead. So does an unlisted guild page's search, which stays out of the URL like its rank and
+class filters, and on phones stays visible while the other filters are folded.
 
 ### Mythic+ seasons
 
@@ -828,6 +829,12 @@ line and the kill's guild in a Guild column after the kill time. Up to 900 px th
 level and Guild columns and the name cell gives way (the realm shortens first, then the name),
 so Talents and Trinkets still fit beside it from 641 px. Its `raid-logs-boss-fastest` and `raid-logs-boss` (the
 damage ranking) entries are marked `wide`.
+
+An unlisted guild page's roster has eleven columns. Its cells have 8 px a side
+(`--cell-padding`), and 4 px from 641 to 1000 px, so the widest roster (956 px, set by the rank
+names) fits the 968 px left beside the 220 px class breakdown, and every width from 900 px. Below
+that it scrolls inside its box, down to the phone cards. The two widest rosters, Skill Issue and Highly Regarded,
+are checked at `DESKTOP_WIDTHS`.
 
 The Rated Battlegrounds match scoreboard fits its nine columns from 1280 px and scrolls inside its
 own box between 641 px and there. A page whose content holds a wide strip or table sets

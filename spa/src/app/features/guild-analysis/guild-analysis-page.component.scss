@@ -20,7 +20,7 @@ $item-tooltip-edge: #8c919d;
 
 .page-content {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-columns: minmax(0, 1fr) 220px;
   align-items: start;
   column-gap: 20px;
   row-gap: 8px;
@@ -70,7 +70,7 @@ $item-tooltip-edge: #8c919d;
 
 .character-groups {
   display: grid;
-  grid-template-columns: repeat(3, minmax(125px, 1fr)) auto;
+  grid-template-columns: repeat(4, minmax(125px, 1fr)) auto;
   align-items: end;
   gap: 12px;
   padding: 10px 12px;
@@ -84,6 +84,11 @@ $item-tooltip-edge: #8c919d;
 
 .class-filter {
   margin: 0;
+}
+
+.member-search {
+  @include filter-input;
+  width: 100%;
 }
 
 @include filter-reset;
@@ -205,6 +210,7 @@ $item-tooltip-edge: #8c919d;
 
 table {
   @include data-table;
+  --cell-padding: #{$space-8};
   border-collapse: separate;
   border-spacing: 0;
 
@@ -219,7 +225,7 @@ table {
     &:nth-child(n + 6):not(:last-child) { text-align: center; }
   }
 
-  thead .plain-heading { padding-inline: $space-12; }
+  thead .plain-heading { padding-inline: var(--cell-padding); }
 
   th button {
     display: flex;
@@ -227,7 +233,7 @@ table {
     min-height: $table-head-height;
     align-items: center;
     gap: $space-4;
-    padding: 0 $space-12;
+    padding: 0 var(--cell-padding);
     border: 0;
     background: transparent;
     color: inherit;
@@ -249,7 +255,7 @@ table {
   }
 
   td {
-    padding-inline: $space-12;
+    padding-inline: var(--cell-padding);
     white-space: nowrap;
 
     &:first-child,
@@ -381,6 +387,15 @@ table {
   }
 }
 
+.score {
+  font-variant-numeric: tabular-nums;
+}
+
+.score-difficulty {
+  color: $text-muted;
+  font-size: $size-xs;
+}
+
 .legendary-cell {
   overflow: visible;
 }
@@ -480,6 +495,10 @@ table {
       width: auto;
     }
   }
+}
+
+@media (min-width: 641px) and (max-width: 1000px) {
+  table { --cell-padding: #{$space-4}; }
 }
 
 @media (min-width: 641px) and (max-width: 900px) {
@@ -672,7 +691,8 @@ table {
     }
 
     td:nth-child(4),
-    td:nth-child(7) {
+    td:nth-child(7),
+    td:nth-child(9) {
       border-right: 1px solid $hairline;
     }
 
@@ -764,7 +784,8 @@ table {
     }
 
     td:nth-child(4),
-    td:nth-child(7) {
+    td:nth-child(7),
+    td:nth-child(9) {
       border-right: 0;
     }
 

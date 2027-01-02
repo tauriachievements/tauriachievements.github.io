@@ -47,6 +47,14 @@
         <app-role-filter dropdownId="guildRole" [selected]="selectedRole()" (selectedChange)="selectRole($event)" />
       </div>
 
+      <input
+        class="member-search"
+        type="search"
+        placeholder="Find a character"
+        aria-label="Find a character"
+        [value]="query()"
+        (input)="setQuery($any($event.target).value)" />
+
       <button class="filter-reset collapsible-filter" type="button" (click)="resetFilters()">
         Reset
       </button>
@@ -88,6 +96,8 @@
             <option value="artifactTraits">Traits</option>
             <option value="artifactKnowledge">AK</option>
             <option value="itemLevel">Ilvl</option>
+            <option value="mythicPlusScore">M+ score</option>
+            <option value="raidScore">Raid score</option>
           </select>
         </span>
         <button
@@ -131,6 +141,16 @@
             <th [attr.aria-sort]="ariaSort('itemLevel')">
               <button type="button" (click)="sortBy('itemLevel')" [class.active-sort]="sortColumn() === 'itemLevel'">
                 <span class="header-label">Ilvl</span>
+              </button>
+            </th>
+            <th [attr.aria-sort]="ariaSort('mythicPlusScore')">
+              <button type="button" (click)="sortBy('mythicPlusScore')" [class.active-sort]="sortColumn() === 'mythicPlusScore'" title="Mythic+ score this season">
+                <span class="header-label">M+ score</span>
+              </button>
+            </th>
+            <th [attr.aria-sort]="ariaSort('raidScore')">
+              <button type="button" (click)="sortBy('raidScore')" [class.active-sort]="sortColumn() === 'raidScore'" title="Raid score on the hardest difficulty the character has a score on, sorted by difficulty first">
+                <span class="header-label">Raid score</span>
               </button>
             </th>
             <th class="plain-heading" scope="col">Legendaries</th>
@@ -189,6 +209,8 @@
               </td>
               <td data-label="AK" title="Artifact Knowledge">@if (player.artifactKnowledge != null) {{{ player.artifactKnowledge }}} @else {<span class="no-value">–</span>}</td>
               <td data-label="Ilvl">{{ player.itemLevel | number:'1.2-2' }}</td>
+              <td data-label="M+ score">@if (player.mythicPlus; as mythicPlus) {<span class="score" [style.color]="mythicPlus.color">{{ mythicPlus.score | number:'1.0-1' }}</span>} @else {<span class="no-value">–</span>}</td>
+              <td data-label="Raid score">@if (player.raid; as raid) {<span class="score" [title]="raid.label"><span [style.color]="raid.color">{{ raid.score | number }}</span>&ngsp;<span class="score-difficulty">{{ raid.shortName }}</span></span>} @else {<span class="no-value">–</span>}</td>
               <td class="legendary-cell" data-label="Legendaries">
                 @if (player.legendaries?.length) {
                   @for (item of player.legendaries; track item) {
@@ -220,11 +242,11 @@
               </td>
             </tr>
           }
-          @if (players().length === 0 && (selectedClassId() !== null || selectedGuildRank() || selectedRole())) {
+          @if (players().length === 0 && (selectedClassId() !== null || selectedGuildRank() || selectedRole() || query().trim())) {
             <tr
               class="empty-roster"
               >
-              <td colspan="9">
+              <td colspan="11">
                 No members match these filters.
               </td>
             </tr>
