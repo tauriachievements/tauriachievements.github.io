@@ -1086,11 +1086,10 @@ regenerated on every build:
   (`scripts/generate-guild-scores.js`), one file per roster in `guild-analysis/`, with the same
   name. It takes them from the character summaries the step before it built, so the numbers match
   the character overviews and the leaderboards, and follow every deploy, not only the daily guild
-  scan. A file is `{ v, mythicPlusTiers?, raidTiers, players }`: `mythicPlusTiers` the colour
-  stops of the Mythic+ leaderboard (`scoreTiers`), `raidTiers` those of the Mythic raid
-  leaderboard per role (`{ <role>: stops }`), and `players`
+  scan. A file is `{ v, mythicPlusTiers?, players }`: `mythicPlusTiers` the colour
+  stops of the Mythic+ leaderboard (`scoreTiers`), and `players`
   `{ <name>: { mythicPlus?, raid?: { score, role } } }`, `raid` being Mythic only, without the
-  members who have neither score. On 2027-01-02 the 12 files were 82 kB in all; the largest,
+  members who have neither score. On 2027-01-02 the 12 files were 80 kB in all; the largest,
   Skill Issue's, was 6.4 kB gzipped. What the page shows is in [scoring.md](scoring.md#guild-page-scores).
 - `data-manifest.json`: a content hash for every data file, generated last.
 

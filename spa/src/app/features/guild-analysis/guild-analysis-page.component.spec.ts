@@ -17,7 +17,6 @@ const ANALYSIS: GuildAnalysis = {
 
 const SCORES: GuildScoresFile = {
   v: 1,
-  raidTiers: {},
   players: {
     Arokh: { mythicPlus: 1304.4, raid: { score: 4914, role: 'dps' } },
     Sósa: { mythicPlus: 1400 }

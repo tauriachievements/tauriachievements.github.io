@@ -1249,13 +1249,17 @@ The owner's choices of 22 December 2026 (issue #392).
   in the role the character played most on Mythic (its tooltip names the role), then the Mythic+
   season score. Only Mythic counts (owner's decision): a member whose score is on Heroic or Normal
   has none here, and the column's name says "Mythic raid score".
-- **Colours** are the leaderboards': the Mythic+ leaderboard's for the Mythic+ score, and for the
-  raid score those of the Mythic list of its role.
+- **Colours:** the Mythic+ score has the Mythic+ leaderboard's. The raid score is coloured within
+  the guild (owner's decision), because each role's leaderboard has its own scale and mixing them
+  made the colours jump up and down the sorted column: `evenScoreTiers`
+  (`shared/score-quality.ts`) spreads the same colours evenly over all the guild's raid scores,
+  whatever the role, from gold for the best through orange, purple, blue and green to white for
+  the lowest. Filters and the search don't change a score's colour.
 - **Sorting** puts members without a score last in both directions, as in every column.
 - **Who a score belongs to:** the character with the member's name on the guild's realm. Their
   guild at the time of a run or kill doesn't matter.
 - **Tests:** `generate-guild-scores.test.js`, `guild-scores.spec.ts`, `guild-roster.spec.ts`,
-  `guild-analysis-page.component.spec.ts`.
+  `score-quality.spec.ts` (`evenScoreTiers`), `guild-analysis-page.component.spec.ts`.
 
 ## Rated battleground leaderboard
 

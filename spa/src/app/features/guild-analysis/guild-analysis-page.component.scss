@@ -210,7 +210,7 @@ $item-tooltip-edge: #8c919d;
 
 table {
   @include data-table;
-  --cell-padding: #{$space-8};
+  --cell-padding: 6px;
   border-collapse: separate;
   border-spacing: 0;
 
@@ -391,12 +391,6 @@ table {
   font-variant-numeric: tabular-nums;
 }
 
-.header-label--two-lines {
-  width: min-content;
-  line-height: 1.2;
-  white-space: normal;
-}
-
 .legendary-cell {
   overflow: visible;
 }
@@ -500,6 +494,12 @@ table {
 
 @media (min-width: 641px) and (max-width: 1000px) {
   table { --cell-padding: #{$space-4}; }
+
+  .header-label--wraps {
+    width: min-content;
+    line-height: 1.2;
+    white-space: normal;
+  }
 }
 
 @media (min-width: 641px) and (max-width: 900px) {

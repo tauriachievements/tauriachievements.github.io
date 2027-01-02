@@ -97,16 +97,14 @@ test("generateCharacterSummaries writes each character into its bucket with the 
   assert.ok(fs.readdirSync(outputDir).every((file) => /^[0-9a-f]{2}\.json$/.test(file)));
 });
 
-test("buildCharacterSummaries hands over the leaderboards' colour stops, per raid difficulty and role", async () => {
+test("buildCharacterSummaries hands over the Mythic+ leaderboard's colour stops", async () => {
   const srcDir = sourceDir();
   const indexFile = path.join(srcDir, "mythic-plus-data", "index.json");
   const index = JSON.parse(fs.readFileSync(indexFile, "utf8"));
   const scores = Array.from({ length: 20 }, (_, position) => [(position + 1) * 100, 1]);
   writeJson(srcDir, "mythic-plus-data/index.json", { ...index, scores });
 
-  const { scoreTiers } = await buildCharacterSummaries(srcDir, LADDER);
+  const { mythicPlusTiers } = await buildCharacterSummaries(srcDir, LADDER);
 
-  assert.deepEqual(scoreTiers.mythicPlus, [100, 900, 1600, 1900, 2000, 2000]);
-  assert.deepEqual(Object.keys(scoreTiers.raid), ["mythic"]);
-  assert.deepEqual(Object.keys(scoreTiers.raid.mythic).sort(), ["dps", "healer"]);
+  assert.deepEqual(mythicPlusTiers, [100, 900, 1600, 1900, 2000, 2000]);
 });

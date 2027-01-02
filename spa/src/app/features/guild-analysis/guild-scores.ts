@@ -1,11 +1,10 @@
 import { ROLE_FILTER_LABELS, Role } from '../../game/wow';
-import { scoreColor } from '../../shared/score-quality';
+import { evenScoreTiers, scoreColor } from '../../shared/score-quality';
 import { GuildAnalysisPlayer } from './guild-analysis';
 
 export interface GuildScoresFile {
   readonly v: number;
   readonly mythicPlusTiers?: readonly number[];
-  readonly raidTiers: Partial<Readonly<Record<Role, readonly number[]>>>;
   readonly players: Readonly<Record<string, GuildMemberScores>>;
 }
 
@@ -29,24 +28,29 @@ export interface RosterPlayer extends GuildAnalysisPlayer {
 }
 
 export function withScores(players: readonly GuildAnalysisPlayer[], file: GuildScoresFile | null | undefined): RosterPlayer[] {
+  if (!file) {
+    return [...players];
+  }
+
+  const raidTiers = evenScoreTiers(players.map(player => file.players[player.name]?.raid?.score ?? 0));
   return players.map(player => {
-    const scores = file?.players[player.name];
-    return file && scores
-      ? { ...player, mythicPlus: mythicPlusScore(file, scores), raid: raidScore(file, scores) }
+    const scores = file.players[player.name];
+    return scores
+      ? { ...player, mythicPlus: mythicPlusScore(scores, file.mythicPlusTiers), raid: raidScore(scores, raidTiers) }
       : player;
   });
 }
 
-function mythicPlusScore(file: GuildScoresFile, { mythicPlus }: GuildMemberScores): RosterScore | undefined {
+function mythicPlusScore({ mythicPlus }: GuildMemberScores, tiers: readonly number[] | undefined): RosterScore | undefined {
   return mythicPlus === undefined
     ? undefined
-    : { score: mythicPlus, color: scoreColor(mythicPlus, file.mythicPlusTiers) };
+    : { score: mythicPlus, color: scoreColor(mythicPlus, tiers) };
 }
 
-function raidScore(file: GuildScoresFile, { raid }: GuildMemberScores): RosterRaidScore | undefined {
+function raidScore({ raid }: GuildMemberScores, tiers: readonly number[] | undefined): RosterRaidScore | undefined {
   return raid && {
     score: raid.score,
-    color: scoreColor(raid.score, file.raidTiers[raid.role]),
+    color: scoreColor(raid.score, tiers),
     role: ROLE_FILTER_LABELS[raid.role]
   };
 }

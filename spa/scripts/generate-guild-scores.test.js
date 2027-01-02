@@ -6,8 +6,8 @@ const { buildCharacterSummaries } = require("./generate-character-summaries");
 const { buildGuildScores, generateGuildScores } = require("./generate-guild-scores");
 const { sourceDir, tempDir, writeJson } = require("./source-data.fixture");
 
-function summaries(characters, scoreTiers = { raid: {} }) {
-  return { characters, scoreTiers };
+function summaries(characters, mythicPlusTiers) {
+  return { characters, mythicPlusTiers };
 }
 
 function roster(realm, ...names) {
@@ -51,12 +51,8 @@ test("buildGuildScores matches the guild's realm and any case, and leaves out me
   );
 });
 
-test("buildGuildScores carries the leaderboards' colour stops, the Mythic raid's per role", () => {
-  const scoreTiers = { mythicPlus: [1, 2, 3], raid: { mythic: { dps: [4, 5, 6] }, heroic: { dps: [7, 8, 9] } } };
-  const scores = buildGuildScores(roster("Evermoon"), summaries([], scoreTiers));
-
-  assert.deepEqual(scores.mythicPlusTiers, [1, 2, 3]);
-  assert.deepEqual(scores.raidTiers, { dps: [4, 5, 6] });
+test("buildGuildScores carries the Mythic+ leaderboard's colour stops", () => {
+  assert.deepEqual(buildGuildScores(roster("Evermoon"), summaries([], [1, 2, 3])), { v: 1, mythicPlusTiers: [1, 2, 3], players: {} });
 });
 
 test("generateGuildScores writes one file per guild page, named like its roster, and drops old ones", async () => {
@@ -72,7 +68,6 @@ test("generateGuildScores writes one file per guild page, named like its roster,
   assert.deepEqual(fs.readdirSync(outputDir).sort(), ["outlaws.json", "skill-issue.json"]);
   assert.deepEqual(read("skill-issue.json"), {
     v: 1,
-    raidTiers: {},
     players: { Pashao: { mythicPlus: 100 }, "Sósa": { raid: { score: 6969, role: "dps" } } },
   });
   assert.deepEqual(read("outlaws.json").players, { Light: { raid: { score: 6969, role: "healer" } } });

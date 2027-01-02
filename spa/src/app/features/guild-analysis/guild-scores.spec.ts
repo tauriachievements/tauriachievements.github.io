@@ -1,15 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { scoreColor } from '../../shared/score-quality';
+import { evenScoreTiers, scoreColor } from '../../shared/score-quality';
 import { GuildAnalysisPlayer } from './guild-analysis';
 import { GuildScoresFile, withScores } from './guild-scores';
 
 const MYTHIC_PLUS_TIERS = [100, 300, 600, 900, 1200, 1400];
-const MYTHIC_DPS_TIERS = [500, 2000, 3000, 4000, 5000, 6000];
 
 const FILE: GuildScoresFile = {
   v: 1,
   mythicPlusTiers: MYTHIC_PLUS_TIERS,
-  raidTiers: { dps: MYTHIC_DPS_TIERS },
   players: {
     Arokh: { mythicPlus: 1304.4, raid: { score: 4914, role: 'dps' } },
     Healer: { raid: { score: 6000, role: 'healer' } }
@@ -21,12 +19,27 @@ function player(name: string): GuildAnalysisPlayer {
 }
 
 describe('withScores', () => {
-  it('gives each member their scores in the leaderboards\' colours', () => {
+  it('gives each member their scores, the Mythic+ one in the leaderboard\'s colours', () => {
     const [arokh] = withScores([player('Arokh')], FILE);
 
     expect(arokh.itemLevel).toBe(880);
     expect(arokh.mythicPlus).toEqual({ score: 1304.4, color: scoreColor(1304.4, MYTHIC_PLUS_TIERS) });
-    expect(arokh.raid).toEqual({ score: 4914, color: scoreColor(4914, MYTHIC_DPS_TIERS), role: 'DPS' });
+    expect(arokh.raid).toMatchObject({ score: 4914, role: 'DPS' });
+  });
+
+  it('colours the raid scores on one scale for the whole guild, whatever the role', () => {
+    const scores = [6000, 5000, 4914];
+    const colors = withScores([player('Tank'), player('Arokh'), player('Healer')], {
+      ...FILE,
+      players: {
+        Arokh: FILE.players['Arokh'],
+        Healer: { raid: { score: 6000, role: 'healer' } },
+        Tank: { raid: { score: 5000, role: 'tank' } }
+      }
+    }).map(member => member.raid?.color);
+
+    expect(colors).toEqual([5000, 4914, 6000].map(score => scoreColor(score, evenScoreTiers(scores))));
+    expect(new Set(colors).size).toBe(3);
   });
 
   it('leaves a score out for a member without one', () => {

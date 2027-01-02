@@ -15,12 +15,11 @@ function memberScores(character) {
   };
 }
 
-function buildGuildScores({ guild, players }, { characters, scoreTiers }) {
+function buildGuildScores({ guild, players }, { characters, mythicPlusTiers }) {
   const byKey = new Map(characters.map((character) => [nameKey(character.realm, character.name), character]));
   return {
     v: FILE_VERSION,
-    mythicPlusTiers: scoreTiers.mythicPlus,
-    raidTiers: scoreTiers.raid[RAID_DIFFICULTY] ?? {},
+    mythicPlusTiers,
     players: Object.fromEntries(players
       .map(({ name }) => [name, memberScores(byKey.get(nameKey(guild.realm, name)))])
       .filter(([, scores]) => Object.keys(scores).length > 0)),

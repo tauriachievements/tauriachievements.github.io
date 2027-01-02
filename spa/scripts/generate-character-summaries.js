@@ -31,15 +31,13 @@ function loadModules() {
     importAppModule("features/raids/raid-logs.ts"),
     importAppModule("features/raids/raid-scores.ts"),
     importAppModule("features/pvp/arena-games.ts"),
-    importAppModule("shared/score-quality.ts"),
-  ]).then(([mythicPlus, activity, seasons, raidLogs, raidScores, arena, scoreQuality]) => ({
+  ]).then(([mythicPlus, activity, seasons, raidLogs, raidScores, arena]) => ({
     mythicPlus,
     activity,
     seasons,
     raidLogs,
     raidScores,
     arena,
-    scoreQuality,
   }));
 }
 
@@ -67,11 +65,10 @@ class Characters {
   }
 }
 
-function addRaid(characters, srcDir, { raidLogs, raidScores, scoreQuality }) {
+function addRaid(characters, srcDir, { raidLogs, raidScores }) {
   const file = readJson(srcDir, `${raidLogs.RAID_LOGS_DATA_DIR}/index.json`);
   const index = raidLogs.decodeIndex(file);
   const easiestFirst = index.difficulties.filter((difficulty) => difficulty.kills > 0);
-  const scoreTiers = {};
 
   for (const difficulty of easiestFirst) {
     const { bossKills } = readCountedBossKills(srcDir, raidLogs, difficulty.slug);
@@ -110,9 +107,6 @@ function addRaid(characters, srcDir, { raidLogs, raidScores, scoreQuality }) {
         Object.assign(entry.raid, { difficulty: difficulty.slug, role, ...standing });
       }
     }
-
-    scoreTiers[difficulty.slug] = Object.fromEntries([...ranked].map(([role, { byKey }]) =>
-      [role, scoreQuality.scoreTiers([...byKey.values()].map((entry) => entry.score))]));
   }
 
   return {
@@ -122,7 +116,6 @@ function addRaid(characters, srcDir, { raidLogs, raidScores, scoreQuality }) {
       bosses: index.bosses.length,
       difficulties: [...easiestFirst].reverse().map(({ slug, name, shortName }) => ({ slug, name, shortName })),
     },
-    scoreTiers,
   };
 }
 
@@ -252,7 +245,7 @@ async function buildCharacterSummaries(srcDir = SRC_DIR, ladderPlayers = []) {
       dungeons: mythicPlus.dungeons,
     },
     characters: characters.values(),
-    scoreTiers: { mythicPlus: mythicPlus.scoreTiers, raid: raid.scoreTiers },
+    mythicPlusTiers: mythicPlus.scoreTiers,
   };
 }
 
