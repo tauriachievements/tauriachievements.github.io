@@ -114,6 +114,22 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'rare-item-findings', path: '/k7m2q9v4x8p3n6z/new-findings', wide: true },
   { name: 'rare-mounts', path: '/a1e0d70a-aab3-42da-8aac-d2c3a755d459', wide: true },
   { name: 'guild-competence-optional', path: '/competence-optional-8bd3132c-72d6-432c-a160-e009a1e50155' },
+  {
+    name: 'state-guild-search',
+    path: '/competence-optional-8bd3132c-72d6-432c-a160-e009a1e50155',
+    fill: { selector: '.member-search', value: 'a' }
+  },
+  {
+    name: 'state-guild-search-none',
+    path: '/competence-optional-8bd3132c-72d6-432c-a160-e009a1e50155',
+    fill: { selector: '.member-search', value: 'zzqx' }
+  },
+  {
+    name: 'state-guild-breakdown',
+    path: '/competence-optional-8bd3132c-72d6-432c-a160-e009a1e50155',
+    clicks: ['.summary-panel .mobile-filter-toggle'],
+    only: 'phone'
+  },
   { name: 'guild-miracle', path: '/miracle-aee35fc2-cca6-47c7-aa26-6bf331a7bc95' },
   { name: 'guild-miracle-role', path: '/miracle-aee35fc2-cca6-47c7-aa26-6bf331a7bc95?role=melee' },
   { name: 'guild-outlaws', path: '/outlaws-1c92f10c-2108-4fe9-b506-080f9661f551' },
@@ -122,8 +138,8 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
   { name: 'guild-deeznuts', path: '/deeznuts-7bed7be7-549a-448f-a9c4-aa43f5afd060' },
   { name: 'guild-nfa', path: '/nfa-91f07e78-ec10-4161-99f9-3b5d01673524' },
   { name: 'guild-vistustan', path: '/vistustan-8ecce8ca-c670-4d06-ab01-06861c3d3ec2' },
-  { name: 'guild-skill-issue', path: '/skill-issue-3f7fe216-b578-47c4-b22b-ddf7c9e4e834' },
-  { name: 'guild-highly-regarded', path: '/highly-regarded-cedd1db9-e352-4c11-8f6f-e85937723121' },
+  { name: 'guild-skill-issue', path: '/skill-issue-3f7fe216-b578-47c4-b22b-ddf7c9e4e834', wide: DESKTOP_WIDTHS },
+  { name: 'guild-highly-regarded', path: '/highly-regarded-cedd1db9-e352-4c11-8f6f-e85937723121', wide: DESKTOP_WIDTHS },
   { name: 'guild-insidious', path: '/insidious-9ef2392c-af98-45b4-94b2-e40495d1c489' },
   { name: 'guild-final-state', path: '/final-state-5adbc9d2-ae4c-463f-b7fd-2cbd53f313b4' },
   { name: 'redirect-old-arena', path: '/50-games-played-arenas' },
@@ -310,7 +326,7 @@ export const LEFT_COLUMNS: readonly string[] = [
 export const CENTRED_COLUMNS: readonly string[] = [
   '#', 'Item level', 'Ilvl', 'Avg ilvl', 'Median ilvl', 'Traits', 'Avg traits', 'Median traits', 'AK',
   'Kill', 'Kills', 'Wipes', 'Deaths', 'Players', 'Characters', 'Time', 'Fastest', 'Clear time', 'Per second', 'HPS', 'Overhealing',
-  'Score', 'Points', 'Overall', 'Level', 'Runs', 'Timed', 'Top 10%', 'Beats', 'Of best',
+  'Score', 'M+ score', 'Mythic raid score', 'Points', 'Overall', 'Level', 'Runs', 'Timed', 'Top 10%', 'Beats', 'Of best',
   'Games', 'Wins', 'Losses', 'Win rate', 'Rating', 'Matches', 'Share', 'Average', 'Range', 'MMR', 'Honor',
   'Dropped', 'Odds', 'Items',
   'Played', 'Per day', 'Pieces', 'Found', 'Owners', 'Mounts', 'Appearances', 'Honorable kills', 'Time played'

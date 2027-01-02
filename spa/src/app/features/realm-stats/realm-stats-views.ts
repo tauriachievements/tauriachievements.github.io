@@ -1,7 +1,7 @@
 import { getClassColor } from '../../game/class-colors';
 import { getClassIconPath } from '../../game/classIconHelper';
 import { getRaceIconPath } from '../../game/raceIconHelper';
-import { CLASS_NAMES, RACE_NAMES, raceFaction } from '../../game/wow';
+import { CLASS_NAMES, RACE_NAMES, majorityGender, raceFaction } from '../../game/wow';
 import { formatShare } from '../../shared/spec-charts/spec-popularity';
 import {
   ServerStatsClass,
@@ -13,15 +13,11 @@ import {
 export const HORDE_COLOR = '#e83a5a';
 export const ALLIANCE_COLOR = '#4472e8';
 export const NEUTRAL_COLOR = '#8a8a8a';
-export const FEMALE_COLOR = '#d985c9';
-export const MALE_COLOR = '#7d8796';
 const GOLD = '#f7b500';
 const UNKNOWN_CLASS_COLOR = '#888';
 
 const HOURS_PER_DAY = 24;
 const HOURS_PER_YEAR = 8766;
-const FEMALE = 1;
-const MALE = 0;
 const PANDAREN_FACTION_LABELS: Readonly<Record<number, string>> = { 25: 'Pandaren (A)', 26: 'Pandaren (H)' };
 const COMBO_LIST_LENGTH = 10;
 const SHORT_YEAR_COLUMNS = 12;
@@ -211,10 +207,6 @@ function classColor(id: number): string {
 
 function factionColor(faction: number | undefined): string {
   return faction === 0 ? ALLIANCE_COLOR : faction === 1 ? HORDE_COLOR : NEUTRAL_COLOR;
-}
-
-function majorityGender(female: number, count: number): number {
-  return count > 0 && female * 2 >= count ? FEMALE : MALE;
 }
 
 function share(part: number, whole: number): number {

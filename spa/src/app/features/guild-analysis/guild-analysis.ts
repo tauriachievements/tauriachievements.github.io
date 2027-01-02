@@ -3,6 +3,7 @@ import { ResolveFn } from '@angular/router';
 import { Observable, catchError, of } from 'rxjs';
 import { DataFileService } from '../../core/data-file.service';
 import { Realm } from '../../game/wow';
+import type { GuildScoresFile } from './guild-scores';
 
 export interface GuildAnalysisPlayer {
   name: string;
@@ -79,14 +80,20 @@ export function guildPagePath(page: GuildPage): string {
   return `${page.key}-${page.guid}`;
 }
 
-export const guildAnalysisResolver: ResolveFn<GuildAnalysis | null> = (route): Observable<GuildAnalysis | null> => {
-  const page = route.data['guild'] as GuildPage;
+export const guildAnalysisResolver: ResolveFn<GuildAnalysis | null> = route =>
+  loadGuildFile<GuildAnalysis>('guild-analysis', route.data['guild'] as GuildPage);
 
-  return inject(DataFileService).getJson<GuildAnalysis>(`guild-analysis/${page.key}.json`).pipe(
+export const guildScoresResolver: ResolveFn<GuildScoresFile | null> = route =>
+  loadGuildFile<GuildScoresFile>('assets/data/guild-scores', route.data['guild'] as GuildPage);
+
+function loadGuildFile<T>(folder: string, { key }: GuildPage): Observable<T | null> {
+  const path = `${folder}/${key}.json`;
+
+  return inject(DataFileService).getJson<T>(path).pipe(
     catchError((error: unknown) => {
-      console.error(`Failed to load the ${page.key} guild analysis:`, error);
+      console.error(`Failed to load ${path}:`, error);
       return of(null);
     })
   );
-};
+}
 

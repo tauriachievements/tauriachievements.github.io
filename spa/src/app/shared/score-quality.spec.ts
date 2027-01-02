@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { scoreColor, scoreQuality, scoreTiers } from './score-quality';
+import { evenScoreTiers, scoreColor, scoreQuality, scoreTiers } from './score-quality';
 
 describe('score colours', () => {
   const scores = Array.from({ length: 2000 }, (_, i) => 2000 - i);
@@ -29,5 +29,25 @@ describe('scoreQuality', () => {
     expect(scoreQuality(160, 200)).toBe('rare');
     expect(scoreQuality(100, 200)).toBe('uncommon');
     expect(scoreQuality(100, 0)).toBe('uncommon');
+  });
+});
+
+describe('evenScoreTiers', () => {
+  it('spreads the colours evenly over the list, from its worst score to its best', () => {
+    expect(evenScoreTiers([500, 100, 600, 300, 200, 400])).toEqual([100, 200, 300, 400, 500, 600]);
+    expect(evenScoreTiers([10, 20])).toEqual([10, 12, 14, 16, 18, 20]);
+  });
+
+  it('gives the best score gold and the worst white, however short the list', () => {
+    const tiers = evenScoreTiers([6240, 5737, 900]);
+
+    expect(scoreColor(6240, tiers)).toBe('rgb(255, 209, 0)');
+    expect(scoreColor(900, tiers)).toBe('rgb(255, 255, 255)');
+    expect(scoreColor(4000, evenScoreTiers([4000]))).toBe('rgb(255, 209, 0)');
+  });
+
+  it('has none for a list without a score', () => {
+    expect(evenScoreTiers([])).toBeUndefined();
+    expect(evenScoreTiers([0])).toBeUndefined();
   });
 });

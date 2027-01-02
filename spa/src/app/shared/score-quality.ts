@@ -36,6 +36,19 @@ const TIER_COLORS: ReadonlyArray<readonly [number, number, number]> = [
   [255, 255, 255], [31, 255, 0], [0, 112, 222], [163, 54, 237], [255, 128, 0], [255, 209, 0]
 ];
 
+export function evenScoreTiers(scores: readonly number[]): number[] | undefined {
+  const sorted = scores.filter(score => score > 0).sort((a, b) => a - b);
+  if (sorted.length === 0) {
+    return undefined;
+  }
+
+  return TIER_COLORS.map((_, stop) => {
+    const position = (sorted.length - 1) * stop / (TIER_COLORS.length - 1);
+    const below = sorted[Math.floor(position)];
+    return below + (sorted[Math.ceil(position)] - below) * (position % 1);
+  });
+}
+
 export function scoreColor(score: number, tiers: readonly number[] | undefined): string {
   if (!tiers || !(score > 0)) {
     return '#9e9e9e';

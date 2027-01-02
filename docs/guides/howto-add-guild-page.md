@@ -37,7 +37,8 @@ architecture discussion.
    ```
 
    The data manifest picks the new JSON up on the next build, so no `angular.json` change is
-   needed.
+   needed. The same build writes the members' Mythic+ and raid scores
+   (`assets/data/guild-scores/<key>.json`).
 6. **Check it:** `npm start`, open `/<key>-<hex>`, and check the roster, filters and phone
    layout.
 

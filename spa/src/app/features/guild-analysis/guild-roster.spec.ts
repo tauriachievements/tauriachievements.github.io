@@ -4,7 +4,9 @@ import { GuildAnalysisPlayer } from './guild-analysis';
 import {
   RosterFilters,
   countClasses,
+  countRaces,
   defaultSortDirection,
+  genderSplit,
   guildRankNames,
   guildRankOrder,
   isSortColumn,
@@ -35,10 +37,13 @@ const allPlayers: RosterFilters = { classId: null, guildRank: '' };
 describe('sorting choices', () => {
   it('knows the sortable columns and sorts names and ranks A to Z, numbers high to low', () => {
     expect(isSortColumn('itemLevel')).toBe(true);
+    expect(isSortColumn('mythicPlusScore')).toBe(true);
+    expect(isSortColumn('raidScore')).toBe(true);
     expect(isSortColumn('playedTime')).toBe(false);
     expect(defaultSortDirection('name')).toBe('asc');
     expect(defaultSortDirection('guildRankName')).toBe('asc');
     expect(defaultSortDirection('artifactTraits')).toBe('desc');
+    expect(defaultSortDirection('raidScore')).toBe('desc');
   });
 });
 
@@ -55,6 +60,47 @@ describe('countClasses', () => {
       { id: 8, name: 'Mage', count: 2, percentage: 100 },
       { id: 1, name: 'Warrior', count: 1, percentage: 50 }
     ]);
+  });
+});
+
+describe('genderSplit', () => {
+  it('counts the women and men, with whole percentages that add up to 100', () => {
+    expect(genderSplit([player('A', { gender: 1 }), player('B', { gender: 1 }), player('C', { gender: 0 })]))
+      .toEqual({ female: 2, male: 1, femalePercentage: 67, malePercentage: 33 });
+  });
+
+  it('is empty for an empty roster', () => {
+    expect(genderSplit([])).toEqual({ female: 0, male: 0, femalePercentage: 0, malePercentage: 0 });
+  });
+});
+
+describe('countRaces', () => {
+  it('counts each race against the largest, most first, split by gender, with the icon of its more common gender', () => {
+    const races = countRaces([
+      player('A', { race: 10, gender: 1 }),
+      player('B', { race: 10, gender: 1 }),
+      player('C', { race: 10, gender: 0 }),
+      player('D', { race: 10, gender: 1 }),
+      player('E', { race: 2, gender: 0 }),
+      player('F', { race: 99, gender: 0 })
+    ]);
+
+    expect(races).toEqual([
+      { race: 10, name: 'Blood Elf', gender: 1, count: 4, percentage: 100, female: 3, male: 1, femalePercentage: 75, malePercentage: 25 },
+      { race: 2, name: 'Orc', gender: 0, count: 1, percentage: 25, female: 0, male: 1, femalePercentage: 0, malePercentage: 100 }
+    ]);
+  });
+
+  it('puts every Pandaren in one row and orders equal counts by name', () => {
+    const races = countRaces([
+      player('A', { race: 26 }),
+      player('B', { race: 24 }),
+      player('C', { race: 8 }),
+      player('D', { race: 8 }),
+      player('E', { race: 5 })
+    ]);
+
+    expect(races.map(({ name, count }) => [name, count])).toEqual([['Pandaren', 2], ['Troll', 2], ['Undead', 1]]);
   });
 });
 
@@ -92,6 +138,30 @@ describe('rosterRows', () => {
     expect(names(rosterRows(roster, { ...allPlayers, classId: 8 }, 'name', 'asc', order))).toEqual(['Bob', 'Cid']);
     expect(names(rosterRows(roster, { ...allPlayers, guildRank: 'RAIDER' }, 'name', 'asc', order))).toEqual(['Bob', 'Cid']);
     expect(names(rosterRows(roster, { ...allPlayers, role: 'tank' }, 'name', 'asc', order))).toEqual(['Ann']);
+  });
+
+  it('finds members by any part of their name, ignoring case and accents, within the other filters', () => {
+    const accented = [player('Sósa', { class: 8 }), player('Masosa', { class: 1 }), player('Bob', { class: 8 })];
+    const found = (filters: Partial<RosterFilters>) => names(rosterRows(accented, { ...allPlayers, ...filters }, 'name', 'asc', order));
+
+    expect(found({ query: ' SOSA ' })).toEqual(['Masosa', 'Sósa']);
+    expect(found({ query: 'sosa', classId: 8 })).toEqual(['Sósa']);
+    expect(found({ query: '  ' })).toEqual(['Bob', 'Masosa', 'Sósa']);
+  });
+
+  it('sorts by either score and keeps members without one last', () => {
+    const scored = [
+      { ...player('None') },
+      { ...player('Keys'), mythicPlus: { score: 1200, color: '' }, raid: { score: 2000, color: '', role: 'DPS' } },
+      { ...player('Raider'), mythicPlus: { score: 900.5, color: '' }, raid: { score: 6000, color: '', role: 'DPS' } }
+    ];
+    const sorted = (column: 'mythicPlusScore' | 'raidScore', direction: 'asc' | 'desc') =>
+      names(rosterRows(scored, allPlayers, column, direction, order));
+
+    expect(sorted('mythicPlusScore', 'desc')).toEqual(['Keys', 'Raider', 'None']);
+    expect(sorted('mythicPlusScore', 'asc')).toEqual(['Raider', 'Keys', 'None']);
+    expect(sorted('raidScore', 'desc')).toEqual(['Raider', 'Keys', 'None']);
+    expect(sorted('raidScore', 'asc')).toEqual(['Keys', 'Raider', 'None']);
   });
 
   it('reads the role from the class and specialization, melee or ranged for a damage spec', () => {

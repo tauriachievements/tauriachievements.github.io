@@ -1240,6 +1240,27 @@ The owner's choices of 22 December 2026 (issue #392).
   `character-overview-page.component.spec.ts`, `raid-scores.spec.ts` (`scoresInPlayedRole`,
   `playedRole`).
 
+## Guild page scores
+
+- **Code:** `spa/scripts/generate-guild-scores.js` picks the scores at build time
+  ([data-pipeline.md](data-pipeline.md)); `guild-scores.ts` colours and compares them, and
+  `rosterRows` (`guild-roster.ts`) sorts and searches the roster.
+- **The scores** are the [character overview](#character-overview)'s: first the Mythic raid score,
+  in the role the character played most on Mythic (its tooltip names the role), then the Mythic+
+  season score. Only Mythic counts (owner's decision): a member whose score is on Heroic or Normal
+  has none here, and the column's name says "Mythic raid score".
+- **Colours:** the Mythic+ score has the Mythic+ leaderboard's. The raid score is coloured within
+  the guild (owner's decision), because each role's leaderboard has its own scale and mixing them
+  made the colours jump up and down the sorted column: `evenScoreTiers`
+  (`shared/score-quality.ts`) spreads the same colours evenly over all the guild's raid scores,
+  whatever the role, from gold for the best through orange, purple, blue and green to white for
+  the lowest. Filters and the search don't change a score's colour.
+- **Sorting** puts members without a score last in both directions, as in every column.
+- **Who a score belongs to:** the character with the member's name on the guild's realm. Their
+  guild at the time of a run or kill doesn't matter.
+- **Tests:** `generate-guild-scores.test.js`, `guild-scores.spec.ts`, `guild-roster.spec.ts`,
+  `score-quality.spec.ts` (`evenScoreTiers`), `guild-analysis-page.component.spec.ts`.
+
 ## Rated battleground leaderboard
 
 - **Code:** `buildRatedBattlegroundAnalytics`, `rankRatedPlayers` and `ratedPlayerChanges` in

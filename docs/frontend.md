@@ -274,7 +274,8 @@ contain it, each group in list order, up to a limit.
 The two searches that open a page, the Mythic+ header search and the Guilds search, are one
 shared component, `app-search-suggestions` ([Shared building blocks](#shared-building-blocks)).
 The leaderboard, guild ladder, Raids Rankings and boss page searches filter their tables
-instead.
+instead. So does an unlisted guild page's search, which stays out of the URL like its rank and
+class filters, and on phones stays visible while the other filters are folded.
 
 ### Mythic+ seasons
 
@@ -522,6 +523,7 @@ decision (ask first).
 | `nav-sections.ts` | the header's sections and pages, a page's fixed link parameters (`queryParams`), and route matching for deep routes (`includes`, and `characterSection` for a character profile's section, [above](#character-profiles)). A long section is built with `groupedSection()`: its `groups` (Raids has Logs & Rankings, Analytics and Realm First Race) hold the pages, and `pages` stays the flat list in group order, so route matching and page counts read it as before. `findNavLocation` also returns the page's `group` |
 | `app-filter-dropdown` + `filter-dropdown.types.ts` | every dropdown filter. The page must list `FilterDropdownCoordinatorService` in its own `providers`, or it fails with NG0201. Pass `widthLabels` (every label it can ever show) to keep the trigger as wide as the longest one, so picking never cuts a name short or moves the toolbar; its container must then size to its content. It has one look: 40 px tall, regular weight, a grey chevron, and a menu that scrolls inside itself past 520 px or the height of the screen. `showIcons` draws each option's `icon` (an image URL) in a small square frame; `roundIcons` makes that frame the round dark badge the role icons sit in |
 | `wow.ts` | the game's tables: `CLASS_NAMES`, `CLASSES_BY_NAME` (A–Z), `RACE_NAMES` (the three Pandaren ids all read "Pandaren"), `raceFaction` (0 Alliance, 1 Horde, none for the neutral Pandaren), `REALMS`, `realmSlug` (a realm as it appears in URLs), `realmFromSlug` (the realm a slug names, in any case), `realmName` (the site's name for a realm however the API writes it: `[HU] Tauri WoW Server` reads "Tauri"; show no raw API realm name on a page), the `Realm`, `Role` and `RoleFilter` types, and the role filters' `ROLE_FILTERS`, `ROLE_FILTER_LABELS`, `ROLE_FILTER_ICONS` (the blue shield, green cross and red sword as SVG data URLs; Melee and Ranged DPS use the sword), `parseRoleFilter` (`?role=`), `matchesRoleFilter` and `roleFiltersFor` ([scoring.md](scoring.md#role-filters)). Never copy one of them into a page |
+| `FEMALE_COLOR`, `MALE_COLOR`, `majorityGender` (`wow.ts`) | the two gender colours and the gender most of a group has (female on a tie), for a race icon that stands for a group. Realm Stats and the guild pages use them. The colours are close for some colour-blind readers, so keep a gap between the two parts of a bar and write the numbers out |
 | `CLASS_FILTER_OPTIONS` (`wow.ts`) | a class dropdown's options: "All classes", then every class A–Z with its icon and colour. Filter it when a page offers fewer classes (the raid leaderboard on Tank or Healer) |
 | `REALM_FILTER_OPTIONS`, `parseRealmSlug` (`wow.ts`) | a realm dropdown's options: "All realms", then each realm with its `realmSlug` as the value; `parseRealmSlug` reads `?realm=` back (any case, else `undefined`). The Raids pages and Rare Items use them |
 | `wow-specs.ts` | every Legion spec in the game's order with its id, class, role, icon and, for a damage spec, `range` (`melee` or `ranged`) (`LEGION_SPECS`), and `specFor`, `specById`, `specIconFor`, `specRoleFor`, and `specFilterOptions(classId, role?)`, a spec dropdown's options ("All specs", then the class's specs by name with icons, only the role's when one is given) for Mythic+, its guild pages and Arena. `specsForRole`, `classOptionsFor` and `fitClassAndSpecTo` fit a class dropdown and a picked class and spec to a role ([scoring.md](scoring.md#role-filters)). It's apart from `wow.ts` so the ladder, which loads up front, doesn't carry it |
@@ -560,7 +562,7 @@ decision (ask first).
 | `NO_VALUE` (`shared/missing-value.ts`), `.no-value` (`scss/styles.scss`) | the sign for a missing value and how it looks ([the rule](#titles-tables-and-controls)) |
 | `formatClock()`, `formatDuration()` (`shared/time-format.ts`) | seconds as `29:07` / `1:02:05`, or the fixed-width `00:29:07` |
 | `scoreQuality()` (`shared/score-quality.ts`) | a score's item-quality tier against the best score (`artifact` down to `uncommon`), for the `quality-colors` mixin |
-| `scoreTiers()`, `scoreColor()` (`shared/score-quality.ts`) | the Mythic+ and raid leaderboard score colours: `scoreTiers(scores)` gives the stops of a list of scores, `scoreColor(score, tiers)` the blended colour for `[style.color]` ([scoring.md](scoring.md#mythic)) |
+| `scoreTiers()`, `evenScoreTiers()`, `scoreColor()` (`shared/score-quality.ts`) | the Mythic+ and raid leaderboard score colours: `scoreTiers(scores)` gives the stops of a list of scores, `evenScoreTiers(scores)` spreads them evenly over a list of any length, from its worst to its best (a guild page's raid scores), `scoreColor(score, tiers)` the blended colour for `[style.color]` ([scoring.md](scoring.md#mythic)) |
 | `shared/places.ts` | a leaderboard's rank numbers: `sharedPlaces(ordered, same)` numbers an ordered list from 1, giving an entry that is the `same` as the one above it that entry's place and skipping the places they take (1, 1, 3); `samePlaceBy(value)` makes `same` from the number the leaderboard shows ([scoring.md](scoring.md#shared-places)). Every player and guild leaderboard numbers its rows with it; the build's ladder scripts use `sharedPlaces` and `rankPlaces` in `scripts/player-ranking.js` |
 | `shared/scan-change.ts` | changes since the last scan on a leaderboard: `scanChanges(current, previous, key, value, same?)` compares two rankings (each entry's rank is its shared place in its list, by `value` unless `same` says otherwise) and gives each changed entry its ranks climbed, its value change and whether it's new; `signedChange` (`+24`, `−12`), `rankChangeLabel` and `valueChangeLabel` for the marks' titles. The raid leaderboard, Arena and Rated Battlegrounds use it, with the `scan-change-marks` mixin |
 | Raids helpers | in `raid-display.ts`: `nameMatches` for name search, `parseBossView` for a boss page's `?tab=` and `?role=`, `FACTION_FILTERS` for a faction dropdown and `?faction=` (`horde`, `alliance`), the links, icon URLs and number formats, `DIFFICULTY_COLORS` and `FACTION_COLORS` for code that draws (the same colours as `$difficulty-colors` and the `faction-marks` mixin in `_raid-logs-shared.scss`, so change both), `guildSuggestion`, a guild's row in the Guilds search, and `characterGuildLink`, the guild page of a character's Players.csv guild, or nothing when that guild has no guild kill on its realm (`guildsWithKills`, matched in any case as the guild page matches), so a pickup raider's guild never opens "This guild has no kills", and `raidRaceIcon`, a raid character's race icon with the gender from `raid-genders.json` when it lists the character (the leaderboard, the log page and the boss page's rankings); in `raid-logs.ts`: `bossesInKillOrder`, the bosses in the order raiders kill them (the Emerald Nightmare race page's order) rather than the Dungeon Journal order of the data files, for any list, picker or row of bosses, numbered by that position ("Boss 2" is Ursoc), and `compareKillOrder`, the same order as a sort comparator, for kills or rows that each carry a boss (the gear twins' kills on Trait analytics). `boss.index` stays the key into the kills (`bossKills[boss.index]`), so reorder what is on screen, never `index.bosses`; `bossShortName` (a boss's `shortName`) for tiles, table cells and other tight spots: the name up to its first comma, or a shorter name from `BOSS_SHORT_NAMES` ("Elerethe", "Dragons"). A long boss name in a new raid gets an entry there |
@@ -829,6 +831,21 @@ level and Guild columns and the name cell gives way (the realm shortens first, t
 so Talents and Trinkets still fit beside it from 641 px. Its `raid-logs-boss-fastest` and `raid-logs-boss` (the
 damage ranking) entries are marked `wide`.
 
+An unlisted guild page's roster has eleven columns. Its cells have 6 px a side
+(`--cell-padding`), and 4 px from 641 to 1000 px, where the "Mythic raid score" header takes two
+lines, so the widest roster (953 px, set by the rank
+names) fits the 968 px left beside the 220 px class breakdown, and every width from 900 px. Below
+that it scrolls inside its box, down to the phone cards. The two widest rosters, Skill Issue and Highly Regarded,
+are checked at `DESKTOP_WIDTHS`.
+
+Beside the roster, its breakdown panel has two cards: the members by class, and the women and men
+of the whole guild with the members by race under them (`genderSplit`, `countRaces`). A race's bar
+is as long as its share of the largest race, split by gender. The filters don't change either card.
+The panel is usually taller than the screen, so it scrolls with the page until its bottom shows and
+sticks there: its `top` is the smaller of the place under the header and the screen's height minus
+`--panel-height`, which the page measures. Up to 1260 px the cards sit side by side under the
+roster, and phones fold both behind one button.
+
 The Rated Battlegrounds match scoreboard fits its nine columns from 1280 px and scrolls inside its
 own box between 641 px and there. A page whose content holds a wide strip or table sets
 `width: 100%; min-width: 0` on its `:host`: `app-root` is a flex row, so without it the strip of
@@ -980,7 +997,7 @@ that isn't a token, or corners rounder than the shared card's.
   search engines. The name of a character, guild, boss or log is the page's content, so it shows:
   `<h1 class="page-title">`, 24 px, in the page's header card. A character's name keeps its class
   colour. The heading that repeats the filters on Talent, Trinket, Trait and Loot Analytics is a hidden
-  `page-name` too. A raid page's hidden name includes the raid (`Raid logs · The Emerald Nightmare`).
+  `page-name` too, and so is the guild's name on the unlisted guild pages (owner's decision). A raid page's hidden name includes the raid (`Raid logs · The Emerald Nightmare`).
 - **Section.** A section heading is `<h2 class="section-title">`, 16 px (owner's decision), drawn by
   one rule in `scss/styles.scss`. A page may lay it out (a margin, a tag beside it) but not give it
   a size or colour. A heading inside a section (`h3`) is never larger. The addon page keeps its

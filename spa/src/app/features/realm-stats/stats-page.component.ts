@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signa
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ParamMap } from '@angular/router';
 import { LadderLastUpdatedService } from '../../players/ladder-last-updated.service';
-import { Realm } from '../../game/wow';
+import { FEMALE_COLOR, MALE_COLOR, Realm } from '../../game/wow';
 import { setPageHeader } from '../../core/page-header';
 import { injectQueryParamMap, injectReplaceUrl } from '../../core/url-state';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
@@ -25,10 +25,8 @@ import {
 import {
   ALLIANCE_COLOR,
   ClassMetric,
-  FEMALE_COLOR,
   GenderView,
   HORDE_COLOR,
-  MALE_COLOR,
   MatrixMode,
   classAverages,
   genderSplit,

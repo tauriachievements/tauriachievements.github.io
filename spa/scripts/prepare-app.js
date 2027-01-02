@@ -3,6 +3,7 @@ const { generateCharacterSummaries } = require("./generate-character-summaries")
 const { generateBattlegroundSnapshots } = require("./generate-battleground-snapshot");
 const { generateDataManifest } = require("./generate-data-manifest");
 const { generateGuildRankingsSnapshot } = require("./generate-guild-rankings");
+const { generateGuildScores } = require("./generate-guild-scores");
 const { generateHallOfFame } = require("./generate-hall-of-fame");
 const { generatePlayedSinceLegionSnapshot } = require("./generate-played-since-legion");
 const { generatePlayerHistorySnapshot } = require("./generate-player-history");
@@ -28,7 +29,7 @@ Promise.all([
   generateHallOfFame(),
   generateRaidTraits(),
   generateRaidLoot(),
-  generateCharacterSummaries(snapshots.currentPlayers),
+  generateCharacterSummaries(snapshots.currentPlayers).then((summaries) => generateGuildScores(summaries)),
 ])
   .then(() => generateDataManifest())
   .catch((error) => {

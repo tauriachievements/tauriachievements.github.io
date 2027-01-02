@@ -1,13 +1,17 @@
-import { CLASS_NAMES, RoleFilter, matchesRoleFilter } from '../../game/wow';
+import { CLASS_NAMES, FEMALE, RACE_NAMES, RoleFilter, majorityGender, matchesRoleFilter } from '../../game/wow';
 import { specFor } from '../../game/wow-specs';
+import { foldName } from '../../shared/search-suggestions';
 import { GuildAnalysisLegendary, GuildAnalysisPlayer, GuildAnalysisRank } from './guild-analysis';
+import { RosterPlayer } from './guild-scores';
 
 export type SortColumn =
   | 'name'
   | 'guildRankName'
   | 'artifactTraits'
   | 'artifactKnowledge'
-  | 'itemLevel';
+  | 'itemLevel'
+  | 'mythicPlusScore'
+  | 'raidScore';
 
 export type SortDirection = 'asc' | 'desc';
 
@@ -22,6 +26,7 @@ export interface RosterFilters {
   classId: number | null;
   guildRank: string;
   role?: RoleFilter;
+  query?: string;
 }
 
 const LEGACY_GUILD_RANK_ORDER = [
@@ -40,7 +45,9 @@ const SORT_COLUMNS = new Set<string>([
   'guildRankName',
   'artifactTraits',
   'artifactKnowledge',
-  'itemLevel'
+  'itemLevel',
+  'mythicPlusScore',
+  'raidScore'
 ]);
 
 export function isSortColumn(column: string): column is SortColumn {
@@ -77,6 +84,58 @@ export function countClasses(players: readonly GuildAnalysisPlayer[]): ClassCoun
     .sort((left, right) => right.count - left.count || left.name.localeCompare(right.name));
 }
 
+export interface GenderSplit {
+  female: number;
+  male: number;
+  femalePercentage: number;
+  malePercentage: number;
+}
+
+export interface RaceCountEntry extends GenderSplit {
+  race: number;
+  name: string;
+  gender: number;
+  count: number;
+  percentage: number;
+}
+
+export function genderSplit(players: readonly GuildAnalysisPlayer[]): GenderSplit {
+  const female = players.filter((player) => player.gender === FEMALE).length;
+  const femalePercentage = players.length === 0 ? 0 : Math.round(female / players.length * 100);
+  return {
+    female,
+    male: players.length - female,
+    femalePercentage,
+    malePercentage: players.length === 0 ? 0 : 100 - femalePercentage
+  };
+}
+
+export function countRaces(players: readonly GuildAnalysisPlayer[]): RaceCountEntry[] {
+  const byName = new Map<string, GuildAnalysisPlayer[]>();
+
+  for (const player of players) {
+    const name = RACE_NAMES[player.race];
+    if (name) {
+      byName.set(name, [...(byName.get(name) ?? []), player]);
+    }
+  }
+
+  const largestRaceCount = Math.max(0, ...[...byName.values()].map((members) => members.length));
+  return [...byName]
+    .map(([name, members]) => {
+      const split = genderSplit(members);
+      return {
+        race: members[0].race,
+        name,
+        gender: majorityGender(split.female, members.length),
+        count: members.length,
+        percentage: members.length / largestRaceCount * 100,
+        ...split
+      };
+    })
+    .sort((left, right) => right.count - left.count || left.name.localeCompare(right.name));
+}
+
 export function guildRankNames(players: readonly GuildAnalysisPlayer[], ranks: readonly GuildAnalysisRank[]): string[] {
   const playerRankNames = [...new Set(
     players
@@ -108,12 +167,12 @@ export function guildRankNames(players: readonly GuildAnalysisPlayer[], ranks: r
 }
 
 export function rosterRows(
-  players: readonly GuildAnalysisPlayer[],
+  players: readonly RosterPlayer[],
   filters: RosterFilters,
   column: SortColumn,
   direction: SortDirection,
   rankOrder: ReadonlyMap<string, number>
-): GuildAnalysisPlayer[] {
+): RosterPlayer[] {
   const multiplier = direction === 'asc' ? 1 : -1;
   const classFilteredPlayers = filters.classId === null
     ? players
@@ -127,9 +186,13 @@ export function rosterRows(
         ) === 0
       )
     : classFilteredPlayers;
-  const visiblePlayers = filters.role
+  const roleFilteredPlayers = filters.role
     ? rankFilteredPlayers.filter((player) => playsRole(player, filters.role))
     : rankFilteredPlayers;
+  const needle = foldName(filters.query?.trim() ?? '');
+  const visiblePlayers = needle
+    ? roleFilteredPlayers.filter((player) => foldName(player.name).includes(needle))
+    : roleFilteredPlayers;
 
   return [...visiblePlayers].sort((left, right) => {
     const leftValue = sortValue(left, column, rankOrder);
@@ -208,7 +271,7 @@ function guildRankOrderIndex(rankName: string): number {
 }
 
 function sortValue(
-  player: GuildAnalysisPlayer,
+  player: RosterPlayer,
   column: SortColumn,
   rankOrder: ReadonlyMap<string, number>
 ): string | number | null {
@@ -227,6 +290,10 @@ function sortValue(
       return rankOrder.get(
         player.guildRankName.trim().toLocaleLowerCase()
       ) ?? guildRankOrderIndex(player.guildRankName);
+    case 'mythicPlusScore':
+      return player.mythicPlus?.score ?? null;
+    case 'raidScore':
+      return player.raid?.score ?? null;
     default:
       return player[column] ?? null;
   }

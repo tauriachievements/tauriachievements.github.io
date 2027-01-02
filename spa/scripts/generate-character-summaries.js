@@ -185,6 +185,7 @@ function addMythicPlus(characters, srcDir, { mythicPlus, activity, seasons }) {
     generatedAt: index.generatedAt,
     season: { name: seasons.seasonName(index.season) },
     dungeons: Object.fromEntries(index.dungeons.map((dungeon) => [dungeon.id, dungeon.name])),
+    scoreTiers: mythicPlus.seasonScoreColors(index).tiers,
   };
 }
 
@@ -244,11 +245,13 @@ async function buildCharacterSummaries(srcDir = SRC_DIR, ladderPlayers = []) {
       dungeons: mythicPlus.dungeons,
     },
     characters: characters.values(),
+    mythicPlusTiers: mythicPlus.scoreTiers,
   };
 }
 
 async function generateCharacterSummaries(ladderPlayers, { srcDir = SRC_DIR, outputDir = OUTPUT_DIR } = {}) {
-  const { meta, characters } = await buildCharacterSummaries(srcDir, ladderPlayers);
+  const summaries = await buildCharacterSummaries(srcDir, ladderPlayers);
+  const { meta, characters } = summaries;
   const buckets = new Map();
   for (const character of characters) {
     const bucket = bucketOf(character.realm, character.name);
@@ -267,6 +270,7 @@ async function generateCharacterSummaries(ladderPlayers, { srcDir = SRC_DIR, out
   }
 
   console.log(`Generated ${path.relative(process.cwd(), outputDir)} (${characters.length} characters in ${buckets.size} files, ${(totalBytes / 1024).toFixed(0)} kB, largest ${(largestBytes / 1024).toFixed(1)} kB)`);
+  return summaries;
 }
 
-module.exports = { bucketOf, buildCharacterSummaries, generateCharacterSummaries };
+module.exports = { bucketOf, buildCharacterSummaries, generateCharacterSummaries, nameKey };

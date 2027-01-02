@@ -23,7 +23,9 @@ import {
   SortColumn,
   SortDirection,
   countClasses,
+  countRaces,
   defaultSortDirection,
+  genderSplit,
   guildRankNames,
   guildRankOrder,
   isSortColumn,
@@ -34,11 +36,12 @@ import {
   timeZoneLabelOf,
   timeZoneOffset
 } from './guild-roster';
+import { GuildScoresFile, RosterPlayer, withScores } from './guild-scores';
 import { getRaceIconPath } from '../../game/raceIconHelper';
 import { ArtifactSpecTraits, artifactSpecTraits } from './guild-artifact-specs';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { RoleFilterComponent } from '../../shared/role-filter.component';
-import { ROLE_FILTER_LABELS, RoleFilter, parseRoleFilter } from '../../game/wow';
+import { FEMALE_COLOR, MALE_COLOR, ROLE_FILTER_LABELS, RoleFilter, parseRoleFilter } from '../../game/wow';
 import { injectReplaceUrl } from '../../core/url-state';
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
@@ -73,7 +76,10 @@ export class GuildAnalysisPageComponent {
   private readonly guild = this.routeData['guild'] as GuildPage;
   private readonly loadedAnalysis = this.routeData['analysis'] as GuildAnalysis | null | undefined;
   private readonly analysis: GuildAnalysis = this.loadedAnalysis ?? { timestamp: '', players: [] };
-  private readonly sourcePlayers = this.analysis.players;
+  private readonly sourcePlayers = withScores(
+    this.analysis.players,
+    this.routeData['scores'] as GuildScoresFile | null | undefined
+  );
   private readonly specTraitsByPlayer = new Map(
     this.sourcePlayers.map((player) => [player.name, artifactSpecTraits(player)])
   );
@@ -82,7 +88,7 @@ export class GuildAnalysisPageComponent {
   readonly guildName = this.analysis.guild?.name ?? this.guild.name;
   readonly realmName = this.analysis.guild?.realm ?? this.guild.realm;
   readonly loadFailed = !this.loadedAnalysis;
-  readonly players = signal<GuildAnalysisPlayer[]>([]);
+  readonly players = signal<RosterPlayer[]>([]);
   private readonly isCompactViewport = injectCompactViewport();
   private readonly mobileRosterLimit = signal(MOBILE_ROSTER_PAGE_SIZE);
   readonly renderedPlayers = computed(() =>
@@ -99,8 +105,9 @@ export class GuildAnalysisPageComponent {
   readonly selectedClassId = signal<number | null>(null);
   readonly selectedGuildRank = signal('');
   readonly selectedRole = signal<RoleFilter | undefined>(parseRoleFilter(this.route.queryParamMap.get('role')));
+  readonly query = signal('');
   readonly filtersOpen = signal(false);
-  readonly classBreakdownOpen = signal(false);
+  readonly breakdownOpen = signal(false);
   readonly guildRanks = guildRankNames(this.sourcePlayers, this.analysis.ranks ?? []);
   readonly guildRankFilterOptions: ReadonlyArray<FilterDropdownOption<string | undefined>> = [
     { value: undefined, label: 'All ranks' },
@@ -108,6 +115,11 @@ export class GuildAnalysisPageComponent {
   ];
 
   readonly classCounts = countClasses(this.sourcePlayers);
+  readonly raceCounts = countRaces(this.sourcePlayers);
+  readonly genders = genderSplit(this.sourcePlayers);
+  readonly femaleColor = FEMALE_COLOR;
+  readonly maleColor = MALE_COLOR;
+  readonly getRaceIconPath = getRaceIconPath;
   readonly classFilterOptions: ReadonlyArray<FilterDropdownOption<number | undefined>> = [
     { value: undefined, label: 'All classes' },
     ...this.classCounts
@@ -121,13 +133,29 @@ export class GuildAnalysisPageComponent {
   ];
 
   readonly isTableOverflowing = signal(false);
+  readonly summaryPanelHeight = signal(0);
   private readonly destroyRef = inject(DestroyRef);
   private readonly tableScroll = viewChild<ElementRef<HTMLElement>>('tableScroll');
+  private readonly summaryPanel = viewChild<ElementRef<HTMLElement>>('summaryPanel');
 
   constructor() {
     setPageHeader(() => ({ lastEdited: this.lastEdited, timeZone: this.lastEditedTimeZone, timeZoneLabel: this.lastEditedTimeZoneLabel }));
     this.applySort();
-    afterNextRender(() => this.watchTableWidth());
+    afterNextRender(() => {
+      this.watchTableWidth();
+      this.watchSummaryPanelHeight();
+    });
+  }
+
+  private watchSummaryPanelHeight(): void {
+    const panel = this.summaryPanel()?.nativeElement;
+    if (!panel || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new ResizeObserver(() => this.summaryPanelHeight.set(panel.offsetHeight));
+    observer.observe(panel);
+    this.destroyRef.onDestroy(() => observer.disconnect());
   }
 
   private watchTableWidth(): void {
@@ -287,7 +315,13 @@ export class GuildAnalysisPageComponent {
     this.writeUrl();
   }
 
+  setQuery(query: string): void {
+    this.query.set(query);
+    this.applySort();
+  }
+
   resetFilters(): void {
+    this.query.set('');
     this.selectedClassId.set(null);
     this.selectedGuildRank.set('');
     this.selectedRole.set(undefined);
@@ -309,7 +343,7 @@ export class GuildAnalysisPageComponent {
     this.mobileRosterLimit.set(MOBILE_ROSTER_PAGE_SIZE);
     this.players.set(rosterRows(
       this.sourcePlayers,
-      { classId: this.selectedClassId(), guildRank: this.selectedGuildRank(), role: this.selectedRole() },
+      { classId: this.selectedClassId(), guildRank: this.selectedGuildRank(), role: this.selectedRole(), query: this.query() },
       this.sortColumn(),
       this.sortDirection(),
       this.guildRankOrderByName
