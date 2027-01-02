@@ -6,10 +6,8 @@ const { buildCharacterSummaries } = require("./generate-character-summaries");
 const { buildGuildScores, generateGuildScores } = require("./generate-guild-scores");
 const { sourceDir, tempDir, writeJson } = require("./source-data.fixture");
 
-const MYTHIC = { slug: "mythic", name: "Mythic", shortName: "M" };
-
 function summaries(characters, scoreTiers = { raid: {} }) {
-  return { meta: { raid: { name: "The Emerald Nightmare", bosses: 7, difficulties: [MYTHIC] } }, characters, scoreTiers };
+  return { characters, scoreTiers };
 }
 
 function roster(realm, ...names) {
@@ -24,10 +22,19 @@ test("buildGuildScores gives each member the Mythic+ and raid scores of their ch
   ];
 
   assert.deepEqual(buildGuildScores(roster("Evermoon", "Arokh", "Keys", "Raider"), summaries(characters)).players, {
-    Arokh: { mythicPlus: 1304.4, raid: { score: 4914, difficulty: "mythic", role: "dps" } },
+    Arokh: { mythicPlus: 1304.4, raid: { score: 4914, role: "dps" } },
     Keys: { mythicPlus: 900 },
-    Raider: { raid: { score: 2000, difficulty: "mythic", role: "tank" } },
+    Raider: { raid: { score: 2000, role: "tank" } },
   });
+});
+
+test("buildGuildScores leaves out a raid score from an easier difficulty than Mythic", () => {
+  const characters = [
+    { name: "Heroic", realm: "Evermoon", mythicPlus: { score: 900 }, raid: { kills: { heroic: 7 }, difficulty: "heroic", role: "dps", score: 6000 } },
+    { name: "Normal", realm: "Evermoon", raid: { kills: { normal: 7 }, difficulty: "normal", role: "dps", score: 6000 } },
+  ];
+
+  assert.deepEqual(buildGuildScores(roster("Evermoon", "Heroic", "Normal"), summaries(characters)).players, { Heroic: { mythicPlus: 900 } });
 });
 
 test("buildGuildScores matches the guild's realm and any case, and leaves out members without a score", () => {
@@ -44,12 +51,12 @@ test("buildGuildScores matches the guild's realm and any case, and leaves out me
   );
 });
 
-test("buildGuildScores carries the leaderboards' colour stops, per raid difficulty and role", () => {
-  const scoreTiers = { mythicPlus: [1, 2, 3], raid: { mythic: { dps: [4, 5, 6] } } };
+test("buildGuildScores carries the leaderboards' colour stops, the Mythic raid's per role", () => {
+  const scoreTiers = { mythicPlus: [1, 2, 3], raid: { mythic: { dps: [4, 5, 6] }, heroic: { dps: [7, 8, 9] } } };
   const scores = buildGuildScores(roster("Evermoon"), summaries([], scoreTiers));
 
   assert.deepEqual(scores.mythicPlusTiers, [1, 2, 3]);
-  assert.deepEqual(scores.difficulties, [{ ...MYTHIC, tiers: { dps: [4, 5, 6] } }]);
+  assert.deepEqual(scores.raidTiers, { dps: [4, 5, 6] });
 });
 
 test("generateGuildScores writes one file per guild page, named like its roster, and drops old ones", async () => {
@@ -65,8 +72,8 @@ test("generateGuildScores writes one file per guild page, named like its roster,
   assert.deepEqual(fs.readdirSync(outputDir).sort(), ["outlaws.json", "skill-issue.json"]);
   assert.deepEqual(read("skill-issue.json"), {
     v: 1,
-    difficulties: [{ ...MYTHIC, tiers: {} }],
-    players: { Pashao: { mythicPlus: 100 }, "Sósa": { raid: { score: 6969, difficulty: "mythic", role: "dps" } } },
+    raidTiers: {},
+    players: { Pashao: { mythicPlus: 100 }, "Sósa": { raid: { score: 6969, role: "dps" } } },
   });
-  assert.deepEqual(read("outlaws.json").players, { Light: { raid: { score: 6969, difficulty: "mythic", role: "healer" } } });
+  assert.deepEqual(read("outlaws.json").players, { Light: { raid: { score: 6969, role: "healer" } } });
 });

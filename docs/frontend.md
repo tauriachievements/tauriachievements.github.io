@@ -831,7 +831,7 @@ so Talents and Trinkets still fit beside it from 641 px. Its `raid-logs-boss-fas
 damage ranking) entries are marked `wide`.
 
 An unlisted guild page's roster has eleven columns. Its cells have 8 px a side
-(`--cell-padding`), and 4 px from 641 to 1000 px, so the widest roster (956 px, set by the rank
+(`--cell-padding`), and 4 px from 641 to 1000 px, so the widest roster (952 px, set by the rank
 names) fits the 968 px left beside the 220 px class breakdown, and every width from 900 px. Below
 that it scrolls inside its box, down to the phone cards. The two widest rosters, Skill Issue and Highly Regarded,
 are checked at `DESKTOP_WIDTHS`.

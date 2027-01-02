@@ -17,13 +17,10 @@ const ANALYSIS: GuildAnalysis = {
 
 const SCORES: GuildScoresFile = {
   v: 1,
-  difficulties: [
-    { slug: 'mythic', name: 'Mythic', shortName: 'M', tiers: {} },
-    { slug: 'heroic', name: 'Heroic', shortName: 'HC', tiers: {} }
-  ],
+  raidTiers: {},
   players: {
-    Arokh: { mythicPlus: 1304.4, raid: { score: 4914, difficulty: 'mythic', role: 'dps' } },
-    Sósa: { mythicPlus: 1400, raid: { score: 6000, difficulty: 'heroic', role: 'dps' } }
+    Arokh: { mythicPlus: 1304.4, raid: { score: 4914, role: 'dps' } },
+    Sósa: { mythicPlus: 1400 }
   }
 };
 
@@ -66,9 +63,11 @@ describe('GuildAnalysisPageComponent', () => {
   describe('with scores', () => {
     beforeEach(() => open(SCORES));
 
-    it('shows each member\'s Mythic+ and raid score, and a dash for a member without one', () => {
+    it('shows each member\'s Mythic raid score, then their Mythic+ score, and a dash for a missing one', () => {
+      const headers = [...page.querySelectorAll('thead th')].map(textOf);
+      expect(headers.slice(8, 10)).toEqual(['Mythic raid score', 'M+ score']);
       expect(column('M+ score')).toEqual(['1,304.4', '1,400', '–']);
-      expect(column('Raid score')).toEqual(['4,914 M', '6,000 HC', '–']);
+      expect(column('Mythic raid score')).toEqual(['4,914', '–', '–']);
     });
 
     it('sorts by a score from its header', async () => {

@@ -5,20 +5,13 @@ import { GuildAnalysisPlayer } from './guild-analysis';
 export interface GuildScoresFile {
   readonly v: number;
   readonly mythicPlusTiers?: readonly number[];
-  readonly difficulties: readonly GuildScoresDifficulty[];
+  readonly raidTiers: Partial<Readonly<Record<Role, readonly number[]>>>;
   readonly players: Readonly<Record<string, GuildMemberScores>>;
-}
-
-export interface GuildScoresDifficulty {
-  readonly slug: string;
-  readonly name: string;
-  readonly shortName: string;
-  readonly tiers: Partial<Readonly<Record<Role, readonly number[]>>>;
 }
 
 export interface GuildMemberScores {
   readonly mythicPlus?: number;
-  readonly raid?: { readonly score: number; readonly difficulty: string; readonly role: Role };
+  readonly raid?: { readonly score: number; readonly role: Role };
 }
 
 export interface RosterScore {
@@ -27,9 +20,7 @@ export interface RosterScore {
 }
 
 export interface RosterRaidScore extends RosterScore {
-  readonly shortName: string;
-  readonly label: string;
-  readonly difficultyPlace: number;
+  readonly role: string;
 }
 
 export interface RosterPlayer extends GuildAnalysisPlayer {
@@ -46,10 +37,6 @@ export function withScores(players: readonly GuildAnalysisPlayer[], file: GuildS
   });
 }
 
-export function compareRaidScores(left: RosterRaidScore, right: RosterRaidScore): number {
-  return right.difficultyPlace - left.difficultyPlace || left.score - right.score;
-}
-
 function mythicPlusScore(file: GuildScoresFile, { mythicPlus }: GuildMemberScores): RosterScore | undefined {
   return mythicPlus === undefined
     ? undefined
@@ -57,17 +44,9 @@ function mythicPlusScore(file: GuildScoresFile, { mythicPlus }: GuildMemberScore
 }
 
 function raidScore(file: GuildScoresFile, { raid }: GuildMemberScores): RosterRaidScore | undefined {
-  const difficultyPlace = file.difficulties.findIndex(difficulty => difficulty.slug === raid?.difficulty);
-  if (!raid || difficultyPlace === -1) {
-    return undefined;
-  }
-
-  const difficulty = file.difficulties[difficultyPlace];
-  return {
+  return raid && {
     score: raid.score,
-    color: scoreColor(raid.score, difficulty.tiers[raid.role]),
-    shortName: difficulty.shortName,
-    label: `${difficulty.name} ${ROLE_FILTER_LABELS[raid.role]}`,
-    difficultyPlace
+    color: scoreColor(raid.score, file.raidTiers[raid.role]),
+    role: ROLE_FILTER_LABELS[raid.role]
   };
 }

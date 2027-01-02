@@ -5,21 +5,22 @@ const { nameKey } = require("./generate-character-summaries");
 const SRC_DIR = path.join(__dirname, "..", "src");
 const OUTPUT_DIR = path.join(SRC_DIR, "assets", "data", "guild-scores");
 const FILE_VERSION = 1;
+const RAID_DIFFICULTY = "mythic";
 
 function memberScores(character) {
   const { mythicPlus, raid } = character ?? {};
   return {
     ...(mythicPlus && { mythicPlus: mythicPlus.score }),
-    ...(raid?.score !== undefined && { raid: { score: raid.score, difficulty: raid.difficulty, role: raid.role } }),
+    ...(raid?.difficulty === RAID_DIFFICULTY && { raid: { score: raid.score, role: raid.role } }),
   };
 }
 
-function buildGuildScores({ guild, players }, { meta, characters, scoreTiers }) {
+function buildGuildScores({ guild, players }, { characters, scoreTiers }) {
   const byKey = new Map(characters.map((character) => [nameKey(character.realm, character.name), character]));
   return {
     v: FILE_VERSION,
     mythicPlusTiers: scoreTiers.mythicPlus,
-    difficulties: meta.raid.difficulties.map((difficulty) => ({ ...difficulty, tiers: scoreTiers.raid[difficulty.slug] ?? {} })),
+    raidTiers: scoreTiers.raid[RAID_DIFFICULTY] ?? {},
     players: Object.fromEntries(players
       .map(({ name }) => [name, memberScores(byKey.get(nameKey(guild.realm, name)))])
       .filter(([, scores]) => Object.keys(scores).length > 0)),

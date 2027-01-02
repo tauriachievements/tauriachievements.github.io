@@ -1245,15 +1245,13 @@ The owner's choices of 22 December 2026 (issue #392).
 - **Code:** `spa/scripts/generate-guild-scores.js` picks the scores at build time
   ([data-pipeline.md](data-pipeline.md)); `guild-scores.ts` colours and compares them, and
   `rosterRows` (`guild-roster.ts`) sorts and searches the roster.
-- **The scores** are the [character overview](#character-overview)'s: the Mythic+ season score,
-  and the raid score on the hardest difficulty the character has one on, in the role they played
-  most there. The difficulty's short name (M, HC, N) follows the raid score, and its tooltip names
-  the difficulty and the role.
+- **The scores** are the [character overview](#character-overview)'s: first the Mythic raid score,
+  in the role the character played most on Mythic (its tooltip names the role), then the Mythic+
+  season score. Only Mythic counts (owner's decision): a member whose score is on Heroic or Normal
+  has none here, and the column's name says "Mythic raid score".
 - **Colours** are the leaderboards': the Mythic+ leaderboard's for the Mythic+ score, and for the
-  raid score those of the list of its difficulty and role.
-- **Sorting by raid score** orders by difficulty first, so every Mythic score is above every
-  Heroic one: a score only compares with others on its difficulty. Members without a score come
-  last in both directions, as in every column.
+  raid score those of the Mythic list of its role.
+- **Sorting** puts members without a score last in both directions, as in every column.
 - **Who a score belongs to:** the character with the member's name on the guild's realm. Their
   guild at the time of a run or kill doesn't matter.
 - **Tests:** `generate-guild-scores.test.js`, `guild-scores.spec.ts`, `guild-roster.spec.ts`,

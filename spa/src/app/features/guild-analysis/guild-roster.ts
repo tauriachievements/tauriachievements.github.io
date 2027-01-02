@@ -2,7 +2,7 @@ import { CLASS_NAMES, RoleFilter, matchesRoleFilter } from '../../game/wow';
 import { specFor } from '../../game/wow-specs';
 import { foldName } from '../../shared/search-suggestions';
 import { GuildAnalysisLegendary, GuildAnalysisPlayer, GuildAnalysisRank } from './guild-analysis';
-import { RosterPlayer, RosterRaidScore, compareRaidScores } from './guild-scores';
+import { RosterPlayer } from './guild-scores';
 
 export type SortColumn =
   | 'name'
@@ -14,8 +14,6 @@ export type SortColumn =
   | 'raidScore';
 
 export type SortDirection = 'asc' | 'desc';
-
-type SortValue = string | number | RosterRaidScore;
 
 export interface ClassCountEntry {
   id: number;
@@ -158,20 +156,12 @@ export function rosterRows(
       return -1;
     }
 
-    const comparison = compareSortValues(leftValue, rightValue);
+    const comparison = typeof leftValue === 'string'
+      ? leftValue.localeCompare(rightValue as string, undefined, { sensitivity: 'base' })
+      : leftValue - (rightValue as number);
 
     return comparison === 0 ? left.name.localeCompare(right.name) : comparison * multiplier;
   });
-}
-
-function compareSortValues(left: SortValue, right: SortValue): number {
-  if (typeof left === 'string') {
-    return left.localeCompare(right as string, undefined, { sensitivity: 'base' });
-  }
-
-  return typeof left === 'number'
-    ? left - (right as number)
-    : compareRaidScores(left, right as RosterRaidScore);
 }
 
 function playsRole(player: GuildAnalysisPlayer, role: RoleFilter | undefined): boolean {
@@ -232,7 +222,7 @@ function sortValue(
   player: RosterPlayer,
   column: SortColumn,
   rankOrder: ReadonlyMap<string, number>
-): SortValue | null {
+): string | number | null {
   switch (column) {
     case 'name':
       return player.name;
@@ -251,7 +241,7 @@ function sortValue(
     case 'mythicPlusScore':
       return player.mythicPlus?.score ?? null;
     case 'raidScore':
-      return player.raid ?? null;
+      return player.raid?.score ?? null;
     default:
       return player[column] ?? null;
   }

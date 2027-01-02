@@ -320,7 +320,7 @@ export const LEFT_COLUMNS: readonly string[] = [
 export const CENTRED_COLUMNS: readonly string[] = [
   '#', 'Item level', 'Ilvl', 'Avg ilvl', 'Median ilvl', 'Traits', 'Avg traits', 'Median traits', 'AK',
   'Kill', 'Kills', 'Wipes', 'Deaths', 'Players', 'Characters', 'Time', 'Fastest', 'Clear time', 'Per second', 'HPS', 'Overhealing',
-  'Score', 'M+ score', 'Raid score', 'Points', 'Overall', 'Level', 'Runs', 'Timed', 'Top 10%', 'Beats', 'Of best',
+  'Score', 'M+ score', 'Mythic raid score', 'Points', 'Overall', 'Level', 'Runs', 'Timed', 'Top 10%', 'Beats', 'Of best',
   'Games', 'Wins', 'Losses', 'Win rate', 'Rating', 'Matches', 'Share', 'Average', 'Range', 'MMR', 'Honor',
   'Dropped', 'Odds', 'Items',
   'Played', 'Per day', 'Pieces', 'Found', 'Owners', 'Mounts', 'Appearances', 'Honorable kills', 'Time played'

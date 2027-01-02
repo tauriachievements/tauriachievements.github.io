@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { RoleFilter } from '../../game/wow';
 import { GuildAnalysisPlayer } from './guild-analysis';
-import { RosterRaidScore } from './guild-scores';
 import {
   RosterFilters,
   countClasses,
@@ -107,21 +106,19 @@ describe('rosterRows', () => {
     expect(found({ query: '  ' })).toEqual(['Bob', 'Masosa', 'Sósa']);
   });
 
-  it('sorts by either score, a harder raid difficulty first, and keeps members without one last', () => {
-    const raid = (difficultyPlace: number, score: number): RosterRaidScore =>
-      ({ difficultyPlace, score, color: '', shortName: '', label: '' });
+  it('sorts by either score and keeps members without one last', () => {
     const scored = [
       { ...player('None') },
-      { ...player('Heroic'), mythicPlus: { score: 1200, color: '' }, raid: raid(1, 6000) },
-      { ...player('Mythic'), mythicPlus: { score: 900.5, color: '' }, raid: raid(0, 2000) }
+      { ...player('Keys'), mythicPlus: { score: 1200, color: '' }, raid: { score: 2000, color: '', role: 'DPS' } },
+      { ...player('Raider'), mythicPlus: { score: 900.5, color: '' }, raid: { score: 6000, color: '', role: 'DPS' } }
     ];
     const sorted = (column: 'mythicPlusScore' | 'raidScore', direction: 'asc' | 'desc') =>
       names(rosterRows(scored, allPlayers, column, direction, order));
 
-    expect(sorted('mythicPlusScore', 'desc')).toEqual(['Heroic', 'Mythic', 'None']);
-    expect(sorted('mythicPlusScore', 'asc')).toEqual(['Mythic', 'Heroic', 'None']);
-    expect(sorted('raidScore', 'desc')).toEqual(['Mythic', 'Heroic', 'None']);
-    expect(sorted('raidScore', 'asc')).toEqual(['Heroic', 'Mythic', 'None']);
+    expect(sorted('mythicPlusScore', 'desc')).toEqual(['Keys', 'Raider', 'None']);
+    expect(sorted('mythicPlusScore', 'asc')).toEqual(['Raider', 'Keys', 'None']);
+    expect(sorted('raidScore', 'desc')).toEqual(['Raider', 'Keys', 'None']);
+    expect(sorted('raidScore', 'asc')).toEqual(['Keys', 'Raider', 'None']);
   });
 
   it('reads the role from the class and specialization, melee or ranged for a damage spec', () => {

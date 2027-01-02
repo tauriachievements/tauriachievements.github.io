@@ -391,9 +391,10 @@ table {
   font-variant-numeric: tabular-nums;
 }
 
-.score-difficulty {
-  color: $text-muted;
-  font-size: $size-xs;
+.header-label--two-lines {
+  width: min-content;
+  line-height: 1.2;
+  white-space: normal;
 }
 
 .legendary-cell {
