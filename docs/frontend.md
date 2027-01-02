@@ -523,6 +523,7 @@ decision (ask first).
 | `nav-sections.ts` | the header's sections and pages, a page's fixed link parameters (`queryParams`), and route matching for deep routes (`includes`, and `characterSection` for a character profile's section, [above](#character-profiles)). A long section is built with `groupedSection()`: its `groups` (Raids has Logs & Rankings, Analytics and Realm First Race) hold the pages, and `pages` stays the flat list in group order, so route matching and page counts read it as before. `findNavLocation` also returns the page's `group` |
 | `app-filter-dropdown` + `filter-dropdown.types.ts` | every dropdown filter. The page must list `FilterDropdownCoordinatorService` in its own `providers`, or it fails with NG0201. Pass `widthLabels` (every label it can ever show) to keep the trigger as wide as the longest one, so picking never cuts a name short or moves the toolbar; its container must then size to its content. It has one look: 40 px tall, regular weight, a grey chevron, and a menu that scrolls inside itself past 520 px or the height of the screen. `showIcons` draws each option's `icon` (an image URL) in a small square frame; `roundIcons` makes that frame the round dark badge the role icons sit in |
 | `wow.ts` | the game's tables: `CLASS_NAMES`, `CLASSES_BY_NAME` (A–Z), `RACE_NAMES` (the three Pandaren ids all read "Pandaren"), `raceFaction` (0 Alliance, 1 Horde, none for the neutral Pandaren), `REALMS`, `realmSlug` (a realm as it appears in URLs), `realmFromSlug` (the realm a slug names, in any case), `realmName` (the site's name for a realm however the API writes it: `[HU] Tauri WoW Server` reads "Tauri"; show no raw API realm name on a page), the `Realm`, `Role` and `RoleFilter` types, and the role filters' `ROLE_FILTERS`, `ROLE_FILTER_LABELS`, `ROLE_FILTER_ICONS` (the blue shield, green cross and red sword as SVG data URLs; Melee and Ranged DPS use the sword), `parseRoleFilter` (`?role=`), `matchesRoleFilter` and `roleFiltersFor` ([scoring.md](scoring.md#role-filters)). Never copy one of them into a page |
+| `FEMALE_COLOR`, `MALE_COLOR`, `majorityGender` (`wow.ts`) | the two gender colours and the gender most of a group has (female on a tie), for a race icon that stands for a group. Realm Stats and the guild pages use them. The colours are close for some colour-blind readers, so keep a gap between the two parts of a bar and write the numbers out |
 | `CLASS_FILTER_OPTIONS` (`wow.ts`) | a class dropdown's options: "All classes", then every class A–Z with its icon and colour. Filter it when a page offers fewer classes (the raid leaderboard on Tank or Healer) |
 | `REALM_FILTER_OPTIONS`, `parseRealmSlug` (`wow.ts`) | a realm dropdown's options: "All realms", then each realm with its `realmSlug` as the value; `parseRealmSlug` reads `?realm=` back (any case, else `undefined`). The Raids pages and Rare Items use them |
 | `wow-specs.ts` | every Legion spec in the game's order with its id, class, role, icon and, for a damage spec, `range` (`melee` or `ranged`) (`LEGION_SPECS`), and `specFor`, `specById`, `specIconFor`, `specRoleFor`, and `specFilterOptions(classId, role?)`, a spec dropdown's options ("All specs", then the class's specs by name with icons, only the role's when one is given) for Mythic+, its guild pages and Arena. `specsForRole`, `classOptionsFor` and `fitClassAndSpecTo` fit a class dropdown and a picked class and spec to a role ([scoring.md](scoring.md#role-filters)). It's apart from `wow.ts` so the ladder, which loads up front, doesn't carry it |
@@ -837,6 +838,14 @@ names) fits the 968 px left beside the 220 px class breakdown, and every width f
 that it scrolls inside its box, down to the phone cards. The two widest rosters, Skill Issue and Highly Regarded,
 are checked at `DESKTOP_WIDTHS`.
 
+Beside the roster, its breakdown panel has two cards: the members by class, and the women and men
+of the whole guild with the members by race under them (`genderSplit`, `countRaces`). A race's bar
+is as long as its share of the largest race, split by gender. The filters don't change either card.
+The panel is usually taller than the screen, so it scrolls with the page until its bottom shows and
+sticks there: its `top` is the smaller of the place under the header and the screen's height minus
+`--panel-height`, which the page measures. Up to 1260 px the cards sit side by side under the
+roster, and phones fold both behind one button.
+
 The Rated Battlegrounds match scoreboard fits its nine columns from 1280 px and scrolls inside its
 own box between 641 px and there. A page whose content holds a wide strip or table sets
 `width: 100%; min-width: 0` on its `:host`: `app-root` is a flex row, so without it the strip of
@@ -988,7 +997,7 @@ that isn't a token, or corners rounder than the shared card's.
   search engines. The name of a character, guild, boss or log is the page's content, so it shows:
   `<h1 class="page-title">`, 24 px, in the page's header card. A character's name keeps its class
   colour. The heading that repeats the filters on Talent, Trinket, Trait and Loot Analytics is a hidden
-  `page-name` too. A raid page's hidden name includes the raid (`Raid logs · The Emerald Nightmare`).
+  `page-name` too, and so is the guild's name on the unlisted guild pages (owner's decision). A raid page's hidden name includes the raid (`Raid logs · The Emerald Nightmare`).
 - **Section.** A section heading is `<h2 class="section-title">`, 16 px (owner's decision), drawn by
   one rule in `scss/styles.scss`. A page may lay it out (a margin, a tag beside it) but not give it
   a size or colour. A heading inside a section (`h3`) is never larger. The addon page keeps its

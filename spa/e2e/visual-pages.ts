@@ -124,6 +124,12 @@ export const VISUAL_PAGES: readonly VisualPage[] = [
     path: '/competence-optional-8bd3132c-72d6-432c-a160-e009a1e50155',
     fill: { selector: '.member-search', value: 'zzqx' }
   },
+  {
+    name: 'state-guild-breakdown',
+    path: '/competence-optional-8bd3132c-72d6-432c-a160-e009a1e50155',
+    clicks: ['.summary-panel .mobile-filter-toggle'],
+    only: 'phone'
+  },
   { name: 'guild-miracle', path: '/miracle-aee35fc2-cca6-47c7-aa26-6bf331a7bc95' },
   { name: 'guild-miracle-role', path: '/miracle-aee35fc2-cca6-47c7-aa26-6bf331a7bc95?role=melee' },
   { name: 'guild-outlaws', path: '/outlaws-1c92f10c-2108-4fe9-b506-080f9661f551' },

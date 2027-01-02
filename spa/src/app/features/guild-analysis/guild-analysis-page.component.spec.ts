@@ -12,7 +12,7 @@ function player(name: string, artifactTraits: number): GuildAnalysisPlayer {
 const ANALYSIS: GuildAnalysis = {
   timestamp: '2027-01-01 09:53:58 CET',
   guild: { name: 'Competence Optional', realm: 'Evermoon', faction: 'Horde' },
-  players: [player('Arokh', 54), player('Sósa', 53), player('Nobody', 52)]
+  players: [player('Arokh', 54), { ...player('Sósa', 53), gender: 1 }, { ...player('Nobody', 52), race: 2 }]
 };
 
 const SCORES: GuildScoresFile = {
@@ -67,6 +67,12 @@ describe('GuildAnalysisPageComponent', () => {
       expect(headers.slice(8, 10)).toEqual(['Mythic raid score', 'M+ score']);
       expect(column('M+ score')).toEqual(['1,304.4', '1,400', '–']);
       expect(column('Mythic raid score')).toEqual(['4,914', '–', '–']);
+    });
+
+    it('lists the races under the classes, with the whole guild\'s women and men above them', () => {
+      expect([...page.querySelectorAll('.gender-legend li')].map(textOf)).toEqual(['Female 1 (33%)', 'Male 2 (67%)']);
+      expect([...page.querySelectorAll('.race-row .class-name')].map(textOf)).toEqual(['Blood Elf', 'Orc']);
+      expect(page.querySelector('.race-row')?.getAttribute('title')).toBe('Blood Elf: 1 female, 1 male');
     });
 
     it('sorts by a score from its header', async () => {

@@ -23,7 +23,9 @@ import {
   SortColumn,
   SortDirection,
   countClasses,
+  countRaces,
   defaultSortDirection,
+  genderSplit,
   guildRankNames,
   guildRankOrder,
   isSortColumn,
@@ -39,7 +41,7 @@ import { getRaceIconPath } from '../../game/raceIconHelper';
 import { ArtifactSpecTraits, artifactSpecTraits } from './guild-artifact-specs';
 import { FilterDropdownComponent } from '../../shared/filter-dropdown.component';
 import { RoleFilterComponent } from '../../shared/role-filter.component';
-import { ROLE_FILTER_LABELS, RoleFilter, parseRoleFilter } from '../../game/wow';
+import { FEMALE_COLOR, MALE_COLOR, ROLE_FILTER_LABELS, RoleFilter, parseRoleFilter } from '../../game/wow';
 import { injectReplaceUrl } from '../../core/url-state';
 import { FilterDropdownCoordinatorService } from '../../shared/filter-dropdown-coordinator.service';
 import { FilterDropdownOption, FilterDropdownValue } from '../../shared/filter-dropdown.types';
@@ -105,7 +107,7 @@ export class GuildAnalysisPageComponent {
   readonly selectedRole = signal<RoleFilter | undefined>(parseRoleFilter(this.route.queryParamMap.get('role')));
   readonly query = signal('');
   readonly filtersOpen = signal(false);
-  readonly classBreakdownOpen = signal(false);
+  readonly breakdownOpen = signal(false);
   readonly guildRanks = guildRankNames(this.sourcePlayers, this.analysis.ranks ?? []);
   readonly guildRankFilterOptions: ReadonlyArray<FilterDropdownOption<string | undefined>> = [
     { value: undefined, label: 'All ranks' },
@@ -113,6 +115,11 @@ export class GuildAnalysisPageComponent {
   ];
 
   readonly classCounts = countClasses(this.sourcePlayers);
+  readonly raceCounts = countRaces(this.sourcePlayers);
+  readonly genders = genderSplit(this.sourcePlayers);
+  readonly femaleColor = FEMALE_COLOR;
+  readonly maleColor = MALE_COLOR;
+  readonly getRaceIconPath = getRaceIconPath;
   readonly classFilterOptions: ReadonlyArray<FilterDropdownOption<number | undefined>> = [
     { value: undefined, label: 'All classes' },
     ...this.classCounts
@@ -126,13 +133,29 @@ export class GuildAnalysisPageComponent {
   ];
 
   readonly isTableOverflowing = signal(false);
+  readonly summaryPanelHeight = signal(0);
   private readonly destroyRef = inject(DestroyRef);
   private readonly tableScroll = viewChild<ElementRef<HTMLElement>>('tableScroll');
+  private readonly summaryPanel = viewChild<ElementRef<HTMLElement>>('summaryPanel');
 
   constructor() {
     setPageHeader(() => ({ lastEdited: this.lastEdited, timeZone: this.lastEditedTimeZone, timeZoneLabel: this.lastEditedTimeZoneLabel }));
     this.applySort();
-    afterNextRender(() => this.watchTableWidth());
+    afterNextRender(() => {
+      this.watchTableWidth();
+      this.watchSummaryPanelHeight();
+    });
+  }
+
+  private watchSummaryPanelHeight(): void {
+    const panel = this.summaryPanel()?.nativeElement;
+    if (!panel || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new ResizeObserver(() => this.summaryPanelHeight.set(panel.offsetHeight));
+    observer.observe(panel);
+    this.destroyRef.onDestroy(() => observer.disconnect());
   }
 
   private watchTableWidth(): void {

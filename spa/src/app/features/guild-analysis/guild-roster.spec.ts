@@ -4,7 +4,9 @@ import { GuildAnalysisPlayer } from './guild-analysis';
 import {
   RosterFilters,
   countClasses,
+  countRaces,
   defaultSortDirection,
+  genderSplit,
   guildRankNames,
   guildRankOrder,
   isSortColumn,
@@ -58,6 +60,47 @@ describe('countClasses', () => {
       { id: 8, name: 'Mage', count: 2, percentage: 100 },
       { id: 1, name: 'Warrior', count: 1, percentage: 50 }
     ]);
+  });
+});
+
+describe('genderSplit', () => {
+  it('counts the women and men, with whole percentages that add up to 100', () => {
+    expect(genderSplit([player('A', { gender: 1 }), player('B', { gender: 1 }), player('C', { gender: 0 })]))
+      .toEqual({ female: 2, male: 1, femalePercentage: 67, malePercentage: 33 });
+  });
+
+  it('is empty for an empty roster', () => {
+    expect(genderSplit([])).toEqual({ female: 0, male: 0, femalePercentage: 0, malePercentage: 0 });
+  });
+});
+
+describe('countRaces', () => {
+  it('counts each race against the largest, most first, split by gender, with the icon of its more common gender', () => {
+    const races = countRaces([
+      player('A', { race: 10, gender: 1 }),
+      player('B', { race: 10, gender: 1 }),
+      player('C', { race: 10, gender: 0 }),
+      player('D', { race: 10, gender: 1 }),
+      player('E', { race: 2, gender: 0 }),
+      player('F', { race: 99, gender: 0 })
+    ]);
+
+    expect(races).toEqual([
+      { race: 10, name: 'Blood Elf', gender: 1, count: 4, percentage: 100, female: 3, male: 1, femalePercentage: 75, malePercentage: 25 },
+      { race: 2, name: 'Orc', gender: 0, count: 1, percentage: 25, female: 0, male: 1, femalePercentage: 0, malePercentage: 100 }
+    ]);
+  });
+
+  it('puts every Pandaren in one row and orders equal counts by name', () => {
+    const races = countRaces([
+      player('A', { race: 26 }),
+      player('B', { race: 24 }),
+      player('C', { race: 8 }),
+      player('D', { race: 8 }),
+      player('E', { race: 5 })
+    ]);
+
+    expect(races.map(({ name, count }) => [name, count])).toEqual([['Pandaren', 2], ['Troll', 2], ['Undead', 1]]);
   });
 });
 

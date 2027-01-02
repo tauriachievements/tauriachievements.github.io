@@ -1,16 +1,13 @@
 <main class="endless-page">
+  <h1 class="page-name">{{ guildName }} · {{ realmName }} guild statistics</h1>
+
+  @if (loadFailed) {
+    <p class="load-error" role="alert">
+      The guild statistics could not be loaded. Please refresh the page to try again.
+    </p>
+  }
+
   <div class="page-content">
-    <header class="guild-page-hero">
-      <h1 class="page-title">{{ guildName }}</h1>
-      <p>{{ realmName }} · Guild statistics</p>
-    </header>
-
-    @if (loadFailed) {
-      <p class="load-error" role="alert">
-        The guild statistics could not be loaded. Please refresh the page to try again.
-      </p>
-    }
-
     <section
       id="guild-filters"
       class="summary-card character-groups roster-filters"
@@ -60,27 +57,66 @@
       </button>
     </section>
 
-    <aside class="summary-panel" aria-label="Guild roster summary" [class.filters-collapsed]="!classBreakdownOpen()">
+    <aside
+      #summaryPanel
+      class="summary-panel"
+      aria-label="Guild roster summary"
+      [class.filters-collapsed]="!breakdownOpen()"
+      [style.--panel-height.px]="summaryPanelHeight()">
       <app-mobile-filter-toggle
-        controlsId="guild-class-breakdown"
-        label="Class breakdown"
-        [expanded]="classBreakdownOpen()"
-        (expandedChange)="classBreakdownOpen.set($event)" />
+        controlsId="guild-breakdown"
+        label="Class and race breakdown"
+        [expanded]="breakdownOpen()"
+        (expandedChange)="breakdownOpen.set($event)" />
 
-      <section id="guild-class-breakdown" class="summary-card collapsible-filter">
-        <div class="class-list">
-          @for (entry of classCounts; track entry) {
-            <div class="class-row">
-              <img [src]="getClassIconPath(entry.id)" [alt]="entry.name" />
-              <span class="class-name">{{ entry.name }}</span>
-              <span class="class-count">{{ entry.count }}</span>
-              <span class="class-bar" aria-hidden="true">
-                <span [style.width.%]="entry.percentage"></span>
-              </span>
-            </div>
-          }
-        </div>
-      </section>
+      <div id="guild-breakdown" class="breakdown collapsible-filter">
+        <section class="summary-card" aria-label="Members by class">
+          <div class="class-list">
+            @for (entry of classCounts; track entry) {
+              <div class="class-row">
+                <img [src]="getClassIconPath(entry.id)" [alt]="entry.name" />
+                <span class="class-name">{{ entry.name }}</span>
+                <span class="class-count">{{ entry.count }}</span>
+                <span class="class-bar" aria-hidden="true">
+                  <span [style.width.%]="entry.percentage"></span>
+                </span>
+              </div>
+            }
+          </div>
+        </section>
+
+        <section
+          class="summary-card"
+          aria-label="Members by race and gender"
+          [style.--female-color]="femaleColor"
+          [style.--male-color]="maleColor">
+          <div class="gender-total">
+            <ul class="gender-legend">
+              <li><span class="gender-swatch gender-swatch--female" aria-hidden="true"></span>Female <strong>{{ genders.female | number }}</strong> ({{ genders.femalePercentage }}%)</li>
+              <li><span class="gender-swatch" aria-hidden="true"></span>Male <strong>{{ genders.male | number }}</strong> ({{ genders.malePercentage }}%)</li>
+            </ul>
+            <span class="gender-bar gender-bar--total" aria-hidden="true">
+              @if (genders.female) {<span class="gender-female" [style.flex-grow]="genders.female"></span>}
+              @if (genders.male) {<span class="gender-male" [style.flex-grow]="genders.male"></span>}
+            </span>
+          </div>
+          <div class="class-list">
+            @for (entry of raceCounts; track entry.name) {
+              <div class="class-row race-row" [title]="entry.name + ': ' + entry.female + ' female, ' + entry.male + ' male'">
+                <img [src]="getRaceIconPath(entry.race, entry.gender)" [alt]="entry.name" />
+                <span class="class-name">{{ entry.name }}</span>
+                <span class="class-count">{{ entry.count }}</span>
+                <span class="race-track" aria-hidden="true">
+                  <span class="gender-bar" [style.width.%]="entry.percentage">
+                    @if (entry.female) {<span class="gender-female" [style.flex-grow]="entry.female"></span>}
+                    @if (entry.male) {<span class="gender-male" [style.flex-grow]="entry.male"></span>}
+                  </span>
+                </span>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
     </aside>
 
     <section class="mobile-sort" aria-label="Sort guild roster">

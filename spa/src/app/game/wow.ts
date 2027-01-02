@@ -64,6 +64,15 @@ export const RACE_NAMES: Readonly<Record<number, string>> = {
   24: 'Pandaren', 25: 'Pandaren', 26: 'Pandaren'
 };
 
+export const MALE = 0;
+export const FEMALE = 1;
+export const MALE_COLOR = '#7d8796';
+export const FEMALE_COLOR = '#d985c9';
+
+export function majorityGender(female: number, count: number): number {
+  return count > 0 && female * 2 >= count ? FEMALE : MALE;
+}
+
 const ALLIANCE_RACES: ReadonlySet<number> = new Set([1, 3, 4, 7, 11, 22, 25]);
 const HORDE_RACES: ReadonlySet<number> = new Set([2, 5, 6, 8, 9, 10, 26]);
 
